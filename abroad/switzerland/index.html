@@ -158,6 +158,51 @@ section{scroll-margin-top:132px}
 .footer .homelink{border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:999px;font-size:13px;color:#fff;transition:background .2s}
 .footer .homelink:hover{background:rgba(255,255,255,.14)}
 
+/* ===== 地点深度盒 ===== */
+.deep{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+.deep .d-lbl{font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.chip{font-size:11.5px;padding:2.5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
+.chip.price{color:#946c1e;border-color:#E7D9BC;background:#FBF6EC}
+.chip.pass{color:var(--pine);border-color:#D2E0D8;background:#F0F5F1}
+.hike{background:#F2F6F8;border:1px solid #D7E5EC;border-radius:10px;padding:12px 15px;margin-bottom:11px}
+.hike .h-t{font-size:12.5px;font-weight:600;color:var(--ice);margin-bottom:9px}
+.hike .h-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hike .h-grid b{display:block;font-size:14px;color:var(--forest);font-weight:600}
+.hike .h-grid span{font-size:11.5px;color:var(--muted)}
+.hike .h-note{font-size:12px;color:#46504a;margin-top:9px}
+.warn{font-size:12.5px;color:#8a5d20}
+.warn::before{content:"提示 · ";font-weight:600}
+
+/* ===== 每日时间安排与花费 ===== */
+.sched{margin-top:11px;border-left:2px solid var(--line);padding-left:15px}
+.sched .s-row{display:grid;grid-template-columns:62px 1fr;gap:12px;font-size:13px;padding:3px 0}
+.sched .s-row .t{color:var(--ice);font-weight:500;white-space:nowrap}
+.sched .s-row .x{color:#3d4742}
+.cost{margin-top:10px;font-size:12.5px;color:var(--muted);background:#F7F5EE;border-radius:7px;padding:7px 13px}
+.cost b{color:#946c1e;font-weight:600}
+
+/* ===== 预算 / 住宿 / 观景台 / FAQ ===== */
+.grid-card{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.b-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(28,36,32,.07);font-size:13.5px}
+.b-table th{background:#EEF1EC;color:var(--muted);font-weight:500;text-align:left;padding:11px 16px;font-size:12.5px}
+.b-table td{padding:10px 16px;border-top:1px solid var(--line);color:#3d4742}
+.b-table td.num{text-align:right;color:var(--forest);font-weight:500;white-space:nowrap}
+.b-table tr.total td{background:#FBF6EC;font-weight:600;color:var(--forest)}
+.table-scroll .b-table{min-width:620px}
+.stay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stay-c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px 18px}
+.stay-c .town{font-family:var(--serif);font-weight:700;color:var(--forest);font-size:15.5px}
+.stay-c .price-lvl{font-size:12px;color:var(--gold);margin:3px 0 8px}
+.stay-c p{font-size:12.5px;color:#46504a}
+.faq{display:grid;gap:11px}
+.faq .qa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.faq .qa .q{font-family:var(--serif);font-weight:600;color:var(--forest);font-size:14.5px;margin-bottom:5px}
+.faq .qa .a{font-size:13px;color:#46504a}
+.note-line{font-size:12.5px;color:var(--muted);margin-top:14px}
+@media(max-width:1024px){.stay-grid{grid-template-columns:repeat(2,1fr)}.grid-card{grid-template-columns:1fr}}
+@media(max-width:680px){.hike .h-grid{grid-template-columns:repeat(2,1fr)}.stay-grid{grid-template-columns:1fr}}
+
 /* ===== 响应式 ===== */
 @media (max-width:1024px){
   .facts{grid-template-columns:repeat(3,1fr)}
@@ -226,6 +271,7 @@ section{scroll-margin-top:132px}
   <div class="subnav-inner">
     <a href="#ch-places" data-spy="ch-places">地点</a>
     <a href="#ch-route" data-spy="ch-route">路线</a>
+    <a href="#ch-plan" data-spy="ch-plan">费用住宿</a>
     <a href="#ch-seasons" data-spy="ch-seasons">四季</a>
     <a href="#ch-best" data-spy="ch-best">最佳月份</a>
     <a href="#ch-tips" data-spy="ch-tips">实用贴士</a>
@@ -236,16 +282,36 @@ section{scroll-margin-top:132px}
   <h3 class="sub-title" id="ch-places"><span class="idx">1</span>必到地点 <span class="en">Places —— 7 大区域</span></h3>
 
   <div class="place">
-    <div class="pic"><img src="assets/ch-gornergrat.jpg" alt="采尔马特戈尔内格拉特"></div>
+    <div class="pic"><img src="assets/ch-gornergrat.jpg" alt="采尔马特戈尔内格拉特" style="object-position:center 28%"></div>
     <div>
       <h4>采尔马特<span class="en">Zermatt · 瓦莱州</span></h4>
       <p class="desc">无车高山小镇，抬头就是金字塔形的马特洪峰；瑞士的「山峰名片」，也是四季可滑的度假地。</p>
       <ul class="spot-list">
         <li><b>马特洪峰 Matterhorn</b><span>4478m 瑞士标志，清晨看日照金山</span></li>
         <li><b>戈尔内格拉特 Gornergrat</b><span>齿轨火车登顶，直面马特洪峰与冰川群</span></li>
-        <li><b>五湖徒步 5-Seenweg</b><span>沿途 5 个湖中看马特洪峰倒影，约 2.5h</span></li>
+        <li><b>五湖徒步 5-Seenweg</b><span>沿途 5 个湖中看马特洪峰倒影</span></li>
         <li><b>马特洪峰冰川天堂</b><span>3883m 欧洲最高缆车站与冰宫</span></li>
       </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip price">Gornergrat 往返 约 CHF 132（冬约 96）</span>
+          <span class="chip pass">通票 / 半价卡 约 5 折（约 66）</span>
+          <span class="chip price">冰川天堂 往返 约 CHF 120 起</span>
+          <span class="chip price">Peak2Peak 两山联票 约 CHF 141 起</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 五湖徒步 5-Seenweg</div>
+          <div class="h-grid">
+            <div><b>约 9.3–11 km</b><span>距离</span></div>
+            <div><b>3–3.5 h</b><span>时长</span></div>
+            <div><b>↑265 / ↓540 m</b><span>升降</span></div>
+            <div><b>中等 T2</b><span>难度</span></div>
+          </div>
+          <div class="h-note">先乘地下缆车 Sunnegga→Blauherd 上山，再顺五湖一路下坡徒步到 Sunnegga；五湖顺序 Stellisee、Grindjisee、Grünsee、Moosjisee、Leisee，其中 Stellisee（施泰利湖）马特洪峰倒影最经典，上午风小、倒影更稳，通常 6 月至 9 月底开放（视融雪）。</div>
+        </div>
+        <div class="warn">看马特洪峰全凭天气，午后极易起云；日照金山在日出时分（夏季约 5:30–6:00），经典机位是教堂桥 Kirchbrücke 与镇南河畔，别只在镇中心干等。</div>
+      </div>
     </div>
   </div>
 
@@ -260,6 +326,27 @@ section{scroll-margin-top:132px}
         <li><b>劳特布龙嫩</b><span>72 条瀑布的山谷，施陶河瀑布高 297m</span></li>
         <li><b>文根 / 米伦 / 雪朗峰</b><span>悬崖无车村，007 旋转餐厅 360° 全景</span></li>
       </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip price">少女峰 Interlaken Ost 往返 约 CHF 235</span>
+          <span class="chip pass">通票 约 CHF 176（约 −25%）· 半价卡 5 折</span>
+          <span class="chip price">First 缆车往返 约 CHF 76（夏）</span>
+          <span class="chip pass">通票 / 半价卡 First 约 5 折</span>
+          <span class="chip price">First 冒险套票 约 CHF 60–68</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · First → 巴哈尔普湖 Bachalpsee</div>
+          <div class="h-grid">
+            <div><b>往返约 2 km</b><span>距离</span></div>
+            <div><b>约 1 h</b><span>时长</span></div>
+            <div><b>约 +100 m</b><span>升降</span></div>
+            <div><b>轻松</b><span>难度</span></div>
+          </div>
+          <div class="h-note">上午缆车上 First，先走到 Bachalpsee 看雪峰倒影（往返约 1h），再走悬崖步道 Tissot Cliff Walk；下山可在 Schreckfeld / Bort 换乘山地卡丁车 Mountain Cart、神鹰飞索 First Glider（仅夏季，另购票或买冒险套票）。</div>
+        </div>
+        <div class="warn">上少女峰有两条路：经劳特布龙嫩、小沙伊德克的经典齿轮火车，或在 Grindelwald Terminal 乘艾格快线 Eiger Express 三索缆车 15 分钟到 Eigergletscher 再换乘，后者全程快约 47 分钟；山顶 3454m 易高反、别剧烈运动，天气差时山顶一片白，可果断改去 First。</div>
+      </div>
     </div>
   </div>
 
@@ -273,6 +360,24 @@ section{scroll-margin-top:132px}
         <li><b>阿莱奇森林</b><span>百年古松与冰川同框的经典机位</span></li>
         <li><b>埃吉斯峰 Eggishorn</b><span>2926m 俯瞰冰川大拐弯最佳点</span></li>
       </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip price">Bettmerhorn / Eggishorn 观景缆车 约 CHF 60–90</span>
+          <span class="chip pass">通票 / 半价卡 约 5 折</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 阿莱奇森林步道 Aletschwald</div>
+          <div class="h-grid">
+            <div><b>往返约 5–7 km</b><span>距离</span></div>
+            <div><b>约 2–2.5 h</b><span>时长</span></div>
+            <div><b>约 +200 m</b><span>升降</span></div>
+            <div><b>轻松–中等</b><span>难度</span></div>
+          </div>
+          <div class="h-note">百年古松山腰步道正对着 23km 冰海大拐弯，比登顶更出片；想俯瞰整条冰川可再上 Eggishorn（2926m）。无车村 Bettmeralp 由 Mörel 乘缆车进入，村内以电瓶车代步。</div>
+        </div>
+        <div class="warn">冰川持续退缩，步道与缆车站每年都在微调；想看完整冰海走山腰步道即可，不必执着于登顶。</div>
+      </div>
     </div>
   </div>
 
@@ -287,6 +392,25 @@ section{scroll-margin-top:132px}
         <li><b>因特拉肯</b><span>荷黑马特草坪远眺少女峰，滑翔伞遍地</span></li>
         <li><b>布里恩茨小镇</b><span>木雕之乡，洛特峰蒸汽齿轨火车</span></li>
       </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 游船与半岛</div>
+        <div class="chips">
+          <span class="chip pass">两湖游船 通票免费覆盖</span>
+          <span class="chip price">布里恩茨洛特峰蒸汽火车 往返约 CHF 70+</span>
+          <span class="chip pass">通票 / 半价卡 登山火车约 5 折</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐玩法 · 两湖游船（无强制徒步）</div>
+          <div class="h-grid">
+            <div><b>布里恩茨湖</b><span>水色最碧</span></div>
+            <div><b>Iseltwald</b><span>半岛码头</span></div>
+            <div><b>图恩湖</b><span>城堡群</span></div>
+            <div><b>施皮茨</b><span>湖畔小镇</span></div>
+          </div>
+          <div class="h-note">布里恩茨湖坐东向，Iseltwald 半岛的木质栈桥是《爱的迫降》取景处；图恩湖坐西向，途经施皮茨等湖畔城堡。两湖游船均被 Swiss Travel Pass 免费覆盖，荷黑马特 Höhematte 草坪可正面看少女峰、现场约滑翔伞。</div>
+        </div>
+        <div class="warn">两湖方向别坐反：Iseltwald 在布里恩茨湖（东）、施皮茨在图恩湖（西）；滑翔伞受天气影响大、名额现场看，建议预留半天弹性。</div>
+      </div>
     </div>
   </div>
 
@@ -304,6 +428,25 @@ section{scroll-margin-top:132px}
         <li><b>琉森湖游船</b><span>穿行于群山峡湾之间</span></li>
         <li><b>铁力士山 / 瑞吉山</b><span>冰川缆车；齿轨火车+湖船经典环线</span></li>
       </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 金色环线</div>
+        <div class="chips">
+          <span class="chip pass">琉森湖游船 + 瑞吉齿轨火车 通票免费覆盖</span>
+          <span class="chip price">铁力士山缆车 往返约 CHF 96</span>
+          <span class="chip pass">通票 / 半价卡 铁力士约 5 折</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 瑞吉山顶环线 Rigi</div>
+          <div class="h-grid">
+            <div><b>约 3–5 km</b><span>距离</span></div>
+            <div><b>约 1.5 h</b><span>时长</span></div>
+            <div><b>缓坡</b><span>升降</span></div>
+            <div><b>轻松</b><span>难度</span></div>
+          </div>
+          <div class="h-note">经典「金色环线」：琉森湖游船到菲茨瑙 Vitznau，换乘 1871 年欧洲第一条齿轨铁路上瑞吉山，通票全程覆盖；龙疆湖在卢塞恩→因特拉肯的火车线上，下车拍红屋蓝湖。</div>
+        </div>
+        <div class="warn">龙疆湖的经典俯拍机位在村后山坡的小教堂 Bruderklausenkapelle，从车站步行上坡约 15 分钟，导航直接搜教堂名，别只在火车站平拍。</div>
+      </div>
     </div>
   </div>
 
@@ -318,6 +461,25 @@ section{scroll-margin-top:132px}
         <li><b>沃韦 / 洛桑</b><span>食品博物馆、奥林匹克之都</span></li>
         <li><b>日内瓦</b><span>大喷泉与万国宫，可作进出与购物门户</span></li>
       </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 葡萄酒之路</div>
+        <div class="chips">
+          <span class="chip pass">拉沃葡萄园步道 免费开放</span>
+          <span class="chip price">西庸城堡门票 约 CHF 14–15</span>
+          <span class="chip pass">日内瓦湖区游船 通票覆盖</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 拉沃葡萄酒之路</div>
+          <div class="h-grid">
+            <div><b>精华段约 5–6 km</b><span>距离</span></div>
+            <div><b>约 1.5–2 h</b><span>时长</span></div>
+            <div><b>约 +300 m</b><span>上下坡</span></div>
+            <div><b>轻松</b><span>难度</span></div>
+          </div>
+          <div class="h-note">UNESCO 千年梯田，建议走 Saint-Saphorin → Cully 精华段（约 5km），沿途酒庄可随时品鉴；全程 Saint-Saphorin→Lutry 约 11km。西庸城堡 Chillon 是三面环水的古堡，从蒙特勒沿湖步行约 40 分钟可达。</div>
+        </div>
+        <div class="warn">这里是法语区，周日酒庄与商店多关门，徒步安排在工作日；梯田几乎无遮挡，夏季务必防晒、带足水。</div>
+      </div>
     </div>
   </div>
 
@@ -332,9 +494,28 @@ section{scroll-margin-top:132px}
         <li><b>瑞士国家公园</b><span>阿尔卑斯最古老国家公园，原始山野</span></li>
         <li><b>瓜尔达 / 采尔内茨</b><span>恩加丁传统彩绘民居村落</span></li>
       </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 观景火车</div>
+        <div class="chips">
+          <span class="chip price">伯尔尼纳快车订座 约 CHF 40–44</span>
+          <span class="chip pass">车票通票覆盖 · 同线普通列车免订座</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 瑞士国家公园</div>
+          <div class="h-grid">
+            <div><b>约 5–8 km</b><span>距离</span></div>
+            <div><b>约 2–3 h</b><span>时长</span></div>
+            <div><b>中等升降</b><span>升降</span></div>
+            <div><b>中等</b><span>难度</span></div>
+          </div>
+          <div class="h-note">伯尔尼纳快车红色观景车翻越伯尔尼纳山口（UNESCO 铁路），过朗德瓦萨高架桥、冰川环线，抵达意大利 Tirano；想省订座费可坐同线普通 Regio 区域列车，风景完全一样。圣莫里茨湖晨光、瓜尔达 Guarda 彩绘民居值得停留。</div>
+        </div>
+        <div class="warn">冰川快车、伯尔尼纳快车的订座费任何通票都不报销，旺季易满，提前在官网订；国家公园通常仅 6–10 月开放，须沿标记步道、不得偏离或露营。</div>
+      </div>
     </div>
   </div>
-  <h3 class="sub-title" id="ch-route"><span class="idx">2</span>推荐路线 <span class="en">Itinerary —— 火车环线，不走回头路</span></h3>
+
+<h3 class="sub-title" id="ch-route"><span class="idx">2</span>推荐路线 <span class="en">Itinerary —— 火车环线，不走回头路</span></h3>
   <div class="route-tabs">
     <button class="active" data-pane="p8">8 天 7 晚 · 经典环线</button>
     <button data-pane="p10">10 天 9 晚 · 全景升级版</button>
@@ -345,72 +526,128 @@ section{scroll-margin-top:132px}
       <div class="tl-day">Day 1<small>苏黎世 → 卢塞恩</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="route">火车约 41 分钟</div>
+        <div class="route">火车约 41 分钟 · 通票覆盖</div>
         <h5>抵达瑞士，走进中世纪湖滨城</h5>
-        <p>苏黎世机场直接上火车；下午看卡佩尔廊桥与水塔、垂死狮子像、老城广场，傍晚琉森湖畔散步。</p>
-        <span class="stay">宿：卢塞恩</span>
+        <p>苏黎世机场地下直接上火车，班次密集；下午看卡佩尔廊桥与水塔、垂死狮子像、老城广场，傍晚琉森湖畔散步。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">全天</span><span class="x">机场站 Flughafen 激活通票、随到随走</span></div>
+            <div class="s-row"><span class="t">15:00</span><span class="x">卡佩尔廊桥 + 水塔</span></div>
+            <div class="s-row"><span class="t">16:00</span><span class="x">垂死狮子像、老城广场</span></div>
+            <div class="s-row"><span class="t">17:30</span><span class="x">琉森湖畔散步</span></div>
+          </div>
+        <div class="cost">自费：火车通票覆盖；住宿、餐饮自理</div>
+        <span class="stay">宿：卢塞恩（老城 / 湖畔）</span>
       </div>
-
       <div class="tl-day">Day 2<small>瑞吉山 → 龙疆 → 因特拉肯</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="route">游船 + 齿轨火车 + 缆车</div>
+        <div class="route">游船 + 齿轨火车 + 缆车 · 通票覆盖</div>
         <h5>湖船上瑞吉，再追龙疆湖的蓝</h5>
-        <p>上午走「金色环线」：琉森湖游船到菲茨瑙，齿轨火车上瑞吉山；午后南下，在龙疆湖下车拍红屋蓝湖，傍晚抵因特拉肯。</p>
-        <span class="stay">宿：因特拉肯</span>
+        <p>上午走「金色环线」：琉森湖游船到菲茨瑙，齿轨火车上瑞吉山；午后南下在龙疆湖下车，傍晚抵因特拉肯。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">08:15</span><span class="x">琉森码头游船到菲茨瑙（约 57min）</span></div>
+            <div class="s-row"><span class="t">09:30</span><span class="x">齿轨火车上瑞吉山</span></div>
+            <div class="s-row"><span class="t">10:00</span><span class="x">山顶环线徒步约 1h</span></div>
+            <div class="s-row"><span class="t">14:00</span><span class="x">南下、龙疆湖 Lungern 下车</span></div>
+            <div class="s-row"><span class="t">14:40</span><span class="x">上坡教堂拍 S 弯俯瞰</span></div>
+            <div class="s-row"><span class="t">16:30</span><span class="x">续乘抵因特拉肯</span></div>
+          </div>
+        <div class="cost">自费：游船 + 齿轨火车通票免费，无额外门票</div>
+        <span class="stay">宿：因特拉肯（建议 Interlaken Ost 东站附近）</span>
       </div>
-
-      <div class="tl-day">Day 3<small>少女峰</small></div>
+      <div class="tl-day">Day 3<small>少女峰 Jungfraujoch</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="route">齿轨火车登顶</div>
+        <div class="route">齿轨火车 / 艾格快线登顶</div>
         <h5>登上「欧洲之巅」</h5>
-        <p>经劳特布龙嫩、小沙伊德克换乘登山火车到少女峰；冰宫、斯芬克斯观景台看阿莱奇冰川，返程可在文根停留。</p>
+        <p>经劳特布龙嫩或 Grindelwald Terminal 换乘，到少女峰；冰宫、斯芬克斯观景台看阿莱奇冰川，返程可在文根停留。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">07:30</span><span class="x">Interlaken Ost 乘早班火车</span></div>
+            <div class="s-row"><span class="t">08:00</span><span class="x">换艾格快线 / 齿轮火车上山</span></div>
+            <div class="s-row"><span class="t">09:40</span><span class="x">抵少女峰（3454m）</span></div>
+            <div class="s-row"><span class="t">上午</span><span class="x">斯芬克斯观景台、冰宫、雪原</span></div>
+            <div class="s-row"><span class="t">12:30</span><span class="x">下山，文根 Wengen 停留</span></div>
+          </div>
+        <div class="cost">自费：山地段持 STP 约 CHF 176（全价约 235），通票覆盖前半段</div>
         <span class="stay">宿：因特拉肯 / 文根</span>
       </div>
-
       <div class="tl-day">Day 4<small>First + 劳特布龙嫩</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
         <div class="route">缆车 + 徒步</div>
         <h5>悬崖栈道与瀑布山谷</h5>
-        <p>格林德瓦缆车上 First，走悬崖步道，可选飞索/卡丁车；下午下到劳特布龙嫩，走到施陶河瀑布后面。</p>
+        <p>格林德瓦缆车上 First，走 Bachalpsee 与悬崖步道，可选飞索 / 卡丁车；下午下到劳特布龙嫩看施陶河瀑布。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">08:30</span><span class="x">火车到格林德瓦</span></div>
+            <div class="s-row"><span class="t">09:00</span><span class="x">缆车上 First（约 25min）</span></div>
+            <div class="s-row"><span class="t">09:30</span><span class="x">Bachalpsee 往返 + 悬崖步道</span></div>
+            <div class="s-row"><span class="t">11:30</span><span class="x">可选飞索 / 卡丁车下山</span></div>
+            <div class="s-row"><span class="t">15:00</span><span class="x">劳特布龙嫩、施陶河瀑布</span></div>
+          </div>
+        <div class="cost">自费：First 缆车持通票约 CHF 38（全价约 76）；冒险套票约 60–68 另付</div>
         <span class="stay">宿：因特拉肯</span>
       </div>
-
       <div class="tl-day">Day 5<small>→ 采尔马特</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="route">火车约 2 小时（施皮茨换乘）</div>
+        <div class="route">火车约 2 小时（施皮茨换乘）· 通票覆盖</div>
         <h5>初见马特洪峰，等一场日照金山</h5>
-        <p>午后抵达无车小镇采尔马特；沿主街走到教堂桥机位，傍晚在镇南看马特洪峰被夕阳染成金红。</p>
-        <span class="stay">宿：采尔马特</span>
+        <p>午后抵无车小镇采尔马特；沿主街走到教堂桥机位，傍晚在镇南看马特洪峰被夕阳染成金红。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">13:00</span><span class="x">Interlaken Ost 出发、施皮茨换乘</span></div>
+            <div class="s-row"><span class="t">15:00</span><span class="x">Täsch 换登山火车进采尔马特</span></div>
+            <div class="s-row"><span class="t">15:30</span><span class="x">主街逛到教堂桥</span></div>
+            <div class="s-row"><span class="t">17:30</span><span class="x">镇南河畔占位</span></div>
+            <div class="s-row"><span class="t">约18:30</span><span class="x">看日照金山（随季节）</span></div>
+          </div>
+        <div class="cost">自费：火车与接驳通票覆盖；住宿、餐饮自理</div>
+        <span class="stay">宿：采尔马特（镇中心 / 靠南）</span>
       </div>
-
       <div class="tl-day">Day 6<small>Gornergrat + 五湖</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
         <div class="route">齿轨火车 + 徒步</div>
         <h5>在观景台与倒影湖之间看峰</h5>
-        <p>清晨齿轨火车上戈尔内格拉特，天文台与马特洪峰、冰川群同框；返程走五湖徒步，寻找峰影倒映。</p>
+        <p>清晨齿轨火车上戈尔内格拉特，天文台与马特洪峰、冰川群同框；再上 Blauherd 走五湖徒步下坡到 Sunnegga。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">07:00</span><span class="x">乘 Gornergrat 齿轨火车（约 33min）</span></div>
+            <div class="s-row"><span class="t">07:40</span><span class="x">顶站看晨光冰川群</span></div>
+            <div class="s-row"><span class="t">09:40</span><span class="x">Sunnegga 缆车上 Blauherd</span></div>
+            <div class="s-row"><span class="t">10:00</span><span class="x">五湖徒步下坡（约 3h）</span></div>
+            <div class="s-row"><span class="t">13:00</span><span class="x">到 Sunnegga、回镇</span></div>
+          </div>
+        <div class="cost">自费：Gornergrat 持通票约 CHF 66（全价约 132）；五湖缆车通票半价</div>
         <span class="stay">宿：采尔马特</span>
       </div>
-
       <div class="tl-day">Day 7<small>→ 蒙特勒</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="route">火车约 2.5 小时</div>
+        <div class="route">火车约 2.5 小时 · 通票覆盖</div>
         <h5>湖畔城堡与葡萄园梯田</h5>
-        <p>午后抵蒙特勒，水上西庸城堡入内参观；沿拉沃葡萄园步道走到沃韦，看日内瓦湖日落。</p>
+        <p>午后抵蒙特勒，水上西庸城堡入内参观；沿拉沃葡萄园精华段走到沃韦，看日内瓦湖日落。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">09:00</span><span class="x">采尔马特出发（经 Visp / 洛桑）</span></div>
+            <div class="s-row"><span class="t">11:40</span><span class="x">抵蒙特勒、存行李</span></div>
+            <div class="s-row"><span class="t">13:00</span><span class="x">西庸城堡入内（约 1.5h）</span></div>
+            <div class="s-row"><span class="t">15:30</span><span class="x">拉沃精华段徒步</span></div>
+            <div class="s-row"><span class="t">17:30</span><span class="x">沃韦湖畔日落</span></div>
+          </div>
+        <div class="cost">自费：火车通票覆盖；西庸城堡约 CHF 14.5</div>
         <span class="stay">宿：蒙特勒 / 沃韦</span>
       </div>
-
       <div class="tl-day">Day 8<small>日内瓦离境</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="route">火车约 1 小时</div>
+        <div class="route">火车约 1 小时 · 通票覆盖</div>
         <h5>大喷泉畔收尾，机场返程</h5>
         <p>上午到日内瓦看大喷泉、花钟与老城，午后前往机场；苏黎世进、日内瓦出，全程不走回头路。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">09:30</span><span class="x">抵日内瓦、存行李</span></div>
+            <div class="s-row"><span class="t">10:00</span><span class="x">大喷泉、花钟</span></div>
+            <div class="s-row"><span class="t">11:00</span><span class="x">老城、圣彼得大教堂</span></div>
+            <div class="s-row"><span class="t">13:00</span><span class="x">机场（火车约 7min）</span></div>
+          </div>
+        <div class="cost">自费：火车通票覆盖</div>
       </div>
     </div>
   </div>
@@ -420,62 +657,108 @@ section{scroll-margin-top:132px}
       <div class="tl-day">Day 1–4<small>同经典环线</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <h5>卢塞恩 · 瑞吉 · 少女峰 · First</h5>
-        <p>与 8 天版前四天相同，把少女峰地区玩透。</p>
+        <div class="route">卢塞恩 · 瑞吉 · 少女峰 · First</div>
+        <h5>把少女峰地区玩透</h5>
+        <p>与 8 天版前四天完全相同：卢塞恩金色环线、少女峰登顶、First 与瀑布镇。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">Day1</span><span class="x">卢塞恩老城</span></div>
+            <div class="s-row"><span class="t">Day2</span><span class="x">瑞吉山 + 龙疆</span></div>
+            <div class="s-row"><span class="t">Day3</span><span class="x">少女峰</span></div>
+            <div class="s-row"><span class="t">Day4</span><span class="x">First + 劳特布龙嫩</span></div>
+          </div>
+        <div class="cost">自费：少女峰山地段、First 缆车（同 8 天版）</div>
         <span class="stay">宿：卢塞恩 / 因特拉肯</span>
       </div>
-
       <div class="tl-day">Day 5<small>→ 贝特默阿尔卑</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
         <div class="route">火车 + 缆车</div>
         <h5>住进阿莱奇冰川边的无车村</h5>
-        <p>午后到贝特默阿尔卑，缆车上观景台俯瞰冰海；傍晚沿阿莱奇森林步道拍古松与冰川。</p>
+        <p>午后到贝特默阿尔卑，缆上 Bettmerhorn 俯瞰冰海；傍晚沿阿莱奇森林步道拍古松与冰川。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">13:00</span><span class="x">Interlaken Ost 出发（经 Lötschberg）</span></div>
+            <div class="s-row"><span class="t">15:00</span><span class="x">Mörel 换缆车</span></div>
+            <div class="s-row"><span class="t">15:30</span><span class="x">进无车村 Bettmeralp</span></div>
+            <div class="s-row"><span class="t">16:00</span><span class="x">Bettmerhorn 观景台</span></div>
+            <div class="s-row"><span class="t">17:30</span><span class="x">阿莱奇森林步道（黄昏）</span></div>
+          </div>
+        <div class="cost">自费：火车通票覆盖；观景缆车持通票约半价</div>
         <span class="stay">宿：贝特默阿尔卑</span>
       </div>
-
       <div class="tl-day">Day 6<small>埃吉斯峰 → 采尔马特</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
         <div class="route">缆车 + 火车</div>
         <h5>冰川大拐弯，再赴马特洪峰</h5>
-        <p>清晨上埃吉斯峰看冰川大拐弯全景；午后转往采尔马特，等日照金山。</p>
+        <p>清晨上 Eggishorn 看冰川大拐弯全景；午后转往采尔马特，傍晚等日照金山。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">07:30</span><span class="x">经 Fiesch 缆车上 Eggishorn</span></div>
+            <div class="s-row"><span class="t">08:30</span><span class="x">2926m 看大拐弯</span></div>
+            <div class="s-row"><span class="t">10:30</span><span class="x">下山取行李</span></div>
+            <div class="s-row"><span class="t">12:00</span><span class="x">经 Brig / Visp 转采尔马特</span></div>
+            <div class="s-row"><span class="t">17:30</span><span class="x">教堂桥等日落</span></div>
+          </div>
+        <div class="cost">自费：Eggishorn 缆车通票约半价；火车覆盖</div>
         <span class="stay">宿：采尔马特</span>
       </div>
-
       <div class="tl-day">Day 7<small>Gornergrat + 五湖</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
         <div class="route">齿轨火车 + 徒步</div>
         <h5>马特洪峰的经典一日</h5>
-        <p>戈尔内格拉特观景台 + 五湖徒步倒影，和经典版 Day 6 相同。</p>
+        <p>戈尔内格拉特晨光观景台 + 五湖徒步倒影，与经典版 Day 6 相同。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">07:00</span><span class="x">Gornergrat 看晨光</span></div>
+            <div class="s-row"><span class="t">10:00</span><span class="x">五湖徒步约 3h</span></div>
+            <div class="s-row"><span class="t">13:00</span><span class="x">Sunnegga 回镇</span></div>
+          </div>
+        <div class="cost">自费：Gornergrat 持通票约 66；五湖缆车半价</div>
         <span class="stay">宿：采尔马特</span>
       </div>
-
       <div class="tl-day">Day 8<small>冰川快车 → 圣莫里茨</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
         <div class="route">冰川快车约 8 小时（经安德马特）</div>
         <h5>全景观景火车翻越阿尔卑斯</h5>
-        <p>全天坐在全景车厢里，穿过 91 条隧道、越过 291 座桥梁，从采尔马特一路翻到恩加丁。</p>
+        <p>全天坐全景车厢，穿 91 条隧道、越 291 座桥梁，从采尔马特翻到恩加丁；傍晚圣莫里茨湖畔。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">约08:50</span><span class="x">采尔马特乘冰川快车（须订座）</span></div>
+            <div class="s-row"><span class="t">全天</span><span class="x">全景车厢、餐车 / 订餐</span></div>
+            <div class="s-row"><span class="t">约17:00</span><span class="x">抵圣莫里茨</span></div>
+            <div class="s-row"><span class="t">17:30</span><span class="x">圣莫里茨湖畔</span></div>
+          </div>
+        <div class="cost">自费：车票通票覆盖；冰川快车订座约 CHF 54 另付（通票不报）</div>
         <span class="stay">宿：圣莫里茨</span>
       </div>
-
       <div class="tl-day">Day 9<small>伯尔尼纳快车</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
         <div class="route">观景火车往返意大利 Tirano</div>
         <h5>红色列车翻越伯尔尼纳山口</h5>
-        <p>沿 UNESCO 铁路盘旋上山，过朗德瓦萨高架桥、冰川环线，抵达意大利小镇后原车返回；傍晚圣莫里茨湖畔。</p>
+        <p>沿 UNESCO 铁路盘旋上山，过朗德瓦萨高架桥、冰川环线，抵 Tirano 午餐后原车返回；傍晚湖畔。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">08:30</span><span class="x">圣莫里茨乘伯尔尼纳快车</span></div>
+            <div class="s-row"><span class="t">上午</span><span class="x">伯尔尼纳山口、冰川环线</span></div>
+            <div class="s-row"><span class="t">12:00</span><span class="x">Tirano 午餐</span></div>
+            <div class="s-row"><span class="t">14:00</span><span class="x">原车返回</span></div>
+            <div class="s-row"><span class="t">16:30</span><span class="x">抵圣莫里茨</span></div>
+          </div>
+        <div class="cost">自费：车票通票覆盖；伯尔尼纳快车订座约 CHF 40–44</div>
         <span class="stay">宿：圣莫里茨</span>
       </div>
-
       <div class="tl-day">Day 10<small>→ 苏黎世离境</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="route">火车约 3.5 小时（经兰德夸特）</div>
+        <div class="route">火车约 3.5 小时（经兰德夸特）· 通票覆盖</div>
         <h5>湖光收尾，返程</h5>
         <p>上午可加瑞士国家公园半日或瓜尔达彩绘村，午后北上苏黎世机场。</p>
+          <div class="sched">
+            <div class="s-row"><span class="t">08:30</span><span class="x">国家公园 / 瓜尔达（可选）</span></div>
+            <div class="s-row"><span class="t">11:00</span><span class="x">圣莫里茨出发</span></div>
+            <div class="s-row"><span class="t">14:30</span><span class="x">抵苏黎世</span></div>
+            <div class="s-row"><span class="t">15:00</span><span class="x">老城 / 机场</span></div>
+          </div>
+        <div class="cost">自费：火车通票覆盖</div>
       </div>
     </div>
   </div>
@@ -485,7 +768,78 @@ section{scroll-margin-top:132px}
     <p><b>Swiss Travel Pass</b>：连续 3 / 4 / 6 / 8 天，覆盖全国火车、巴士、游船与 500+ 博物馆免费，登山铁路多为半价或折扣；<b>半价卡 Half-Fare</b> 适合车程长、停留久的人；16 岁以下随持票家长可办家庭卡免费乘车。建议住在通票沿线小镇，移动即观光。</p>
   </div>
 
-  <h3 class="sub-title" id="ch-seasons"><span class="idx">3</span>四季景色 <span class="en">Seasons —— 什么时候长什么样</span></h3>
+  <h3 class="sub-title" id="ch-plan"><span class="idx">3</span>费用 · 通票 · 住宿 <span class="en">Planning —— 花多少、住哪、怎么选</span></h3>
+
+  <div class="d-lbl" style="font-size:13px;margin-bottom:12px">通票怎么选（2026 参考价 · CHF）</div>
+  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
+    <table class="b-table" style="border-radius:0;box-shadow:none">
+      <colgroup><col style="width:25%"><col style="width:20%"><col style="width:35%"><col style="width:20%"></colgroup>
+      <thead><tr><th>方案</th><th>价格（二等）</th><th>覆盖</th><th>适合</th></tr></thead>
+      <tbody>
+        <tr><td>Swiss Travel Pass 连续</td><td class="num">3/4/6/8 天<br>254/309/399/439</td><td>全国火车、巴士、游船 + 500 博物馆免费；登山铁路多数半价，少女峰 −25%</td><td>每天移动、想省心</td></tr>
+        <tr><td>STP Youth（&lt;25 岁）</td><td class="num">3 天 179 起</td><td>同 STP，约 7 折</td><td>25 岁以下</td></tr>
+        <tr><td>Swiss Half Fare Card</td><td class="num">150 / 1 个月</td><td>火车、巴士、船、多数登山铁路一律半价</td><td>行程弹性、登山多</td></tr>
+        <tr><td>点对点 + 半价卡</td><td class="num">按程计</td><td>只买实际乘坐段半价票</td><td>单镇长住、少移动</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note-line">选择逻辑：8 天环线几乎每天移动，STP 8 天（439）最省心；若只在 2–3 个基地深度停留，半价卡（150）+ 点对点更省。登山铁路是大头——STP 多数半价、但少女峰仅 −25%，而半价卡对所有登山段统一半价，计划连登少女峰、First、Gornergrat 的人，建议把山地段分别算一遍再决定。16 岁以下随持票家长办 Swiss Family Card 免费乘车。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">费用预算（每人 · 8 天 · CHF）</div>
+  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
+    <table class="b-table" style="border-radius:0;box-shadow:none">
+      <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
+      <thead><tr><th>项目</th><th>经济</th><th>舒适</th></tr></thead>
+      <tbody>
+        <tr><td>Swiss Travel Pass 8 天</td><td class="num">439</td><td class="num">439</td></tr>
+        <tr><td>登山缆车 / 观景台（折扣后）</td><td class="num">约 280</td><td class="num">约 380</td></tr>
+        <tr><td>住宿 7 晚（双人间分摊 / 人）</td><td class="num">约 700</td><td class="num">约 1400</td></tr>
+        <tr><td>餐饮 8 天（日均 40–80）</td><td class="num">约 320</td><td class="num">约 640</td></tr>
+        <tr><td>市内交通 / 杂费</td><td class="num">约 100</td><td class="num">约 200</td></tr>
+        <tr class="total"><td>境内合计（不含国际机票）</td><td class="num">约 1840</td><td class="num">约 3060</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note-line">折合境内日均约 CHF 230–380。国际往返机票另计：国内往返苏黎世 / 日内瓦经济舱约 RMB 5000–9000，暑期、直飞与圣诞滑雪季更贵，提前 2–3 个月关注。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">住哪里（按基地，不每天换酒店）</div>
+  <div class="stay-grid">
+    <div class="stay-c"><div class="town">卢塞恩</div><div class="price-lvl">价位中高 · 1 晚</div><p>进出首站，住老城或湖畔，步行可达廊桥。</p></div>
+    <div class="stay-c"><div class="town">因特拉肯（东站）</div><div class="price-lvl">价位中 · 2–3 晚</div><p>少女峰基地，住 Interlaken Ost 旁，上峰火车最方便。</p></div>
+    <div class="stay-c"><div class="town">格林德瓦</div><div class="price-lvl">价位中高 · 可替代</div><p>推窗见艾格北壁，比因特拉肯更安静。</p></div>
+    <div class="stay-c"><div class="town">采尔马特</div><div class="price-lvl">价位高 · 2 晚</div><p>马特洪峰基地，住镇中心或靠南，方便看峰与日出。</p></div>
+    <div class="stay-c"><div class="town">Bettmeralp</div><div class="price-lvl">价位中 · 1 晚</div><p>阿莱奇冰川边无车村，仅升级版需要。</p></div>
+    <div class="stay-c"><div class="town">圣莫里茨</div><div class="price-lvl">价位高 · 1–2 晚</div><p>恩加丁基地，仅升级版需要。</p></div>
+  </div>
+  <p class="note-line">旺季（7–8 月、圣诞、滑雪季）住宿提前 1–2 个月订；双人间分摊最划算，青旅（Swiss Youth Hostels）与民宿可显著省钱。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">观景台横向对比（天气决定值不值）</div>
+  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
+    <table class="b-table" style="border-radius:0;box-shadow:none">
+      <colgroup><col style="width:17%"><col style="width:10%"><col style="width:15%"><col style="width:15%"><col style="width:43%"></colgroup>
+      <thead><tr><th>观景台</th><th>高度</th><th>全价往返</th><th>持 STP</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td>少女峰 Jungfraujoch</td><td>3454m</td><td class="num">约 235</td><td class="num">约 176</td><td>欧洲之巅、冰宫、阿莱奇冰川；最贵，天气差全白</td></tr>
+        <tr><td>First</td><td>2168m</td><td class="num">约 76</td><td class="num">约 38</td><td>悬崖栈道 + Bachalpsee 倒影，性价比高、玩法多</td></tr>
+        <tr><td>Gornergrat</td><td>3089m</td><td class="num">约 132</td><td class="num">约 66</td><td>马特洪峰正面 + 冰川群，晨光最佳</td></tr>
+        <tr><td>冰川天堂</td><td>3883m</td><td class="num">约 120 起</td><td class="num">约半价</td><td>欧洲最高缆车站、冰宫，看马特洪峰南侧</td></tr>
+        <tr><td>雪朗峰 Schilthorn</td><td>2970m</td><td class="num">约 115</td><td class="num">约 45.7</td><td>007 旋转餐厅、360° 全景，少女峰天气备选</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note-line">山顶全凭天气，出发前看各官网 webcam：少女峰若云雾，改 First 或雪朗峰（海拔略低、可能在云层之下）；马特洪峰看不到就等次日清晨，别在午后死等。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">避坑 FAQ</div>
+  <div class="faq">
+    <div class="qa"><div class="q">通票能免费上少女峰吗？</div><div class="a">不能。STP 只覆盖到 Grindelwald / 劳特布龙嫩，山地段 −25%（约 176）；半价卡是半价。</div></div>
+    <div class="qa"><div class="q">观景快车订座费通票报销吗？</div><div class="a">不报。冰川快车约 54、伯尔尼纳约 40–44，强制或强烈建议，提前在官网订；想省可坐同线普通 Regio 列车，风景一样、免订座。</div></div>
+    <div class="qa"><div class="q">需要带多少现金？</div><div class="a">刷卡与 Apple Pay 极普及，备少量瑞郎现金即可；物价高，餐饮日均约 40–80。</div></div>
+    <div class="qa"><div class="q">住小镇还是大城市？</div><div class="a">按基地住小镇（因特拉肯、采尔马特），移动即观光；苏黎世、日内瓦只作进出与购物。</div></div>
+    <div class="qa"><div class="q">高反怎么办？</div><div class="a">少女峰 3454m 停留短、别剧烈运动、多喝水；住宿都在低海拔（采尔马特 1620m、因特拉肯 560m），过夜基本无影响。</div></div>
+    <div class="qa"><div class="q">行程会不会太赶？</div><div class="a">8 天经典环线节奏适中；想加阿莱奇、恩加丁选 10 天；每个基地连住 2–3 晚，不要每天换酒店。</div></div>
+  </div>
+
+<h3 class="sub-title" id="ch-seasons"><span class="idx">4</span>四季景色 <span class="en">Seasons —— 什么时候长什么样</span></h3>
   <div class="seasons">
     <div class="season-card">
       <div class="pic"><img src="assets/ch-spring.jpg" alt="瑞士春季花海"></div>
@@ -525,7 +879,7 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <h3 class="sub-title" id="ch-best"><span class="idx">4</span>最佳月份 <span class="en">Best Time —— 逐月推荐</span></h3>
+  <h3 class="sub-title" id="ch-best"><span class="idx">5</span>最佳月份 <span class="en">Best Time —— 逐月推荐</span></h3>
   <div class="best-banner">
     <div class="big">综合首推<b>9 月</b></div>
     <p class="why">9 月中下旬金秋正盛、落叶松金黄，空气通透能见度高，暑期人潮退去、价格回落，而绝大多数缆车与步道仍开放——景色、天气、性价比同时在线。暑期出行选 6 月下旬（雪线初融、野花盛开）；滑雪则选 2–3 月（雪质最好、日照变长）。</p>
@@ -551,7 +905,7 @@ section{scroll-margin-top:132px}
   </table>
   </div>
 
-  <h3 class="sub-title" id="ch-tips"><span class="idx">5</span>实用贴士 <span class="en">Practical Tips</span></h3>
+  <h3 class="sub-title" id="ch-tips"><span class="idx">6</span>实用贴士 <span class="en">Practical Tips</span></h3>
   <div class="tips">
     <div class="tip">
       <h5>签证与航班</h5>
