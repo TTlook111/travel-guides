@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国内篇 · 旅行指南</title>
+<meta name="description" content="国内旅行目的地总览：稻城亚丁、漠河、新疆、九寨沟、香格里拉梅里、额济纳、西藏阿里、林芝桃花、伊犁、元阳梯田。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2323443B'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23F6F4EF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#1E2A26; --paper:#F6F4EF; --card:#FFFFFF;
+  --forest:#23443B; --pine:#2F5D50; --swiss:#D62E27;
+  --gold:#B98A2F; --muted:#6B736C; --line:#E4E2DA;
+  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(246,244,239,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:26px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14.5px}
+.nav-links a{color:var(--muted);padding:4px 2px;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.crumb{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.crumb a:hover{color:var(--ink)}
+
+/* 窄横幅 */
+.banner{position:relative;height:46vh;min-height:340px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,20,.3),rgba(15,25,20,.68))}
+.banner-inner{position:relative;z-index:2;width:100%;padding:0 28px 40px;max-width:1180px;margin:0 auto}
+.banner .kicker{font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.banner h1{font-family:var(--serif);font-weight:900;font-size:clamp(36px,5.4vw,64px);letter-spacing:.04em;margin-top:10px}
+.banner p{margin-top:12px;font-size:15.5px;font-weight:300;opacity:.94;max-width:600px}
+
+/* 卡片网格 */
+.cards{padding:70px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.card{display:block;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(28,36,32,.1);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(28,36,32,.17)}
+.card .pic{overflow:hidden}
+.card .pic img{width:100%;height:248px;object-fit:cover;transition:transform .55s}
+.card:hover .pic img{transform:scale(1.05)}
+.card .body{padding:26px 28px 28px}
+.card .no{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.15em}
+.card h3{font-family:var(--serif);font-size:24px;font-weight:700;margin:8px 0 8px}
+.card p{font-size:14px;color:#45504a}
+.card .best{margin-top:16px;font-size:13px;color:var(--pine);background:#EEF1EC;border-radius:999px;padding:5px 14px;display:inline-block}
+
+/* 底部继续浏览 */
+.next{margin-top:78px;text-align:center;background:var(--forest);border-radius:18px;padding:54px 30px;color:#fff}
+.next .kicker{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.next h3{font-family:var(--serif);font-size:28px;margin:12px 0 24px}
+.next a{display:inline-block;border:1.5px solid rgba(255,255,255,.7);color:#fff;padding:12px 34px;border-radius:999px;font-size:15px;transition:background .2s,color .2s}
+.next a:hover{background:#fff;color:var(--forest)}
+
+.footer{margin-top:80px;background:var(--forest);color:rgba(255,255,255,.82);padding:44px 0 40px}
+.footer .fbrand{font-family:var(--serif);font-size:18px;color:#fff}
+.footer p{font-size:13px;font-weight:300;margin-top:6px}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:0 18px;gap:12px}
+  .nav-links{gap:14px;font-size:13.5px}
+  .brand{font-size:16px}
+  .cards{padding:50px 0 10px}
+  .card .pic img{height:210px}
+}
+</style>
+</head>
+<body>
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="dot"></span>旅行指南</a>
+    <div class="nav-links">
+      <a href="index.html">国内篇</a>
+      <a href="../abroad/index.html">国外篇</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 窄横幅 -->
+<header class="banner">
+  <img src="../jiuzhaigou-guide/assets/wuhuahai.jpg" alt="九寨沟五花海">
+  <div class="banner-inner">
+    <div class="kicker">国内篇 · China</div>
+    <h1>看遍中国山河</h1>
+    <p>十份亲手整理的国内目的地攻略，把什么时候去、怎么走、看什么讲清楚。</p>
+  </div>
+</header>
+
+<!-- 目的地卡片 -->
+<main class="cards">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">首页</a> / 国内篇</div>
+    <div class="grid">
+
+      <a class="card" href="../daocheng-yading/index.html">
+        <div class="pic"><img src="../daocheng-yading/assets/hero.jpg" alt="稻城亚丁"></div>
+        <div class="body">
+          <div class="no">NO. 01</div>
+          <h3>稻城亚丁</h3>
+          <p>蓝色星球上的最后一片净土，三神山与三海子的雪域秘境。</p>
+          <span class="best">最佳：9 月下旬 – 10 月上旬</span>
+        </div>
+      </a>
+
+      <a class="card" href="../mohe-travel/index.html">
+        <div class="pic"><img src="../mohe-travel/assets/hero_aurora.jpg" alt="漠河"></div>
+        <div class="body">
+          <div class="no">NO. 02</div>
+          <h3>漠河</h3>
+          <p>一路向北，漠河与大兴安岭，金秋、冰雪与极光。</p>
+          <span class="best">首选：9 月中下旬 – 10 月初</span>
+        </div>
+      </a>
+
+      <a class="card" href="../xinjiang-travel/index.html">
+        <div class="pic"><img src="../xinjiang-travel/assets/hero-sayram-lake.jpg" alt="新疆"></div>
+        <div class="body">
+          <div class="no">NO. 03</div>
+          <h3>新疆</h3>
+          <p>新疆不是一个景点，而是一整个大陆的缩影；北疆看风景，南疆看人文。</p>
+          <span class="best">首推：9 月</span>
+        </div>
+      </a>
+
+      <a class="card" href="../jiuzhaigou-guide/index.html">
+        <div class="pic"><img src="../jiuzhaigou-guide/assets/hero.jpg" alt="九寨沟"></div>
+        <div class="body">
+          <div class="no">NO. 04</div>
+          <h3>九寨沟</h3>
+          <p>九寨归来不看水，一百零八个海子串起的童话世界。</p>
+          <span class="best">最佳：9 月下旬 – 10 月中旬</span>
+        </div>
+      </a>
+
+      <a class="card" href="../shangri-la-meili-guide/index.html">
+        <div class="pic"><img src="../shangri-la-meili-guide/assets/hero.jpg" alt="香格里拉梅里"></div>
+        <div class="body">
+          <div class="no">NO. 05</div>
+          <h3>香格里拉 · 梅里 / 雨崩</h3>
+          <p>心中的日月，与雪山深处「不去天堂，就去雨崩」的徒步秘境。</p>
+          <span class="best">最佳：10 月中 – 11 月中</span>
+        </div>
+      </a>
+
+      <a class="card" href="../ejina-guide/index.html">
+        <div class="pic"><img src="../ejina-guide/assets/hero.jpg" alt="额济纳"></div>
+        <div class="body">
+          <div class="no">NO. 06</div>
+          <h3>内蒙古 · 额济纳</h3>
+          <p>一年只美二十天，三千年金色胡杨与大漠童话。</p>
+          <span class="best">金色巅峰：10 月 5 – 15 日</span>
+        </div>
+      </a>
+
+      <a class="card" href="../tibet-ali-guide/index.html">
+        <div class="pic"><img src="../tibet-ali-guide/assets/hero.jpg" alt="西藏阿里"></div>
+        <div class="body">
+          <div class="no">NO. 07</div>
+          <h3>西藏阿里 · 珠峰 / 冈仁波齐</h3>
+          <p>无阿里，不西藏——望世界第一高峰，转四教共尊的世界中心。</p>
+          <span class="best">最佳：9 月中 – 10 月中</span>
+        </div>
+      </a>
+
+      <a class="card" href="../linzhi-peach-guide/index.html">
+        <div class="pic"><img src="../linzhi-peach-guide/assets/hero.jpg" alt="林芝桃花"></div>
+        <div class="body">
+          <div class="no">NO. 08</div>
+          <h3>西藏 · 林芝桃花</h3>
+          <p>雪域江南，雪山之下中国最美的春天只开一次。</p>
+          <span class="best">黄金期：3/25 – 4/10</span>
+        </div>
+      </a>
+
+      <a class="card" href="../yili-guide/index.html">
+        <div class="pic"><img src="../yili-guide/assets/hero.jpg" alt="新疆伊犁"></div>
+        <div class="body">
+          <div class="no">NO. 09</div>
+          <h3>新疆 · 伊犁</h3>
+          <p>塞外江南，薰衣草与草原花海的夏天。</p>
+          <span class="best">最佳：6 月中下 – 7 月中</span>
+        </div>
+      </a>
+
+      <a class="card" href="../yuanyang-terraces-guide/index.html">
+        <div class="pic"><img src="../yuanyang-terraces-guide/assets/hero.jpg" alt="元阳梯田"></div>
+        <div class="body">
+          <div class="no">NO. 10</div>
+          <h3>云南 · 元阳梯田</h3>
+          <p>大地天空之镜，灌水期的千年梯田与云海。</p>
+          <span class="best">最佳：12 月 – 次年 2 月</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- 继续浏览 -->
+    <div class="next">
+      <div class="kicker">Continue</div>
+      <h3>接下来，去看看世界的风景</h3>
+      <a href="../abroad/index.html">进入国外篇</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="fbrand">旅行景色图鉴</div>
+      <p>国内篇 · 国外篇（按国家 → 地点）｜持续更新中</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

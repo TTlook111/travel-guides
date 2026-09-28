@@ -1,10 +1,11 @@
 <div align="center" markdown="1">
 
-# 中国旅行指南 · travel-guides
+# 旅行指南 · travel-guides
 
-### 稻城亚丁　·　漠河　·　新疆　·　九寨沟　·　香格里拉·梅里　·　额济纳　·　西藏阿里·珠峰　·　林芝桃花　·　新疆伊犁　·　元阳梯田
+### 国内：稻城亚丁　·　漠河　·　新疆　·　九寨沟　·　香格里拉·梅里　·　额济纳　·　西藏阿里·珠峰　·　林芝桃花　·　新疆伊犁　·　元阳梯田　｜　国外：瑞士
 
-十份亲手整理的交互式旅行攻略，把「什么时候去、怎么走、看什么、要准备什么」讲清楚。
+亲手整理的交互式旅行攻略，把「什么时候去、怎么走、看什么、要准备什么」讲清楚。
+按 **国内 / 国外** 分区，国外按 **国家 → 具体地点** 组织。
 
 纯 HTML / CSS / JavaScript 单页　·　零依赖　·　零构建　·　浏览器打开即用
 
@@ -17,6 +18,18 @@
 </div>
 
 ---
+
+## 快速入口
+
+| 页面 | 说明 | 在线地址 |
+| :--- | :--- | :--- |
+| 门户首页 | 国内篇 / 国外篇两大入口 | https://ttlook111.github.io/travel-guides/ |
+| 国内篇 | 10 个国内目的地总览 | https://ttlook111.github.io/travel-guides/china/ |
+| 国外篇 | 按国家进入 | https://ttlook111.github.io/travel-guides/abroad/ |
+
+---
+
+# 国内篇
 
 ## 目的地
 
@@ -190,89 +203,77 @@
 
 ---
 
+# 国外篇
+
+> 按国家进入，再看具体地点。尚未完成的国家不在页面中出现。
+
+### 瑞士 · Switzerland
+
+> 阿尔卑斯的脊梁 —— 雪山、湖泊、森林与红色小火车
+
+[![瑞士](abroad/switzerland/assets/ch-matterhorn.jpg)](https://ttlook111.github.io/travel-guides/abroad/switzerland/)
+
+| 项目 | 说明 |
+| :--- | :--- |
+| 区域 | 采尔马特 / 少女峰地区 / 阿莱奇冰川 / 因特拉肯两湖 / 龙疆与卢塞恩 / 日内瓦湖区 / 恩加丁，共 7 大区域 |
+| 路线 | 8 天 7 晚经典环线；10 天 9 晚全景升级版（含冰川快车、伯尔尼纳快车） |
+| 最佳月份 | **综合首推 9 月**；暑期选 6 月下旬，滑雪选 2–3 月 |
+| 攻略涵盖 | 7 大地点详解、火车环线逐日时间轴、四季景色、逐月推荐评分、签证 / 通票 / 预算实用贴士 |
+
+**[在线预览](https://ttlook111.github.io/travel-guides/abroad/switzerland/)**　·　**[源码目录](abroad/switzerland/)**
+
+---
+
 ## 仓库结构
 
 ```text
 travel-guides/
-├── daocheng-yading/        稻城亚丁攻略
-│   ├── index.html
-│   └── assets/             页面配图
-├── mohe-travel/            漠河攻略
-│   ├── index.html
-│   └── assets/
-├── xinjiang-travel/        新疆攻略
-│   ├── index.html
-│   └── assets/
-├── jiuzhaigou-guide/       九寨沟攻略
-│   ├── index.html
-│   └── assets/
-├── shangri-la-meili-guide/ 香格里拉·梅里雪山/雨崩攻略
+├── index.html               门户首页（国内篇 / 国外篇入口）
+├── china/
+│   └── index.html           国内篇总览（10 个目的地）
+├── abroad/
+│   ├── index.html           国外篇总览（按国家）
+│   └── switzerland/         瑞士攻略
+│       ├── index.html
+│       └── assets/          瑞士配图
+├── daocheng-yading/         稻城亚丁攻略
 │   ├── index.html
 │   └── assets/
-├── ejina-guide/            内蒙古·额济纳旗攻略
-│   ├── index.html
-│   └── assets/
-├── tibet-ali-guide/        西藏阿里·珠峰/冈仁波齐攻略
-│   ├── index.html
-│   └── assets/
-├── linzhi-peach-guide/     西藏·林芝桃花攻略
-│   ├── index.html
-│   └── assets/
-├── yili-guide/             新疆·伊犁薰衣草草原攻略
-│   ├── index.html
-│   └── assets/
+├── mohe-travel/             漠河攻略
+├── xinjiang-travel/         新疆攻略
+├── jiuzhaigou-guide/        九寨沟攻略
+├── shangri-la-meili-guide/  香格里拉·梅里雪山/雨崩攻略
+├── ejina-guide/             内蒙古·额济纳旗攻略
+├── tibet-ali-guide/         西藏阿里·珠峰/冈仁波齐攻略
+├── linzhi-peach-guide/      西藏·林芝桃花攻略
+├── yili-guide/              新疆·伊犁薰衣草草原攻略
 ├── yuanyang-terraces-guide/ 云南·元阳梯田攻略
-│   ├── index.html
-│   └── assets/
 ├── .gitignore
 └── README.md
 ```
 
 ## 本地浏览
 
-**方式一：** 直接用浏览器打开对应目录下的 `index.html`，无需任何环境。
+**方式一：** 浏览器打开根目录 `index.html`（门户首页），无需任何环境。
 
-**方式二：** 在仓库根目录启动一个静态服务器：
+**方式二：** 在仓库根目录启动静态服务器：
 
 ```bash
 python -m http.server 8000
 ```
 
-然后访问：
-
-- http://localhost:8000/daocheng-yading/
-- http://localhost:8000/mohe-travel/
-- http://localhost:8000/xinjiang-travel/
-- http://localhost:8000/jiuzhaigou-guide/
-- http://localhost:8000/shangri-la-meili-guide/
-- http://localhost:8000/ejina-guide/
-- http://localhost:8000/tibet-ali-guide/
-- http://localhost:8000/linzhi-peach-guide/
-- http://localhost:8000/yili-guide/
-- http://localhost:8000/yuanyang-terraces-guide/
+然后访问 http://localhost:8000/ ，从门户进入；国内各页位于对应目录、国外页位于 `abroad/`。
 
 ## 部署到 GitHub Pages
 
 1. 打开仓库 **Settings → Pages**；
 2. **Source** 选择 **Deploy from a branch**，分支选 **main** / **(root)**，点击 **Save**；
-3. 等待 1 – 2 分钟，即可通过以下地址访问：
-
-| 目的地 | 在线地址 |
-| :--- | :--- |
-| 稻城亚丁 | https://ttlook111.github.io/travel-guides/daocheng-yading/ |
-| 漠河 | https://ttlook111.github.io/travel-guides/mohe-travel/ |
-| 新疆 | https://ttlook111.github.io/travel-guides/xinjiang-travel/ |
-| 九寨沟 | https://ttlook111.github.io/travel-guides/jiuzhaigou-guide/ |
-| 香格里拉·梅里/雨崩 | https://ttlook111.github.io/travel-guides/shangri-la-meili-guide/ |
-| 内蒙古·额济纳旗 | https://ttlook111.github.io/travel-guides/ejina-guide/ |
-| 西藏阿里·珠峰/冈仁波齐 | https://ttlook111.github.io/travel-guides/tibet-ali-guide/ |
-| 西藏·林芝桃花 | https://ttlook111.github.io/travel-guides/linzhi-peach-guide/ |
-| 新疆·伊犁 | https://ttlook111.github.io/travel-guides/yili-guide/ |
-| 云南·元阳梯田 | https://ttlook111.github.io/travel-guides/yuanyang-terraces-guide/ |
+3. 等待 1 – 2 分钟即可访问。门户地址：https://ttlook111.github.io/travel-guides/
 
 ## 说明
 
-- 十个页面均为纯静态页面，无后端、无框架、无构建步骤；
+- 所有页面均为纯静态页面，无后端、无框架、无构建步骤；
 - 图片全部使用 `assets/...` 相对路径引用，整个文件夹离线拷贝也能正常浏览；
 - `_shots/`、`_parts/` 是制作过程中的预览截图与中间文件，已通过 `.gitignore` 排除；
+- 添加新国家：在 `abroad/` 下新建国家目录，并在 `abroad/index.html` 增加入口卡片；
 - 仓库暂未添加开源协议，默认保留所有权利。

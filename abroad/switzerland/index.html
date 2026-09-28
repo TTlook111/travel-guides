@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瑞士 · 世界景色图鉴</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323443B'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23F6F4EE'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23D62E27'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#1C2420; --paper:#F5F6F3; --card:#FFFFFF;
+  --forest:#23443B; --pine:#2F5D50; --swiss:#D62E27;
+  --ice:#3E7CA6; --gold:#B98A2F; --muted:#68726B; --line:#E1E4DE;
+  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{scroll-margin-top:132px}
+
+/* ===== 导航 ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,246,243,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:26px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14.5px}
+.nav-links a{color:var(--muted);padding:4px 2px;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* ===== 窄横幅 ===== */
+.subbanner{position:relative;height:350px;color:#fff;display:flex;align-items:flex-end;margin-top:64px;overflow:hidden}
+.subbanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.subbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,20,.22),rgba(15,25,20,.72))}
+.subbanner .wrap{position:relative;z-index:2;padding-bottom:36px}
+.crumb{font-size:13px;letter-spacing:.06em;opacity:.85;margin-bottom:12px}
+.crumb a:hover{text-decoration:underline}
+.crumb span{margin:0 9px;opacity:.6}
+.subbanner h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.1}
+.subbanner h1 .en{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.42em;opacity:.8;margin-left:14px}
+.subbanner p{font-size:15px;font-weight:300;margin-top:8px;opacity:.92}
+
+/* ===== Facts ===== */
+.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:30px 0 6px}
+.fact{background:var(--card);padding:18px 14px;text-align:center}
+.fact .k{font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.fact .v{font-size:14.5px;font-weight:500;color:var(--forest)}
+
+/* ===== 页内锚点条 ===== */
+.subnav{position:sticky;top:64px;z-index:90;background:rgba(245,246,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subnav-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:30px;overflow-x:auto}
+.subnav a{font-size:14px;color:var(--muted);padding:13px 2px;white-space:nowrap;transition:color .2s}
+.subnav a:hover,.subnav a.active{color:var(--ink)}
+.subnav a.active{box-shadow:inset 0 -2px 0 var(--swiss)}
+
+/* ===== 子标题 ===== */
+.sub-title{font-family:var(--serif);font-size:25px;font-weight:700;margin:70px 0 28px;display:flex;align-items:center;gap:13px}
+.sub-title .idx{font-family:var(--sans);font-size:13px;font-weight:500;color:#fff;background:var(--swiss);width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-title .en{font-size:14px;color:var(--muted);font-family:var(--sans);font-weight:400}
+
+/* ===== 地点分区 ===== */
+.place{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-bottom:62px}
+.place:nth-child(even) .pic{order:2}
+.place .pic{border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(28,36,32,.16)}
+.place .pic img{width:100%;height:380px;object-fit:cover}
+.place .pic img+img{height:260px;margin-top:14px}
+.place h4{font-family:var(--serif);font-size:24px;font-weight:700}
+.place h4 .en{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:3px}
+.place .desc{font-size:14.5px;color:#3d4742;margin:14px 0 16px}
+.spot-list li{font-size:14px;padding:7px 0 7px 24px;position:relative;border-bottom:1px dashed var(--line)}
+.spot-list li:last-child{border-bottom:none}
+.spot-list li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border:1.5px solid var(--swiss);border-radius:2px;transform:rotate(45deg)}
+.spot-list li b{color:var(--forest);font-weight:500;display:block}
+.spot-list li span{color:var(--muted)}
+
+/* ===== 路线 ===== */
+.route-tabs{display:flex;gap:10px;margin-bottom:30px}
+.route-tabs button{font-family:var(--sans);font-size:14.5px;padding:10px 24px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:all .2s}
+.route-tabs button.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+.route-pane{display:none}
+.route-pane.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.timeline{display:grid;grid-template-columns:96px 40px 1fr}
+.tl-day{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--forest);padding:22px 0;text-align:right;padding-right:18px}
+.tl-day small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--muted)}
+.tl-axis{position:relative}
+.tl-axis::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--line)}
+.tl-dot{position:absolute;left:calc(50% - 6px);top:27px;width:12px;height:12px;background:var(--card);border:2.5px solid var(--swiss);border-radius:50%;z-index:2}
+.tl-body{padding:18px 0 34px 22px}
+.tl-body .route{font-size:12.5px;color:var(--ice);margin-bottom:5px;font-weight:500}
+.tl-body h5{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:6px}
+.tl-body p{font-size:14px;color:#3d4742}
+.tl-body .stay{display:inline-block;margin-top:8px;font-size:12.5px;background:#EEF3F0;color:var(--pine);padding:3px 12px;border-radius:5px}
+.pass-box{margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ice);border-radius:10px;padding:24px 28px}
+.pass-box h5{font-family:var(--serif);font-size:17px;margin-bottom:8px}
+.pass-box p{font-size:14px;color:#3d4742}
+.pass-box p b{color:var(--forest)}
+
+/* ===== 四季 ===== */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.season-card{background:var(--card);border-radius:11px;overflow:hidden;box-shadow:0 1px 3px rgba(28,36,32,.07)}
+.season-card .pic{aspect-ratio:3/3.4;overflow:hidden}
+.season-card .pic img{width:100%;height:100%;object-fit:cover}
+.season-card .bd{padding:17px 18px 20px}
+.season-card h5{font-family:var(--serif);font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.season-card h5 .mon{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted)}
+.season-card .temp{font-size:12.5px;color:var(--ice);margin:7px 0 9px}
+.season-card p{font-size:13.5px;color:#3d4742;line-height:1.7}
+.season-card .who{margin-top:11px;font-size:12.5px;color:var(--pine)}
+
+/* ===== 月份 ===== */
+.best-banner{background:var(--forest);color:#fff;border-radius:12px;padding:30px 36px;display:flex;align-items:center;gap:30px;margin-bottom:32px;flex-wrap:wrap}
+.best-banner .big{font-family:var(--serif);font-size:17px}
+.best-banner .big b{font-size:40px;font-weight:900;display:block;line-height:1.15;color:#FFD98A}
+.best-banner .why{font-size:14px;font-weight:300;flex:1;min-width:260px;opacity:.95}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:10px;box-shadow:0 1px 3px rgba(28,36,32,.07)}
+.table-scroll .month-table{box-shadow:none}
+.month-table{width:100%;min-width:540px;border-collapse:collapse;background:var(--card);border-radius:10px}
+.month-table th{background:#EEF1EC;font-size:13px;font-weight:500;color:var(--muted);text-align:left;padding:12px 16px}
+.month-table td{padding:11px 16px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}
+.month-table td.m{font-family:var(--serif);font-weight:700;color:var(--forest);white-space:nowrap}
+.bar{width:150px;height:9px;background:#ECEEEA;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--pine)}
+.bar i.hot{background:var(--swiss)}
+.score{font-size:12.5px;color:var(--muted);width:52px}
+.month-table tr.pick td{background:#FBF6EC}
+.month-table tr.pick td.m::after{content:"首选";background:var(--swiss);color:#fff;font-family:var(--sans);font-size:10.5px;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+
+/* ===== 贴士 ===== */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.tip h5{font-family:var(--serif);font-size:16.5px;margin-bottom:9px;display:flex;gap:9px;align-items:center}
+.tip p{font-size:13.5px;color:#3d4742}
+
+/* ===== 继续浏览 ===== */
+.continue{margin-top:96px;text-align:center}
+.continue .ck{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.continue h2{font-family:var(--serif);font-size:28px;margin:10px 0 34px}
+.next-card{display:grid;grid-template-columns:230px 1fr;max-width:560px;margin:0 auto;background:var(--card);border-radius:13px;overflow:hidden;box-shadow:0 12px 34px rgba(28,36,32,.12);text-align:left;transition:transform .28s,box-shadow .28s}
+.next-card:hover{transform:translateY(-5px);box-shadow:0 20px 46px rgba(28,36,32,.18)}
+.next-card img{width:100%;height:170px;object-fit:cover}
+.next-card .nbd{padding:24px 26px;align-self:center}
+.next-card .reg{font-size:12px;letter-spacing:.2em;color:var(--forest);text-transform:uppercase}
+.next-card h3{font-family:var(--serif);font-size:22px;margin:7px 0 7px}
+.next-card p{font-size:13.5px;color:var(--muted)}
+.next-card .go{margin-top:11px;font-size:13.5px;color:var(--forest);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.next-card .go svg{transition:transform .25s}
+.next-card:hover .go svg{transform:translateX(5px)}
+
+/* ===== 页脚 ===== */
+.footer{margin-top:90px;background:var(--forest);color:rgba(255,255,255,.82);padding:46px 0 40px}
+.footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.footer .fbrand{font-family:var(--serif);font-size:18px;color:#fff}
+.footer p{font-size:13px;font-weight:300;margin-top:6px}
+.footer .homelink{border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:999px;font-size:13px;color:#fff;transition:background .2s}
+.footer .homelink:hover{background:rgba(255,255,255,.14)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .seasons{grid-template-columns:repeat(2,1fr)}
+  .tips{grid-template-columns:1fr}
+  .place{grid-template-columns:1fr;gap:22px;margin-bottom:48px}
+  .place:nth-child(even) .pic{order:0}
+  .place .pic img{height:300px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:0 18px;gap:12px}
+  .nav-links{gap:14px;font-size:13.5px}
+  .brand{font-size:16px}
+  .subbanner{height:290px}
+  .subnav{top:64px}
+  .subnav-inner{padding:0 18px;gap:22px}
+  .seasons{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:64px 28px 1fr}
+  .tl-day{font-size:14px;padding-right:10px}
+  .tl-body{padding-left:14px}
+  .best-banner{padding:24px}
+  .next-card{grid-template-columns:1fr;max-width:420px}
+  .next-card img{height:220px}
+  .season-card p,.tip p{font-size:14px}
+}
+</style>
+</head>
+<body>
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html"><span class="dot"></span>旅行指南</a>
+    <div class="nav-links">
+      <a href="../../china/index.html">国内篇</a>
+      <a href="../index.html" style="color:var(--ink)">国外篇</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 窄横幅 ===== -->
+<header class="subbanner">
+  <img src="assets/ch-first.jpg" alt="瑞士格林德瓦First">
+  <div class="wrap">
+    <div class="crumb"><a href="../../index.html">首页</a><span>/</span><a href="../index.html">国外</a><span>/</span>瑞士</div>
+    <h1>瑞士<span class="en">Switzerland</span></h1>
+    <p>阿尔卑斯的脊梁——雪山、湖泊、森林与红色小火车</p>
+  </div>
+</header>
+
+<!-- ===== Facts ===== -->
+<div class="wrap">
+  <div class="facts">
+    <div class="fact"><div class="k">首都</div><div class="v">伯尔尼</div></div>
+    <div class="fact"><div class="k">官方语言</div><div class="v">德 / 法 / 意语</div></div>
+    <div class="fact"><div class="k">货币</div><div class="v">瑞士法郎 CHF</div></div>
+    <div class="fact"><div class="k">时差</div><div class="v">夏令 −6h</div></div>
+    <div class="fact"><div class="k">签证</div><div class="v">申根签证</div></div>
+    <div class="fact"><div class="k">直飞时长</div><div class="v">约 12 小时</div></div>
+  </div>
+</div>
+
+<!-- ===== 页内锚点条 ===== -->
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="#ch-places" data-spy="ch-places">地点</a>
+    <a href="#ch-route" data-spy="ch-route">路线</a>
+    <a href="#ch-seasons" data-spy="ch-seasons">四季</a>
+    <a href="#ch-best" data-spy="ch-best">最佳月份</a>
+    <a href="#ch-tips" data-spy="ch-tips">实用贴士</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <h3 class="sub-title" id="ch-places"><span class="idx">1</span>必到地点 <span class="en">Places —— 7 大区域</span></h3>
+
+  <div class="place">
+    <div class="pic"><img src="assets/ch-gornergrat.jpg" alt="采尔马特戈尔内格拉特"></div>
+    <div>
+      <h4>采尔马特<span class="en">Zermatt · 瓦莱州</span></h4>
+      <p class="desc">无车高山小镇，抬头就是金字塔形的马特洪峰；瑞士的「山峰名片」，也是四季可滑的度假地。</p>
+      <ul class="spot-list">
+        <li><b>马特洪峰 Matterhorn</b><span>4478m 瑞士标志，清晨看日照金山</span></li>
+        <li><b>戈尔内格拉特 Gornergrat</b><span>齿轨火车登顶，直面马特洪峰与冰川群</span></li>
+        <li><b>五湖徒步 5-Seenweg</b><span>沿途 5 个湖中看马特洪峰倒影，约 2.5h</span></li>
+        <li><b>马特洪峰冰川天堂</b><span>3883m 欧洲最高缆车站与冰宫</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/ch-lauterbrunnen.jpg" alt="劳特布龙嫩瀑布镇"></div>
+    <div>
+      <h4>少女峰地区<span class="en">Jungfrau Region · 伯尔尼高地</span></h4>
+      <p class="desc">艾格、僧侣、少女三座名峰围合的高山谷地，瀑布镇、悬崖栈道、高山火车密集，玩法最丰富的核心区。</p>
+      <ul class="spot-list">
+        <li><b>少女峰 Jungfraujoch</b><span>「欧洲之巅」3454m，冰宫与斯芬克斯观景台</span></li>
+        <li><b>格林德瓦 First</b><span>悬崖栈道、神鹰飞索、山地卡丁车，俯瞰艾格北壁</span></li>
+        <li><b>劳特布龙嫩</b><span>72 条瀑布的山谷，施陶河瀑布高 297m</span></li>
+        <li><b>文根 / 米伦 / 雪朗峰</b><span>悬崖无车村，007 旋转餐厅 360° 全景</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/ch-jungfrau.jpg" alt="阿莱奇冰川"></div>
+    <div>
+      <h4>阿莱奇冰川<span class="en">Aletsch Glacier · 瓦莱州 · UNESCO</span></h4>
+      <p class="desc">阿尔卑斯最大冰川（长约 23km），世界自然遗产；从山腰古松步道眺望冰海大拐弯，比山顶更壮观。</p>
+      <ul class="spot-list">
+        <li><b>贝特默阿尔卑 Bettmeralp</b><span>无车村出发，缆车直达观景台</span></li>
+        <li><b>阿莱奇森林</b><span>百年古松与冰川同框的经典机位</span></li>
+        <li><b>埃吉斯峰 Eggishorn</b><span>2926m 俯瞰冰川大拐弯最佳点</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/ch-iseltwald.jpg" alt="伊瑟尔特瓦尔德半岛"></div>
+    <div>
+      <h4>因特拉肯与两湖<span class="en">Interlaken &amp; Two Lakes · 伯尔尼州</span></h4>
+      <p class="desc">图恩湖与布里恩茨湖夹着的小镇，少女峰地区门户；两湖一蓝一碧，湖畔半岛如同仙境。</p>
+      <ul class="spot-list">
+        <li><b>布里恩茨湖</b><span>水色最碧，伊瑟尔特瓦尔德半岛与《爱的迫降》码头</span></li>
+        <li><b>图恩湖</b><span>湖畔城堡群与施皮茨小镇</span></li>
+        <li><b>因特拉肯</b><span>荷黑马特草坪远眺少女峰，滑翔伞遍地</span></li>
+        <li><b>布里恩茨小镇</b><span>木雕之乡，洛特峰蒸汽齿轨火车</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic">
+      <img src="assets/ch-lungern.jpg" alt="龙疆湖红顶木屋">
+      <img src="assets/ch-lucerne.jpg" alt="卢塞恩卡佩尔廊桥">
+    </div>
+    <div>
+      <h4>龙疆湖与卢塞恩<span class="en">Lungern &amp; Lucerne · 中部瑞士</span></h4>
+      <p class="desc">进入阿尔卑斯的北部门户：蓝绿色龙疆湖是经典机位，卢塞恩则是瑞士最美的中世纪湖滨老城之一。</p>
+      <ul class="spot-list">
+        <li><b>龙疆湖 Lungerersee</b><span>碧绿湖水配红顶木屋，山坡教堂俯瞰 S 弯</span></li>
+        <li><b>卡佩尔廊桥</b><span>欧洲最古老木桥（1333 年），花饰桥身与水塔</span></li>
+        <li><b>琉森湖游船</b><span>穿行于群山峡湾之间</span></li>
+        <li><b>铁力士山 / 瑞吉山</b><span>冰川缆车；齿轨火车+湖船经典环线</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/ch-lavaux.jpg" alt="拉沃葡萄园梯田"></div>
+    <div>
+      <h4>日内瓦湖区<span class="en">Lake Geneva · 沃州 · 法语区</span></h4>
+      <p class="desc">蔚蓝水岸的山坡上是 UNESCO 拉沃葡萄园梯田，蒙特勒、沃韦满是度假与爵士气息。</p>
+      <ul class="spot-list">
+        <li><b>拉沃葡萄园 Lavaux</b><span>千年梯田，徒步葡萄酒之路，湖光藤影</span></li>
+        <li><b>蒙特勒 Montreux</b><span>水上西庸城堡、爵士音乐节</span></li>
+        <li><b>沃韦 / 洛桑</b><span>食品博物馆、奥林匹克之都</span></li>
+        <li><b>日内瓦</b><span>大喷泉与万国宫，可作进出与购物门户</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/ch-stmoritz.jpg" alt="圣莫里茨湖晨光"></div>
+    <div>
+      <h4>恩加丁<span class="en">Engadin · 格劳宾登州 · 东南部</span></h4>
+      <p class="desc">瑞士东南部的高海拔山谷，圣莫里茨是奢华滑雪与夏日高山湖的代名词，红色观景火车一路翻山到意大利。</p>
+      <ul class="spot-list">
+        <li><b>圣莫里茨 St. Moritz</b><span>冬季运动鼻祖，夏日湖光帆船与徒步</span></li>
+        <li><b>伯尔尼纳快车</b><span>红色观景火车翻越山口，UNESCO 景观铁路</span></li>
+        <li><b>瑞士国家公园</b><span>阿尔卑斯最古老国家公园，原始山野</span></li>
+        <li><b>瓜尔达 / 采尔内茨</b><span>恩加丁传统彩绘民居村落</span></li>
+      </ul>
+    </div>
+  </div>
+  <h3 class="sub-title" id="ch-route"><span class="idx">2</span>推荐路线 <span class="en">Itinerary —— 火车环线，不走回头路</span></h3>
+  <div class="route-tabs">
+    <button class="active" data-pane="p8">8 天 7 晚 · 经典环线</button>
+    <button data-pane="p10">10 天 9 晚 · 全景升级版</button>
+  </div>
+
+  <div class="route-pane active" id="p8">
+    <div class="timeline">
+      <div class="tl-day">Day 1<small>苏黎世 → 卢塞恩</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">火车约 41 分钟</div>
+        <h5>抵达瑞士，走进中世纪湖滨城</h5>
+        <p>苏黎世机场直接上火车；下午看卡佩尔廊桥与水塔、垂死狮子像、老城广场，傍晚琉森湖畔散步。</p>
+        <span class="stay">宿：卢塞恩</span>
+      </div>
+
+      <div class="tl-day">Day 2<small>瑞吉山 → 龙疆 → 因特拉肯</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">游船 + 齿轨火车 + 缆车</div>
+        <h5>湖船上瑞吉，再追龙疆湖的蓝</h5>
+        <p>上午走「金色环线」：琉森湖游船到菲茨瑙，齿轨火车上瑞吉山；午后南下，在龙疆湖下车拍红屋蓝湖，傍晚抵因特拉肯。</p>
+        <span class="stay">宿：因特拉肯</span>
+      </div>
+
+      <div class="tl-day">Day 3<small>少女峰</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">齿轨火车登顶</div>
+        <h5>登上「欧洲之巅」</h5>
+        <p>经劳特布龙嫩、小沙伊德克换乘登山火车到少女峰；冰宫、斯芬克斯观景台看阿莱奇冰川，返程可在文根停留。</p>
+        <span class="stay">宿：因特拉肯 / 文根</span>
+      </div>
+
+      <div class="tl-day">Day 4<small>First + 劳特布龙嫩</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">缆车 + 徒步</div>
+        <h5>悬崖栈道与瀑布山谷</h5>
+        <p>格林德瓦缆车上 First，走悬崖步道，可选飞索/卡丁车；下午下到劳特布龙嫩，走到施陶河瀑布后面。</p>
+        <span class="stay">宿：因特拉肯</span>
+      </div>
+
+      <div class="tl-day">Day 5<small>→ 采尔马特</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">火车约 2 小时（施皮茨换乘）</div>
+        <h5>初见马特洪峰，等一场日照金山</h5>
+        <p>午后抵达无车小镇采尔马特；沿主街走到教堂桥机位，傍晚在镇南看马特洪峰被夕阳染成金红。</p>
+        <span class="stay">宿：采尔马特</span>
+      </div>
+
+      <div class="tl-day">Day 6<small>Gornergrat + 五湖</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">齿轨火车 + 徒步</div>
+        <h5>在观景台与倒影湖之间看峰</h5>
+        <p>清晨齿轨火车上戈尔内格拉特，天文台与马特洪峰、冰川群同框；返程走五湖徒步，寻找峰影倒映。</p>
+        <span class="stay">宿：采尔马特</span>
+      </div>
+
+      <div class="tl-day">Day 7<small>→ 蒙特勒</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">火车约 2.5 小时</div>
+        <h5>湖畔城堡与葡萄园梯田</h5>
+        <p>午后抵蒙特勒，水上西庸城堡入内参观；沿拉沃葡萄园步道走到沃韦，看日内瓦湖日落。</p>
+        <span class="stay">宿：蒙特勒 / 沃韦</span>
+      </div>
+
+      <div class="tl-day">Day 8<small>日内瓦离境</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">火车约 1 小时</div>
+        <h5>大喷泉畔收尾，机场返程</h5>
+        <p>上午到日内瓦看大喷泉、花钟与老城，午后前往机场；苏黎世进、日内瓦出，全程不走回头路。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-pane" id="p10">
+    <div class="timeline">
+      <div class="tl-day">Day 1–4<small>同经典环线</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h5>卢塞恩 · 瑞吉 · 少女峰 · First</h5>
+        <p>与 8 天版前四天相同，把少女峰地区玩透。</p>
+        <span class="stay">宿：卢塞恩 / 因特拉肯</span>
+      </div>
+
+      <div class="tl-day">Day 5<small>→ 贝特默阿尔卑</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">火车 + 缆车</div>
+        <h5>住进阿莱奇冰川边的无车村</h5>
+        <p>午后到贝特默阿尔卑，缆车上观景台俯瞰冰海；傍晚沿阿莱奇森林步道拍古松与冰川。</p>
+        <span class="stay">宿：贝特默阿尔卑</span>
+      </div>
+
+      <div class="tl-day">Day 6<small>埃吉斯峰 → 采尔马特</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">缆车 + 火车</div>
+        <h5>冰川大拐弯，再赴马特洪峰</h5>
+        <p>清晨上埃吉斯峰看冰川大拐弯全景；午后转往采尔马特，等日照金山。</p>
+        <span class="stay">宿：采尔马特</span>
+      </div>
+
+      <div class="tl-day">Day 7<small>Gornergrat + 五湖</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">齿轨火车 + 徒步</div>
+        <h5>马特洪峰的经典一日</h5>
+        <p>戈尔内格拉特观景台 + 五湖徒步倒影，和经典版 Day 6 相同。</p>
+        <span class="stay">宿：采尔马特</span>
+      </div>
+
+      <div class="tl-day">Day 8<small>冰川快车 → 圣莫里茨</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">冰川快车约 8 小时（经安德马特）</div>
+        <h5>全景观景火车翻越阿尔卑斯</h5>
+        <p>全天坐在全景车厢里，穿过 91 条隧道、越过 291 座桥梁，从采尔马特一路翻到恩加丁。</p>
+        <span class="stay">宿：圣莫里茨</span>
+      </div>
+
+      <div class="tl-day">Day 9<small>伯尔尼纳快车</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">观景火车往返意大利 Tirano</div>
+        <h5>红色列车翻越伯尔尼纳山口</h5>
+        <p>沿 UNESCO 铁路盘旋上山，过朗德瓦萨高架桥、冰川环线，抵达意大利小镇后原车返回；傍晚圣莫里茨湖畔。</p>
+        <span class="stay">宿：圣莫里茨</span>
+      </div>
+
+      <div class="tl-day">Day 10<small>→ 苏黎世离境</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">火车约 3.5 小时（经兰德夸特）</div>
+        <h5>湖光收尾，返程</h5>
+        <p>上午可加瑞士国家公园半日或瓜尔达彩绘村，午后北上苏黎世机场。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pass-box">
+    <h5>交通通票怎么选</h5>
+    <p><b>Swiss Travel Pass</b>：连续 3 / 4 / 6 / 8 天，覆盖全国火车、巴士、游船与 500+ 博物馆免费，登山铁路多为半价或折扣；<b>半价卡 Half-Fare</b> 适合车程长、停留久的人；16 岁以下随持票家长可办家庭卡免费乘车。建议住在通票沿线小镇，移动即观光。</p>
+  </div>
+
+  <h3 class="sub-title" id="ch-seasons"><span class="idx">3</span>四季景色 <span class="en">Seasons —— 什么时候长什么样</span></h3>
+  <div class="seasons">
+    <div class="season-card">
+      <div class="pic"><img src="assets/ch-spring.jpg" alt="瑞士春季花海"></div>
+      <div class="bd">
+        <h5>春 <span class="mon">3 – 5 月</span></h5>
+        <div class="temp">约 5 – 16℃</div>
+        <p>山谷番红花、水仙与野花开成海，雪峰仍白；人最少、价格最低，但高海拔缆车与步道多未开放。</p>
+        <div class="who">适合：预算敏感、拍花海雪峰</div>
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="pic"><img src="assets/ch-summer.jpg" alt="瑞士夏季翠绿山谷"></div>
+      <div class="bd">
+        <h5>夏 <span class="mon">6 – 8 月</span></h5>
+        <div class="temp">约 14 – 25℃</div>
+        <p>山坡全绿、湖泊碧蓝，所有缆车步道与游船全开，徒步黄金季；游客最多、价格最高，午后多雷雨。</p>
+        <div class="who">适合：徒步、家庭、全设施体验</div>
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="pic"><img src="assets/ch-autumn.jpg" alt="瑞士秋季金黄落叶松"></div>
+      <div class="bd">
+        <h5>秋 <span class="mon">9 – 10 月</span></h5>
+        <div class="temp">约 6 – 19℃</div>
+        <p>落叶松染成金黄、高坡初雪，空气最通透；葡萄丰收、湖边节庆，9 月起人潮回落。</p>
+        <div class="who">适合：摄影、金秋、错峰</div>
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="pic"><img src="assets/ch-winter.jpg" alt="瑞士冬季雪夜"></div>
+      <div class="bd">
+        <h5>冬 <span class="mon">12 – 2 月</span></h5>
+        <div class="temp">约 −2 – 7℃</div>
+        <p>山谷银装，采尔马特、圣莫里茨雪场全开，圣诞市集灯火温暖；低海拔日照短、部分步道封闭。</p>
+        <div class="who">适合：滑雪、圣诞氛围、温泉</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-title" id="ch-best"><span class="idx">4</span>最佳月份 <span class="en">Best Time —— 逐月推荐</span></h3>
+  <div class="best-banner">
+    <div class="big">综合首推<b>9 月</b></div>
+    <p class="why">9 月中下旬金秋正盛、落叶松金黄，空气通透能见度高，暑期人潮退去、价格回落，而绝大多数缆车与步道仍开放——景色、天气、性价比同时在线。暑期出行选 6 月下旬（雪线初融、野花盛开）；滑雪则选 2–3 月（雪质最好、日照变长）。</p>
+  </div>
+  <div class="table-scroll">
+  <table class="month-table">
+    <colgroup><col style="width:13%"><col style="width:50%"><col style="width:17%"><col style="width:20%"></colgroup>
+    <thead><tr><th>月份</th><th>景色与看点</th><th>推荐度</th><th>评分</th></tr></thead>
+    <tbody>
+      <tr><td class="m">1 月</td><td>深冬雪季，滑雪与圣诞余温，日照短</td><td><div class="bar"><i style="width:32%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+      <tr><td class="m">2 月</td><td>雪质最佳，滑雪首选，偶有晴好蓝天</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">3 月</td><td>春雪仍可滑，低山回暖，人少价低</td><td><div class="bar"><i style="width:52%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">4 月</td><td>换季节，缆车检修多，景色青黄不接</td><td><div class="bar"><i style="width:30%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+      <tr><td class="m">5 月</td><td>山谷花海，雪峰仍白，高海拔渐开</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">6 月</td><td>全绿初成、野花遍地，设施全开，暑期前</td><td><div class="bar"><i style="width:78%"></i></div></td><td class="score">★★★★☆</td></tr>
+      <tr><td class="m">7 月</td><td>盛夏徒步黄金季，湖蓝山绿，但人最多</td><td><div class="bar"><i style="width:80%"></i></div></td><td class="score">★★★★☆</td></tr>
+      <tr><td class="m">8 月</td><td>同上，午后雷雨增多，价格仍高</td><td><div class="bar"><i style="width:76%"></i></div></td><td class="score">★★★★☆</td></tr>
+      <tr class="pick"><td class="m">9 月</td><td>金秋金黄、通透少雨，人潮回落，设施仍开</td><td><div class="bar"><i class="hot" style="width:96%"></i></div></td><td class="score">★★★★★</td></tr>
+      <tr><td class="m">10 月</td><td>秋色延续但下旬转冷，高海拔陆续关闭</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">11 月</td><td>淡季，多雾多雨，部分设施停运</td><td><div class="bar"><i style="width:28%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+      <tr><td class="m">12 月</td><td>雪季开场，圣诞市集，滑雪与节日氛围</td><td><div class="bar"><i style="width:54%"></i></div></td><td class="score">★★★☆☆</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub-title" id="ch-tips"><span class="idx">5</span>实用贴士 <span class="en">Practical Tips</span></h3>
+  <div class="tips">
+    <div class="tip">
+      <h5>签证与航班</h5>
+      <p>申根签证提前 1–2 个月办理；国内可直飞苏黎世（约 12h），推荐苏黎世进、日内瓦出的开口程，环线不走回头路。</p>
+    </div>
+    <div class="tip">
+      <h5>预算与通票</h5>
+      <p>日均预算约 150–300 瑞郎；按天数买 Swiss Travel Pass，登山铁路多为半价；住通票沿线小镇，移动即观光。</p>
+    </div>
+    <div class="tip">
+      <h5>其他细节</h5>
+      <p>插座为 J 型（与欧标略有差异，备转换头）；山区天气多变，徒步带冲锋衣与分层衣物；高海拔注意防晒。</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 继续浏览 ===== -->
+<section class="continue">
+  <div class="wrap">
+    <div class="ck">Continue</div>
+    <h2>继续浏览</h2>
+    <a class="next-card" href="../../china/index.html">
+      <img src="../../daocheng-yading/assets/hero.jpg" alt="四川稻城亚丁雪山">
+      <div class="nbd">
+        <div class="reg">国内篇</div>
+        <h3>看遍中国山河</h3>
+        <p>彩林海子、峰林云海、雪山圣湖与丹霞</p>
+        <span class="go">进入国内篇
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="fbrand">旅行指南</div>
+      <p>国内篇 · 国外篇（按国家 → 地点）｜持续更新中</p>
+    </div>
+    <a class="homelink" href="../../index.html">返回首页</a>
+  </div>
+</footer>
+
+<script>
+// 路线 tabs
+document.querySelectorAll('.route-tabs button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.route-tabs button').forEach(function(b){b.classList.remove('active')});
+    document.querySelectorAll('.route-pane').forEach(function(p){p.classList.remove('active')});
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.pane).classList.add('active');
+  });
+});
+// 锚点高亮
+var spyLinks=document.querySelectorAll('.subnav a');
+var spyTargets=Array.prototype.map.call(spyLinks,function(a){return document.getElementById(a.dataset.spy)});
+function onScroll(){
+  var pos=window.scrollY+150,current=0;
+  spyTargets.forEach(function(t,i){if(t&&t.offsetTop<=pos)current=i});
+  spyLinks.forEach(function(a,i){a.classList.toggle('active',i===current)});
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+</script>
+</body>
+</html>

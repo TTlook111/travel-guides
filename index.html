@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅行指南 · 首页</title>
+<meta name="description" content="国内与国外旅行景色图鉴：逐国家、逐地点整理，含路线规划、四季景色与最佳月份。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2323443B'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23F6F4EF'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23D62E27'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#1E2A26; --paper:#F6F4EF; --card:#FFFFFF;
+  --forest:#23443B; --pine:#2F5D50; --swiss:#D62E27;
+  --ice:#3E7CA6; --gold:#B98A2F; --muted:#6B736C; --line:#E4E2DA;
+  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ===== 顶部导航 ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:26px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;gap:9px;color:#fff;transition:color .3s}
+.brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14.5px}
+.nav-links a{color:rgba(255,255,255,.85);padding:4px 2px;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav.scrolled{background:rgba(246,244,239,.92);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.nav.scrolled .brand{color:var(--ink)}
+.nav.scrolled .nav-links a{color:var(--muted)}
+.nav.scrolled .nav-links a:hover{color:var(--ink)}
+
+/* ===== Hero ===== */
+.hero{position:relative;height:100vh;min-height:600px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(15,25,20,.46)}
+.hero-inner{position:relative;z-index:2;padding:0 28px;max-width:880px}
+.hero .kicker{font-size:13.5px;letter-spacing:.34em;text-transform:uppercase;opacity:.85;margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,7.4vw,92px);line-height:1.08;letter-spacing:.04em}
+.hero p{margin:24px auto 0;font-size:clamp(15px,1.6vw,18px);font-weight:300;max-width:600px;opacity:.94}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.25em;color:rgba(255,255,255,.8);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ===== 入口大门卡片 ===== */
+.portal{padding:104px 0 30px}
+.portal-head{text-align:center;margin-bottom:60px}
+.portal-head .kicker{font-size:13px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.portal-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw,42px);margin-top:12px}
+.portal-head p{color:var(--muted);font-size:15px;margin-top:12px}
+
+.gate{display:grid;grid-template-columns:1.12fr .88fr;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 16px 44px rgba(28,36,32,.12);margin-bottom:34px;transition:transform .3s,box-shadow .3s}
+.gate:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(28,36,32,.18)}
+.gate .pic{overflow:hidden}
+.gate .pic img{width:100%;height:480px;object-fit:cover;transition:transform .6s}
+.gate:hover .pic img{transform:scale(1.05)}
+.gate .txt{padding:56px 52px;display:flex;flex-direction:column;justify-content:center}
+.gate.reverse .pic{order:2}
+.gate .region{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.gate h3{font-family:var(--serif);font-size:36px;font-weight:700;margin:14px 0 14px;line-height:1.2}
+.gate .lead{font-size:14.5px;color:#3d4742}
+.gate .meta{margin:24px 0 30px;display:flex;gap:9px;flex-wrap:wrap}
+.gate .meta span{background:#EEF1EC;color:var(--pine);font-size:12.5px;padding:5px 14px;border-radius:999px}
+.gate .go{font-size:15px;color:var(--forest);font-weight:500;display:inline-flex;gap:10px;align-items:center}
+.gate .go svg{transition:transform .25s}
+.gate:hover .go svg{transform:translateX(6px)}
+.gate.abroad .region{color:var(--swiss)}
+.featured{padding:26px 0 40px}
+.f-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.f-card{display:block;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 12px 30px rgba(28,36,32,.12);transition:transform .3s,box-shadow .3s}
+.f-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(28,36,32,.2)}
+.f-card img{width:100%;height:228px;object-fit:cover;transition:transform .55s}
+.f-card:hover img{transform:scale(1.06)}
+.f-card .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(transparent,rgba(13,25,20,.82));color:#fff}
+.f-card .cap .rg{font-size:11px;letter-spacing:.16em;opacity:.84;text-transform:uppercase}
+.f-card .cap b{font-family:var(--serif);font-size:19px;font-weight:700;display:block;margin-top:2px}
+@media (max-width:860px){.f-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.f-card img{height:182px}}
+
+/* ===== 页脚 ===== */
+.footer{margin-top:90px;background:var(--forest);color:rgba(255,255,255,.82);padding:46px 0 40px}
+.footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.footer .fbrand{font-family:var(--serif);font-size:18px;color:#fff}
+.footer p{font-size:13px;font-weight:300;margin-top:6px}
+.f-nav{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+.f-nav a{color:rgba(255,255,255,.78);transition:color .2s}
+.f-nav a:hover{color:#fff}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .gate{grid-template-columns:1fr}
+  .gate.reverse .pic{order:0}
+  .gate .pic img{height:320px}
+  .gate .txt{padding:38px 32px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:0 18px;gap:12px}
+  .nav-links{gap:14px;font-size:13.5px}
+  .brand{font-size:16px}
+  .portal{padding:74px 0 20px}
+  .portal-head{margin-bottom:42px}
+  .gate h3{font-size:28px}
+  .gate .txt{padding:30px 24px}
+}
+</style>
+</head>
+<body>
+<!-- ===== 顶部导航 ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>旅行指南</a>
+    <div class="nav-links">
+      <a href="china/index.html">国内篇</a>
+      <a href="abroad/index.html">国外篇</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <img src="abroad/switzerland/assets/ch-matterhorn.jpg" alt="瑞士马特洪峰">
+  <div class="hero-inner">
+    <div class="kicker">A Field Guide to Scenery</div>
+    <h1>旅行景色图鉴</h1>
+    <p>国内 / 国外分区，逐国家、逐地点整理；附路线规划、四季景色与最佳月份。</p>
+  </div>
+  <div class="scroll-hint">向下浏览</div>
+</header>
+
+<!-- ===== 入口大门 ===== -->
+<main class="portal">
+  <div class="wrap">
+    <div class="portal-head">
+      <div class="kicker">Destinations</div>
+      <h2>选择你的目的地</h2>
+      <p>国内 / 国外分区，国外按国家进入</p>
+    </div>
+
+    <a class="gate" href="china/index.html">
+      <div class="pic"><img src="daocheng-yading/assets/hero.jpg" alt="四川稻城亚丁雪山"></div>
+      <div class="txt">
+        <div class="region">国内篇 · China</div>
+        <h3>看遍中国山河</h3>
+        <p class="lead">彩林海子、峰林云海、雪山圣湖与丹霞梯田——十份亲手整理的国内目的地攻略。</p>
+        <div class="meta">
+          <span>10 个目的地</span><span>详细路线</span><span>四季 · 最佳月份</span>
+        </div>
+        <span class="go">进入国内篇
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="gate reverse abroad" href="abroad/index.html">
+      <div class="pic"><img src="abroad/switzerland/assets/ch-lauterbrunnen.jpg" alt="瑞士劳特布龙嫩山谷"></div>
+      <div class="txt">
+        <div class="region">国外篇 · Abroad</div>
+        <h3>走向世界的风景</h3>
+        <p class="lead">按国家进入——雪山湖泊、峡湾极光、峡谷草甸与古城海岸，逐个国家做成详解。</p>
+        <div class="meta">
+          <span>按国家 → 地点</span><span>瑞士已完成</span><span>持续更新</span>
+        </div>
+        <span class="go">进入国外篇
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<!-- ===== 热门目的地直达 ===== -->
+<section class="featured">
+  <div class="wrap">
+    <div class="portal-head" style="margin-bottom:38px">
+      <div class="kicker">Highlights</div>
+      <h2>热门目的地直达</h2>
+      <p>不想逐层浏览？直接进入人气攻略</p>
+    </div>
+    <div class="f-grid">
+      <a class="f-card" href="jiuzhaigou-guide/index.html">
+        <img src="jiuzhaigou-guide/assets/hero.jpg" alt="九寨沟">
+        <div class="cap"><span class="rg">国内 · 四川</span><b>九寨沟</b></div>
+      </a>
+      <a class="f-card" href="xinjiang-travel/index.html">
+        <img src="xinjiang-travel/assets/hero-sayram-lake.jpg" alt="新疆">
+        <div class="cap"><span class="rg">国内 · 新疆</span><b>新疆</b></div>
+      </a>
+      <a class="f-card" href="mohe-travel/index.html">
+        <img src="mohe-travel/assets/hero_aurora.jpg" alt="漠河">
+        <div class="cap"><span class="rg">国内 · 黑龙江</span><b>漠河</b></div>
+      </a>
+      <a class="f-card" href="abroad/switzerland/index.html">
+        <img src="abroad/switzerland/assets/ch-first.jpg" alt="瑞士格林德瓦First">
+        <div class="cap"><span class="rg">国外 · 欧洲</span><b>瑞士</b></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="fbrand">旅行景色图鉴</div>
+      <p>国内篇 · 国外篇（按国家 → 地点）｜持续更新中</p>
+    </div>
+    <div class="f-nav">
+      <a href="index.html">首页</a>
+      <a href="china/index.html">国内篇</a>
+      <a href="abroad/index.html">国外篇</a>
+    </div>
+  </div>
+</footer>
+<script>
+var nav=document.querySelector('.nav');
+function onScroll(){if(window.scrollY>90){nav.classList.add('scrolled')}else{nav.classList.remove('scrolled')}}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
