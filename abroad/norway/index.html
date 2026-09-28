@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>挪威 · 世界景色图鉴</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23143047'/%3E%3Cpath d='M4 24 L12 12 L17 18 L21 10 L28 24 Z' fill='%23F2F6F7'/%3E%3Cpath d='M6 9 Q16 4 26 8' stroke='%233B8C7A' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#15212B; --paper:#F1F5F6; --card:#FFFFFF;
+  --forest:#143047; --pine:#3B8C7A; --swiss:#1F6E8C;
+  --ice:#3E86A8; --gold:#B98A2F; --muted:#5E6E78; --line:#DCE4E7;
+  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{scroll-margin-top:132px}
+
+/* ===== 导航 ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(241,245,246,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:26px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14.5px}
+.nav-links a{color:var(--muted);padding:4px 2px;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* ===== 窄横幅 ===== */
+.subbanner{position:relative;height:350px;color:#fff;display:flex;align-items:flex-end;margin-top:64px;overflow:hidden}
+.subbanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.subbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,20,.22),rgba(15,25,20,.72))}
+.subbanner .wrap{position:relative;z-index:2;padding-bottom:36px}
+.crumb{font-size:13px;letter-spacing:.06em;opacity:.85;margin-bottom:12px}
+.crumb a:hover{text-decoration:underline}
+.crumb span{margin:0 9px;opacity:.6}
+.subbanner h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.1}
+.subbanner h1 .en{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.42em;opacity:.8;margin-left:14px}
+.subbanner p{font-size:15px;font-weight:300;margin-top:8px;opacity:.92}
+
+/* ===== Facts ===== */
+.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:30px 0 6px}
+.fact{background:var(--card);padding:18px 14px;text-align:center}
+.fact .k{font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.fact .v{font-size:14.5px;font-weight:500;color:var(--forest)}
+
+/* ===== 页内锚点条 ===== */
+.subnav{position:sticky;top:64px;z-index:90;background:rgba(241,245,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subnav-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:30px;overflow-x:auto}
+.subnav a{font-size:14px;color:var(--muted);padding:13px 2px;white-space:nowrap;transition:color .2s}
+.subnav a:hover,.subnav a.active{color:var(--ink)}
+.subnav a.active{box-shadow:inset 0 -2px 0 var(--swiss)}
+
+/* ===== 子标题 ===== */
+.sub-title{font-family:var(--serif);font-size:25px;font-weight:700;margin:70px 0 28px;display:flex;align-items:center;gap:13px}
+.sub-title .idx{font-family:var(--sans);font-size:13px;font-weight:500;color:#fff;background:var(--swiss);width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-title .en{font-size:14px;color:var(--muted);font-family:var(--sans);font-weight:400}
+
+/* ===== 地点分区 ===== */
+.place{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-bottom:62px}
+.place:nth-child(even) .pic{order:2}
+.place .pic{border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(28,36,32,.16)}
+.place .pic img{width:100%;height:380px;object-fit:cover}
+.place .pic img+img{height:260px;margin-top:14px}
+.place h4{font-family:var(--serif);font-size:24px;font-weight:700}
+.place h4 .en{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:3px}
+.place .desc{font-size:14.5px;color:#3d4742;margin:14px 0 16px}
+.spot-list li{font-size:14px;padding:7px 0 7px 24px;position:relative;border-bottom:1px dashed var(--line)}
+.spot-list li:last-child{border-bottom:none}
+.spot-list li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border:1.5px solid var(--swiss);border-radius:2px;transform:rotate(45deg)}
+.spot-list li b{color:var(--forest);font-weight:500;display:block}
+.spot-list li span{color:var(--muted)}
+
+/* ===== 路线 ===== */
+.route-tabs{display:flex;gap:10px;margin-bottom:30px}
+.route-tabs button{font-family:var(--sans);font-size:14.5px;padding:10px 24px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:all .2s}
+.route-tabs button.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+.route-pane{display:none}
+.route-pane.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.timeline{display:grid;grid-template-columns:96px 40px 1fr}
+.tl-day{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--forest);padding:22px 0;text-align:right;padding-right:18px}
+.tl-day small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--muted)}
+.tl-axis{position:relative}
+.tl-axis::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--line)}
+.tl-dot{position:absolute;left:calc(50% - 6px);top:27px;width:12px;height:12px;background:var(--card);border:2.5px solid var(--swiss);border-radius:50%;z-index:2}
+.tl-body{padding:18px 0 34px 22px}
+.tl-body .route{font-size:12.5px;color:var(--ice);margin-bottom:5px;font-weight:500}
+.tl-body h5{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:6px}
+.tl-body p{font-size:14px;color:#3d4742}
+.tl-body .stay{display:inline-block;margin-top:8px;font-size:12.5px;background:#E8F1EE;color:var(--pine);padding:3px 12px;border-radius:5px}
+.pass-box{margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ice);border-radius:10px;padding:24px 28px}
+.pass-box h5{font-family:var(--serif);font-size:17px;margin-bottom:8px}
+.pass-box p{font-size:14px;color:#3d4742}
+.pass-box p b{color:var(--forest)}
+
+/* ===== 四季 ===== */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.season-card{background:var(--card);border-radius:11px;overflow:hidden;box-shadow:0 1px 3px rgba(28,36,32,.07)}
+.season-card .pic{aspect-ratio:3/3.4;overflow:hidden}
+.season-card .pic img{width:100%;height:100%;object-fit:cover}
+.season-card .bd{padding:17px 18px 20px}
+.season-card h5{font-family:var(--serif);font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.season-card h5 .mon{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted)}
+.season-card .temp{font-size:12.5px;color:var(--ice);margin:7px 0 9px}
+.season-card p{font-size:13.5px;color:#3d4742;line-height:1.7}
+.season-card .who{margin-top:11px;font-size:12.5px;color:var(--pine)}
+
+/* ===== 月份 ===== */
+.best-banner{background:var(--forest);color:#fff;border-radius:12px;padding:30px 36px;display:flex;align-items:center;gap:30px;margin-bottom:32px;flex-wrap:wrap}
+.best-banner .big{font-family:var(--serif);font-size:17px}
+.best-banner .big b{font-size:40px;font-weight:900;display:block;line-height:1.15;color:#FFD98A}
+.best-banner .why{font-size:14px;font-weight:300;flex:1;min-width:260px;opacity:.95}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:10px;box-shadow:0 1px 3px rgba(28,36,32,.07)}
+.table-scroll .month-table{box-shadow:none}
+.month-table{width:100%;min-width:540px;border-collapse:collapse;background:var(--card);border-radius:10px}
+.month-table th{background:#E9F0F2;font-size:13px;font-weight:500;color:var(--muted);text-align:left;padding:12px 16px}
+.month-table td{padding:11px 16px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}
+.month-table td.m{font-family:var(--serif);font-weight:700;color:var(--forest);white-space:nowrap}
+.bar{width:150px;height:9px;background:#E6ECEF;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--pine)}
+.bar i.hot{background:var(--swiss)}
+.score{font-size:12.5px;color:var(--muted);width:52px}
+.month-table tr.pick td{background:#FBF6EC}
+.month-table tr.pick td.m::after{content:"首选";background:var(--swiss);color:#fff;font-family:var(--sans);font-size:10.5px;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+
+/* ===== 贴士 ===== */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.tip h5{font-family:var(--serif);font-size:16.5px;margin-bottom:9px;display:flex;gap:9px;align-items:center}
+.tip p{font-size:13.5px;color:#3d4742}
+
+/* ===== 继续浏览 ===== */
+.continue{margin-top:96px;text-align:center}
+.continue .ck{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.continue h2{font-family:var(--serif);font-size:28px;margin:10px 0 34px}
+.next-card{display:grid;grid-template-columns:230px 1fr;max-width:560px;margin:0 auto;background:var(--card);border-radius:13px;overflow:hidden;box-shadow:0 12px 34px rgba(28,36,32,.12);text-align:left;transition:transform .28s,box-shadow .28s}
+.next-card:hover{transform:translateY(-5px);box-shadow:0 20px 46px rgba(28,36,32,.18)}
+.next-card img{width:100%;height:170px;object-fit:cover}
+.next-card .nbd{padding:24px 26px;align-self:center}
+.next-card .reg{font-size:12px;letter-spacing:.2em;color:var(--forest);text-transform:uppercase}
+.next-card h3{font-family:var(--serif);font-size:22px;margin:7px 0 7px}
+.next-card p{font-size:13.5px;color:var(--muted)}
+.next-card .go{margin-top:11px;font-size:13.5px;color:var(--forest);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.next-card .go svg{transition:transform .25s}
+.next-card:hover .go svg{transform:translateX(5px)}
+
+/* ===== 页脚 ===== */
+.footer{margin-top:90px;background:var(--forest);color:rgba(255,255,255,.82);padding:46px 0 40px}
+.footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.footer .fbrand{font-family:var(--serif);font-size:18px;color:#fff}
+.footer p{font-size:13px;font-weight:300;margin-top:6px}
+.footer .homelink{border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:999px;font-size:13px;color:#fff;transition:background .2s}
+.footer .homelink:hover{background:rgba(255,255,255,.14)}
+
+/* ===== 地点深度盒 ===== */
+.deep{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+.deep .d-lbl{font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.chip{font-size:11.5px;padding:2.5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
+.chip.price{color:#946c1e;border-color:#E7D9BC;background:#FBF6EC}
+.chip.pass{color:var(--pine);border-color:#D2E0D8;background:#F0F5F1}
+.hike{background:#F2F6F8;border:1px solid #D7E5EC;border-radius:10px;padding:12px 15px;margin-bottom:11px}
+.hike .h-t{font-size:12.5px;font-weight:600;color:var(--ice);margin-bottom:9px}
+.hike .h-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hike .h-grid b{display:block;font-size:14px;color:var(--forest);font-weight:600}
+.hike .h-grid span{font-size:11.5px;color:var(--muted)}
+.hike .h-note{font-size:12px;color:#46504a;margin-top:9px}
+.warn{font-size:12.5px;color:#8a5d20}
+.warn::before{content:"提示 · ";font-weight:600}
+
+/* ===== 每日时间安排与花费 ===== */
+.sched{margin-top:11px;border-left:2px solid var(--line);padding-left:15px}
+.sched .s-row{display:grid;grid-template-columns:62px 1fr;gap:12px;font-size:13px;padding:3px 0}
+.sched .s-row .t{color:var(--ice);font-weight:500;white-space:nowrap}
+.sched .s-row .x{color:#3d4742}
+.cost{margin-top:10px;font-size:12.5px;color:var(--muted);background:#F7F5EE;border-radius:7px;padding:7px 13px}
+.cost b{color:#946c1e;font-weight:600}
+
+/* ===== 预算 / 住宿 / 观景台 / FAQ ===== */
+.grid-card{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.b-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(28,36,32,.07);font-size:13.5px}
+.b-table th{background:#E9F0F2;color:var(--muted);font-weight:500;text-align:left;padding:11px 16px;font-size:12.5px}
+.b-table td{padding:10px 16px;border-top:1px solid var(--line);color:#3d4742}
+.b-table td.num{text-align:right;color:var(--forest);font-weight:500;white-space:nowrap}
+.b-table tr.total td{background:#FBF6EC;font-weight:600;color:var(--forest)}
+.table-scroll .b-table{min-width:620px}
+.stay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stay-c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px 18px}
+.stay-c .town{font-family:var(--serif);font-weight:700;color:var(--forest);font-size:15.5px}
+.stay-c .price-lvl{font-size:12px;color:var(--gold);margin:3px 0 8px}
+.stay-c p{font-size:12.5px;color:#46504a}
+.faq{display:grid;gap:11px}
+.faq .qa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.faq .qa .q{font-family:var(--serif);font-weight:600;color:var(--forest);font-size:14.5px;margin-bottom:5px}
+.faq .qa .a{font-size:13px;color:#46504a}
+.note-line{font-size:12.5px;color:var(--muted);margin-top:14px}
+@media(max-width:1024px){.stay-grid{grid-template-columns:repeat(2,1fr)}.grid-card{grid-template-columns:1fr}}
+@media(max-width:680px){.hike .h-grid{grid-template-columns:repeat(2,1fr)}.stay-grid{grid-template-columns:1fr}}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .seasons{grid-template-columns:repeat(2,1fr)}
+  .tips{grid-template-columns:1fr}
+  .place{grid-template-columns:1fr;gap:22px;margin-bottom:48px}
+  .place:nth-child(even) .pic{order:0}
+  .place .pic img{height:300px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:0 18px;gap:12px}
+  .nav-links{gap:14px;font-size:13.5px}
+  .brand{font-size:16px}
+  .subbanner{height:290px}
+  .subnav{top:64px}
+  .subnav-inner{padding:0 18px;gap:22px}
+  .seasons{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:64px 28px 1fr}
+  .tl-day{font-size:14px;padding-right:10px}
+  .tl-body{padding-left:14px}
+  .best-banner{padding:24px}
+  .next-card{grid-template-columns:1fr;max-width:420px}
+  .next-card img{height:220px}
+  .season-card p,.tip p{font-size:14px}
+}
+</style>
+</head>
+<body>
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html"><span class="dot"></span>旅行指南</a>
+    <div class="nav-links">
+      <a href="../../china/index.html">国内篇</a>
+      <a href="../index.html" style="color:var(--ink)">国外篇</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 窄横幅 ===== -->
+<header class="subbanner">
+  <img src="assets/no-reine.jpg" alt="挪威罗弗敦雷讷渔村" style="object-position:center 40%">
+  <div class="wrap">
+    <div class="crumb"><a href="../../index.html">首页</a><span>/</span><a href="../index.html">国外</a><span>/</span>挪威</div>
+    <h1>挪威<span class="en">Norway</span></h1>
+    <p>峡湾与极光之国——海上尖峰、瀑布深谷与北极光</p>
+  </div>
+</header>
+
+<!-- ===== Facts ===== -->
+<div class="wrap">
+  <div class="facts">
+    <div class="fact"><div class="k">首都</div><div class="v">奥斯陆</div></div>
+    <div class="fact"><div class="k">官方语言</div><div class="v">挪威语</div></div>
+    <div class="fact"><div class="k">货币</div><div class="v">挪威克朗 NOK</div></div>
+    <div class="fact"><div class="k">时差</div><div class="v">夏令 −6h</div></div>
+    <div class="fact"><div class="k">签证</div><div class="v">申根签证</div></div>
+    <div class="fact"><div class="k">国内往返</div><div class="v">约 11–13h（多转机）</div></div>
+  </div>
+</div>
+
+<!-- ===== 页内锚点条 ===== -->
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="#no-places" data-spy="no-places">地点</a>
+    <a href="#no-route" data-spy="no-route">路线</a>
+    <a href="#no-plan" data-spy="no-plan">费用住宿</a>
+    <a href="#no-seasons" data-spy="no-seasons">四季</a>
+    <a href="#no-best" data-spy="no-best">最佳月份</a>
+    <a href="#no-tips" data-spy="no-tips">实用贴士</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <h3 class="sub-title" id="no-places"><span class="idx">1</span>必到地点 <span class="en">Places —— 10 大区域</span></h3>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-oslo.jpg" alt="奥斯陆歌剧院"></div>
+    <div>
+      <h4>奥斯陆<span class="en">Oslo · 东南 · 首都</span></h4>
+      <p class="desc">挪威首都与进出门户，海港边的白色歌剧院、雕塑公园与博物馆集中；安排半天到一天即可，不必久留。</p>
+      <ul class="spot-list">
+        <li><b>歌剧院 Operahuset</b><span>白色斜坡屋顶可步行登顶，看峡湾日落，屋顶免费</span></li>
+        <li><b>蒙克博物馆</b><span>《呐喊》真迹，门票约 NOK 150 上下</span></li>
+        <li><b>维格兰雕塑公园</b><span>200 多座人体雕塑，免费开放</span></li>
+        <li><b>阿克斯胡斯城堡</b><span>海滨中世纪城堡，可登高看港</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价</div>
+        <div class="chips">
+          <span class="chip price">蒙克博物馆 约 NOK 150</span>
+          <span class="chip pass">歌剧院屋顶 / 雕塑公园 免费</span>
+        </div>
+        <div class="warn">机场到市中心乘普通 Vy 列车约 23 分钟、比机场快线 Flytoget 便宜不少；市区景点一天足够，省下时间去西部峡湾。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-flam.jpg" alt="弗洛姆高山铁路"><img src="assets/no-naeroy.jpg" alt="纳柔依峡湾"></div>
+    <div>
+      <h4>松恩峡湾 · 弗洛姆<span class="en">Sognefjord &amp; Flåm · 西部</span></h4>
+      <p class="desc">挪威最长峡湾（约 205km），「挪威缩影」核心：高山小火车从雪山顶俯冲至峡湾，再游船穿过最窄的纳柔依峡湾。</p>
+      <ul class="spot-list">
+        <li><b>弗洛姆铁路 Flåmsbana</b><span>20km 下降 866m，世界最陡铁路之一，Kjosfossen 瀑布停车</span></li>
+        <li><b>纳柔依峡湾 Nærøyfjord</b><span>UNESCO，最窄约 250m，两岸千米绝壁</span></li>
+        <li><b>Stegastein 观景台</b><span>木质悬挑约 30m，俯瞰艾于兰峡湾</span></li>
+        <li><b>米达尔 Myrdal</b><span>卑尔根铁路与弗洛姆铁路交汇点</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip price">弗洛姆铁路 旺季单程 510 / 往返 730</span>
+          <span class="chip price">肩季(4、10月) 单程 440</span>
+          <span class="chip pass">Interrail / Eurail 约 7 折</span>
+          <span class="chip price">纳柔依游船 + 铁路套票 约 1365 起</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 弗洛姆谷 Flåmsdalen（米达尔下坡到弗洛姆）</div>
+          <div class="h-grid">
+            <div><b>约 18–20 km</b><span>距离</span></div>
+            <div><b>约 4–5 h</b><span>时长</span></div>
+            <div><b>↓ 约 866 m</b><span>升降</span></div>
+            <div><b>轻松–中等</b><span>难度</span></div>
+          </div>
+          <div class="h-note">买单程火车票上米达尔，再沿河谷步道一路下坡走回弗洛姆，与铁路平行、经过瀑布和牧场；时间紧或上坡方向则直接坐火车。</div>
+        </div>
+        <div class="warn">弗洛姆铁路为私有、夏季常提前数周售罄，在 norwaysbest 官网提前订；Interrail 通票不免费、仅约 7 折，别以为通票能直接上车。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-bergen.jpg" alt="卑尔根布吕根码头"></div>
+    <div>
+      <h4>卑尔根<span class="en">Bergen · Vestland · 西南</span></h4>
+      <p class="desc">挪威第二城、「七山之城」，彩色木屋码头布吕根是世界遗产；雨多，是西部峡湾的门户与补给站。</p>
+      <ul class="spot-list">
+        <li><b>布吕根 Bryggen</b><span>汉萨同盟彩色木屋码头，UNESCO，可穿后巷</span></li>
+        <li><b>弗洛伊恩山 Fløyen</b><span>缆车 6 分钟登顶，俯瞰全城与七山</span></li>
+        <li><b>鱼市 Fisketorget</b><span>海鲜、帝王蟹与三文鱼</span></li>
+        <li><b>老城与山坡木屋</b><span>彩色住宅顺坡而建</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip price">弗洛伊恩缆车 往返约 145–200</span>
+          <span class="chip pass">Bergen Card 往返约 75</span>
+          <span class="chip pass">布吕根 免费</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 步行上弗洛伊恩山</div>
+          <div class="h-grid">
+            <div><b>往返约 6 km</b><span>距离</span></div>
+            <div><b>上行 45–60 min</b><span>时长</span></div>
+            <div><b>↑ 约 320 m</b><span>升降</span></div>
+            <div><b>轻松</b><span>难度</span></div>
+          </div>
+          <div class="h-note">不坐缆车可沿森林步道步行上山（约 45min），山顶湖与步道免费；缆车每 15 分钟一班、旺季排队久，建议网上提前购票。</div>
+        </div>
+        <div class="warn">卑尔根是欧洲「雨都」，随身带冲锋衣；布吕根清晨人少最好拍，后巷多为纪念品店，别只在鱼市吃高价海鲜。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-preikestolen.jpg" alt="布道石吕瑟峡湾"></div>
+    <div>
+      <h4>布道石<span class="en">Preikestolen · 吕瑟峡湾 · 斯塔万格</span></h4>
+      <p class="desc">吕瑟峡湾 604m 高的方形平顶悬崖，《碟中谍 6》取景；三大奇石的「入门款」，最经典、最易到达。</p>
+      <ul class="spot-list">
+        <li><b>布道石平台</b><span>约 600m² 平顶，俯瞰吕瑟峡湾大拐弯</span></li>
+        <li><b>吕瑟峡湾 Lysefjord</b><span>约 42km，可游船仰望悬崖</span></li>
+        <li><b>起点 Fjellstue</b><span>停车场、餐厅与徒步起点</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip pass">步道 免费</span>
+          <span class="chip price">停车场 约 250–275</span>
+          <span class="chip price">斯塔万格往返大巴 + 渡轮 约 400 上下</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 布道石步道</div>
+          <div class="h-grid">
+            <div><b>往返约 8 km</b><span>距离</span></div>
+            <div><b>约 4–5 h</b><span>时长</span></div>
+            <div><b>↑ 约 330 m</b><span>升降</span></div>
+            <div><b>中等（老少皆宜）</b><span>难度</span></div>
+          </div>
+          <div class="h-note">从斯塔万格乘大巴 + 渡轮到 Tau 再到起点，红色 T 字标记；难段近年已修石阶，家庭、儿童可走；日出时分平台人最少、最壮观。</div>
+        </div>
+        <div class="warn">悬崖无护栏、边缘湿滑注意安全；旺季 10 点后平台人满，尽量早出发；冬季天气恶劣不建议，天气差果断放弃。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-kjerag.jpg" alt="奇迹石谢拉格"></div>
+    <div>
+      <h4>奇迹石<span class="en">Kjeragbolten · 吕瑟峡湾</span></h4>
+      <p class="desc">卡在两崖之间、悬于吕瑟峡湾约 1084m 上空的圆形巨石；三大奇石中最惊险，陡段需拉铁链攀爬。</p>
+      <ul class="spot-list">
+        <li><b>奇迹石 Kjeragbolten</b><span>约 5m³ 巨石楔入崖缝，可站上去拍照</span></li>
+        <li><b>谢拉格山 Kjerag</b><span>俯瞰吕瑟峡湾最深处与垂直崖壁</span></li>
+        <li><b>起点 Øygardstøl</b><span>山顶停车场与餐厅</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip pass">步道 免费</span>
+          <span class="chip price">停车 / 过路费 约 150–300</span>
+          <span class="chip price">斯塔万格 Kjerag 直达大巴（夏季）</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 谢拉格步道</div>
+          <div class="h-grid">
+            <div><b>往返约 10–12 km</b><span>距离</span></div>
+            <div><b>约 7–8 h</b><span>时长</span></div>
+            <div><b>↑ 约 600 m</b><span>升降</span></div>
+            <div><b>高（铁链陡坡）</b><span>难度</span></div>
+          </div>
+          <div class="h-note">夏季斯塔万格有 Kjerag 特快巴士直达 Øygardstøl；路线翻越三座光秃花岗岩山丘、陡段有铁链，风大、需徒步鞋，通常 6 月至 9 月开放。</div>
+        </div>
+        <div class="warn">恐高、体力一般者勿勉强；站石需排队、听从现场；与布道石同区域但各需一整天，体力有限者二选一。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-trolltunga.jpg" alt="恶魔之舌"></div>
+    <div>
+      <h4>恶魔之舌<span class="en">Trolltunga · 哈当厄尔 · 奥达</span></h4>
+      <p class="desc">从山脊水平伸出、悬于湖面约 700m 的「舌头」岩，挪威最上镜的悬崖；往返约 22km，三大奇石中最壮、最耗体力。</p>
+      <ul class="spot-list">
+        <li><b>恶魔之舌 Trolltunga</b><span>约 10m 长水平岩舌，俯瞰 Ringedalsvatn 湖</span></li>
+        <li><b>起点 Skjeggedal</b><span>P2 / P3 停车场，可乘接驳车</span></li>
+        <li><b>奥达 Odda</b><span>哈当厄尔峡湾边的基地小镇</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip pass">步道 免费</span>
+          <span class="chip price">P2 停车 约 500/天 + 过路约 220</span>
+          <span class="chip price">接驳车 约 130–150（单程）</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 恶魔之舌</div>
+          <div class="h-grid">
+            <div><b>往返约 22–24 km</b><span>距离</span></div>
+            <div><b>约 10–12 h</b><span>时长</span></div>
+            <div><b>↑ 约 900–1000 m</b><span>升降</span></div>
+            <div><b>高（需一整天）</b><span>难度</span></div>
+          </div>
+          <div class="h-note">从奥达到 Skjeggedal，可坐接驳车到高海拔起点省约 2 小时；前段连续上山、后段沿山脊起伏，岩舌处常排队；务必清晨 6 点前出发、带头灯和补给，通常 6 月中至 9 月。</div>
+        </div>
+        <div class="warn">挪威最耗体力的热门徒步，量力而行；山脊无遮蔽、天气说变就变，跟向导或下载离线轨迹；别为拍照在岩舌边缘冒险。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-geiranger.jpg" alt="盖朗厄尔峡湾七姐妹瀑布"><img src="assets/no-trollstigen.jpg" alt="精灵之路发夹弯"></div>
+    <div>
+      <h4>盖朗厄尔峡湾 · 精灵之路<span class="en">Geirangerfjord &amp; Trollstigen · 西北</span></h4>
+      <p class="desc">UNESCO 峡湾，七姐妹瀑布从千米绝壁直落；上下连接老鹰之路与精灵之路两条发夹弯公路，是西部自驾的高潮。</p>
+      <ul class="spot-list">
+        <li><b>盖朗厄尔峡湾</b><span>UNESCO，七姐妹、求婚者瀑布</span></li>
+        <li><b>七姐妹瀑布</b><span>约 410m 高七道水幕直落峡湾</span></li>
+        <li><b>老鹰之路 Ørnesvingen</b><span>发夹弯俯瞰峡湾大拐弯</span></li>
+        <li><b>精灵之路 Trollstigen</b><span>11 个发夹弯、坡度约 10%，悬空观景台</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip price">Hellesylt–Geiranger 渡轮（车 + 人，约几百）</span>
+          <span class="chip price">峡湾游船 约 200–300</span>
+          <span class="chip pass">精灵之路观景台 免费</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · Storsæterfossen 瀑布</div>
+          <div class="h-grid">
+            <div><b>往返约 3 km</b><span>距离</span></div>
+            <div><b>约 1 h</b><span>时长</span></div>
+            <div><b>↑ 约 150 m</b><span>升降</span></div>
+            <div><b>轻松</b><span>难度</span></div>
+          </div>
+          <div class="h-note">盖朗厄尔村上方的 Storsæterfossen 可沿小径走到水帘后方、俯瞰峡湾；这一区域以自驾和观景台为主，不必强求长徒步。</div>
+        </div>
+        <div class="warn">精灵之路、老鹰之路通常 5 月底至 10 月开放（视雪情）、冬季封闭；渡轮按车 + 人收费、旺季排队，建议赶早班。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-atlantic.jpg" alt="大西洋之路"></div>
+    <div>
+      <h4>大西洋之路<span class="en">Atlanterhavsveien · 克里斯蒂安松</span></h4>
+      <p class="desc">约 8.27km、横跨 8 座桥的「世纪建筑」，公路在岛礁与海面间跳跃；风暴天巨浪拍桥，是最震撼的海上公路。</p>
+      <ul class="spot-list">
+        <li><b>Storseisundet 主桥</b><span>最高悬臂桥，正面看像断在半空</span></li>
+        <li><b>沿线观景停车区</b><span>多个免费停靠点，可海钓</span></li>
+        <li><b>Hulvågen 礁石步道</b><span>桥边海岸步道</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip pass">公路 免费通行</span>
+          <span class="chip pass">观景停车 免费</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · Hulvågen 海岸步道</div>
+          <div class="h-grid">
+            <div><b>往返约 2–3 km</b><span>距离</span></div>
+            <div><b>约 1 h</b><span>时长</span></div>
+            <div><b>很小</b><span>升降</span></div>
+            <div><b>轻松</b><span>难度</span></div>
+          </div>
+          <div class="h-note">多个停车观景台可下车步行、海钓；晴天海天一色，秋季风暴天巨浪越桥最壮观，但务必站在安全区。</div>
+        </div>
+        <div class="warn">公路约半小时开完，安排在盖朗厄尔到克里斯蒂安松途中即可、不必专程；桥面横风大，注意握稳方向。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-tromso.jpg" alt="特罗姆瑟北极大教堂"><img src="assets/no-aurora.jpg" alt="挪威北极光"></div>
+    <div>
+      <h4>特罗姆瑟<span class="en">Tromsø · 北极圈内</span></h4>
+      <p class="desc">北极圈内最大城市、「极光首都」，雪山状的北极大教堂是地标；追光团、缆车与午夜太阳的北极门户。</p>
+      <ul class="spot-list">
+        <li><b>北极大教堂 Ishavskatedralen</b><span>雪山状三角建筑，1965 年建成</span></li>
+        <li><b>Fjellheisen 缆车</b><span>登顶看全城与极光全景</span></li>
+        <li><b>极光团</b><span>追光大巴、游船或驯鹿营地</span></li>
+        <li><b>特罗姆瑟岛与跨海大桥</b><span>北极港城全景</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价</div>
+        <div class="chips">
+          <span class="chip price">Fjellheisen 缆车 往返约 495–645</span>
+          <span class="chip price">北极大教堂 门票约 70</span>
+          <span class="chip price">极光团 约 500–1000</span>
+        </div>
+        <div class="warn">极光不是每晚都有，需黑暗 + 晴天 + 太阳活动，安排 3–5 晚、跟团或用极光 app；9–10 月与 2–3 月最佳，夏季天不黑看不到；缆车票旺季提前网上订。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="pic"><img src="assets/no-reine.jpg" alt="挪威罗弗敦雷讷渔村"><img src="assets/no-reinebringen.jpg" alt="雷讷布林根俯瞰"><img src="assets/no-beach.jpg" alt="罗弗敦白沙滩"><img src="assets/no-football.jpg" alt="亨宁斯韦尔海上足球场"></div>
+    <div>
+      <h4>罗弗敦群岛<span class="en">Lofoten · 北极圈以北</span></h4>
+      <p class="desc">海上拔起的锯齿峰、红屋渔村与白沙滩，E10 公路串起的「最美群岛」；徒步、自驾、极光都做到极致。</p>
+      <ul class="spot-list">
+        <li><b>雷讷 Reine</b><span>红屋 + 尖峰倒影，群岛名片</span></li>
+        <li><b>雷讷布林根 Reinebringen</b><span>约 1600–2000 级石阶登顶俯瞰雷讷</span></li>
+        <li><b>白沙滩 Haukland / Uttakleiv</b><span>绿松石海 + 尖峰，免费</span></li>
+        <li><b>亨宁斯韦尔 Henningsvær</b><span>建在岛礁上的「海上足球场」</span></li>
+        <li><b>奥镇 Å / 哈姆诺伊 / 萨克里索伊</b><span>E10 尽头的传统渔村</span></li>
+        <li><b>特罗尔峡湾 Trollfjord</b><span>RIB 冲锋舟看海鹰与窄峡湾</span></li>
+      </ul>
+      <div class="deep">
+        <div class="d-lbl">深度玩法 · 票价与徒步</div>
+        <div class="chips">
+          <span class="chip pass">雷讷布林根步道 免费</span>
+          <span class="chip price">Trollfjord RIB 约 800–1200</span>
+          <span class="chip pass">白沙滩 免费</span>
+        </div>
+        <div class="hike">
+          <div class="h-t">推荐徒步 · 雷讷布林根 Reinebringen</div>
+          <div class="h-grid">
+            <div><b>往返约 3–4 km</b><span>距离</span></div>
+            <div><b>约 2–3 h</b><span>时长</span></div>
+            <div><b>↑ 约 448 m</b><span>升降</span></div>
+            <div><b>中等（石阶陡）</b><span>难度</span></div>
+          </div>
+          <div class="h-note">近年铺了约 1600 级石阶，山顶俯瞰雷讷与群岛最经典；清晨人少、云海概率高，石阶陡、注意膝盖，冬季结冰不建议。</div>
+        </div>
+        <div class="warn">旺季住宿极紧、价格高，提前数月订；E10 公路窄、注意让行；白沙滩水温低、夏季可短泳；冬季极光绝美但部分步道关闭。</div>
+      </div>
+    </div>
+  </div>
+
+<h3 class="sub-title" id="no-route"><span class="idx">2</span>推荐路线 <span class="en">Itinerary —— 峡湾自驾与北极极光</span></h3>
+  <div class="route-tabs">
+    <button class="active" data-pane="pane-fjord">10 天 · 西部峡湾自驾（6–8 月）</button>
+    <button data-pane="pane-aurora">7 天 · 北极极光（9 月–3 月）</button>
+  </div>
+
+  <div class="route-pane active" id="pane-fjord">
+    <div class="timeline">
+      <div class="tl-day">Day 1<small>飞抵斯塔万格</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">机场提车，自驾约 20 分钟进城</div>
+        <h5>落地「石油之城」，老城热身</h5>
+        <p>机场提车，下午逛老城区彩色木屋与港口，倒时差、早休息。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">全天</span><span class="x">机场提车（建议提前 1–2 月订）</span></div>
+          <div class="s-row"><span class="t">15:00</span><span class="x">老城区 Gamle Stavanger 彩色木屋</span></div>
+          <div class="s-row"><span class="t">17:00</span><span class="x">港口海滨步道散步</span></div>
+        </div>
+        <div class="cost">自费：租车旺季约 800–1500/天；住宿、餐饮自理</div>
+        <span class="stay">宿：斯塔万格市区</span>
+      </div>
+
+      <div class="tl-day">Day 2<small>布道石徒步</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">自驾 + 渡轮约 1h 到起点，徒步往返约 8km</div>
+        <h5>登布道石，俯瞰吕瑟峡湾</h5>
+        <p>早出发到 Tau 与起点，徒步约 4–5h，午后返回。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">07:00</span><span class="x">出发，渡轮到 Tau（约 1h）</span></div>
+          <div class="s-row"><span class="t">08:30</span><span class="x">抵起点，开始徒步</span></div>
+          <div class="s-row"><span class="t">10:30</span><span class="x">布道石平台拍照</span></div>
+          <div class="s-row"><span class="t">13:00</span><span class="x">下山返起点</span></div>
+          <div class="s-row"><span class="t">15:00</span><span class="x">回斯塔万格</span></div>
+        </div>
+        <div class="cost">自费：步道免费；停车约 250–275；渡轮按车收费</div>
+        <span class="stay">宿：斯塔万格</span>
+      </div>
+
+      <div class="tl-day">Day 3<small>→ 奥达 Odda</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">自驾约 4h（含渡轮），沿哈当厄尔峡湾</div>
+        <h5>北上哈当厄尔，抵达奥达</h5>
+        <p>经渡轮与峡湾公路北上，下午抵奥达，看果园、瀑布，先踩点 Skjeggedal。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">08:00</span><span class="x">出发，渡轮到 Hjelmeland</span></div>
+          <div class="s-row"><span class="t">12:30</span><span class="x">哈当厄尔峡湾沿线午餐</span></div>
+          <div class="s-row"><span class="t">15:00</span><span class="x">抵奥达 Odda</span></div>
+          <div class="s-row"><span class="t">16:00</span><span class="x">踩点 Skjeggedal 起点与接驳车</span></div>
+        </div>
+        <div class="cost">自费：渡轮按车 + 人收费（约几百）；住宿自理</div>
+        <span class="stay">宿：奥达</span>
+      </div>
+
+      <div class="tl-day">Day 4<small>恶魔之舌徒步</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">接驳车 + 徒步往返约 22km</div>
+        <h5>走恶魔之舌，全天硬核徒步</h5>
+        <p>清晨 6 点前出发，坐接驳车到高海拔起点，徒步约 10–12h。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">05:30</span><span class="x">Skjeggedal P2 集合</span></div>
+          <div class="s-row"><span class="t">06:00</span><span class="x">接驳车上高海拔起点</span></div>
+          <div class="s-row"><span class="t">06:30</span><span class="x">开始徒步</span></div>
+          <div class="s-row"><span class="t">09:30</span><span class="x">抵恶魔之舌，排队拍照</span></div>
+          <div class="s-row"><span class="t">12:00</span><span class="x">原路下撤</span></div>
+          <div class="s-row"><span class="t">16:00</span><span class="x">回 P2</span></div>
+        </div>
+        <div class="cost">自费：步道免费；停车约 500 + 过路 220；接驳约 130–150</div>
+        <span class="stay">宿：奥达</span>
+      </div>
+
+      <div class="tl-day">Day 5<small>→ 弗洛姆 Flåm</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">自驾约 3h，进松恩峡湾</div>
+        <h5>Stegastein 观景台看日落</h5>
+        <p>上午到弗洛姆，下午上木质悬挑观景台俯瞰艾于兰峡湾。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">09:00</span><span class="x">出发，经峡湾山路</span></div>
+          <div class="s-row"><span class="t">12:00</span><span class="x">抵弗洛姆午餐</span></div>
+          <div class="s-row"><span class="t">16:00</span><span class="x">自驾上 Stegastein 观景台</span></div>
+          <div class="s-row"><span class="t">19:00</span><span class="x">艾于兰峡湾日落</span></div>
+        </div>
+        <div class="cost">自费：Stegastein 免费；住宿自理</div>
+        <span class="stay">宿：弗洛姆 / 艾于兰</span>
+      </div>
+
+      <div class="tl-day">Day 6<small>弗洛姆铁路 + 纳柔依</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">高山火车 + 峡湾游船</div>
+        <h5>俯冲小火车，游船最窄峡湾</h5>
+        <p>上午弗洛姆铁路上米达尔往返，下午纳柔依峡湾游船。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">08:30</span><span class="x">弗洛姆铁路出发（约 55min）</span></div>
+          <div class="s-row"><span class="t">09:00</span><span class="x">Kjosfossen 瀑布停车</span></div>
+          <div class="s-row"><span class="t">10:00</span><span class="x">米达尔原车返回</span></div>
+          <div class="s-row"><span class="t">14:00</span><span class="x">纳柔依峡湾游船（约 2h）</span></div>
+          <div class="s-row"><span class="t">16:30</span><span class="x">返弗洛姆</span></div>
+        </div>
+        <div class="cost">自费：铁路旺季往返 730；游船 + 铁路套票约 1365 起</div>
+        <span class="stay">宿：弗洛姆</span>
+      </div>
+
+      <div class="tl-day">Day 7<small>→ 卑尔根 Bergen</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">自驾约 3h</div>
+        <h5>七山之城，布吕根与缆车</h5>
+        <p>布吕根木屋、鱼市，傍晚缆车上弗洛伊恩山看日落。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">09:00</span><span class="x">弗洛姆出发</span></div>
+          <div class="s-row"><span class="t">13:00</span><span class="x">布吕根木屋与后巷</span></div>
+          <div class="s-row"><span class="t">15:00</span><span class="x">鱼市午餐</span></div>
+          <div class="s-row"><span class="t">17:00</span><span class="x">弗洛伊恩缆车登顶看日落</span></div>
+        </div>
+        <div class="cost">自费：缆车往返约 145–200；布吕根免费</div>
+        <span class="stay">宿：卑尔根</span>
+      </div>
+
+      <div class="tl-day">Day 8<small>→ 盖朗厄尔 Geiranger</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">自驾约 6h（含 Hellesylt 渡轮）</div>
+        <h5>长途北上，初见七姐妹</h5>
+        <p>经 Hellesylt 乘渡轮横穿盖朗厄尔峡湾，船上看七姐妹瀑布。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">07:30</span><span class="x">卑尔根出发</span></div>
+          <div class="s-row"><span class="t">13:00</span><span class="x">抵 Hellesylt 午餐</span></div>
+          <div class="s-row"><span class="t">14:30</span><span class="x">Hellesylt–Geiranger 渡轮（车 + 人）</span></div>
+          <div class="s-row"><span class="t">15:30</span><span class="x">船上看七姐妹、求婚者瀑布</span></div>
+          <div class="s-row"><span class="t">16:30</span><span class="x">抵盖朗厄尔</span></div>
+        </div>
+        <div class="cost">自费：渡轮按车 + 人收费（约几百）；游船约 200–300</div>
+        <span class="stay">宿：盖朗厄尔（车程长，可拆 2 天、途中住 Stranda）</span>
+      </div>
+
+      <div class="tl-day">Day 9<small>老鹰 / 精灵之路 → 大西洋之路</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">自驾约 5h，63 号公路</div>
+        <h5>发夹弯与海上公路</h5>
+        <p>上午老鹰之路、精灵之路观景台，下午到大西洋之路看主桥。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">08:00</span><span class="x">老鹰之路 Ørnesvingen 观景台</span></div>
+          <div class="s-row"><span class="t">10:30</span><span class="x">精灵之路 Trollstigen 观景台</span></div>
+          <div class="s-row"><span class="t">15:30</span><span class="x">大西洋之路，多停车点</span></div>
+          <div class="s-row"><span class="t">17:30</span><span class="x">Storseisundet 主桥日落</span></div>
+        </div>
+        <div class="cost">自费：公路、观景台均免费</div>
+        <span class="stay">宿：克里斯蒂安松</span>
+      </div>
+
+      <div class="tl-day">Day 10<small>还车离境</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">克里斯蒂安松机场还车，飞奥斯陆转机</div>
+        <h5>结束峡湾环线</h5>
+        <p>机场还车、飞奥斯陆衔接国际航班；时间充裕可市区小逛。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">上午</span><span class="x">市区港口小逛</span></div>
+          <div class="s-row"><span class="t">12:00</span><span class="x">机场还车</span></div>
+          <div class="s-row"><span class="t">下午</span><span class="x">飞奥斯陆转机回国</span></div>
+        </div>
+        <div class="cost">自费：内陆机票约 600–1200（提前订）</div>
+        <span class="stay">宿：飞机上</span>
+      </div>
+    </div>
+  </div>
+  <div class="route-pane" id="pane-aurora">
+    <div class="timeline">
+      <div class="tl-day">Day 1<small>飞抵特罗姆瑟</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">机场大巴约 15 分钟进城</div>
+        <h5>抵达北极门户</h5>
+        <p>下午看北极大教堂、跨海大桥与港口，倒时差、早休息。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">全天</span><span class="x">机场大巴进城（约 15min）</span></div>
+          <div class="s-row"><span class="t">15:00</span><span class="x">北极大教堂外观</span></div>
+          <div class="s-row"><span class="t">17:00</span><span class="x">跨海大桥与港口</span></div>
+        </div>
+        <div class="cost">自费：教堂门票约 70；住宿自理</div>
+        <span class="stay">宿：特罗姆瑟</span>
+      </div>
+
+      <div class="tl-day">Day 2<small>缆车 + 极光团</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">白天缆车，夜晚追光团</div>
+        <h5>山顶全景，夜晚追极光</h5>
+        <p>上午 Fjellheisen 缆车看全城，傍晚跟极光团出城追光。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">10:00</span><span class="x">Fjellheisen 缆车上山（约 4min）</span></div>
+          <div class="s-row"><span class="t">11:00</span><span class="x">山顶观景台看全景</span></div>
+          <div class="s-row"><span class="t">18:00</span><span class="x">极光团集合（大巴 / 游船）</span></div>
+          <div class="s-row"><span class="t">22:00</span><span class="x">野外等极光、拍照</span></div>
+        </div>
+        <div class="cost">自费：缆车往返 495–645；极光团 500–1000</div>
+        <span class="stay">宿：特罗姆瑟</span>
+      </div>
+
+      <div class="tl-day">Day 3<small>再等一晚极光</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">市区 + 第二次追光提高概率</div>
+        <h5>极地体验，再守一晚</h5>
+        <p>白天极地博物馆或驯鹿营地，夜晚再跟团或到暗点自助等光。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">10:00</span><span class="x">极地博物馆 / 北极体验</span></div>
+          <div class="s-row"><span class="t">14:00</span><span class="x">市区自由、超市采购</span></div>
+          <div class="s-row"><span class="t">19:00</span><span class="x">第二晚追光（提高概率）</span></div>
+        </div>
+        <div class="cost">自费：第二晚极光团或自助；住宿自理</div>
+        <span class="stay">宿：特罗姆瑟</span>
+      </div>
+
+      <div class="tl-day">Day 4<small>→ 罗弗敦（飞 Evenes）</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">飞 Evenes 约 35min，提车进群岛约 3h</div>
+        <h5>进入罗弗敦，到斯沃尔韦尔</h5>
+        <p>飞 Evenes 机场提车，沿 E10 进群岛，下午到斯沃尔韦尔。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">08:00</span><span class="x">特罗姆瑟飞 Evenes</span></div>
+          <div class="s-row"><span class="t">09:30</span><span class="x">Evenes 提车</span></div>
+          <div class="s-row"><span class="t">14:00</span><span class="x">抵斯沃尔韦尔 Svolvær</span></div>
+          <div class="s-row"><span class="t">15:00</span><span class="x">港口与峡湾</span></div>
+        </div>
+        <div class="cost">自费：内陆机票约 600–1200；租车约 800–1300/天</div>
+        <span class="stay">宿：斯沃尔韦尔（不飞可自驾约 5–6h）</span>
+      </div>
+
+      <div class="tl-day">Day 5<small>足球场 → 白沙滩</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">E10 自驾南下</div>
+        <h5>海上足球场与白沙滩</h5>
+        <p>上午亨宁斯韦尔足球场，下午 Haukland / Uttakleiv 白沙滩。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">09:30</span><span class="x">亨宁斯韦尔海上足球场</span></div>
+          <div class="s-row"><span class="t">13:00</span><span class="x">Haukland 白沙滩</span></div>
+          <div class="s-row"><span class="t">15:00</span><span class="x">Uttakleiv 海滩</span></div>
+          <div class="s-row"><span class="t">17:00</span><span class="x">续南下到雷讷区域</span></div>
+        </div>
+        <div class="cost">自费：足球场、白沙滩均免费</div>
+        <span class="stay">宿：雷讷 / 哈姆诺伊</span>
+      </div>
+
+      <div class="tl-day">Day 6<small>雷讷布林根 → 奥镇 → 极光</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">徒步 + E10 + 夜拍</div>
+        <h5>俯瞰雷讷，渔村尽头，夜拍极光</h5>
+        <p>清晨登雷讷布林根，白天雷讷、奥镇，夜晚海边等极光。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">07:00</span><span class="x">登雷讷布林根石阶（约 1.5h 上）</span></div>
+          <div class="s-row"><span class="t">09:00</span><span class="x">山顶俯瞰雷讷</span></div>
+          <div class="s-row"><span class="t">14:00</span><span class="x">萨克里索伊、奥镇 Å</span></div>
+          <div class="s-row"><span class="t">20:00</span><span class="x">海边暗点等极光</span></div>
+        </div>
+        <div class="cost">自费：步道免费；冬季石阶结冰视天气、可改低海拔观景</div>
+        <span class="stay">宿：雷讷</span>
+      </div>
+
+      <div class="tl-day">Day 7<small>返 Evenes 离境</small></div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <div class="route">自驾返 Evenes 约 3h，还车飞离</div>
+        <h5>结束北极之旅</h5>
+        <p>清晨雷讷最后拍摄，返 Evenes 还车，飞奥斯陆转机回国。</p>
+        <div class="sched">
+          <div class="s-row"><span class="t">07:00</span><span class="x">雷讷清晨最后拍摄</span></div>
+          <div class="s-row"><span class="t">08:30</span><span class="x">出发返 Evenes（约 3h）</span></div>
+          <div class="s-row"><span class="t">12:00</span><span class="x">机场还车</span></div>
+          <div class="s-row"><span class="t">下午</span><span class="x">飞奥斯陆转机回国</span></div>
+        </div>
+        <div class="cost">自费：内陆机票约 600–1200</div>
+        <span class="stay">宿：飞机上</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pass-box">
+    <h5>挪威交通怎么安排（没有全国通票）</h5>
+    <p>挪威不像瑞士有一张全国通票。南部 <b>奥斯陆—弗洛姆—卑尔根</b> 一线国铁 Vy 成熟，可直接订 <b>Norway in a Nutshell</b> 打包套票，或买 <b>Interrail / Eurail Norway Pass</b>；西部峡湾与罗弗敦公共交通稀疏，<b>自驾最灵活</b>；南北跨度极大，常用 <b>内陆飞机</b> 衔接（奥斯陆—特罗姆瑟 / Evenes）。16 岁以下随家长乘车多有优惠。</p>
+  </div>
+
+<h3 class="sub-title" id="no-plan"><span class="idx">3</span>费用 · 交通 · 住宿 <span class="en">Planning —— 花多少、怎么走、住哪</span></h3>
+
+  <div class="d-lbl" style="font-size:13px;margin-bottom:12px">交通方案对比（2026 参考价 · NOK）</div>
+  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
+    <table class="b-table" style="border-radius:0;box-shadow:none">
+      <colgroup><col style="width:27%"><col style="width:23%"><col style="width:32%"><col style="width:18%"></colgroup>
+      <thead><tr><th>方案</th><th>价格</th><th>覆盖</th><th>适合</th></tr></thead>
+      <tbody>
+        <tr><td>Norway in a Nutshell 套票</td><td class="num">Oslo–Bergen<br>约 1500–2500</td><td>火车 + 弗洛姆铁路 + 峡湾游船 + 巴士一次打包</td><td>第一次来、不自驾</td></tr>
+        <tr><td>Interrail / Eurail Norway Pass</td><td class="num">按天数计<br>以官方为准</td><td>覆盖国铁 Vy；弗洛姆铁路仅约 7 折、峡湾渡轮不报</td><td>以火车为主</td></tr>
+        <tr><td>自驾租车</td><td class="num">约 800–1500/天<br>+ 油 / 渡 / 过路</td><td>最灵活，西部峡湾、罗弗敦首选</td><td>2–4 人分摊</td></tr>
+        <tr><td>内陆飞机</td><td class="num">单程约 600–1200<br>（提前订）</td><td>奥斯陆—特罗姆瑟 / Evenes / 卑尔根</td><td>南北衔接</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note-line">选择逻辑：只走南部「奥斯陆—弗洛姆—卑尔根」，Nutshell 套票最省心；要去盖朗厄尔、三大奇石、罗弗敦就自驾；南北同框靠飞机，别硬开超长车程。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">费用预算（每人 · 10 天峡湾自驾 · NOK）</div>
+  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
+    <table class="b-table" style="border-radius:0;box-shadow:none">
+      <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
+      <thead><tr><th>项目</th><th>经济</th><th>舒适</th></tr></thead>
+      <tbody>
+        <tr><td>租车（双人分摊，含油 / 渡 / 过路）</td><td class="num">约 7500</td><td class="num">约 10000</td></tr>
+        <tr><td>住宿 9 晚（双人间分摊 / 人）</td><td class="num">约 7700</td><td class="num">约 15300</td></tr>
+        <tr><td>餐饮 10 天（日均 300–900）</td><td class="num">约 3000</td><td class="num">约 9000</td></tr>
+        <tr><td>活动 / 缆车 / 游船</td><td class="num">约 2000</td><td class="num">约 3500</td></tr>
+        <tr><td>杂费</td><td class="num">约 800</td><td class="num">约 1700</td></tr>
+        <tr class="total"><td>境内合计（不含国际机票）</td><td class="num">约 21000</td><td class="num">约 39500</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note-line">折合境内日均约 NOK 2100–3950；背包客住青旅 / 露营小屋、超市自炊可压到日均约 1000–1400。国际往返机票另计：国内往返奥斯陆 / 斯塔万格 / 特罗姆瑟经济舱约 RMB 5000–9000，暑期与极光季更贵，提前 2–3 个月关注。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">住哪里（按基地，不每天换酒店）</div>
+  <div class="stay-grid">
+    <div class="stay-c"><div class="town">斯塔万格</div><div class="price-lvl">价位中高 · 2 晚</div><p>布道石基地，住市区或港口，补给方便。</p></div>
+    <div class="stay-c"><div class="town">奥达 Odda</div><div class="price-lvl">价位中 · 2 晚</div><p>恶魔之舌基地，住小镇、靠近接驳点。</p></div>
+    <div class="stay-c"><div class="town">弗洛姆 / 艾于兰</div><div class="price-lvl">价位高 · 2 晚</div><p>松恩峡湾核心，旺季紧俏、早订。</p></div>
+    <div class="stay-c"><div class="town">卑尔根</div><div class="price-lvl">价位中高 · 1 晚</div><p>住布吕根附近，步行可达缆车与鱼市。</p></div>
+    <div class="stay-c"><div class="town">盖朗厄尔</div><div class="price-lvl">价位高 · 1 晚</div><p>峡湾尽头、住宿少，务必提前订。</p></div>
+    <div class="stay-c"><div class="town">克里斯蒂安松</div><div class="price-lvl">价位中 · 1 晚</div><p>大西洋之路基地，城小、安静。</p></div>
+    <div class="stay-c"><div class="town">特罗姆瑟</div><div class="price-lvl">价位高 · 2–3 晚</div><p>极光基地，住市区方便跟团。</p></div>
+    <div class="stay-c"><div class="town">雷讷 / 哈姆诺伊</div><div class="price-lvl">价位高 · 2 晚</div><p>罗弗敦核心，旺季极紧、提前数月。</p></div>
+  </div>
+  <p class="note-line">旺季（6–8 月、极光季 9–3 月）住宿提前 1–3 个月订；双人间分摊最划算，露营小屋（hytte）、青旅可显著省钱。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">观景台横向对比（天气决定值不值）</div>
+  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
+    <table class="b-table" style="border-radius:0;box-shadow:none">
+      <colgroup><col style="width:18%"><col style="width:11%"><col style="width:24%"><col style="width:18%"><col style="width:29%"></colgroup>
+      <thead><tr><th>观景台</th><th>高度</th><th>到达</th><th>费用</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td>布道石</td><td>604m</td><td>徒步往返约 8km</td><td class="num">免费 *</td><td>最经典易达，老少皆宜</td></tr>
+        <tr><td>奇迹石</td><td>约 1084m</td><td>铁链徒步往返 10–12km</td><td class="num">免费 *</td><td>最惊险，巨石悬于峡湾</td></tr>
+        <tr><td>恶魔之舌</td><td>约 1100m</td><td>徒步往返约 22km</td><td class="num">免费 *</td><td>最壮观、最耗体力</td></tr>
+        <tr><td>Stegastein</td><td>约 650m</td><td>公路可达</td><td class="num">免费</td><td>木质悬挑俯瞰艾于兰峡湾</td></tr>
+        <tr><td>雷讷布林根</td><td>约 448m</td><td>石阶徒步往返 3–4km</td><td class="num">免费</td><td>俯瞰雷讷与群岛</td></tr>
+        <tr><td>Fjellheisen</td><td>约 420m</td><td>缆车约 4 分钟</td><td class="num">往返 495–645</td><td>特罗姆瑟全城与极光全景</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note-line">* 步道免费，仅收停车 / 接驳 / 渡轮费。徒步与极光全凭天气，出发前看官网 webcam 与极光预报，天气差果断改期。</p>
+
+  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">避坑 FAQ</div>
+  <div class="faq">
+    <div class="qa"><div class="q">峡湾一定要自驾吗？</div><div class="a">南部奥斯陆—弗洛姆—卑尔根公共交通成熟、Nutshell 套票即可；盖朗厄尔、罗弗敦自驾最方便。</div></div>
+    <div class="qa"><div class="q">三大奇石怎么选？</div><div class="a">入门布道石、挑战奇迹石、最壮恶魔之舌，按体力与时间选，不必全爬。</div></div>
+    <div class="qa"><div class="q">极光一定能看到吗？</div><div class="a">需黑暗 + 晴天 + 太阳活动，安排 3–5 晚提高概率，跟团或用极光 app，看不到属正常。</div></div>
+    <div class="qa"><div class="q">自驾有什么要求？</div><div class="a">中国驾照 + 认证翻译件（或 IDP），冬季强制雪地胎；注意渡轮收费、窄路让行，备离线地图。</div></div>
+    <div class="qa"><div class="q">物价多高、怎么省？</div><div class="a">超市自炊、住露营小屋 / 青旅、徒步免费、提前订租车住宿，日均可压到约 1000 NOK。</div></div>
+    <div class="qa"><div class="q">一次能玩遍吗？</div><div class="a">不能，南北狭长，南部峡湾与北极通常分两次，或用内陆飞机衔接。</div></div>
+  </div>
+<h3 class="sub-title" id="no-seasons"><span class="idx">4</span>四季景色 <span class="en">Seasons —— 什么时候长什么样</span></h3>
+  <div class="seasons">
+    <div class="season-card">
+      <div class="pic"><img src="assets/no-spring.jpg" alt="哈当厄尔春季果树花"></div>
+      <div class="bd">
+        <h5>春 <span class="mon">3 – 5 月</span></h5>
+        <div class="temp">约 2 – 12℃</div>
+        <p>5 月哈当厄尔苹果与樱花盛开，融雪让瀑布水量最丰，人少价低；高海拔仍积雪，部分山路、步道未开。</p>
+        <div class="who">适合：预算敏感、拍果树花与瀑布</div>
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="pic"><img src="assets/no-summer.jpg" alt="夏季翠绿弗洛姆谷"></div>
+      <div class="bd">
+        <h5>夏 <span class="mon">6 – 8 月</span></h5>
+        <div class="temp">约 12 – 22℃</div>
+        <p>山坡全绿、午夜太阳，徒步、峡湾游船与自驾全部开放，黄金季；游客最多、价格最高。</p>
+        <div class="who">适合：徒步、自驾、家庭、午夜太阳</div>
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="pic"><img src="assets/no-autumn.jpg" alt="秋季雷讷布林根"></div>
+      <div class="bd">
+        <h5>秋 <span class="mon">9 – 11 月</span></h5>
+        <div class="temp">约 4 – 14℃</div>
+        <p>9 月秋色绚烂、空气通透，下旬北极极光开始，价格回落；白天渐短，部分山路 10 月后关闭。</p>
+        <div class="who">适合：摄影、秋色、错峰追光</div>
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="pic"><img src="assets/no-winter.jpg" alt="冬季雷讷红屋白雪"></div>
+      <div class="bd">
+        <h5>冬 <span class="mon">12 – 2 月</span></h5>
+        <div class="temp">约 −6 – 3℃</div>
+        <p>北极极光、滑雪与极夜，红屋白雪圣诞氛围；峡湾徒步关闭、部分山路封闭、天气寒冷。</p>
+        <div class="who">适合：极光、滑雪、圣诞氛围</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-title" id="no-best"><span class="idx">5</span>最佳月份 <span class="en">Best Time —— 逐月推荐</span></h3>
+  <div class="best-banner">
+    <div class="big">峡湾首推<b>7 月</b> · 极光首推<b>9 月下旬 / 2–3 月</b></div>
+    <p class="why">看峡湾、徒步、自驾选 7 月——雪线全开、午夜太阳、所有游船与步道运营；追极光首推 9 月下旬（秋分极光活跃、秋色正浓、气温尚可）或 2–3 月（雪质好、日照变长）。5、9 月肩季人少，住宿便宜约 25–40%。</p>
+  </div>
+  <div class="table-scroll">
+  <table class="month-table">
+    <colgroup><col style="width:13%"><col style="width:50%"><col style="width:17%"><col style="width:20%"></colgroup>
+    <thead><tr><th>月份</th><th>景色与看点</th><th>推荐度</th><th>评分</th></tr></thead>
+    <tbody>
+      <tr><td class="m">1 月</td><td>北极极光与极夜，南部峡湾封、日照短</td><td><div class="bar"><i style="width:42%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+      <tr><td class="m">2 月</td><td>极光与滑雪，雪质好，偶有蓝天</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">3 月</td><td>极光季尾声，日照变长、雪质好</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">4 月</td><td>换季融雪，部分山路未开，青黄不接</td><td><div class="bar"><i style="width:34%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+      <tr><td class="m">5 月</td><td>果树开花、瀑布丰水，肩季人少，高海拔渐开</td><td><div class="bar"><i style="width:62%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">6 月</td><td>全绿初成、午夜太阳，徒步全开，暑期前</td><td><div class="bar"><i style="width:82%"></i></div></td><td class="score">★★★★☆</td></tr>
+      <tr class="pick"><td class="m">7 月</td><td>盛夏黄金季，峡湾徒步自驾全开，人最多</td><td><div class="bar"><i class="hot" style="width:88%"></i></div></td><td class="score">★★★★★</td></tr>
+      <tr><td class="m">8 月</td><td>同上，下旬极光季临近，价格仍高</td><td><div class="bar"><i style="width:80%"></i></div></td><td class="score">★★★★☆</td></tr>
+      <tr><td class="m">9 月</td><td>秋色绚烂、下旬极光开始（极光首推），价落</td><td><div class="bar"><i style="width:85%"></i></div></td><td class="score">★★★★☆</td></tr>
+      <tr><td class="m">10 月</td><td>秋色延续、极光活跃，部分山路下旬关</td><td><div class="bar"><i style="width:60%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      <tr><td class="m">11 月</td><td>北部极光、南部多雨雪，部分设施停运</td><td><div class="bar"><i style="width:38%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+      <tr><td class="m">12 月</td><td>极夜极光与圣诞氛围，峡湾徒步关闭</td><td><div class="bar"><i style="width:52%"></i></div></td><td class="score">★★★☆☆</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub-title" id="no-tips"><span class="idx">6</span>实用贴士 <span class="en">Practical Tips</span></h3>
+  <div class="tips">
+    <div class="tip">
+      <h5>签证与航班</h5>
+      <p>申根签证提前 1–2 个月办；国内多需转机（约 11–13h）。峡湾线建议斯塔万格进、卑尔根 / 克里斯蒂安松出，极光线飞特罗姆瑟，减少回头路。</p>
+    </div>
+    <div class="tip">
+      <h5>预算与交通</h5>
+      <p>日均约 NOK 1000–3950；南部用 Nutshell 套票、西部与罗弗敦自驾、南北用飞机衔接；租车提前订，注意渡轮收费与冬季雪地胎。</p>
+    </div>
+    <div class="tip">
+      <h5>其他细节</h5>
+      <p>插座为欧标 C / F 型；峡湾天气多变、分层穿衣加冲锋衣；拍极光带三脚架、备厚衣与暖宝，夏季注意防晒、北部备防蚊。</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="fbrand">旅行指南</div>
+      <p>国内篇 · 国外篇（按国家 → 地点）｜持续更新中</p>
+    </div>
+    <a class="homelink" href="../../index.html">返回首页</a>
+  </div>
+</footer>
+
+<script>
+// 路线 tabs
+document.querySelectorAll('.route-tabs button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.route-tabs button').forEach(function(b){b.classList.remove('active')});
+    document.querySelectorAll('.route-pane').forEach(function(p){p.classList.remove('active')});
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.pane).classList.add('active');
+  });
+});
+// 锚点高亮
+var spyLinks=document.querySelectorAll('.subnav a');
+var spyTargets=Array.prototype.map.call(spyLinks,function(a){return document.getElementById(a.dataset.spy)});
+function onScroll(){
+  var pos=window.scrollY+150,current=0;
+  spyTargets.forEach(function(t,i){if(t&&t.offsetTop<=pos)current=i});
+  spyLinks.forEach(function(a,i){a.classList.toggle('active',i===current)});
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+</script>
+</body>
+</html>
