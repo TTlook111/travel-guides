@@ -148,6 +148,14 @@ h2.title{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);font-weight:9
   .md-grid{grid-template-columns:1fr}
   .hero-inner{padding-top:90px}
 }
+
+.gb-bar{max-width:1180px;margin:0 auto 32px;padding:0 28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.gb-lbl{color:rgba(255,255,255,.55);font-size:13px;margin-right:4px}
+.gb-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;font-size:14px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.gb-btn:hover{background:#fff;color:#1E2A26;border-color:#fff}
+.gb-btn.primary{background:#fff;color:#1E2A26;border-color:#fff}
+.gb-btn.primary:hover{background:rgba(255,255,255,.82)}
+
 </style>
 </head>
 <body>
@@ -527,6 +535,12 @@ h2.title{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);font-weight:9
 </section>
 
 <footer style="background:var(--forest-950);color:rgba(243,239,226,.75);padding:52px 0 40px">
+<div class="gb-bar">
+  <span class="gb-lbl">继续浏览</span>
+  <a class="gb-btn primary" href="../index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>返回首页</a>
+  <a class="gb-btn" href="../china/index.html">返回国内篇</a>
+</div>
+
   <div class="wrap">
     <div style="display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;color:#F3EFE2;font-size:17px;margin-bottom:14px">
       <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E4D36"/><path d="M16 6v20M8 10l16 12M24 10L8 22M16 10l-4-4M16 10l4-4M16 22l-4 4M16 22l4 4" stroke="#D9A441" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#5CD6C0"/></svg>

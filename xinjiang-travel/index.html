@@ -197,6 +197,14 @@ section{padding:84px 0}
 /* ---------- footer ---------- */
 footer{background:var(--pine);color:#9C9684;padding:38px 0;font-size:12.5px;text-align:center;font-weight:300}
 footer .brand{color:#D8D1BF;display:block;margin-bottom:8px;font-size:16px}
+
+.gb-bar{max-width:1180px;margin:0 auto 32px;padding:0 28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.gb-lbl{color:rgba(255,255,255,.55);font-size:13px;margin-right:4px}
+.gb-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;font-size:14px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.gb-btn:hover{background:#fff;color:#1E2A26;border-color:#fff}
+.gb-btn.primary{background:#fff;color:#1E2A26;border-color:#fff}
+.gb-btn.primary:hover{background:rgba(255,255,255,.82)}
+
 </style>
 </head>
 <body>
@@ -642,6 +650,12 @@ footer .brand{color:#D8D1BF;display:block;margin-bottom:8px;font-size:16px}
 </section>
 
 <footer>
+<div class="gb-bar">
+  <span class="gb-lbl">继续浏览</span>
+  <a class="gb-btn primary" href="../index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>返回首页</a>
+  <a class="gb-btn" href="../china/index.html">返回国内篇</a>
+</div>
+
   <div class="wrap">
     <span class="brand">远方手册 · 新疆卷</span>
     季节与道路信息综合自新疆旅游公开攻略与逐月旅行指南，花期、初雪、独库通车日期每年浮动，出行前请以景区最新公告为准。本页风景配图由 AI 生成，仅供示意，实际景观以当地为准。
