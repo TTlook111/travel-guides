@@ -3,659 +3,609 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一路向北 · 漠河与大兴安岭旅行指南</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314291E'/%3E%3Cpath d='M16 5v22M7.5 9.5l17 13M24.5 9.5l-17 13M16 9.5l-4.2-4.2M16 9.5l4.2-4.2M16 22.5l-4.2 4.2M16 22.5l4.2 4.2' stroke='%23D9A441' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%235CD6C0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<title>漠河 · 世界景色图鉴</title>
+<meta name="description" content="漠河怎么玩：3天2晚寻北经典线、四季月份区别、最佳季节与出行贴士。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122821'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23F4EFE2'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23CE382C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
-  --forest-950:#0E1D15;
-  --forest-900:#14291E;
-  --pine-700:#1E4D36;
-  --pine-500:#2F7A54;
-  --pine-300:#6FAB8C;
-  --birch:#F3EFE2;
-  --snow:#FBF9F2;
-  --ink:#23322A;
-  --ink-soft:#5A6B60;
-  --gold-500:#D9A441;
-  --gold-600:#B9852F;
-  --aurora:#5CD6C0;
-  --frost:#7FA69A;
-  --line:rgba(20,41,30,.14);
-  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --forest-deep:#122821; --forest:#1D4438; --pine:#33705B;
+  --paper:#F4EFE2; --card:#FBF8F0; --ink:#1E271E;
+  --swiss:#CE382C; --gold:#C08A2E; --ice:#2F6E97;
+  --muted:#6E7466; --line:#E1D9C6;
+  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  --shadow:0 10px 30px rgba(14,29,21,.10);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--birch);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-section{padding:76px 0}
-.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.18em;color:var(--pine-500);margin-bottom:14px}
-.eyebrow::before{content:"";width:34px;height:2px;background:var(--gold-500);flex:none}
-h2.title{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:.04em;color:var(--forest-900);margin-bottom:10px}
-.lead{color:var(--ink-soft);font-size:15.5px;max-width:640px}
-.lead b{color:var(--pine-700);font-weight:600}
-/* ===== 顶部导航 ===== */
-.nav{position:sticky;top:0;z-index:50;background:rgba(14,29,21,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;color:#F3EFE2;font-size:16px;letter-spacing:.06em;white-space:nowrap}
-.brand svg{width:22px;height:22px;flex:none}
-.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.nav-links::-webkit-scrollbar{display:none}
-.nav-links a{color:rgba(243,239,226,.82);font-size:13.5px;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:all .2s}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.10)}
-/* ===== Hero ===== */
-.hero{position:relative;min-height:94vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#F3EFE2;overflow:hidden;background:var(--forest-950)}
-.hero-bg{position:absolute;inset:0;background:url('assets/hero_aurora.jpg') center/cover no-repeat;filter:saturate(1.05)}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,29,21,.55) 0%,rgba(14,29,21,.38) 45%,rgba(14,29,21,.82) 100%)}
-.hero-inner{position:relative;z-index:2;padding:120px 24px 90px;max-width:900px}
-.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.3em;color:#BEE8DB;border:1px solid rgba(92,214,192,.4);padding:7px 18px;border-radius:999px;margin-bottom:28px;background:rgba(14,29,21,.35)}
-.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,6.4vw,72px);line-height:1.14;letter-spacing:.08em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.hero h1 .accent{color:var(--gold-500)}
-.hero-sub{margin-top:22px;font-size:clamp(15px,1.6vw,18px);color:rgba(243,239,226,.92);font-weight:300;letter-spacing:.05em}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:52px}
-.stat{background:rgba(14,29,21,.45);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 12px;backdrop-filter:blur(6px)}
-.stat .num{font-family:var(--serif);font-weight:900;font-size:clamp(22px,2.6vw,30px);color:#fff;letter-spacing:.02em}
-.stat .num small{font-size:.62em;color:#BEE8DB;font-weight:600;margin-left:2px}
-.stat .lab{margin-top:4px;font-size:12.5px;color:rgba(243,239,226,.78);letter-spacing:.06em}
-.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(243,239,226,.75);font-size:12px;letter-spacing:.28em;display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(180deg,rgba(243,239,226,.8),transparent)}
-/* ===== 认识这里 ===== */
-.relate{background:var(--snow)}
-.relate-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;margin-top:30px;align-items:start}
-.relate-copy h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--forest-900);margin:18px 0 8px}
-.relate-copy p{color:var(--ink-soft);font-size:15px;margin-bottom:12px}
-.relate-copy p b{color:var(--pine-700)}
-.tree{background:var(--birch);border:1px solid var(--line);border-radius:16px;padding:26px 26px 20px;box-shadow:var(--shadow)}
-.tree-title{font-family:var(--serif);font-weight:700;color:var(--pine-700);font-size:14px;letter-spacing:.14em;margin-bottom:18px}
-.node{display:flex;align-items:center;gap:12px;position:relative;padding:13px 0}
-.node::before{content:"";position:absolute;left:13px;top:44px;bottom:-14px;width:2px;background:rgba(47,122,84,.25)}
-.node:last-child::before{display:none}
-.node .dot{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:var(--pine-500)}
-.node.root .dot{background:var(--forest-900)}
-.node.mid .dot{background:var(--pine-300)}
-.node .txt b{display:block;font-size:15px;color:var(--forest-900)}
-.node .txt span{font-size:13px;color:var(--ink-soft)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
-.fact{background:var(--birch);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.fact .n{font-family:var(--serif);font-weight:900;font-size:20px;color:var(--pine-700)}
-.fact .d{font-size:12.5px;color:var(--ink-soft);margin-top:2px;line-height:1.5}
-/* ===== 月份选择器 ===== */
-.mchip{border:1px solid var(--line);background:var(--snow);color:var(--ink-soft);font-family:var(--sans);font-size:13.5px;padding:8px 15px;border-radius:999px;cursor:pointer;transition:all .18s}
-.mchip:hover{border-color:var(--pine-300);color:var(--pine-700)}
-.mchip.on{background:var(--pine-700);border-color:var(--pine-700);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(30,77,54,.28)}
-.season-card{transition:transform .22s}
-.season-card:hover{transform:translateY(-4px)}
-.tip{transition:transform .22s}
-.tip:hover{transform:translateY(-3px)}
-.md-grid{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
-.itinerary{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px}
-.icard{background:var(--birch);border:1px solid var(--line);padding:26px 22px}
-/* ===== 双图画廊 ===== */
-.collage{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);min-height:260px}
-.collage figure{position:relative;min-height:260px;overflow:hidden}
-.collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.collage figure:hover img{transform:scale(1.06)}
-.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 11px;background:linear-gradient(180deg,transparent,rgba(14,29,21,.86));color:#F3EFE2;font-size:12.5px;letter-spacing:.04em}
-/* ===== 列车横幅 ===== */
-.train-banner{position:relative;margin-top:28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);height:316px}
-.train-banner img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
-.train-banner .tb-cap{position:absolute;left:0;right:0;bottom:0;padding:52px 28px 20px;background:linear-gradient(180deg,transparent,rgba(14,29,21,.9));color:#F3EFE2}
-.train-banner .tb-cap b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:5px;letter-spacing:.05em}
-.train-banner .tb-cap span{font-size:13.5px;color:rgba(243,239,226,.86);line-height:1.7}
-/* ===== 找北图集 ===== */
-.dark-sec .eyebrow{color:var(--pine-300)}
-.dark-sec .title{color:#F3EFE2}
-.dark-sec .lead{color:rgba(243,239,226,.78)}
-.dark-sec .lead b{color:var(--aurora)}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
-.g-tile{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -16px rgba(0,0,0,.6);aspect-ratio:3/2}
-.g-tile img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
-.g-tile:hover img{transform:scale(1.07)}
-.g-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 44%,rgba(10,20,15,.82));pointer-events:none}
-.g-tile figcaption{position:absolute;left:18px;right:18px;bottom:15px;z-index:2;color:#F3EFE2}
-.g-tile figcaption b{display:block;font-family:var(--serif);font-size:16.5px;letter-spacing:.06em;margin-bottom:2px}
-.g-tile figcaption span{font-size:12.5px;color:rgba(243,239,226,.82);line-height:1.5}
-.itin-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;align-items:stretch}
-.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
-.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-@media (max-width:960px){
-  .relate-grid{grid-template-columns:1fr}
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .season-grid{grid-template-columns:repeat(2,1fr)}
-  .verdict,.tip-grid{grid-template-columns:1fr 1fr}
-  .g3{grid-template-columns:1fr!important}
-  .gallery-grid{grid-template-columns:1fr 1fr}
-  .itinerary{grid-template-columns:1fr!important;gap:14px!important}
-  .icard{border-left:1px solid var(--line)!important;border-radius:16px!important}
-}
-@media (max-width:640px){
-  section{padding:56px 0}
-  .season-grid,.verdict,.tip-grid{grid-template-columns:1fr}
-  .g2{grid-template-columns:1fr!important}
-  .gallery-grid{grid-template-columns:1fr}
-  .collage{grid-template-columns:1fr;min-height:0}
-  .collage figure{min-height:210px}
-  .itin-side{grid-template-columns:1fr}
-  .train-banner{height:230px}
-  .md-grid{grid-template-columns:1fr}
-  .hero-inner{padding-top:90px}
-}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
 
-.gb-bar{max-width:1180px;margin:0 auto 32px;padding:0 28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.gb-lbl{color:rgba(255,255,255,.55);font-size:13px;margin-right:4px}
-.gb-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;font-size:14px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
-.gb-btn:hover{background:#fff;color:#1E2A26;border-color:#fff}
-.gb-btn.primary{background:#fff;color:#1E2A26;border-color:#fff}
-.gb-btn.primary:hover{background:rgba(255,255,255,.82)}
+/* ===== 导航 ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(244,239,226,.9);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:74px;display:flex;align-items:center;gap:28px}
+.brand{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.07em;white-space:nowrap;display:flex;align-items:center;gap:10px;color:#fff;transition:color .35s}
+.nav.scrolled .brand{color:var(--ink)}
+.brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
+.nav-links{display:flex;gap:30px;margin-left:auto;font-size:15px}
+.nav-links a{color:rgba(255,255,255,.82);padding:5px 2px;transition:color .25s}
+.nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.nav.scrolled .nav-links a:hover{color:var(--ink)}
+.nav-links a.cur{color:#fff}
+.nav.scrolled .nav-links a.cur{color:var(--swiss)}
 
+/* ===== 横幅 ===== */
+.banner{position:relative;height:480px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.banner::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(14,26,20,.24)}
+.banner::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,22,17,.34) 0%,rgba(10,22,17,0) 38%,rgba(18,40,33,.82) 100%)}
+.banner .wrap{position:relative;z-index:2;padding-bottom:50px}
+.crumb{font-size:13px;letter-spacing:.06em;opacity:.86;margin-bottom:16px}
+.crumb a:hover{text-decoration:underline}
+.crumb span{margin:0 11px;opacity:.55}
+.banner h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,6.2vw,72px);line-height:1.08;letter-spacing:.04em}
+.banner h1 .en{font-style:italic;font-weight:500;font-size:.4em;opacity:.82;margin-left:18px}
+.banner p{font-size:16.5px;font-weight:300;margin-top:13px;opacity:.93;letter-spacing:.03em}
+
+/* ===== 国家档案（深色压角） ===== */
+.dossier-wrap{position:relative;z-index:6;margin-top:-66px}
+.dossier{background:var(--forest-deep);border-radius:18px;box-shadow:0 32px 74px rgba(10,25,20,.42);display:grid;grid-template-columns:repeat(6,1fr);overflow:hidden}
+.rec{padding:32px 16px;text-align:center;position:relative}
+.rec+.rec::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:1px;background:rgba(255,255,255,.14)}
+.rec .k{font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.rec .v{font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);font-weight:700;color:#fff;margin-top:10px}
+
+/* ===== 页内锚点条 ===== */
+.subnav{position:sticky;top:74px;z-index:90;background:rgba(244,239,226,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:8px}
+.subnav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;gap:38px;overflow-x:auto}
+.subnav a{font-size:15px;color:var(--muted);padding:16px 2px;white-space:nowrap;transition:color .2s}
+.subnav a:hover{color:var(--ink)}
+.subnav a.active{color:var(--ink);box-shadow:inset 0 -2.5px 0 var(--swiss);font-weight:500}
+
+/* ===== 章节标题 ===== */
+.sub-title{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:92px 0 44px;display:flex;align-items:center;gap:18px;scroll-margin-top:162px}
+.sub-title .idx{font-family:var(--sans);font-size:15px;font-weight:500;color:#fff;background:var(--swiss);width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-title .en{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);letter-spacing:.03em}
+
+/* ===== 地点跨页 ===== */
+.place{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;margin-bottom:88px}
+.place.flip .pic{order:2}
+.place .pic{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(24,44,36,.2)}
+.place .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,17,0) 55%,rgba(10,22,17,.5) 100%)}
+.place .pic img{width:100%;height:450px;object-fit:cover}
+.place .pno{position:absolute;left:24px;bottom:14px;z-index:2;font-family:var(--serif);font-weight:900;font-size:72px;line-height:1;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);letter-spacing:.02em}
+.place h4{font-family:var(--serif);font-size:clamp(25px,2.6vw,31px);font-weight:700}
+.place h4 .en{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:6px;letter-spacing:.04em}
+.place .desc{font-size:15px;color:#434c43;margin:18px 0 20px}
+.spot-list{list-style:none}
+.spot-list li{font-size:14.5px;padding:12px 0 12px 28px;position:relative;border-bottom:1px dashed var(--line)}
+.spot-list li:last-child{border-bottom:none}
+.spot-list li::before{content:"";position:absolute;left:2px;top:20px;width:9px;height:9px;border:1.5px solid var(--swiss);transform:rotate(45deg)}
+.spot-list li b{color:var(--forest);font-weight:600;display:block;font-size:15px}
+.spot-list li span{color:var(--muted);font-size:13.5px}
+
+/* ===== 路线 ===== */
+.route-tabs{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+.route-tabs button{font-family:var(--sans);font-size:14.5px;padding:12px 28px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:all .25s;color:var(--ink)}
+.route-tabs button.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+.route-pane{display:none}
+.route-pane.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.timeline{display:grid;grid-template-columns:118px 44px 1fr}
+.tl-day{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--forest);padding:26px 22px 0 0;text-align:right}
+.tl-day small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.tl-axis{position:relative}
+.tl-axis::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--line)}
+.tl-dot{position:absolute;left:calc(50% - 7px);top:33px;width:14px;height:14px;background:var(--card);border:2.5px solid var(--swiss);border-radius:50%;z-index:2}
+.tl-body{padding:20px 0 42px 26px}
+.tl-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
+.tl-card .route{font-size:12.5px;color:var(--ice);margin-bottom:8px;font-weight:500;letter-spacing:.04em}
+.tl-card h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:8px}
+.tl-card p{font-size:14px;color:#48514a;line-height:1.7}
+.tl-card .stay{display:inline-block;margin-top:12px;font-size:12.5px;background:var(--paper);color:var(--pine);padding:4px 14px;border-radius:6px}
+
+/* ===== 通票（整卡深色） ===== */
+.pass{margin-top:12px;background:var(--forest);border-radius:16px;padding:36px 40px;color:#fff;box-shadow:0 24px 56px rgba(24,44,36,.25)}
+.pass h5{font-family:var(--serif);font-size:21px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.pass p{font-size:14.5px;color:rgba(255,255,255,.86);line-height:1.85}
+.pass p b{color:#FFD98A;font-weight:600}
+
+/* ===== 四季 ===== */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.season-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(24,44,36,.1);display:flex;flex-direction:column}
+.season-card .stripe{height:4px}
+.sp .stripe{background:#84AD76}.su .stripe{background:var(--pine)}.au .stripe{background:var(--gold)}.wi .stripe{background:var(--ice)}
+.season-card .pic{aspect-ratio:3/3.5;overflow:hidden}
+.season-card .pic img{width:100%;height:100%;object-fit:cover}
+.season-card .bd{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
+.season-card h5{font-family:var(--serif);font-size:21px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.season-card h5 .mon{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted)}
+.season-card .temp{font-size:12.5px;color:var(--ice);margin:9px 0 10px}
+.season-card p{font-size:13.5px;color:#48514a;line-height:1.72;flex:1}
+.season-card .who{margin-top:14px;font-size:12.5px;color:var(--pine);padding-top:13px;border-top:1px solid var(--line)}
+
+/* ===== 最佳月份 ===== */
+.best-banner{background:var(--forest-deep);color:#fff;border-radius:18px;padding:42px 48px;display:flex;align-items:center;gap:44px;margin-bottom:34px;flex-wrap:wrap;box-shadow:0 26px 60px rgba(10,25,20,.3)}
+.best-banner .big{font-size:14px;letter-spacing:.22em;color:rgba(255,255,255,.7)}
+.best-banner .big b{font-family:var(--serif);font-size:60px;font-weight:900;display:block;line-height:1.1;color:#FFD98A;margin-top:7px}
+.best-banner .why{font-size:14.5px;font-weight:300;flex:1;min-width:280px;color:rgba(255,255,255,.9);line-height:1.85}
+
+/* ===== 贴士 ===== */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 30px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
+.tip .ico{width:48px;height:48px;border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--forest)}
+.tip h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:10px}
+.tip p{font-size:14px;color:#48514a;line-height:1.75}
+.tip ul{list-style:none;margin-top:6px}
+.tip ul li{font-size:13.5px;color:#48514a;padding:6px 0 6px 16px;position:relative;line-height:1.6}
+.tip ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.tip ul li b{color:var(--forest);font-weight:600}
+.tip.wide{grid-column:span 3}
+
+/* ===== 门票小卡 ===== */
+.ticket-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ticket{text-align:left;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ticket b{display:block;font-family:var(--serif);font-size:19px;color:var(--forest)}
+.ticket span{font-size:12px;color:var(--muted);line-height:1.5;display:block;margin-top:3px}
+.gear-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gear-tags span{font-size:12.5px;background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:5px 12px;border-radius:20px}
+
+/* ===== 继续浏览 ===== */
+.continue{padding:118px 0 0;text-align:center}
+.continue .ck{font-size:13px;letter-spacing:.3em;color:var(--muted)}
+.continue h2{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:12px 0 42px}
+
+/* ===== 页脚 ===== */
+.footer{margin-top:118px;background:var(--forest-deep);color:rgba(255,255,255,.8);padding:74px 0 36px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;padding-bottom:52px}
+.footer .fbrand{font-family:var(--serif);font-size:24px;font-weight:700;color:#fff;display:flex;align-items:center;gap:11px}
+.footer .fbrand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg)}
+.footer .fdesc{font-size:14px;font-weight:300;margin-top:18px;max-width:380px;color:rgba(255,255,255,.6);line-height:1.8}
+.footer h5{font-size:12.5px;letter-spacing:.26em;color:rgba(255,255,255,.45);margin-bottom:20px}
+.footer ul li{margin-bottom:12px}
+.footer ul a{font-size:14.5px;color:rgba(255,255,255,.72);transition:color .2s}
+.footer ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.45)}
+
+/* ===== 滚动揭示 ===== */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .dossier-wrap{margin-top:-40px}
+  .dossier{grid-template-columns:repeat(3,1fr)}
+  .rec:nth-child(3n+1)::before{display:none}
+  .seasons{grid-template-columns:repeat(2,1fr)}
+  .tips{grid-template-columns:1fr}
+  .tip.wide{grid-column:span 1}
+  .ticket-row{grid-template-columns:1fr 1fr}
+  .place{grid-template-columns:1fr;gap:24px;margin-bottom:60px}
+  .place.flip .pic{order:0}
+  .place .pic img{height:340px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:680px){
+  .wrap{padding:0 20px}
+  .nav-inner{padding:0 20px;height:64px;gap:12px}
+  .nav-links{gap:18px;font-size:14px}
+  .brand{font-size:17px}
+  .banner{height:400px}
+  .dossier-wrap{margin-top:0}
+  .subnav{top:64px}
+  .subnav-inner{padding:0 20px;gap:26px}
+  .dossier{grid-template-columns:repeat(2,1fr)}
+  .rec:nth-child(odd)::before{display:none}
+  .rec{padding:26px 12px}
+  .seasons{grid-template-columns:1fr}
+  .timeline{grid-template-columns:82px 32px 1fr}
+  .tl-day{font-size:16px;padding:26px 14px 0 0}
+  .tl-body{padding:20px 0 38px 18px}
+  .best-banner{padding:32px 28px;gap:26px}
+  .best-banner .big b{font-size:48px}
+  .pass{padding:30px 26px}
+  .place .pic img{height:290px}
+  .place .pno{font-size:56px;left:18px}
+  .ticket-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:36px}
+}
 </style>
 </head>
 <body>
-
-<nav class="nav">
+<!-- ===== 导航 ===== -->
+<nav class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E4D36"/><path d="M16 6v20M8 10l16 12M24 10L8 22M16 10l-4-4M16 10l4-4M16 22l-4 4M16 22l4 4" stroke="#D9A441" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#5CD6C0"/></svg>
-      一路向北
-    </a>
+    <a class="brand" href="../index.html"><span class="dot"></span>世界景色图鉴</a>
     <div class="nav-links">
       <a href="../index.html">首页</a>
-      <a href="#about">认识这里</a>
-      <a href="#how-to-go">怎么去</a>
-      <a href="#itinerary">怎么玩</a>
-      <a href="#gallery">找北图集</a>
-      <a href="#seasons">四季与月份</a>
-      <a href="#best">最佳季节</a>
-      <a href="#tips">行前贴士</a>
+      <a href="../china/index.html" class="cur">国内篇</a>
+      <a href="../abroad/index.html">国外篇</a>
     </div>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="hero-bg"></div>
-  <div class="hero-inner">
-    <span class="hero-kicker">北纬 53° · 中国最北 · 极光与林海</span>
-    <h1>一路向北<br><span class="accent">漠河</span> · 大兴安岭</h1>
-    <p class="hero-sub">在最北的村庄看极昼与极光，在白桦与雪原之间，完成一场「找北」之旅</p>
-    <div class="hero-stats">
-      <div class="stat"><div class="num">53°33′<small>N</small></div><div class="lab">漠河 · 中国最北端</div></div>
-      <div class="stat"><div class="num">-3.8<small>℃</small></div><div class="lab">年均气温</div></div>
-      <div class="stat"><div class="num">-28.5<small>℃</small></div><div class="lab">1 月平均气温</div></div>
-      <div class="stat"><div class="num">≈21<small>h</small></div><div class="lab">夏至前后白昼时长</div></div>
-    </div>
+<!-- ===== 横幅 ===== -->
+<header class="banner" style="background:linear-gradient(180deg,#0b1a2c 0%,#14284a 55%,#1d3a5c 100%)">
+  <img src="assets/hero_aurora.jpg" alt="漠河北极光与雪夜森林木屋" style="opacity:.55">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>漠河</div>
+    <h1>漠河<span class="en">Mohe</span></h1>
+    <p>中国最北的县城 · 找北、追极光，在大兴安岭的极寒与极昼之间</p>
   </div>
-  <div class="scroll-hint">向下 · 开启找北之旅</div>
 </header>
 
-<section class="relate" id="about">
-  <div class="wrap">
-    <div class="eyebrow">01 · 认识这里</div>
-    <h2 class="title">漠河与大兴安岭，是什么关系？</h2>
-    <p class="lead">一句话：<b>漠河是大兴安岭「地区」下辖的一个县级市</b>，它们既是行政上的上下级，也同处一条山脉之中——你去的「大兴安岭」，很大一部分行程其实就发生在漠河境内。</p>
-    <div class="relate-grid">
-      <div class="relate-copy">
-        <h3>行政上：隶属关系</h3>
-        <p><b>大兴安岭地区</b>是黑龙江省的一个地级行政区（注意它叫「地区」而不是「市」，级别相当于地级市），行政公署驻地在加格达奇。<b>漠河市</b>就是它下辖的县级市，位于整个地区的最北端。</p>
-        <h3>地理上：同处一条山脉</h3>
-        <p>漠河地处<b>大兴安岭山脉北麓</b>、黑龙江上游南岸，整片区域都是连绵的林海——松苑原始森林、白桦林、九曲十八弯湿地，全都属于大兴安岭林区。可以说，看大兴安岭的风景，漠河就是最精华的窗口之一。</p>
-        <h3>所以去玩怎么理解？</h3>
-        <p>你订机票、火车票的目的地是<b>漠河</b>，行程围绕<b>漠河市区、北极村、北红村</b>展开，而沿途的森林、河湾、白桦林就是「大兴安岭」本身。两者不用分开规划，把它们当成同一个目的地即可。</p>
-      </div>
-      <div class="tree">
-        <div class="tree-title">行政隶属关系</div>
-        <div class="node root"><div class="dot">省</div><div class="txt"><b>黑龙江省</b><span>省级行政区</span></div></div>
-        <div class="node mid"><div class="dot">地</div><div class="txt"><b>大兴安岭地区</b><span>地级行政区 · 行署驻加格达奇</span></div></div>
-        <div class="node"><div class="dot">市</div><div class="txt"><b>漠河市</b><span>县级市 · 中国最北端</span></div></div>
-        <div class="facts">
-          <div class="fact"><div class="n">-52.3℃</div><div class="d">漠河极端最低气温纪录</div></div>
-          <div class="fact"><div class="n">18.6℃</div><div class="d">7 月平均气温（最暖月）</div></div>
-          <div class="fact"><div class="n">7 个月</div><div class="d">月均温 0℃ 以下的月份数</div></div>
-          <div class="fact"><div class="n">≈90 天</div><div class="d">无霜期，夏季短暂</div></div>
-        </div>
-      </div>
-    </div>
+<!-- ===== 档案 ===== -->
+<div class="wrap dossier-wrap reveal">
+  <div class="dossier">
+    <div class="rec"><div class="k">位置</div><div class="v">黑龙江大兴安岭</div></div>
+    <div class="rec"><div class="k">最佳季节</div><div class="v">12–2 月 / 6 月</div></div>
+    <div class="rec"><div class="k">建议天数</div><div class="v">3 天 2 晚</div></div>
+    <div class="rec"><div class="k">冬季气温</div><div class="v">-30℃ 左右</div></div>
+    <div class="rec"><div class="k">交通枢纽</div><div class="v">哈尔滨中转</div></div>
+    <div class="rec"><div class="k">核心体验</div><div class="v">找北 · 极光</div></div>
   </div>
-</section>
-<!-- ===== 怎么去 ===== -->
-<section id="how-to-go" style="background:var(--birch)">
-  <div class="wrap">
-    <div class="eyebrow">02 · 怎么去</div>
-    <h2 class="title">先到哈尔滨，再一路向北</h2>
-    <p class="lead">漠河没有高铁，大交通几乎都要经<b>哈尔滨</b>中转；当地玩周边景点则普遍靠<b>包车或拼车</b>。</p>
-    <div class="g3" style="margin-top:30px">
-      <div style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:700;color:var(--gold-600);font-size:13px;letter-spacing:.16em;margin-bottom:8px">方案 A · 飞机</div>
-        <div style="font-family:var(--serif);font-weight:900;font-size:19px;color:var(--forest-900);margin-bottom:10px">哈尔滨 → 漠河古莲机场</div>
-        <p style="font-size:14px;color:var(--ink-soft)">航程约 1.5–2 小时，目前主要是哈尔滨直飞航线。旺季机票偏贵，建议提前留意特价票。</p>
-      </div>
-      <div style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:700;color:var(--gold-600);font-size:13px;letter-spacing:.16em;margin-bottom:8px">方案 B · 火车</div>
-        <div style="font-family:var(--serif);font-weight:900;font-size:19px;color:var(--forest-900);margin-bottom:10px">K5171 / K7041 / K7039 等</div>
-        <p style="font-size:14px;color:var(--ink-soft)">哈尔滨出发，夕发朝至约 12–18 小时，硬卧 200–270 元。「雪国列车」冬季一票难求，建议提前一周订票，沿途可看林区雪景。</p>
-      </div>
-      <div style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:700;color:var(--gold-600);font-size:13px;letter-spacing:.16em;margin-bottom:8px">当地交通</div>
-        <div style="font-family:var(--serif);font-weight:900;font-size:19px;color:var(--forest-900);margin-bottom:10px">大巴 + 包车</div>
-        <p style="font-size:14px;color:var(--ink-soft)">漠河站/机场到北极村有大巴（约 21 元、1–1.5 小时）；去龙江第一湾、北红村建议包车/拼车（约 400–600 元/天），冬季路滑不建议自驾。</p>
-      </div>
-    </div>
-
-    <figure class="train-banner">
-      <img src="assets/train.jpg" alt="雪国列车穿行在大兴安岭雪岭林海中">
-      <figcaption class="tb-cap">
-        <b>「雪国列车」· 一路向北的仪式感</b>
-        <span>K5171 / K7041 等车次夕发朝至，硬卧约 200–270 元；入夜后车厢暖灯昏黄，醒来窗外已是连绵的大兴安岭雪岭林海。冬季一票难求，务必提前一周以上订票。</span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ===== 怎么玩 ===== -->
-<section id="itinerary" style="background:var(--snow)">
-  <div class="wrap">
-    <div class="eyebrow">03 · 怎么玩</div>
-    <h2 class="title">3 天 2 晚 · 寻北经典线</h2>
-    <p class="lead">新手首选路线，把「找北」的核心景点走一遍：湿地林海 → 界江大湾 → 最北村庄。时间充裕可加长到 5 天，补上驯鹿部落与更多林区徒步。</p>
-
-    <div class="itinerary">
-      <div class="icard" style="border-top-left-radius:16px;border-bottom-left-radius:16px">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <span style="flex:none;width:44px;height:44px;border-radius:50%;background:var(--pine-500);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:17px">1</span>
-          <div>
-            <div style="font-family:var(--serif);font-weight:700;font-size:17px;color:var(--forest-900)">Day 1 · 抵达 & 林海</div>
-            <div style="font-size:12.5px;color:var(--ink-soft)">住漠河县城</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:var(--ink-soft)">抵达漠河 → <b>松苑原始森林公园</b>（免费）→ <b>九曲十八弯</b>登高看湿地林海 → 公路沿线<b>白桦林</b>打卡。</p>
-      </div>
-      <div class="icard" style="border-left:0">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <span style="flex:none;width:44px;height:44px;border-radius:50%;background:var(--pine-500);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:17px">2</span>
-          <div>
-            <div style="font-family:var(--serif);font-weight:700;font-size:17px;color:var(--forest-900)">Day 2 · 界江 & 最北点</div>
-            <div style="font-size:12.5px;color:var(--ink-soft)">住北红村民宿</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:var(--ink-soft)">包车出发 → <b>龙江第一湾</b>（Ω 形中俄界江）→ <b>乌苏里浅滩</b>（真正的中国最北点）→ 原生态<b>北红村</b>，夜晚看星空银河。</p>
-      </div>
-      <div class="icard" style="border-top-right-radius:16px;border-bottom-right-radius:16px;border-left:0">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <span style="flex:none;width:44px;height:44px;border-radius:50%;background:var(--pine-500);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:17px">3</span>
-          <div>
-            <div style="font-family:var(--serif);font-weight:700;font-size:17px;color:var(--forest-900)">Day 3 · 北极村</div>
-            <div style="font-size:12.5px;color:var(--ink-soft)">午后返程</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:var(--ink-soft)"><b>北极村</b>全天：神州北极石碑、<b>最北邮局</b>寄明信片、北极沙洲、北陲哨所、138 号界碑，午后返漠河。</p>
-      </div>
-    </div>
-
-    <div class="itin-side">
-      <div class="collage">
-        <figure>
-          <img src="assets/village_hut.jpg" alt="北极村木刻楞原木民居与夏日小院">
-          <figcaption>北极村 · 木刻楞民居与夏日小院</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/beihong.jpg" alt="北红村黑龙江边黄昏炊烟">
-          <figcaption>北红村 · 界江边的黄昏炊烟</figcaption>
-        </figure>
-      </div>
-      <div style="background:var(--birch);border:1px solid var(--line);border-radius:16px;padding:22px 22px 16px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:700;color:var(--pine-700);font-size:14px;letter-spacing:.14em;margin-bottom:12px">必打卡清单</div>
-        <div class="g2" style="font-size:14px;color:var(--ink)">
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>北极村（中国最北村庄）</div>
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>龙江第一湾</div>
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>乌苏里浅滩（最北点）</div>
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>九曲十八弯湿地</div>
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>松苑原始森林公园</div>
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>公路沿线白桦林</div>
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>北红村（最北村落）</div>
-          <div style="display:flex;gap:8px;align-items:baseline"><span style="color:var(--gold-500);font-weight:700">·</span>最北邮局（寄明信片）</div>
-        </div>
-        <p style="font-size:13px;color:var(--ink-soft);margin-top:14px;border-top:1px dashed var(--line);padding-top:12px">5 天深度线：加<b>敖鲁古雅驯鹿部落</b>（鄂温克驯鹿）、漠河舞厅、林区徒步；建议天数 5–7 天，预算经济型约 3000–4000 元/人，舒适型约 5000–7000 元/人。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 找北图集 ===== -->
-<section id="gallery" class="dark-sec" style="background:var(--forest-950)">
-  <div class="wrap">
-    <div class="eyebrow">04 · 一路找北</div>
-    <h2 class="title">这些画面，是大兴安岭的专属记忆</h2>
-    <p class="lead">从湿地江湾到驯鹿部落，从最北点雪地上的脚印到松苑林间的光束——下面六处画面，串起整条寻北线最值得停留的瞬间。</p>
-    <div class="gallery-grid">
-      <figure class="g-tile">
-        <img src="assets/wetland.jpg" alt="九曲十八弯湿地晨雾">
-        <figcaption><b>九曲十八弯</b><span>晨雾里的湿地林海，登高俯瞰最出片</span></figcaption>
-      </figure>
-      <figure class="g-tile">
-        <img src="assets/bay_autumn.jpg" alt="金秋龙江第一湾Ω形江湾">
-        <figcaption><b>龙江第一湾</b><span>Ω 形界江大拐弯，金秋与冰雪两种巅峰</span></figcaption>
-      </figure>
-      <figure class="g-tile">
-        <img src="assets/wusuli.jpg" alt="乌苏里浅滩雪地上的脚印">
-        <figcaption><b>乌苏里浅滩</b><span>真正的中国最北点，脚印一路向北</span></figcaption>
-      </figure>
-      <figure class="g-tile">
-        <img src="assets/reindeer.jpg" alt="敖鲁古雅鄂温克驯鹿部落">
-        <figcaption><b>敖鲁古雅使鹿部落</b><span>鄂温克猎民的驯鹿与撮罗子，深度线加一站</span></figcaption>
-      </figure>
-      <figure class="g-tile">
-        <img src="assets/songyuan.jpg" alt="松苑原始森林公园樟子松光束">
-        <figcaption><b>松苑原始森林公园</b><span>县城里的百年樟子松林，阳光穿过树冠</span></figcaption>
-      </figure>
-      <figure class="g-tile">
-        <img src="assets/snowbirch.jpg" alt="雪后白桦林雾凇">
-        <figcaption><b>雪岭白桦</b><span>雾凇挂满枝头，冬季清晨的限定画面</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 四季与月份 ===== -->
-<section id="seasons" style="background:var(--birch)">
-  <div class="wrap">
-    <div class="eyebrow">05 · 四季与月份</div>
-    <h2 class="title">一年只有「冬夏」？其实有四种模样</h2>
-    <p class="lead">漠河没有传统意义的春天和秋天——它们是<b>冰雪与绿意之间的过渡季</b>，却各自藏着最美的瞬间：5 月的兴安杜鹃、9 月的金色白桦。先看全年气温走势，再点月份看细节。</p>
-
-    <div id="tempChart" style="width:100%;height:420px;margin-top:26px;background:var(--snow);border:1px solid var(--line);border-radius:16px;padding:10px 4px 0;box-shadow:var(--shadow)"></div>
-    <p style="font-size:12.5px;color:var(--ink-soft);margin-top:10px">数据口径：漠河逐月日均最高/最低气温（日均值取整），月平均为两者均值推算。参考：中国天气网漠河气候数据、漠河市百科（1 月均温 -28.5℃ / 7 月均温 18.6℃）。</p>
-
-    <div class="month-picker" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">
-      <button class="mchip" data-m="1">1 月</button>
-      <button class="mchip" data-m="2">2 月</button>
-      <button class="mchip" data-m="3">3 月</button>
-      <button class="mchip" data-m="4">4 月</button>
-      <button class="mchip" data-m="5">5 月</button>
-      <button class="mchip" data-m="6">6 月</button>
-      <button class="mchip" data-m="7">7 月</button>
-      <button class="mchip" data-m="8">8 月</button>
-      <button class="mchip" data-m="9">9 月</button>
-      <button class="mchip" data-m="10">10 月</button>
-      <button class="mchip" data-m="11">11 月</button>
-      <button class="mchip" data-m="12">12 月</button>
-    </div>
-
-    <div id="monthDetail" style="background:var(--snow);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:14px;box-shadow:var(--shadow);min-height:150px"></div>
-
-    <div class="season-grid" style="margin-top:36px">
-      <figure class="season-card">
-        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:12px 12px 0 0">
-          <img src="assets/spring_rhodo.jpg" alt="春季兴安杜鹃" style="width:100%;height:100%;object-fit:cover">
-          <span style="position:absolute;top:10px;left:10px;background:rgba(14,29,21,.7);color:#F3EFE2;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.08em">春 · 5 月中–6 月初</span>
-        </div>
-        <figcaption style="background:var(--snow);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:16px">
-          <div style="font-family:var(--serif);font-weight:700;color:var(--forest-900);font-size:16px;margin-bottom:6px">杜鹃花开 · 短暂的春</div>
-          <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:8px">5 月兴安杜鹃漫山绽放，白桦新绿。气温 0–17℃，早晚仍冷，冰雪消融期部分路面泥泞。</p>
-          <span style="display:inline-block;font-size:12px;color:var(--pine-700);background:rgba(47,122,84,.12);padding:3px 10px;border-radius:999px">适合摄影 · 人少</span>
-        </figcaption>
-      </figure>
-      <figure class="season-card">
-        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:12px 12px 0 0">
-          <img src="assets/summer_forest.jpg" alt="夏季大兴安岭林海" style="width:100%;height:100%;object-fit:cover">
-          <span style="position:absolute;top:10px;left:10px;background:rgba(14,29,21,.7);color:#F3EFE2;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.08em">夏 · 6–8 月</span>
-        </div>
-        <figcaption style="background:var(--snow);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:16px">
-          <div style="font-family:var(--serif);font-weight:700;color:var(--forest-900);font-size:16px;margin-bottom:6px">极昼林海 · 避暑胜地</div>
-          <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:8px">6 月夏至前后白昼近 21 小时；7 月森林最绿、蓝莓成熟，15–26℃ 清凉避暑；8 月可采蘑菇捡山货。</p>
-          <span style="display:inline-block;font-size:12px;color:var(--pine-700);background:rgba(47,122,84,.12);padding:3px 10px;border-radius:999px">避暑 · 白夜 · 性价比</span>
-        </figcaption>
-      </figure>
-      <figure class="season-card">
-        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:12px 12px 0 0">
-          <img src="assets/autumn_birch.jpg" alt="秋季金色白桦林" style="width:100%;height:100%;object-fit:cover">
-          <span style="position:absolute;top:10px;left:10px;background:rgba(14,29,21,.7);color:#F3EFE2;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.08em">秋 · 9 月中–10 月初</span>
-        </div>
-        <figcaption style="background:var(--snow);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:16px">
-          <div style="font-family:var(--serif);font-weight:700;color:var(--forest-900);font-size:16px;margin-bottom:6px">金色林海 · 颜值巅峰</div>
-          <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:8px">白桦与落叶松尽染金黄，龙江第一湾层林尽染。白天约 16℃、早晚逼近 0℃，需要厚外套。</p>
-          <span style="display:inline-block;font-size:12px;color:var(--pine-700);background:rgba(47,122,84,.12);padding:3px 10px;border-radius:999px">金秋摄影 · 最出片</span>
-        </figcaption>
-      </figure>
-      <figure class="season-card">
-        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:12px 12px 0 0">
-          <img src="assets/winter_bay.jpg" alt="冬季龙江第一湾" style="width:100%;height:100%;object-fit:cover">
-          <span style="position:absolute;top:10px;left:10px;background:rgba(14,29,21,.7);color:#F3EFE2;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.08em">冬 · 12–次年 2 月</span>
-        </div>
-        <figcaption style="background:var(--snow);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:16px">
-          <div style="font-family:var(--serif);font-weight:700;color:var(--forest-900);font-size:16px;margin-bottom:6px">冰雪世界 · 极致找北</div>
-          <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:8px">气温常低至 -30~-40℃，泼水成冰、马拉爬犁、滑雪冬捕，雾凇与星空极光可遇不可求。</p>
-          <span style="display:inline-block;font-size:12px;color:var(--pine-700);background:rgba(47,122,84,.12);padding:3px 10px;border-radius:999px">极致体验 · 需充足防寒</span>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-<!-- ===== 最佳季节 ===== -->
-<section id="best" style="background:var(--snow)">
-  <div class="wrap">
-    <div class="eyebrow">06 · 最佳季节</div>
-    <h2 class="title">只去一次，最推荐哪个月？</h2>
-    <p class="lead">综合气温舒适度、风景颜值与游玩体验，我们把答案放在最前面：</p>
-
-    <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:28px">
-      <div style="background:linear-gradient(135deg,var(--forest-900),var(--pine-700));border-radius:18px;padding:34px 30px;color:#F3EFE2;box-shadow:var(--shadow)">
-        <div style="display:inline-block;background:var(--gold-500);color:#14291E;font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.14em;padding:5px 14px;border-radius:999px;margin-bottom:16px">首选推荐</div>
-        <div style="font-family:var(--serif);font-weight:900;font-size:clamp(26px,3vw,36px);letter-spacing:.04em">9 月中下旬 – 10 月初</div>
-        <div style="color:var(--aurora);font-size:14.5px;letter-spacing:.12em;margin:8px 0 18px">金秋大兴安岭 · 颜值巅峰</div>
-        <div style="display:grid;gap:12px;font-size:14.5px;color:rgba(243,239,226,.94)">
-          <div style="display:flex;gap:10px"><span style="color:var(--gold-500)">◆</span>白桦与落叶松尽染金黄，龙江第一湾、九曲十八弯进入全年最美状态，随手出片</div>
-          <div style="display:flex;gap:10px"><span style="color:var(--gold-500)">◆</span>气温适中：白天约 16℃、早晚 0–1℃，只需厚外套，不用对抗 -30℃ 严寒</div>
-          <div style="display:flex;gap:10px"><span style="color:var(--gold-500)">◆</span>避开了暑期与雪季高峰，住宿交通好订，体验更从容</div>
-        </div>
-      </div>
-      <div style="background:var(--birch);border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:700;color:var(--pine-700);font-size:14px;letter-spacing:.14em;margin-bottom:14px">按你的偏好换季节</div>
-        <div style="display:grid;gap:14px">
-          <div style="border-left:3px solid var(--pine-500);padding-left:14px">
-            <div style="font-weight:700;font-size:15px;color:var(--forest-900)">想追极昼与极光 · 避暑</div>
-            <div style="font-size:13.5px;color:var(--ink-soft)">选 <b>6 月下旬</b>（夏至前后近 21 小时白昼，游客少物价低）或 7–8 月绿意最盛。</div>
-          </div>
-          <div style="border-left:3px solid var(--pine-500);padding-left:14px">
-            <div style="font-weight:700;font-size:15px;color:var(--forest-900)">想要极致冰雪体验</div>
-            <div style="font-size:13.5px;color:var(--ink-soft)">选 <b>12–2 月</b>：泼水成冰、马拉爬犁、雪地星空，够冷也够美（怕冷慎选）。</div>
-          </div>
-          <div style="border-left:3px solid var(--pine-500);padding-left:14px">
-            <div style="font-weight:700;font-size:15px;color:var(--forest-900)">想看花 · 错峰清静</div>
-            <div style="font-size:13.5px;color:var(--ink-soft)">选 <b>5 月中下旬</b>兴安杜鹃花期，人少景新，但部分路面泥泞。</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="verdict">
-      <div style="background:var(--birch);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:900;font-size:22px;color:var(--gold-600);margin-bottom:6px">9 月</div>
-        <div style="font-size:13px;color:var(--pine-700);letter-spacing:.1em;margin-bottom:8px">摄影 / 首次到访</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">金秋颜值巅峰，气温可接受，综合体验最均衡——大多数攻略的「最佳秋色」窗口。</p>
-      </div>
-      <div style="background:var(--birch);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:900;font-size:22px;color:var(--pine-500);margin-bottom:6px">6–8 月</div>
-        <div style="font-size:13px;color:var(--pine-700);letter-spacing:.1em;margin-bottom:8px">避暑 / 亲子 / 极昼</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">清凉舒适、白昼极长，夏至前后有机会邂逅极光（概率低，可遇不可求）。</p>
-      </div>
-      <div style="background:var(--birch);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)">
-        <div style="font-family:var(--serif);font-weight:900;font-size:22px;color:var(--frost);margin-bottom:6px">12–2 月</div>
-        <div style="font-size:13px;color:var(--pine-700);letter-spacing:.1em;margin-bottom:8px">冰雪 / 找北仪式感</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">极致严寒里的独特体验，极光概率相对略高，但需做好充足防寒与行程弹性。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 行前贴士 ===== -->
-<section id="tips" style="background:var(--birch)">
-  <div class="wrap">
-    <div class="eyebrow">07 · 行前贴士</div>
-    <h2 class="title">出发前，把这几点记牢</h2>
-    <div class="tip-grid">
-      <div class="tip" style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pine-500)" stroke-width="1.8" stroke-linecap="round" style="margin-bottom:12px"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M12 6.5L8 2.5M12 6.5l4-4M12 17.5l-4 4M12 17.5l4 4"/><circle cx="12" cy="12" r="2.4" fill="var(--gold-500)" stroke="none"/></svg>
-        <div style="font-weight:700;font-size:15.5px;color:var(--forest-900);margin-bottom:6px">冬季防寒是头等大事</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">加厚羽绒服 + 加绒冲锋裤 + 防滑雪地靴 + 帽子围巾手套；相机手机贴暖宝宝防低温关机，泼水成冰要用刚烧开的热水。</p>
-      </div>
-      <div class="tip" style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pine-500)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 15h3"/></svg>
-        <div style="font-weight:700;font-size:15.5px;color:var(--forest-900);margin-bottom:6px">订票要趁早</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">「雪国列车」卧铺冬季紧张，建议提前一周以上购票；北极村、北红村民宿旺季同样需要早订。</p>
-      </div>
-      <div class="tip" style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pine-500)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px"><path d="M4 15a8 8 0 0 1 16 0"/><rect x="3" y="15" width="18" height="4" rx="2"/><path d="M7 15v-2a5 5 0 0 1 10 0v2"/></svg>
-        <div style="font-weight:700;font-size:15.5px;color:var(--forest-900);margin-bottom:6px">夏季也有温差</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">漠河「一日四季」，夏天白天穿短袖、早晚要外套；白昼长日照强，注意防晒；7–8 月多阵雨，随身带雨具。</p>
-      </div>
-      <div class="tip" style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pine-500)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 16l.7 1.8L7.5 18.5l-1.8.7L5 21l-.7-1.8L2.5 18.5l1.8-.7z"/></svg>
-        <div style="font-weight:700;font-size:15.5px;color:var(--forest-900);margin-bottom:6px">极光：可遇不可求</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">漠河纬度仍低于极光带，看极光要靠太阳活动与晴天叠加。想追极光可选 12–2 月或夏至前后，出行前查 KP 指数与云图。</p>
-      </div>
-      <div class="tip" style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pine-500)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <div style="font-weight:700;font-size:15.5px;color:var(--forest-900);margin-bottom:6px">林区防火与安全</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">大兴安岭是重点林区，全程禁烟禁明火；冬季路面结冰，包车选有经验司机，勿自行驾车进林区。</p>
-      </div>
-      <div class="tip" style="background:var(--snow);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pine-500)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        <div style="font-weight:700;font-size:15.5px;color:var(--forest-900);margin-bottom:6px">时间与预算</div>
-        <p style="font-size:13.5px;color:var(--ink-soft)">建议 5–7 天；预算经济型约 3000–4000 元/人（火车往返 + 简单住宿），舒适型约 5000–7000 元/人（飞机 + 包车 + 中档住宿）。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer style="background:var(--forest-950);color:rgba(243,239,226,.75);padding:52px 0 40px">
-<div class="gb-bar">
-  <span class="gb-lbl">继续浏览</span>
-  <a class="gb-btn primary" href="../index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>返回首页</a>
-  <a class="gb-btn" href="../china/index.html">返回国内篇</a>
 </div>
 
-  <div class="wrap">
-    <div style="display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;color:#F3EFE2;font-size:17px;margin-bottom:14px">
-      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E4D36"/><path d="M16 6v20M8 10l16 12M24 10L8 22M16 10l-4-4M16 10l4-4M16 22l-4 4M16 22l4 4" stroke="#D9A441" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#5CD6C0"/></svg>
-      一路向北 · 漠河与大兴安岭旅行指南
+<!-- ===== 锚点条 ===== -->
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="#about" data-spy="about" class="active">认识这里</a>
+    <a href="#how" data-spy="how">怎么去</a>
+    <a href="#play" data-spy="play">怎么玩</a>
+    <a href="#gallery" data-spy="gallery">找北图集</a>
+    <a href="#seasons" data-spy="seasons">四季月份</a>
+    <a href="#best" data-spy="best">最佳季节</a>
+    <a href="#tips" data-spy="tips">行前贴士</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- ===== 1 认识这里 ===== -->
+  <h3 class="sub-title" id="about"><span class="idx">1</span>漠河与大兴安岭，是什么关系？ <span class="en">About · 中国北极</span></h3>
+
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/songyuan.jpg" alt="漠河松苑公园冬季雪松林">
+      <span class="pno">01</span>
     </div>
-    <p style="font-size:12.5px;line-height:1.9;max-width:860px;color:rgba(243,239,226,.55)">
-      内容说明：气候数据参考中国天气网漠河气候资料（1 月均温 -30.9℃、极端低温 -52.3℃、7 月均温 18.4℃）与漠河市公开资料（年均温 -3.8℃、1 月 -28.5℃、7 月 18.6℃）；逐月日均最高/最低气温为天气网站多年均值（取整），月平均为二者均值推算。行程与价格参考携程、去哪儿、抖音等平台近期攻略（2025–2026），实际以出发时为准。本页风景配图由 AI 生成，仅供示意，实际景观以当地为准。
-    </p>
-    <div style="font-size:12.5px;color:rgba(243,239,226,.55);margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px">
-      <span>参考来源：</span>
-      <a href="https://www.weather.com.cn/cityintro/101050703.shtml" target="_blank" rel="noopener" style="color:rgba(92,214,192,.9)">中国天气网 · 漠河</a>
-      <a href="https://m.baike.com/wiki/%E6%BC%A0%E6%B2%B3%E5%B8%82/19496519" target="_blank" rel="noopener" style="color:rgba(92,214,192,.9)">漠河市百科</a>
-      <a href="https://touch.go.qunar.com/299685/guide?typeId=415" target="_blank" rel="noopener" style="color:rgba(92,214,192,.9)">去哪儿 · 漠河攻略</a>
-      <a href="https://www.tianqi.com/qiwen/city_mohe/" target="_blank" rel="noopener" style="color:rgba(92,214,192,.9)">天气网 · 漠河气温</a>
-      <a href="https://m.ctrip.com/webapp/you/community/detail?articleId=373156799&hidePublishButton=true&hideTitle=true&allianceid=7144873&sid=263483165" target="_blank" rel="noopener" style="color:rgba(92,214,192,.9)">携程 · 寻北之旅攻略</a>
+    <div>
+      <h4>大兴安岭深处<span class="en">Greater Khingan · 中国最北</span></h4>
+      <p class="desc">漠河市位于黑龙江省西北部，大兴安岭山脉北麓，是中国最北、纬度最高的县级市。它属于大兴安岭地区管辖，而大兴安岭是中国面积最大的原始林区之一。</p>
+      <ul class="spot-list">
+        <li><b>最北县城</b><span>北极村、北红村、九曲十八弯、龙江第一湾等景点都分布在漠河境内</span></li>
+        <li><b>极光观测</b><span>漠河是中国唯一有机会观测到北极光的地方（极光需运气，非天天有）</span></li>
+        <li><b>极寒体验</b><span>冬季最低气温可逼近 -40℃，是体验「泼水成冰」的极致目的地</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 20px">简单说：大兴安岭是一片巨大的森林山脉，漠河就坐在它的最北端边缘，隔着黑龙江与俄罗斯相望。来漠河，本质上就是来大兴安岭的「北极节点」——找北、看极光、体验极寒，感受中国最北的森林与界江。</p>
+
+  <!-- ===== 2 怎么去 ===== -->
+  <h3 class="sub-title" id="how"><span class="idx">2</span>先到哈尔滨，再一路向北 <span class="en">How to Get There</span></h3>
+
+  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 36px">漠河没有机场外的高铁直达，无论从哪里出发，通常都要先到哈尔滨，再换乘火车或飞机一路向北。</p>
+
+  <div class="timeline">
+    <div class="tl-day">Step 1<small>抵达哈尔滨</small></div>
+    <div class="tl-axis"><span class="tl-dot"></span></div>
+    <div class="tl-body"><div class="tl-card">
+      <div class="route">全国各大城市 → 哈尔滨</div>
+      <h5>先飞 / 高铁到哈尔滨中转</h5>
+      <p>哈尔滨是前往漠河的最大交通枢纽，全国多数大城市都有直飞或高铁可达。建议在哈尔滨预留半天到一天，可顺路看中央大街、圣索菲亚教堂、松花江冰面（冬季）。</p>
+    </div></div>
+
+    <div class="tl-day">Step 2<small>哈尔滨 → 漠河</small></div>
+    <div class="tl-axis"><span class="tl-dot"></span></div>
+    <div class="tl-body"><div class="tl-card">
+      <div class="route">两选一：火车 or 飞机</div>
+      <h5>火车（卧铺一晚）或飞机（约 1.5h）</h5>
+      <p><b>火车</b>：哈尔滨站 / 哈尔滨西站有 K7039 等班次直达漠河，夕发朝至，卧铺睡一晚约 15–17 小时，性价比高且沿途穿越大兴安岭林区。<b>飞机</b>：哈尔滨太平机场直飞漠河古莲机场，约 1.5 小时，省时但冬季航班易受天气影响，建议预留弹性。</p>
+      <span class="stay">火车：性价比高 · 飞机：最省时</span>
+    </div></div>
+
+    <div class="tl-day">Step 3<small>漠河当地</small></div>
+    <div class="tl-axis"><span class="tl-dot"></span></div>
+    <div class="tl-body"><div class="tl-card">
+      <div class="route">包车 / 拼车 · 景点分散</div>
+      <h5>景点之间距离远，建议包车或报当地小团</h5>
+      <p>漠河各景点（北极村、北红村、九曲十八弯、龙江第一湾）之间相距几十到上百公里，公共交通不便。<b>包车 / 拼小团</b>是最主流方式，3 天 2 晚经典线通常含接送、住宿、门票与司机向导。</p>
+    </div></div>
+  </div>
+
+  <div class="place reveal" style="margin-top:40px">
+    <div class="pic">
+      <img src="assets/train.jpg" alt="冬季行驶在大兴安岭雪原中的绿皮火车">
+      <span class="pno">02</span>
+    </div>
+    <div>
+      <h4>北上的火车<span class="en">The Train North</span></h4>
+      <p class="desc">从哈尔滨一路向北，列车穿行在被大雪覆盖的大兴安岭林区，窗外是无尽的白桦林与雪屋。这趟夜车本身就是旅程的一部分。</p>
+    </div>
+  </div>
+
+  <!-- ===== 3 怎么玩 ===== -->
+  <h3 class="sub-title" id="play"><span class="idx">3</span>3 天 2 晚 · 寻北经典线 <span class="en">Itinerary</span></h3>
+
+  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 36px">这是漠河最经典的玩法：从漠河市区出发，一路向北到北极村、北红村，再折返看九曲十八弯与龙江第一湾。</p>
+
+  <div class="timeline">
+    <div class="tl-day">Day 1<small>漠河市区 → 北极村</small></div>
+    <div class="tl-axis"><span class="tl-dot"></span></div>
+    <div class="tl-body"><div class="tl-card">
+      <div class="route">车程约 1.5 h · 宿北极村</div>
+      <h5>抵达漠河 → 松苑公园 → 北极村</h5>
+      <p>中午前后抵达漠河，先逛市区的松苑原始森林公园（城内的一片原始松林），午后乘车前往北极村。傍晚在北极村找「神州北极」石碑、看黑龙江对岸的俄罗斯伊格娜恩依诺村日落。</p>
+      <span class="stay">宿：北极村 · 木刻楞小屋</span>
+    </div></div>
+
+    <div class="tl-day">Day 2<small>北极村 → 北红村</small></div>
+    <div class="tl-axis"><span class="tl-dot"></span></div>
+    <div class="tl-body"><div class="tl-card">
+      <div class="route">车程约 1.5 h · 宿北红村</div>
+      <h5>北极村晨雾 → 北红村 → 找北</h5>
+      <p>清晨在北极村看黑龙江晨雾，之后前往比北极村更北、更原生态的<b>北红村</b>（真正地理上最北的行政村）。下午在北红村周边找「最北哨所」「最北邮局」「最北小学」，夜里蹲守极光（冬季晴朗夜概率更高）。</p>
+      <span class="stay">宿：北红村 · 体验东北火炕</span>
+    </div></div>
+
+    <div class="tl-day">Day 3<small>北红村 → 九曲十八弯 → 返程</small></div>
+    <div class="tl-axis"><span class="tl-dot"></span></div>
+    <div class="tl-body"><div class="tl-card">
+      <div class="route">车程约 2 h · 返程</div>
+      <h5>龙江第一湾 → 九曲十八弯 → 漠河送站</h5>
+      <p>清晨看龙江第一湾（黑龙江在此画出一个完美Ω形大湾），之后经九曲十八弯观景台俯瞰额木尔河湿地蜿蜒河道，下午返回漠河市区，赶火车或飞机返程。</p>
+    </div></div>
+  </div>
+
+  <div class="place reveal" style="margin-top:40px">
+    <div class="pic">
+      <img src="assets/village_hut.jpg" alt="北极村冬季雪地里的木刻楞木屋与烟囱炊烟">
+      <span class="pno">03</span>
+    </div>
+    <div>
+      <h4>北极村·木屋<span class="en">Arctic Village</span></h4>
+      <p class="desc">北极村是中国最北的旅游景区，木刻楞小屋、最北邮局、神州北极石碑。冬季雪夜，炊烟从烟囱升起，是大兴安岭最典型的画面。</p>
+    </div>
+  </div>
+
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/beihong.jpg" alt="北红村最北哨所与黑龙江界河冬季雪景">
+      <span class="pno">04</span>
+    </div>
+    <div>
+      <h4>北红村·最北<span class="en">Beihong Village</span></h4>
+      <p class="desc">比北极村更北、更原生态的行政村。这里没有商业化的喧嚣，只有界江、哨所、木栅栏和满天星斗。</p>
+    </div>
+  </div>
+
+  <!-- ===== 4 找北图集 ===== -->
+  <h3 class="sub-title" id="gallery"><span class="idx">4</span>这些画面，是大兴安岭的专属记忆 <span class="en">Gallery</span></h3>
+
+  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 40px">从湿地晨雾到Ω形江湾，从驯鹿部落到雪后白桦——它们都是找北路上的限定画面。</p>
+
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/wetland.jpg" alt="九曲十八弯湿地夏季晨雾蜿蜒河道">
+      <span class="pno">05</span>
+    </div>
+    <div>
+      <h4>九曲十八弯<span class="en">Nine Bends Wetland</span></h4>
+      <p class="desc">额木尔河在湿地间蜿蜒出十几个弯道，清晨雾气在河道间流淌，是漠河最上镜的观景台之一。</p>
+    </div>
+  </div>
+
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/bay_autumn.jpg" alt="龙江第一湾秋季Ω形江湾与彩林">
+      <span class="pno">06</span>
+    </div>
+    <div>
+      <h4>龙江第一湾<span class="en">First Bay of Amur</span></h4>
+      <p class="desc">黑龙江在此画出一个完美的Ω形大湾，对岸是俄罗斯。秋季彩林环绕江湾，是漠河最震撼的广角画面。</p>
+    </div>
+  </div>
+
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/wusuli.jpg" alt="乌苏里浅滩最北点石碑与界河">
+      <span class="pno">07</span>
+    </div>
+    <div>
+      <h4>乌苏里浅滩·最北点<span class="en">Northernmost Point</span></h4>
+      <p class="desc">地理上中国最北的界点，「恭喜您找到北了」石碑所在。站在这里，就是站在中国版图的最北端。</p>
+    </div>
+  </div>
+
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/reindeer.jpg" alt="敖鲁古雅驯鹿部落森林中的驯鹿">
+      <span class="pno">08</span>
+    </div>
+    <div>
+      <h4>驯鹿部落<span class="en">Reindeer Tribe</span></h4>
+      <p class="desc">敖鲁古雅鄂温克使鹿部落，驯鹿在森林苔藓间漫步。这是大兴安岭独有的「森林精灵」体验。</p>
+    </div>
+  </div>
+
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/snowbirch.jpg" alt="冬季雪后白桦林银装素裹">
+      <span class="pno">09</span>
+    </div>
+    <div>
+      <h4>雪后白桦<span class="en">Snow Birch</span></h4>
+      <p class="desc">大兴安岭的白桦林在雪后银装素裹，白干黑枝与白雪形成极简的黑白水墨。</p>
+    </div>
+  </div>
+
+  <!-- ===== 5 四季与月份 ===== -->
+  <h3 class="sub-title" id="seasons"><span class="idx">5</span>一年只有「冬夏」？其实有四种模样 <span class="en">Seasons</span></h3>
+
+  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 40px">漠河的春秋极短，但四季各有不可替代的画面。</p>
+
+  <div class="seasons">
+    <div class="season-card sp reveal">
+      <div class="stripe"></div>
+      <div class="pic"><img src="assets/spring_rhodo.jpg" alt="春季兴安杜鹃漫山粉紫"></div>
+      <div class="bd">
+        <h5>春 <span class="mon">5 月</span></h5>
+        <div class="temp">兴安杜鹃花季</div>
+        <p>积雪未化尽，兴安杜鹃先开，粉紫色花朵在残雪与松林间怒放，是漠河最短也最艳的花季。</p>
+        <div class="who">优势：杜鹃花海限定｜留意：花期短，约 2–3 周</div>
+      </div>
+    </div>
+    <div class="season-card su reveal">
+      <div class="stripe"></div>
+      <div class="pic"><img src="assets/summer_forest.jpg" alt="夏季大兴安岭翠绿森林与极昼白夜"></div>
+      <div class="bd">
+        <h5>夏 <span class="mon">6 – 8 月</span></h5>
+        <div class="temp">极昼白夜 · 避暑</div>
+        <p>平均气温仅 18–22℃，是天然避暑胜地。夏至前后出现「白夜」现象，晚上 11 天仍微亮。同时也是极光观测概率相对较高的季节（虽不及冬季）。</p>
+        <div class="who">优势：避暑、白夜、极光概率｜留意：旺季住宿需提前订</div>
+      </div>
+    </div>
+    <div class="season-card au reveal">
+      <div class="stripe"></div>
+      <div class="pic"><img src="assets/autumn_birch.jpg" alt="秋季大兴安岭金黄白桦林"></div>
+      <div class="bd">
+        <h5>秋 <span class="mon">9 月中 – 10 月上</span></h5>
+        <div class="temp">彩林两周</div>
+        <p>大兴安岭在两周内从绿转金黄，白桦林与落叶松层林尽染。龙江第一湾、九曲十八弯在秋季色彩最浓烈。</p>
+        <div class="who">优势：彩林巅峰、人少｜留意：彩林期极短，约 2 周</div>
+      </div>
+    </div>
+    <div class="season-card wi reveal">
+      <div class="stripe"></div>
+      <div class="pic"><img src="assets/winter_bay.jpg" alt="冬季冰封龙江第一湾与雪林"></div>
+      <div class="bd">
+        <h5>冬 <span class="mon">11 – 次年 3 月</span></h5>
+        <div class="temp">-30℃ · 泼水成冰</div>
+        <p>平均 -25 至 -35℃，极端逼近 -40℃。整个大兴安岭被白雪覆盖，是极光观测概率最高、「泼水成冰」最出片的季节。但户外停留时间有限，需全套防寒装备。</p>
+        <div class="who">优势：极光概率最高、雪景最纯｜留意：极寒，注意防冻</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6 最佳季节 ===== -->
+  <h3 class="sub-title" id="best"><span class="idx">6</span>只去一次，最推荐哪个月？ <span class="en">Best Time</span></h3>
+
+  <div class="best-banner reveal">
+    <div class="big">看极光·体验极寒<b>12 – 2 月</b></div>
+    <p class="why">冬季是漠河的「招牌季」：-30℃ 的极寒、泼水成冰的出片率、雪后白桦与木屋炊烟、极光观测概率全年最高。但户外停留时间短、装备要求高。</p>
+  </div>
+
+  <div class="best-banner reveal" style="margin-top:20px;background:var(--forest)">
+    <div class="big">避暑·看白夜<b>6 月</b></div>
+    <p class="why">如果你怕冷、更喜欢绿意与凉爽，6 月是最佳选择：平均 18–22℃、夏至白夜、森林翠绿、极光也有概率撞见。人比冬季少、住宿便宜。</p>
+  </div>
+
+  <!-- ===== 7 行前贴士 ===== -->
+  <h3 class="sub-title" id="tips"><span class="idx">7</span>出发前，把这几点记牢 <span class="en">Tips</span></h3>
+
+  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 40px">漠河的极端气候与分散景点，决定了准备越充分、体验越好。</p>
+
+  <div class="tips">
+    <div class="tip reveal">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 4v5a6 6 0 01-8 0V7z"/><path d="M9 3h6"/><rect x="4" y="10" width="3" height="9" rx="1"/><path d="M17 10h3v9h-3z"/></svg></div>
+      <h5>冬季防寒</h5>
+      <ul>
+        <li><b>羽绒服</b>（充绒量 200g 以上）+ 抓绒内胆 + 速干内衣三层</li>
+        <li>雪地靴（防滑防水）、厚羊毛袜、<b>雷锋帽 / 耳罩</b>、厚手套</li>
+        <li>暖宝宝贴在手机、鞋垫、口袋里（手机低温自动掉电快）</li>
+        <li>面霜、润唇膏、防晒霜（雪地反光紫外线强）</li>
+      </ul>
+      <div class="gear-tags">
+        <span>羽绒服</span><span>雪地靴</span><span>暖宝宝</span><span>雷锋帽</span>
+      </div>
+    </div>
+
+    <div class="tip reveal">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></div>
+      <h5>交通与住宿</h5>
+      <ul>
+        <li>景点分散，<b>包车 / 拼小团</b>是最主流方式</li>
+        <li>冬季火车卧铺比飞机更可靠（飞机易因天气延误）</li>
+        <li>北极村 / 北红村住宿旺季需提前 2–4 周预订</li>
+        <li>北红村条件简陋但原生态，北极村设施更完善</li>
+      </ul>
+    </div>
+
+    <div class="tip reveal">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></div>
+      <h5>极光与拍照</h5>
+      <ul>
+        <li>极光是<b>自然现象非 guaranteed</b>，冬季晴朗夜概率更高</li>
+        <li>「泼水成冰」需在 -25℃ 以下，用保温杯装开水、逆光甩弧</li>
+        <li>相机电池多带几块，低温下掉电极快</li>
+        <li>最北邮局可寄明信片盖「最北邮戳」</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="fbrand"><span class="dot"></span>世界景色图鉴</div>
+        <p class="fdesc">在中国最北的县城，找一次北、追一次光、感受一次 -30℃ 的极寒。愿你在大兴安岭的尽头，遇见属于自己的北极光。本页为旅行信息整理，气温、班次、政策会随季节调整，出行前请通过漠河旅游官方渠道核对。本页风景配图由 AI 生成，仅供示意，实际景观以当地为准。</p>
+      </div>
+      <div>
+        <h5>目的地</h5>
+        <ul>
+          <li><a href="../china/index.html">国内篇 · 看遍中国山河</a></li>
+          <li><a href="../abroad/index.html">国外篇 · 世界风光</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>旅行指南</h5>
+        <ul>
+          <li><a href="#seasons">四季月份</a></li>
+          <li><a href="#best">最佳季节</a></li>
+          <li><a href="#tips">行前贴士</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 世界景色图鉴 · 仅供旅行参考</span>
+      <span>国内篇 · 黑龙江大兴安岭 · 漠河</span>
     </div>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js';"></script>
 <script>
-(function(){
-  /* ---------- ECharts 气温图 ---------- */
-  var el = document.getElementById('tempChart');
-  if (window.echarts) {
-    var chart = echarts.init(el);
-    var months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-    var high = [-21,-13,-3,8,17,24,26,23,16,5,-11,-21];
-    var low  = [-36,-33,-24,-8,0,7,11,9,1,-10,-25,-34];
-    var avg  = [-28.5,-23,-13.5,0,8.5,15.5,18.5,16,8.5,-2.5,-18,-27.5];
-    chart.setOption({
-      color: ['#D9A441','#7FA69A','#1E4D36'],
-      tooltip: { trigger:'axis', triggerOn:'mousemove|click', confine:true, valueFormatter:function(v){return v+'℃';} },
-      legend: { top:8, left:14, icon:'roundRect', itemWidth:14, itemHeight:6, textStyle:{color:'#23322A',fontSize:12} },
-      grid: { left:12, right:20, top:52, bottom:34, containLabel:true },
-      xAxis: { type:'category', boundaryGap:false, data:months,
-        axisLine:{lineStyle:{color:'rgba(20,41,30,.35)'}},
-        axisLabel:{color:'#5A6B60',fontSize:11,interval:0},
-        axisTick:{show:false} },
-      yAxis: { type:'value', name:'气温(℃)', nameTextStyle:{color:'#5A6B60',fontSize:11},
-        splitLine:{lineStyle:{color:'rgba(20,41,30,.08)'}},
-        axisLabel:{color:'#5A6B60',fontSize:11} },
-      series: [
-        { name:'日均最低', type:'line', data:low, smooth:true, symbol:'circle', symbolSize:5, lineStyle:{width:1.6}, emphasis:{focus:'series'} },
-        { name:'日均最高', type:'line', data:high, smooth:true, symbol:'circle', symbolSize:5, lineStyle:{width:1.6}, emphasis:{focus:'series'} },
-        { name:'月平均(推算)', type:'line', data:avg, smooth:true, symbol:'circle', symbolSize:7, lineStyle:{width:3},
-          markArea: { silent:true, itemStyle:{color:'transparent'},
-            data:[
-              [{xAxis:'6月',itemStyle:{color:'rgba(47,122,84,.09)'}},{xAxis:'8月'}],
-              [{xAxis:'9月',itemStyle:{color:'rgba(217,164,65,.16)'}},{xAxis:'9月'}],
-              [{xAxis:'12月',itemStyle:{color:'rgba(127,166,154,.14)'}},{xAxis:'2月'}]
-            ]},
-          markPoint: {
-            symbol:'pin', symbolSize:42, label:{fontSize:10,color:'#fff',formatter:'{b}'},
-            data:[
-              {type:'min', name:'最冷 -28.5℃', itemStyle:{color:'#1E4D36'}},
-              {type:'max', name:'最暖 18.5℃', itemStyle:{color:'#B9852F'}}
-            ]
-          },
-          emphasis:{focus:'series'}
-        }
-      ]
-    });
-    window.addEventListener('resize', function(){ chart.resize(); });
-  } else {
-    el.innerHTML = '<div style="padding:46px;text-align:center;color:#5A6B60;font-size:14px">气温图表需要联网加载（ECharts 未加载成功），可查看下方逐月说明。</div>';
-  }
+// 导航
+var nav=document.getElementById('nav');
+function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  /* ---------- 逐月详情 ---------- */
-  var MONTHS = {
-    1:{avg:-28.5,high:-21,low:-36,season:'冬',weather:'极寒 · 冰雪巅峰',tips:'泼水成冰、冰雕雪雕、冬捕；冬至前后极光概率相对略高',wear:'最厚羽绒服+加绒裤+防滑雪地靴，全副武装',rate:3},
-    2:{avg:-23,high:-13,low:-33,season:'冬',weather:'持续严寒 · 雪季高潮',tips:'春节冰雪游、滑雪、马拉爬犁、星空雪原',wear:'同 1 月冬季重装备',rate:3},
-    3:{avg:-13.5,high:-3,low:-24,season:'冬',weather:'冬末 · 回暖前奏',tips:'滑雪季尾段，林海雪原开始融化，人少清静',wear:'厚羽绒服，防水鞋靴',rate:2},
-    4:{avg:0,high:8,low:-8,season:'春',weather:'冰雪消融 · 泥泞期',tips:'淡季，游客极少，残雪与初绿交替',wear:'羽绒服+防水鞋，路面泥泞',rate:1},
-    5:{avg:8.5,high:17,low:0,season:'春',weather:'初春 · 杜鹃花季',tips:'兴安杜鹃漫山绽放，白桦吐新绿，摄影友好',wear:'夹克/薄毛衣+外套，早晚仍冷',rate:2},
-    6:{avg:15.5,high:24,low:7,season:'夏',weather:'清凉初夏 · 极昼白夜',tips:'夏至前后白昼近 21 小时，极光观测季，游客少物价低',wear:'长袖 T 恤+早晚外套，防晒',rate:5},
-    7:{avg:18.5,high:26,low:11,season:'夏',weather:'盛夏 · 森林最绿',tips:'满目翠绿、蓝莓成熟，避暑旺季；多阵雨带雨具',wear:'短袖+外套（一日四季），防晒防雨',rate:5},
-    8:{avg:16,high:23,low:9,season:'夏',weather:'夏末 · 山货季',tips:'采蘑菇捡山货，依然翠绿凉爽，人稍回落',wear:'短袖+外套',rate:4},
-    9:{avg:8.5,high:16,low:1,season:'秋',weather:'金秋 · 层林尽染',tips:'白桦与落叶松金黄，龙江第一湾秋色，全年最出片',wear:'厚外套/轻羽绒，早晚逼近 0℃',rate:5},
-    10:{avg:-2.5,high:5,low:-10,season:'秋',weather:'深秋 · 初雪将至',tips:'秋色尾声，10 月可能飘雪，游客散去',wear:'羽绒服',rate:3},
-    11:{avg:-18,high:-11,low:-25,season:'冬',weather:'入冬 · 雪季开启',tips:'林海开始积雪，淡季出行性价比高',wear:'厚羽绒服',rate:2},
-    12:{avg:-27.5,high:-21,low:-34,season:'冬',weather:'严冬 · 冰雪世界',tips:'跨年冰雪游、泼水成冰、雾凇与星空',wear:'最厚装备，注意保暖与行程弹性',rate:4}
-  };
-  var chips = document.querySelectorAll('.mchip');
-  var detail = document.getElementById('monthDetail');
-  function stars(n){
-    var s='';
-    for(var i=1;i<=5;i++){ s += '<span style="width:22px;height:8px;border-radius:4px;background:'+(i<=n?'#D9A441':'rgba(20,41,30,.12)')+';display:inline-block;margin-right:4px"></span>'; }
-    return s;
-  }
-  function render(m){
-    var d = MONTHS[m];
-    detail.innerHTML =
-      '<div class="md-grid">'+
-        '<div style="text-align:center">'+
-          '<div style="font-family:var(--serif);font-weight:900;font-size:44px;color:var(--forest-900)">'+m+'<span style="font-size:20px">月</span></div>'+
-          '<div style="font-size:13px;color:var(--pine-700);margin:4px 0 10px">'+d.weather+'</div>'+
-          '<div style="font-size:13px;color:var(--ink-soft)">月均 <b style="color:var(--forest-900)">'+d.avg+'℃</b>　白天 <b style="color:var(--forest-900)">'+d.high+'℃</b><br>夜间 <b style="color:var(--forest-900)">'+d.low+'℃</b></div>'+
-        '</div>'+
-        '<div>'+
-          '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="font-size:12.5px;color:var(--ink-soft);letter-spacing:.1em">推荐指数</span>'+stars(d.rate)+'</div>'+
-          '<div style="background:var(--birch);border-radius:10px;padding:12px 14px;margin-bottom:8px"><div style="font-size:12.5px;color:var(--pine-700);letter-spacing:.1em;margin-bottom:3px">当月亮点</div><div style="font-size:14px;color:var(--ink)">'+d.tips+'</div></div>'+
-          '<div style="background:var(--birch);border-radius:10px;padding:12px 14px"><div style="font-size:12.5px;color:var(--pine-700);letter-spacing:.1em;margin-bottom:3px">怎么穿</div><div style="font-size:14px;color:var(--ink)">'+d.wear+'</div></div>'+
-        '</div>'+
-      '</div>';
-  }
-  function activate(m){
-    chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-m')==String(m)); });
-    render(m);
-  }
-  chips.forEach(function(c){
-    c.addEventListener('click', function(){ activate(parseInt(c.getAttribute('data-m'),10)); });
-  });
-  activate(9);
-})();
+// 滚动揭示
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+}else{
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}
+
+// 锚点高亮
+var spyLinks=document.querySelectorAll('.subnav a');
+var spyTargets=Array.prototype.map.call(spyLinks,function(a){return document.getElementById(a.dataset.spy)});
+function spy(){
+  var pos=window.scrollY+170,current=0;
+  spyTargets.forEach(function(t,i){if(t&&t.offsetTop<=pos)current=i});
+  spyLinks.forEach(function(a,i){a.classList.toggle('active',i===current)});
+}
+window.addEventListener('scroll',spy,{passive:true});spy();
 </script>
 </body>
 </html>

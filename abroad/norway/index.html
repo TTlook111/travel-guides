@@ -4,272 +4,314 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>挪威 · 世界景色图鉴</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23143047'/%3E%3Cpath d='M4 24 L12 12 L17 18 L21 10 L28 24 Z' fill='%23F2F6F7'/%3E%3Cpath d='M6 9 Q16 4 26 8' stroke='%233B8C7A' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122821'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23F4EFE2'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23CE382C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
-  --ink:#15212B; --paper:#F1F5F6; --card:#FFFFFF;
-  --forest:#143047; --pine:#3B8C7A; --swiss:#1F6E8C;
-  --ice:#3E86A8; --gold:#B98A2F; --muted:#5E6E78; --line:#DCE4E7;
+  --forest-deep:#122821; --forest:#1D4438; --pine:#33705B;
+  --paper:#F4EFE2; --card:#FBF8F0; --ink:#1E271E;
+  --swiss:#CE382C; --gold:#C08A2E; --ice:#2F6E97;
+  --muted:#6E7466; --line:#E1D9C6;
   --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-ul{list-style:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-section{scroll-margin-top:132px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
 
 /* ===== 导航 ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(241,245,246,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:26px}
-.brand{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(244,239,226,.9);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:74px;display:flex;align-items:center;gap:28px}
+.brand{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.07em;white-space:nowrap;display:flex;align-items:center;gap:10px;color:#fff;transition:color .35s}
+.nav.scrolled .brand{color:var(--ink)}
 .brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
-.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14.5px}
-.nav-links a{color:var(--muted);padding:4px 2px;transition:color .2s}
-.nav-links a:hover{color:var(--ink)}
+.nav-links{display:flex;gap:30px;margin-left:auto;font-size:15px}
+.nav-links a{color:rgba(255,255,255,.82);padding:5px 2px;transition:color .25s}
+.nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.nav.scrolled .nav-links a:hover{color:var(--ink)}
+.nav-links a.cur{color:#fff}
+.nav.scrolled .nav-links a.cur{color:var(--swiss)}
 
-/* ===== 窄横幅 ===== */
-.subbanner{position:relative;height:350px;color:#fff;display:flex;align-items:flex-end;margin-top:64px;overflow:hidden}
-.subbanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.subbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,20,.22),rgba(15,25,20,.72))}
-.subbanner .wrap{position:relative;z-index:2;padding-bottom:36px}
-.crumb{font-size:13px;letter-spacing:.06em;opacity:.85;margin-bottom:12px}
+/* ===== 横幅 ===== */
+.banner{position:relative;height:480px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.banner::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(14,26,20,.24)}
+.banner::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,22,17,.34) 0%,rgba(10,22,17,0) 38%,rgba(18,40,33,.82) 100%)}
+.banner .wrap{position:relative;z-index:2;padding-bottom:50px}
+.crumb{font-size:13px;letter-spacing:.06em;opacity:.86;margin-bottom:16px}
 .crumb a:hover{text-decoration:underline}
-.crumb span{margin:0 9px;opacity:.6}
-.subbanner h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.1}
-.subbanner h1 .en{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.42em;opacity:.8;margin-left:14px}
-.subbanner p{font-size:15px;font-weight:300;margin-top:8px;opacity:.92}
+.crumb span{margin:0 11px;opacity:.55}
+.banner h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,6.2vw,72px);line-height:1.08;letter-spacing:.04em}
+.banner h1 .en{font-style:italic;font-weight:500;font-size:.4em;opacity:.82;margin-left:18px}
+.banner p{font-size:16.5px;font-weight:300;margin-top:13px;opacity:.93;letter-spacing:.03em}
+.coords{position:absolute;right:44px;bottom:56px;z-index:2;text-align:right;font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.68);line-height:2.1}
+.coords b{color:rgba(255,255,255,.9);font-weight:500}
 
-/* ===== Facts ===== */
-.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:30px 0 6px}
-.fact{background:var(--card);padding:18px 14px;text-align:center}
-.fact .k{font-size:12.5px;color:var(--muted);margin-bottom:5px}
-.fact .v{font-size:14.5px;font-weight:500;color:var(--forest)}
+/* ===== 国家档案（深色压角） ===== */
+.dossier-wrap{position:relative;z-index:6;margin-top:-66px}
+.dossier{background:var(--forest-deep);border-radius:18px;box-shadow:0 32px 74px rgba(10,25,20,.42);display:grid;grid-template-columns:repeat(6,1fr);overflow:hidden}
+.rec{padding:32px 16px;text-align:center;position:relative}
+.rec+.rec::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:1px;background:rgba(255,255,255,.14)}
+.rec .k{font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.rec .v{font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);font-weight:700;color:#fff;margin-top:10px}
 
 /* ===== 页内锚点条 ===== */
-.subnav{position:sticky;top:64px;z-index:90;background:rgba(241,245,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.subnav-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:30px;overflow-x:auto}
-.subnav a{font-size:14px;color:var(--muted);padding:13px 2px;white-space:nowrap;transition:color .2s}
-.subnav a:hover,.subnav a.active{color:var(--ink)}
-.subnav a.active{box-shadow:inset 0 -2px 0 var(--swiss)}
+.subnav{position:sticky;top:74px;z-index:90;background:rgba(244,239,226,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:8px}
+.subnav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;gap:38px;overflow-x:auto}
+.subnav a{font-size:15px;color:var(--muted);padding:16px 2px;white-space:nowrap;transition:color .2s}
+.subnav a:hover{color:var(--ink)}
+.subnav a.active{color:var(--ink);box-shadow:inset 0 -2.5px 0 var(--swiss);font-weight:500}
 
-/* ===== 子标题 ===== */
-.sub-title{font-family:var(--serif);font-size:25px;font-weight:700;margin:70px 0 28px;display:flex;align-items:center;gap:13px}
-.sub-title .idx{font-family:var(--sans);font-size:13px;font-weight:500;color:#fff;background:var(--swiss);width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.sub-title .en{font-size:14px;color:var(--muted);font-family:var(--sans);font-weight:400}
+/* ===== 章节标题 ===== */
+.sub-title{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:92px 0 44px;display:flex;align-items:center;gap:18px;scroll-margin-top:162px}
+.sub-title .idx{font-family:var(--sans);font-size:15px;font-weight:500;color:#fff;background:var(--swiss);width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-title .en{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);letter-spacing:.03em}
 
-/* ===== 地点分区 ===== */
-.place{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-bottom:62px}
-.place:nth-child(even) .pic{order:2}
-.place .pic{border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(28,36,32,.16)}
-.place .pic img{width:100%;height:380px;object-fit:cover}
-.place .pic img+img{height:260px;margin-top:14px}
-.place h4{font-family:var(--serif);font-size:24px;font-weight:700}
-.place h4 .en{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:3px}
-.place .desc{font-size:14.5px;color:#3d4742;margin:14px 0 16px}
-.spot-list li{font-size:14px;padding:7px 0 7px 24px;position:relative;border-bottom:1px dashed var(--line)}
+/* ===== 地点跨页 ===== */
+.place{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;margin-bottom:88px}
+.place.flip .pic{order:2}
+.place .pic{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(24,44,36,.2)}
+.place .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,17,0) 55%,rgba(10,22,17,.5) 100%)}
+.place .pic img{width:100%;height:450px;object-fit:cover}
+.place .pic img+img{height:250px;margin-top:16px}
+.place .pno{position:absolute;left:24px;bottom:14px;z-index:2;font-family:var(--serif);font-weight:900;font-size:72px;line-height:1;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);letter-spacing:.02em}
+.place h4{font-family:var(--serif);font-size:clamp(25px,2.6vw,31px);font-weight:700}
+.place h4 .en{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:6px;letter-spacing:.04em}
+.place .desc{font-size:15px;color:#434c43;margin:18px 0 20px}
+.spot-list{list-style:none}
+.spot-list li{font-size:14.5px;padding:12px 0 12px 28px;position:relative;border-bottom:1px dashed var(--line)}
 .spot-list li:last-child{border-bottom:none}
-.spot-list li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border:1.5px solid var(--swiss);border-radius:2px;transform:rotate(45deg)}
-.spot-list li b{color:var(--forest);font-weight:500;display:block}
-.spot-list li span{color:var(--muted)}
+.spot-list li::before{content:"";position:absolute;left:2px;top:20px;width:9px;height:9px;border:1.5px solid var(--swiss);transform:rotate(45deg)}
+.spot-list li b{color:var(--forest);font-weight:600;display:block;font-size:15px}
+.spot-list li span{color:var(--muted);font-size:13.5px}
 
 /* ===== 路线 ===== */
-.route-tabs{display:flex;gap:10px;margin-bottom:30px}
-.route-tabs button{font-family:var(--sans);font-size:14.5px;padding:10px 24px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:all .2s}
+.route-tabs{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+.route-tabs button{font-family:var(--sans);font-size:14.5px;padding:12px 28px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:all .25s;color:var(--ink)}
 .route-tabs button.active{background:var(--forest);color:#fff;border-color:var(--forest)}
 .route-pane{display:none}
-.route-pane.active{display:block;animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.timeline{display:grid;grid-template-columns:96px 40px 1fr}
-.tl-day{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--forest);padding:22px 0;text-align:right;padding-right:18px}
-.tl-day small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--muted)}
+.route-pane.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.timeline{display:grid;grid-template-columns:118px 44px 1fr}
+.tl-day{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--forest);padding:26px 22px 0 0;text-align:right}
+.tl-day small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
 .tl-axis{position:relative}
 .tl-axis::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--line)}
-.tl-dot{position:absolute;left:calc(50% - 6px);top:27px;width:12px;height:12px;background:var(--card);border:2.5px solid var(--swiss);border-radius:50%;z-index:2}
-.tl-body{padding:18px 0 34px 22px}
-.tl-body .route{font-size:12.5px;color:var(--ice);margin-bottom:5px;font-weight:500}
-.tl-body h5{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:6px}
-.tl-body p{font-size:14px;color:#3d4742}
-.tl-body .stay{display:inline-block;margin-top:8px;font-size:12.5px;background:#E8F1EE;color:var(--pine);padding:3px 12px;border-radius:5px}
-.pass-box{margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ice);border-radius:10px;padding:24px 28px}
-.pass-box h5{font-family:var(--serif);font-size:17px;margin-bottom:8px}
-.pass-box p{font-size:14px;color:#3d4742}
-.pass-box p b{color:var(--forest)}
+.tl-dot{position:absolute;left:calc(50% - 7px);top:33px;width:14px;height:14px;background:var(--card);border:2.5px solid var(--swiss);border-radius:50%;z-index:2}
+.tl-body{padding:20px 0 42px 26px}
+.tl-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
+.tl-card .route{font-size:12.5px;color:var(--ice);margin-bottom:8px;font-weight:500;letter-spacing:.04em}
+.tl-card h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:8px}
+.tl-card p{font-size:14px;color:#48514a;line-height:1.7}
+.tl-card .stay{display:inline-block;margin-top:12px;font-size:12.5px;background:var(--paper);color:var(--pine);padding:4px 14px;border-radius:6px}
+
+/* ===== 通票（整卡深色） ===== */
+.pass{margin-top:12px;background:var(--forest);border-radius:16px;padding:36px 40px;color:#fff;box-shadow:0 24px 56px rgba(24,44,36,.25)}
+.pass h5{font-family:var(--serif);font-size:21px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.pass p{font-size:14.5px;color:rgba(255,255,255,.86);line-height:1.85}
+.pass p b{color:#FFD98A;font-weight:600}
 
 /* ===== 四季 ===== */
-.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.season-card{background:var(--card);border-radius:11px;overflow:hidden;box-shadow:0 1px 3px rgba(28,36,32,.07)}
-.season-card .pic{aspect-ratio:3/3.4;overflow:hidden}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.season-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(24,44,36,.1);display:flex;flex-direction:column}
+.season-card .stripe{height:4px}
+.sp .stripe{background:#84AD76}.su .stripe{background:var(--pine)}.au .stripe{background:var(--gold)}.wi .stripe{background:var(--ice)}
+.season-card .pic{aspect-ratio:3/3.5;overflow:hidden}
 .season-card .pic img{width:100%;height:100%;object-fit:cover}
-.season-card .bd{padding:17px 18px 20px}
-.season-card h5{font-family:var(--serif);font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.season-card .bd{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
+.season-card h5{font-family:var(--serif);font-size:21px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
 .season-card h5 .mon{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted)}
-.season-card .temp{font-size:12.5px;color:var(--ice);margin:7px 0 9px}
-.season-card p{font-size:13.5px;color:#3d4742;line-height:1.7}
-.season-card .who{margin-top:11px;font-size:12.5px;color:var(--pine)}
+.season-card .temp{font-size:12.5px;color:var(--ice);margin:9px 0 10px}
+.season-card p{font-size:13.5px;color:#48514a;line-height:1.72;flex:1}
+.season-card .who{margin-top:14px;font-size:12.5px;color:var(--pine);padding-top:13px;border-top:1px solid var(--line)}
 
-/* ===== 月份 ===== */
-.best-banner{background:var(--forest);color:#fff;border-radius:12px;padding:30px 36px;display:flex;align-items:center;gap:30px;margin-bottom:32px;flex-wrap:wrap}
-.best-banner .big{font-family:var(--serif);font-size:17px}
-.best-banner .big b{font-size:40px;font-weight:900;display:block;line-height:1.15;color:#FFD98A}
-.best-banner .why{font-size:14px;font-weight:300;flex:1;min-width:260px;opacity:.95}
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:10px;box-shadow:0 1px 3px rgba(28,36,32,.07)}
-.table-scroll .month-table{box-shadow:none}
-.month-table{width:100%;min-width:540px;border-collapse:collapse;background:var(--card);border-radius:10px}
-.month-table th{background:#E9F0F2;font-size:13px;font-weight:500;color:var(--muted);text-align:left;padding:12px 16px}
-.month-table td{padding:11px 16px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}
+/* ===== 最佳月份 ===== */
+.best-banner{background:var(--forest-deep);color:#fff;border-radius:18px;padding:42px 48px;display:flex;align-items:center;gap:44px;margin-bottom:34px;flex-wrap:wrap;box-shadow:0 26px 60px rgba(10,25,20,.3)}
+.best-banner .big{font-size:14px;letter-spacing:.22em;color:rgba(255,255,255,.7)}
+.best-banner .big b{font-family:var(--serif);font-size:44px;font-weight:900;display:block;line-height:1.1;color:#FFD98A;margin-top:7px}
+.best-banner .why{font-size:14.5px;font-weight:300;flex:1;min-width:280px;color:rgba(255,255,255,.9);line-height:1.85}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:14px;box-shadow:0 14px 36px rgba(24,44,36,.1);border:1px solid var(--line)}
+.month-table{width:100%;min-width:600px;border-collapse:collapse}
+.month-table th{background:var(--paper);font-size:13px;font-weight:500;color:var(--muted);text-align:left;padding:14px 18px}
+.month-table td{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}
 .month-table td.m{font-family:var(--serif);font-weight:700;color:var(--forest);white-space:nowrap}
-.bar{width:150px;height:9px;background:#E6ECEF;border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:6px;background:var(--pine)}
+.bar{width:160px;height:10px;background:#ECE7D8;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--pine);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 .bar i.hot{background:var(--swiss)}
-.score{font-size:12.5px;color:var(--muted);width:52px}
-.month-table tr.pick td{background:#FBF6EC}
-.month-table tr.pick td.m::after{content:"首选";background:var(--swiss);color:#fff;font-family:var(--sans);font-size:10.5px;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+.table-scroll.in .bar i{width:var(--w)}
+.score{font-size:12.5px;color:var(--muted);width:58px}
+.month-table tr.pick td{background:#FAF1DE}
+.month-table tr.pick td.m::after{content:"首选";background:var(--swiss);color:#fff;font-family:var(--sans);font-size:10.5px;padding:2px 8px;border-radius:5px;margin-left:9px;vertical-align:2px}
 
 /* ===== 贴士 ===== */
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
-.tip h5{font-family:var(--serif);font-size:16.5px;margin-bottom:9px;display:flex;gap:9px;align-items:center}
-.tip p{font-size:13.5px;color:#3d4742}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 30px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
+.tip .ico{width:48px;height:48px;border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--forest)}
+.tip h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:10px}
+.tip p{font-size:14px;color:#48514a;line-height:1.75}
 
 /* ===== 继续浏览 ===== */
-.continue{margin-top:96px;text-align:center}
-.continue .ck{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.continue h2{font-family:var(--serif);font-size:28px;margin:10px 0 34px}
-.next-card{display:grid;grid-template-columns:230px 1fr;max-width:560px;margin:0 auto;background:var(--card);border-radius:13px;overflow:hidden;box-shadow:0 12px 34px rgba(28,36,32,.12);text-align:left;transition:transform .28s,box-shadow .28s}
-.next-card:hover{transform:translateY(-5px);box-shadow:0 20px 46px rgba(28,36,32,.18)}
-.next-card img{width:100%;height:170px;object-fit:cover}
-.next-card .nbd{padding:24px 26px;align-self:center}
-.next-card .reg{font-size:12px;letter-spacing:.2em;color:var(--forest);text-transform:uppercase}
-.next-card h3{font-family:var(--serif);font-size:22px;margin:7px 0 7px}
-.next-card p{font-size:13.5px;color:var(--muted)}
-.next-card .go{margin-top:11px;font-size:13.5px;color:var(--forest);font-weight:500;display:inline-flex;gap:8px;align-items:center}
-.next-card .go svg{transition:transform .25s}
-.next-card:hover .go svg{transform:translateX(5px)}
+.continue{padding:118px 0 0;text-align:center}
+.continue .ck{font-size:13px;letter-spacing:.3em;color:var(--muted)}
+.continue h2{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:12px 0 42px}
+.next-card{display:grid;grid-template-columns:300px 1fr;max-width:720px;margin:0 auto;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(24,44,36,.15);text-align:left;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.next-card:hover{transform:translateY(-8px);box-shadow:0 38px 80px rgba(24,44,36,.23)}
+.next-card img{width:100%;height:224px;object-fit:cover}
+.next-card .nbd{padding:34px 38px;align-self:center}
+.next-card .reg{font-size:12px;letter-spacing:.26em;color:var(--forest)}
+.next-card h3{font-family:var(--serif);font-size:26px;font-weight:700;margin:9px 0 8px}
+.next-card p{font-size:14px;color:var(--muted)}
+.next-card .btn{display:inline-block;margin-top:18px;font-size:14px;color:#fff;background:var(--forest);padding:11px 26px;border-radius:999px;transition:background .3s}
+.next-card:hover .btn{background:var(--swiss)}
 
 /* ===== 页脚 ===== */
-.footer{margin-top:90px;background:var(--forest);color:rgba(255,255,255,.82);padding:46px 0 40px}
-.footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-.footer .fbrand{font-family:var(--serif);font-size:18px;color:#fff}
-.footer p{font-size:13px;font-weight:300;margin-top:6px}
-.footer .homelink{border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:999px;font-size:13px;color:#fff;transition:background .2s}
-.footer .homelink:hover{background:rgba(255,255,255,.14)}
+.footer{margin-top:118px;background:var(--forest-deep);color:rgba(255,255,255,.8);padding:74px 0 36px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;padding-bottom:52px}
+.footer .fbrand{font-family:var(--serif);font-size:24px;font-weight:700;color:#fff;display:flex;align-items:center;gap:11px}
+.footer .fbrand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg)}
+.footer .fdesc{font-size:14px;font-weight:300;margin-top:18px;max-width:380px;color:rgba(255,255,255,.6);line-height:1.8}
+.footer h5{font-size:12.5px;letter-spacing:.26em;color:rgba(255,255,255,.45);margin-bottom:20px}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:12px}
+.footer ul a{font-size:14.5px;color:rgba(255,255,255,.72);transition:color .2s}
+.footer ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.45)}
 
-/* ===== 地点深度盒 ===== */
-.deep{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
-.deep .d-lbl{font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
-.chip{font-size:11.5px;padding:2.5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
-.chip.price{color:#946c1e;border-color:#E7D9BC;background:#FBF6EC}
-.chip.pass{color:var(--pine);border-color:#D2E0D8;background:#F0F5F1}
-.hike{background:#F2F6F8;border:1px solid #D7E5EC;border-radius:10px;padding:12px 15px;margin-bottom:11px}
-.hike .h-t{font-size:12.5px;font-weight:600;color:var(--ice);margin-bottom:9px}
+/* ===== 滚动揭示 ===== */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 本页附加内容块（沿用统一 token，不新增品牌色） ===== */
+.deep{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.deep .d-lbl{font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:11.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--paper);white-space:nowrap}
+.chip.price{color:var(--gold);font-weight:500}
+.chip.pass{color:var(--pine);font-weight:500}
+.hike{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:12px}
+.hike .h-t{font-size:12.5px;font-weight:600;color:var(--ice);margin-bottom:11px}
 .hike .h-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.hike .h-grid b{display:block;font-size:14px;color:var(--forest);font-weight:600}
+.hike .h-grid b{display:block;font-size:14.5px;color:var(--forest);font-weight:600}
 .hike .h-grid span{font-size:11.5px;color:var(--muted)}
-.hike .h-note{font-size:12px;color:#46504a;margin-top:9px}
-.warn{font-size:12.5px;color:#8a5d20}
+.hike .h-note{font-size:12.5px;color:#48514a;margin-top:11px;line-height:1.7}
+.warn{font-size:12.5px;color:var(--gold)}
 .warn::before{content:"提示 · ";font-weight:600}
-
-/* ===== 每日时间安排与花费 ===== */
-.sched{margin-top:11px;border-left:2px solid var(--line);padding-left:15px}
-.sched .s-row{display:grid;grid-template-columns:62px 1fr;gap:12px;font-size:13px;padding:3px 0}
+.sched{margin-top:12px;border-left:2px solid var(--line);padding-left:16px}
+.sched .s-row{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:13px;padding:3.5px 0}
 .sched .s-row .t{color:var(--ice);font-weight:500;white-space:nowrap}
-.sched .s-row .x{color:#3d4742}
-.cost{margin-top:10px;font-size:12.5px;color:var(--muted);background:#F7F5EE;border-radius:7px;padding:7px 13px}
-.cost b{color:#946c1e;font-weight:600}
-
-/* ===== 预算 / 住宿 / 观景台 / FAQ ===== */
-.grid-card{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.b-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(28,36,32,.07);font-size:13.5px}
-.b-table th{background:#E9F0F2;color:var(--muted);font-weight:500;text-align:left;padding:11px 16px;font-size:12.5px}
-.b-table td{padding:10px 16px;border-top:1px solid var(--line);color:#3d4742}
+.sched .s-row .x{color:#48514a}
+.cost{margin-top:12px;font-size:12.5px;color:var(--muted);background:var(--paper);border-radius:8px;padding:9px 14px}
+.cost b{color:var(--gold);font-weight:600}
+.sec-lbl{font-size:13px;color:var(--muted);letter-spacing:.04em;margin:6px 0 14px;font-weight:500}
+.b-table{width:100%;min-width:600px;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 10px 28px rgba(24,44,36,.08);font-size:13.5px}
+.b-table th{background:var(--paper);color:var(--muted);font-weight:500;text-align:left;padding:12px 16px;font-size:12.5px}
+.b-table td{padding:11px 16px;border-top:1px solid var(--line);color:#48514a}
 .b-table td.num{text-align:right;color:var(--forest);font-weight:500;white-space:nowrap}
-.b-table tr.total td{background:#FBF6EC;font-weight:600;color:var(--forest)}
-.table-scroll .b-table{min-width:620px}
+.b-table tr.total td{background:#FAF1DE;font-weight:600;color:var(--forest)}
+.note-line{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
 .stay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.stay-c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px 18px}
+.stay-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 10px 28px rgba(24,44,36,.06)}
 .stay-c .town{font-family:var(--serif);font-weight:700;color:var(--forest);font-size:15.5px}
-.stay-c .price-lvl{font-size:12px;color:var(--gold);margin:3px 0 8px}
-.stay-c p{font-size:12.5px;color:#46504a}
+.stay-c .price-lvl{font-size:12px;color:var(--gold);margin:4px 0 9px}
+.stay-c p{font-size:12.5px;color:#48514a;line-height:1.65}
 .faq{display:grid;gap:11px}
-.faq .qa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
-.faq .qa .q{font-family:var(--serif);font-weight:600;color:var(--forest);font-size:14.5px;margin-bottom:5px}
-.faq .qa .a{font-size:13px;color:#46504a}
-.note-line{font-size:12.5px;color:var(--muted);margin-top:14px}
-@media(max-width:1024px){.stay-grid{grid-template-columns:repeat(2,1fr)}.grid-card{grid-template-columns:1fr}}
-@media(max-width:680px){.hike .h-grid{grid-template-columns:repeat(2,1fr)}.stay-grid{grid-template-columns:1fr}}
+.faq .qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 19px}
+.faq .qa .q{font-family:var(--serif);font-weight:600;color:var(--forest);font-size:14.5px;margin-bottom:6px}
+.faq .qa .a{font-size:13px;color:#48514a;line-height:1.7}
+.pic-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.pic-grid3 img{height:130px;width:100%;object-fit:cover;border-radius:10px}
 
 /* ===== 响应式 ===== */
 @media (max-width:1024px){
-  .facts{grid-template-columns:repeat(3,1fr)}
+  .dossier-wrap{margin-top:-40px}
+  .dossier{grid-template-columns:repeat(3,1fr)}
+  .rec:nth-child(3n+1)::before{display:none}
   .seasons{grid-template-columns:repeat(2,1fr)}
   .tips{grid-template-columns:1fr}
-  .place{grid-template-columns:1fr;gap:22px;margin-bottom:48px}
-  .place:nth-child(even) .pic{order:0}
-  .place .pic img{height:300px}
+  .place{grid-template-columns:1fr;gap:24px;margin-bottom:60px}
+  .place.flip .pic{order:0}
+  .place .pic img{height:340px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-top>div:first-child{grid-column:1/-1}
 }
 @media (max-width:680px){
-  .wrap{padding:0 18px}
-  .nav-inner{padding:0 18px;gap:12px}
-  .nav-links{gap:14px;font-size:13.5px}
-  .brand{font-size:16px}
-  .subbanner{height:290px}
+  .wrap{padding:0 20px}
+  .nav-inner{padding:0 20px;height:64px;gap:12px}
+  .nav-links{gap:18px;font-size:14px}
+  .brand{font-size:17px}
+  .coords{display:none}
+  .banner{height:400px}
+  .dossier-wrap{margin-top:0}
   .subnav{top:64px}
-  .subnav-inner{padding:0 18px;gap:22px}
+  .subnav-inner{padding:0 20px;gap:26px}
+  .dossier{grid-template-columns:repeat(2,1fr)}
+  .rec:nth-child(odd)::before{display:none}
+  .rec{padding:26px 12px}
   .seasons{grid-template-columns:1fr}
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .timeline{grid-template-columns:64px 28px 1fr}
-  .tl-day{font-size:14px;padding-right:10px}
-  .tl-body{padding-left:14px}
-  .best-banner{padding:24px}
-  .next-card{grid-template-columns:1fr;max-width:420px}
-  .next-card img{height:220px}
-  .season-card p,.tip p{font-size:14px}
+  .timeline{grid-template-columns:82px 32px 1fr}
+  .tl-day{font-size:16px;padding:26px 14px 0 0}
+  .tl-body{padding:20px 0 38px 18px}
+  .best-banner{padding:32px 28px;gap:26px}
+  .best-banner .big b{font-size:36px}
+  .pass{padding:30px 26px}
+  .next-card{grid-template-columns:1fr;max-width:440px}
+  .next-card img{height:230px}
+  .place .pic img{height:290px}
+  .place .pno{font-size:56px;left:18px}
+  .footer-top{grid-template-columns:1fr;gap:36px}
+  .hike .h-grid{grid-template-columns:repeat(2,1fr)}
+  .stay-grid{grid-template-columns:1fr}
+  .pic-grid3{gap:8px}
+  .pic-grid3 img{height:96px}
 }
 </style>
 </head>
 <body>
 <!-- ===== 导航 ===== -->
-<nav class="nav">
+<nav class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="../../index.html"><span class="dot"></span>旅行指南</a>
+    <a class="brand" href="../../index.html"><span class="dot"></span>世界景色图鉴</a>
     <div class="nav-links">
       <a href="../../china/index.html">国内篇</a>
-      <a href="../index.html" style="color:var(--ink)">国外篇</a>
+      <a href="../index.html" class="cur">国外篇</a>
     </div>
   </div>
 </nav>
 
-<!-- ===== 窄横幅 ===== -->
-<header class="subbanner">
+<!-- ===== 横幅 ===== -->
+<header class="banner">
   <img src="assets/no-reine.jpg" alt="挪威罗弗敦雷讷渔村" style="object-position:center 40%">
   <div class="wrap">
     <div class="crumb"><a href="../../index.html">首页</a><span>/</span><a href="../index.html">国外</a><span>/</span>挪威</div>
     <h1>挪威<span class="en">Norway</span></h1>
     <p>峡湾与极光之国——海上尖峰、瀑布深谷与北极光</p>
   </div>
+  <div class="coords">
+    <b>62.0°N · 10.0°E</b><br>FJORD &amp; AURORA LAND · 国土南北狭长
+  </div>
 </header>
 
-<!-- ===== Facts ===== -->
-<div class="wrap">
-  <div class="facts">
-    <div class="fact"><div class="k">首都</div><div class="v">奥斯陆</div></div>
-    <div class="fact"><div class="k">官方语言</div><div class="v">挪威语</div></div>
-    <div class="fact"><div class="k">货币</div><div class="v">挪威克朗 NOK</div></div>
-    <div class="fact"><div class="k">时差</div><div class="v">夏令 −6h</div></div>
-    <div class="fact"><div class="k">签证</div><div class="v">申根签证</div></div>
-    <div class="fact"><div class="k">国内往返</div><div class="v">约 11–13h（多转机）</div></div>
+<!-- ===== 国家档案 ===== -->
+<div class="wrap dossier-wrap reveal">
+  <div class="dossier">
+    <div class="rec"><div class="k">首都</div><div class="v">奥斯陆</div></div>
+    <div class="rec"><div class="k">官方语言</div><div class="v">挪威语</div></div>
+    <div class="rec"><div class="k">货币</div><div class="v">挪威克朗 NOK</div></div>
+    <div class="rec"><div class="k">时差</div><div class="v">夏令 −6h</div></div>
+    <div class="rec"><div class="k">签证</div><div class="v">申根签证</div></div>
+    <div class="rec"><div class="k">国内往返</div><div class="v">约 11–13h（多转机）</div></div>
   </div>
 </div>
 
 <!-- ===== 页内锚点条 ===== -->
 <div class="subnav">
   <div class="subnav-inner">
-    <a href="#no-places" data-spy="no-places">地点</a>
+    <a href="#no-places" data-spy="no-places" class="active">地点</a>
     <a href="#no-route" data-spy="no-route">路线</a>
     <a href="#no-plan" data-spy="no-plan">费用住宿</a>
     <a href="#no-seasons" data-spy="no-seasons">四季</a>
@@ -279,10 +321,13 @@ section{scroll-margin-top:132px}
 </div>
 
 <div class="wrap">
-  <h3 class="sub-title" id="no-places"><span class="idx">1</span>必到地点 <span class="en">Places —— 10 大区域</span></h3>
+  <h3 class="sub-title" id="no-places"><span class="idx">1</span>必到地点 <span class="en">Places · 10 大区域</span></h3>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-oslo.jpg" alt="奥斯陆歌剧院"></div>
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/no-oslo.jpg" alt="奥斯陆歌剧院">
+      <span class="pno">01</span>
+    </div>
     <div>
       <h4>奥斯陆<span class="en">Oslo · 东南 · 首都</span></h4>
       <p class="desc">挪威首都与进出门户，海港边的白色歌剧院、雕塑公园与博物馆集中；安排半天到一天即可，不必久留。</p>
@@ -303,8 +348,12 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-flam.jpg" alt="弗洛姆高山铁路"><img src="assets/no-naeroy.jpg" alt="纳柔依峡湾"></div>
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/no-flam.jpg" alt="弗洛姆高山铁路">
+      <img src="assets/no-naeroy.jpg" alt="纳柔依峡湾">
+      <span class="pno">02</span>
+    </div>
     <div>
       <h4>松恩峡湾 · 弗洛姆<span class="en">Sognefjord &amp; Flåm · 西部</span></h4>
       <p class="desc">挪威最长峡湾（约 205km），「挪威缩影」核心：高山小火车从雪山顶俯冲至峡湾，再游船穿过最窄的纳柔依峡湾。</p>
@@ -337,8 +386,11 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-bergen.jpg" alt="卑尔根布吕根码头"></div>
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/no-bergen.jpg" alt="卑尔根布吕根码头">
+      <span class="pno">03</span>
+    </div>
     <div>
       <h4>卑尔根<span class="en">Bergen · Vestland · 西南</span></h4>
       <p class="desc">挪威第二城、「七山之城」，彩色木屋码头布吕根是世界遗产；雨多，是西部峡湾的门户与补给站。</p>
@@ -370,8 +422,11 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-preikestolen.jpg" alt="布道石吕瑟峡湾"></div>
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/no-preikestolen.jpg" alt="布道石吕瑟峡湾">
+      <span class="pno">04</span>
+    </div>
     <div>
       <h4>布道石<span class="en">Preikestolen · 吕瑟峡湾 · 斯塔万格</span></h4>
       <p class="desc">吕瑟峡湾 604m 高的方形平顶悬崖，《碟中谍 6》取景；三大奇石的「入门款」，最经典、最易到达。</p>
@@ -402,8 +457,11 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-kjerag.jpg" alt="奇迹石谢拉格"></div>
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/no-kjerag.jpg" alt="奇迹石谢拉格">
+      <span class="pno">05</span>
+    </div>
     <div>
       <h4>奇迹石<span class="en">Kjeragbolten · 吕瑟峡湾</span></h4>
       <p class="desc">卡在两崖之间、悬于吕瑟峡湾约 1084m 上空的圆形巨石；三大奇石中最惊险，陡段需拉铁链攀爬。</p>
@@ -434,8 +492,11 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-trolltunga.jpg" alt="恶魔之舌"></div>
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/no-trolltunga.jpg" alt="恶魔之舌">
+      <span class="pno">06</span>
+    </div>
     <div>
       <h4>恶魔之舌<span class="en">Trolltunga · 哈当厄尔 · 奥达</span></h4>
       <p class="desc">从山脊水平伸出、悬于湖面约 700m 的「舌头」岩，挪威最上镜的悬崖；往返约 22km，三大奇石中最壮、最耗体力。</p>
@@ -466,8 +527,12 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-geiranger.jpg" alt="盖朗厄尔峡湾七姐妹瀑布"><img src="assets/no-trollstigen.jpg" alt="精灵之路发夹弯"></div>
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/no-geiranger.jpg" alt="盖朗厄尔峡湾七姐妹瀑布">
+      <img src="assets/no-trollstigen.jpg" alt="精灵之路发夹弯">
+      <span class="pno">07</span>
+    </div>
     <div>
       <h4>盖朗厄尔峡湾 · 精灵之路<span class="en">Geirangerfjord &amp; Trollstigen · 西北</span></h4>
       <p class="desc">UNESCO 峡湾，七姐妹瀑布从千米绝壁直落；上下连接老鹰之路与精灵之路两条发夹弯公路，是西部自驾的高潮。</p>
@@ -499,8 +564,11 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-atlantic.jpg" alt="大西洋之路"></div>
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/no-atlantic.jpg" alt="大西洋之路">
+      <span class="pno">08</span>
+    </div>
     <div>
       <h4>大西洋之路<span class="en">Atlanterhavsveien · 克里斯蒂安松</span></h4>
       <p class="desc">约 8.27km、横跨 8 座桥的「世纪建筑」，公路在岛礁与海面间跳跃；风暴天巨浪拍桥，是最震撼的海上公路。</p>
@@ -530,8 +598,12 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-tromso.jpg" alt="特罗姆瑟北极大教堂"><img src="assets/no-aurora.jpg" alt="挪威北极光"></div>
+  <div class="place reveal">
+    <div class="pic">
+      <img src="assets/no-tromso.jpg" alt="特罗姆瑟北极大教堂">
+      <img src="assets/no-aurora.jpg" alt="挪威北极光">
+      <span class="pno">09</span>
+    </div>
     <div>
       <h4>特罗姆瑟<span class="en">Tromsø · 北极圈内</span></h4>
       <p class="desc">北极圈内最大城市、「极光首都」，雪山状的北极大教堂是地标；追光团、缆车与午夜太阳的北极门户。</p>
@@ -553,8 +625,16 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <div class="place">
-    <div class="pic"><img src="assets/no-reine.jpg" alt="挪威罗弗敦雷讷渔村"><img src="assets/no-reinebringen.jpg" alt="雷讷布林根俯瞰"><img src="assets/no-beach.jpg" alt="罗弗敦白沙滩"><img src="assets/no-football.jpg" alt="亨宁斯韦尔海上足球场"></div>
+  <div class="place flip reveal">
+    <div class="pic">
+      <img src="assets/no-reine.jpg" alt="挪威罗弗敦雷讷渔村">
+      <div class="pic-grid3">
+        <img src="assets/no-reinebringen.jpg" alt="雷讷布林根俯瞰">
+        <img src="assets/no-beach.jpg" alt="罗弗敦白沙滩">
+        <img src="assets/no-football.jpg" alt="亨宁斯韦尔海上足球场">
+      </div>
+      <span class="pno">10</span>
+    </div>
     <div>
       <h4>罗弗敦群岛<span class="en">Lofoten · 北极圈以北</span></h4>
       <p class="desc">海上拔起的锯齿峰、红屋渔村与白沙滩，E10 公路串起的「最美群岛」；徒步、自驾、极光都做到极致。</p>
@@ -588,7 +668,7 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-<h3 class="sub-title" id="no-route"><span class="idx">2</span>推荐路线 <span class="en">Itinerary —— 峡湾自驾与北极极光</span></h3>
+  <h3 class="sub-title" id="no-route"><span class="idx">2</span>推荐路线 <span class="en">Itinerary · 峡湾自驾与北极极光</span></h3>
   <div class="route-tabs">
     <button class="active" data-pane="pane-fjord">10 天 · 西部峡湾自驾（6–8 月）</button>
     <button data-pane="pane-aurora">7 天 · 北极极光（9 月–3 月）</button>
@@ -598,7 +678,7 @@ section{scroll-margin-top:132px}
     <div class="timeline">
       <div class="tl-day">Day 1<small>飞抵斯塔万格</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">机场提车，自驾约 20 分钟进城</div>
         <h5>落地「石油之城」，老城热身</h5>
         <p>机场提车，下午逛老城区彩色木屋与港口，倒时差、早休息。</p>
@@ -609,11 +689,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：租车旺季约 800–1500/天；住宿、餐饮自理</div>
         <span class="stay">宿：斯塔万格市区</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 2<small>布道石徒步</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">自驾 + 渡轮约 1h 到起点，徒步往返约 8km</div>
         <h5>登布道石，俯瞰吕瑟峡湾</h5>
         <p>早出发到 Tau 与起点，徒步约 4–5h，午后返回。</p>
@@ -626,11 +706,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：步道免费；停车约 250–275；渡轮按车收费</div>
         <span class="stay">宿：斯塔万格</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 3<small>→ 奥达 Odda</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">自驾约 4h（含渡轮），沿哈当厄尔峡湾</div>
         <h5>北上哈当厄尔，抵达奥达</h5>
         <p>经渡轮与峡湾公路北上，下午抵奥达，看果园、瀑布，先踩点 Skjeggedal。</p>
@@ -642,11 +722,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：渡轮按车 + 人收费（约几百）；住宿自理</div>
         <span class="stay">宿：奥达</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 4<small>恶魔之舌徒步</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">接驳车 + 徒步往返约 22km</div>
         <h5>走恶魔之舌，全天硬核徒步</h5>
         <p>清晨 6 点前出发，坐接驳车到高海拔起点，徒步约 10–12h。</p>
@@ -660,11 +740,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：步道免费；停车约 500 + 过路 220；接驳约 130–150</div>
         <span class="stay">宿：奥达</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 5<small>→ 弗洛姆 Flåm</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">自驾约 3h，进松恩峡湾</div>
         <h5>Stegastein 观景台看日落</h5>
         <p>上午到弗洛姆，下午上木质悬挑观景台俯瞰艾于兰峡湾。</p>
@@ -676,11 +756,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：Stegastein 免费；住宿自理</div>
         <span class="stay">宿：弗洛姆 / 艾于兰</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 6<small>弗洛姆铁路 + 纳柔依</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">高山火车 + 峡湾游船</div>
         <h5>俯冲小火车，游船最窄峡湾</h5>
         <p>上午弗洛姆铁路上米达尔往返，下午纳柔依峡湾游船。</p>
@@ -693,11 +773,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：铁路旺季往返 730；游船 + 铁路套票约 1365 起</div>
         <span class="stay">宿：弗洛姆</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 7<small>→ 卑尔根 Bergen</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">自驾约 3h</div>
         <h5>七山之城，布吕根与缆车</h5>
         <p>布吕根木屋、鱼市，傍晚缆车上弗洛伊恩山看日落。</p>
@@ -709,11 +789,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：缆车往返约 145–200；布吕根免费</div>
         <span class="stay">宿：卑尔根</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 8<small>→ 盖朗厄尔 Geiranger</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">自驾约 6h（含 Hellesylt 渡轮）</div>
         <h5>长途北上，初见七姐妹</h5>
         <p>经 Hellesylt 乘渡轮横穿盖朗厄尔峡湾，船上看七姐妹瀑布。</p>
@@ -726,11 +806,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：渡轮按车 + 人收费（约几百）；游船约 200–300</div>
         <span class="stay">宿：盖朗厄尔（车程长，可拆 2 天、途中住 Stranda）</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 9<small>老鹰 / 精灵之路 → 大西洋之路</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">自驾约 5h，63 号公路</div>
         <h5>发夹弯与海上公路</h5>
         <p>上午老鹰之路、精灵之路观景台，下午到大西洋之路看主桥。</p>
@@ -742,11 +822,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：公路、观景台均免费</div>
         <span class="stay">宿：克里斯蒂安松</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 10<small>还车离境</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">克里斯蒂安松机场还车，飞奥斯陆转机</div>
         <h5>结束峡湾环线</h5>
         <p>机场还车、飞奥斯陆衔接国际航班；时间充裕可市区小逛。</p>
@@ -757,14 +837,15 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：内陆机票约 600–1200（提前订）</div>
         <span class="stay">宿：飞机上</span>
-      </div>
+      </div></div>
     </div>
   </div>
+
   <div class="route-pane" id="pane-aurora">
     <div class="timeline">
       <div class="tl-day">Day 1<small>飞抵特罗姆瑟</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">机场大巴约 15 分钟进城</div>
         <h5>抵达北极门户</h5>
         <p>下午看北极大教堂、跨海大桥与港口，倒时差、早休息。</p>
@@ -775,11 +856,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：教堂门票约 70；住宿自理</div>
         <span class="stay">宿：特罗姆瑟</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 2<small>缆车 + 极光团</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">白天缆车，夜晚追光团</div>
         <h5>山顶全景，夜晚追极光</h5>
         <p>上午 Fjellheisen 缆车看全城，傍晚跟极光团出城追光。</p>
@@ -791,11 +872,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：缆车往返 495–645；极光团 500–1000</div>
         <span class="stay">宿：特罗姆瑟</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 3<small>再等一晚极光</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">市区 + 第二次追光提高概率</div>
         <h5>极地体验，再守一晚</h5>
         <p>白天极地博物馆或驯鹿营地，夜晚再跟团或到暗点自助等光。</p>
@@ -806,11 +887,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：第二晚极光团或自助；住宿自理</div>
         <span class="stay">宿：特罗姆瑟</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 4<small>→ 罗弗敦（飞 Evenes）</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">飞 Evenes 约 35min，提车进群岛约 3h</div>
         <h5>进入罗弗敦，到斯沃尔韦尔</h5>
         <p>飞 Evenes 机场提车，沿 E10 进群岛，下午到斯沃尔韦尔。</p>
@@ -822,11 +903,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：内陆机票约 600–1200；租车约 800–1300/天</div>
         <span class="stay">宿：斯沃尔韦尔（不飞可自驾约 5–6h）</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 5<small>足球场 → 白沙滩</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">E10 自驾南下</div>
         <h5>海上足球场与白沙滩</h5>
         <p>上午亨宁斯韦尔足球场，下午 Haukland / Uttakleiv 白沙滩。</p>
@@ -838,11 +919,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：足球场、白沙滩均免费</div>
         <span class="stay">宿：雷讷 / 哈姆诺伊</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 6<small>雷讷布林根 → 奥镇 → 极光</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">徒步 + E10 + 夜拍</div>
         <h5>俯瞰雷讷，渔村尽头，夜拍极光</h5>
         <p>清晨登雷讷布林根，白天雷讷、奥镇，夜晚海边等极光。</p>
@@ -854,11 +935,11 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：步道免费；冬季石阶结冰视天气、可改低海拔观景</div>
         <span class="stay">宿：雷讷</span>
-      </div>
+      </div></div>
 
       <div class="tl-day">Day 7<small>返 Evenes 离境</small></div>
       <div class="tl-axis"><span class="tl-dot"></span></div>
-      <div class="tl-body">
+      <div class="tl-body"><div class="tl-card">
         <div class="route">自驾返 Evenes 约 3h，还车飞离</div>
         <h5>结束北极之旅</h5>
         <p>清晨雷讷最后拍摄，返 Evenes 还车，飞奥斯陆转机回国。</p>
@@ -870,20 +951,24 @@ section{scroll-margin-top:132px}
         </div>
         <div class="cost">自费：内陆机票约 600–1200</div>
         <span class="stay">宿：飞机上</span>
-      </div>
+      </div></div>
     </div>
   </div>
 
-  <div class="pass-box">
-    <h5>挪威交通怎么安排（没有全国通票）</h5>
+  <h3 class="sub-title" id="no-plan"><span class="idx">3</span>费用 · 交通 · 住宿 <span class="en">Planning · 花多少、怎么走、住哪</span></h3>
+
+  <div class="pass reveal">
+    <h5>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H6a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2.5 2.5"/></svg>
+      挪威交通怎么安排（没有全国通票）
+    </h5>
     <p>挪威不像瑞士有一张全国通票。南部 <b>奥斯陆—弗洛姆—卑尔根</b> 一线国铁 Vy 成熟，可直接订 <b>Norway in a Nutshell</b> 打包套票，或买 <b>Interrail / Eurail Norway Pass</b>；西部峡湾与罗弗敦公共交通稀疏，<b>自驾最灵活</b>；南北跨度极大，常用 <b>内陆飞机</b> 衔接（奥斯陆—特罗姆瑟 / Evenes）。16 岁以下随家长乘车多有优惠。</p>
   </div>
 
-<h3 class="sub-title" id="no-plan"><span class="idx">3</span>费用 · 交通 · 住宿 <span class="en">Planning —— 花多少、怎么走、住哪</span></h3>
-
-  <div class="d-lbl" style="font-size:13px;margin-bottom:12px">交通方案对比（2026 参考价 · NOK）</div>
-  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
-    <table class="b-table" style="border-radius:0;box-shadow:none">
+  <div style="height:34px"></div>
+  <div class="sec-lbl">交通方案对比（2026 参考价 · NOK）</div>
+  <div class="table-scroll reveal">
+    <table class="b-table">
       <colgroup><col style="width:27%"><col style="width:23%"><col style="width:32%"><col style="width:18%"></colgroup>
       <thead><tr><th>方案</th><th>价格</th><th>覆盖</th><th>适合</th></tr></thead>
       <tbody>
@@ -896,9 +981,9 @@ section{scroll-margin-top:132px}
   </div>
   <p class="note-line">选择逻辑：只走南部「奥斯陆—弗洛姆—卑尔根」，Nutshell 套票最省心；要去盖朗厄尔、三大奇石、罗弗敦就自驾；南北同框靠飞机，别硬开超长车程。</p>
 
-  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">费用预算（每人 · 10 天峡湾自驾 · NOK）</div>
-  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
-    <table class="b-table" style="border-radius:0;box-shadow:none">
+  <div class="sec-lbl" style="margin-top:34px">费用预算（每人 · 10 天峡湾自驾 · NOK）</div>
+  <div class="table-scroll reveal">
+    <table class="b-table">
       <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
       <thead><tr><th>项目</th><th>经济</th><th>舒适</th></tr></thead>
       <tbody>
@@ -913,8 +998,8 @@ section{scroll-margin-top:132px}
   </div>
   <p class="note-line">折合境内日均约 NOK 2100–3950；背包客住青旅 / 露营小屋、超市自炊可压到日均约 1000–1400。国际往返机票另计：国内往返奥斯陆 / 斯塔万格 / 特罗姆瑟经济舱约 RMB 5000–9000，暑期与极光季更贵，提前 2–3 个月关注。</p>
 
-  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">住哪里（按基地，不每天换酒店）</div>
-  <div class="stay-grid">
+  <div class="sec-lbl" style="margin-top:34px">住哪里（按基地，不每天换酒店）</div>
+  <div class="stay-grid reveal">
     <div class="stay-c"><div class="town">斯塔万格</div><div class="price-lvl">价位中高 · 2 晚</div><p>布道石基地，住市区或港口，补给方便。</p></div>
     <div class="stay-c"><div class="town">奥达 Odda</div><div class="price-lvl">价位中 · 2 晚</div><p>恶魔之舌基地，住小镇、靠近接驳点。</p></div>
     <div class="stay-c"><div class="town">弗洛姆 / 艾于兰</div><div class="price-lvl">价位高 · 2 晚</div><p>松恩峡湾核心，旺季紧俏、早订。</p></div>
@@ -926,9 +1011,9 @@ section{scroll-margin-top:132px}
   </div>
   <p class="note-line">旺季（6–8 月、极光季 9–3 月）住宿提前 1–3 个月订；双人间分摊最划算，露营小屋（hytte）、青旅可显著省钱。</p>
 
-  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">观景台横向对比（天气决定值不值）</div>
-  <div class="table-scroll" style="box-shadow:none;border:1px solid var(--line)">
-    <table class="b-table" style="border-radius:0;box-shadow:none">
+  <div class="sec-lbl" style="margin-top:34px">观景台横向对比（天气决定值不值）</div>
+  <div class="table-scroll reveal">
+    <table class="b-table">
       <colgroup><col style="width:18%"><col style="width:11%"><col style="width:24%"><col style="width:18%"><col style="width:29%"></colgroup>
       <thead><tr><th>观景台</th><th>高度</th><th>到达</th><th>费用</th><th>特点</th></tr></thead>
       <tbody>
@@ -943,8 +1028,8 @@ section{scroll-margin-top:132px}
   </div>
   <p class="note-line">* 步道免费，仅收停车 / 接驳 / 渡轮费。徒步与极光全凭天气，出发前看官网 webcam 与极光预报，天气差果断改期。</p>
 
-  <div class="d-lbl" style="font-size:13px;margin:30px 0 12px">避坑 FAQ</div>
-  <div class="faq">
+  <div class="sec-lbl" style="margin-top:34px">避坑 FAQ</div>
+  <div class="faq reveal">
     <div class="qa"><div class="q">峡湾一定要自驾吗？</div><div class="a">南部奥斯陆—弗洛姆—卑尔根公共交通成熟、Nutshell 套票即可；盖朗厄尔、罗弗敦自驾最方便。</div></div>
     <div class="qa"><div class="q">三大奇石怎么选？</div><div class="a">入门布道石、挑战奇迹石、最壮恶魔之舌，按体力与时间选，不必全爬。</div></div>
     <div class="qa"><div class="q">极光一定能看到吗？</div><div class="a">需黑暗 + 晴天 + 太阳活动，安排 3–5 晚提高概率，跟团或用极光 app，看不到属正常。</div></div>
@@ -952,9 +1037,11 @@ section{scroll-margin-top:132px}
     <div class="qa"><div class="q">物价多高、怎么省？</div><div class="a">超市自炊、住露营小屋 / 青旅、徒步免费、提前订租车住宿，日均可压到约 1000 NOK。</div></div>
     <div class="qa"><div class="q">一次能玩遍吗？</div><div class="a">不能，南北狭长，南部峡湾与北极通常分两次，或用内陆飞机衔接。</div></div>
   </div>
-<h3 class="sub-title" id="no-seasons"><span class="idx">4</span>四季景色 <span class="en">Seasons —— 什么时候长什么样</span></h3>
+
+  <h3 class="sub-title" id="no-seasons"><span class="idx">4</span>四季景色 <span class="en">Seasons · 什么时候长什么样</span></h3>
   <div class="seasons">
-    <div class="season-card">
+    <div class="season-card sp reveal">
+      <div class="stripe"></div>
       <div class="pic"><img src="assets/no-spring.jpg" alt="哈当厄尔春季果树花"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 – 5 月</span></h5>
@@ -963,7 +1050,8 @@ section{scroll-margin-top:132px}
         <div class="who">适合：预算敏感、拍果树花与瀑布</div>
       </div>
     </div>
-    <div class="season-card">
+    <div class="season-card su reveal">
+      <div class="stripe"></div>
       <div class="pic"><img src="assets/no-summer.jpg" alt="夏季翠绿弗洛姆谷"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 – 8 月</span></h5>
@@ -972,7 +1060,8 @@ section{scroll-margin-top:132px}
         <div class="who">适合：徒步、自驾、家庭、午夜太阳</div>
       </div>
     </div>
-    <div class="season-card">
+    <div class="season-card au reveal">
+      <div class="stripe"></div>
       <div class="pic"><img src="assets/no-autumn.jpg" alt="秋季雷讷布林根"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 – 11 月</span></h5>
@@ -981,7 +1070,8 @@ section{scroll-margin-top:132px}
         <div class="who">适合：摄影、秋色、错峰追光</div>
       </div>
     </div>
-    <div class="season-card">
+    <div class="season-card wi reveal">
+      <div class="stripe"></div>
       <div class="pic"><img src="assets/no-winter.jpg" alt="冬季雷讷红屋白雪"></div>
       <div class="bd">
         <h5>冬 <span class="mon">12 – 2 月</span></h5>
@@ -992,62 +1082,108 @@ section{scroll-margin-top:132px}
     </div>
   </div>
 
-  <h3 class="sub-title" id="no-best"><span class="idx">5</span>最佳月份 <span class="en">Best Time —— 逐月推荐</span></h3>
-  <div class="best-banner">
-    <div class="big">峡湾首推<b>7 月</b> · 极光首推<b>9 月下旬 / 2–3 月</b></div>
+  <h3 class="sub-title" id="no-best"><span class="idx">5</span>最佳月份 <span class="en">Best Time · 逐月推荐</span></h3>
+  <div class="best-banner reveal">
+    <div class="big">峡湾首推<b>7 月</b><br>极光首推<b>9 月下旬 / 2–3 月</b></div>
     <p class="why">看峡湾、徒步、自驾选 7 月——雪线全开、午夜太阳、所有游船与步道运营；追极光首推 9 月下旬（秋分极光活跃、秋色正浓、气温尚可）或 2–3 月（雪质好、日照变长）。5、9 月肩季人少，住宿便宜约 25–40%。</p>
   </div>
-  <div class="table-scroll">
-  <table class="month-table">
-    <colgroup><col style="width:13%"><col style="width:50%"><col style="width:17%"><col style="width:20%"></colgroup>
-    <thead><tr><th>月份</th><th>景色与看点</th><th>推荐度</th><th>评分</th></tr></thead>
-    <tbody>
-      <tr><td class="m">1 月</td><td>北极极光与极夜，南部峡湾封、日照短</td><td><div class="bar"><i style="width:42%"></i></div></td><td class="score">★★☆☆☆</td></tr>
-      <tr><td class="m">2 月</td><td>极光与滑雪，雪质好，偶有蓝天</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="score">★★★☆☆</td></tr>
-      <tr><td class="m">3 月</td><td>极光季尾声，日照变长、雪质好</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="score">★★★☆☆</td></tr>
-      <tr><td class="m">4 月</td><td>换季融雪，部分山路未开，青黄不接</td><td><div class="bar"><i style="width:34%"></i></div></td><td class="score">★★☆☆☆</td></tr>
-      <tr><td class="m">5 月</td><td>果树开花、瀑布丰水，肩季人少，高海拔渐开</td><td><div class="bar"><i style="width:62%"></i></div></td><td class="score">★★★☆☆</td></tr>
-      <tr><td class="m">6 月</td><td>全绿初成、午夜太阳，徒步全开，暑期前</td><td><div class="bar"><i style="width:82%"></i></div></td><td class="score">★★★★☆</td></tr>
-      <tr class="pick"><td class="m">7 月</td><td>盛夏黄金季，峡湾徒步自驾全开，人最多</td><td><div class="bar"><i class="hot" style="width:88%"></i></div></td><td class="score">★★★★★</td></tr>
-      <tr><td class="m">8 月</td><td>同上，下旬极光季临近，价格仍高</td><td><div class="bar"><i style="width:80%"></i></div></td><td class="score">★★★★☆</td></tr>
-      <tr><td class="m">9 月</td><td>秋色绚烂、下旬极光开始（极光首推），价落</td><td><div class="bar"><i style="width:85%"></i></div></td><td class="score">★★★★☆</td></tr>
-      <tr><td class="m">10 月</td><td>秋色延续、极光活跃，部分山路下旬关</td><td><div class="bar"><i style="width:60%"></i></div></td><td class="score">★★★☆☆</td></tr>
-      <tr><td class="m">11 月</td><td>北部极光、南部多雨雪，部分设施停运</td><td><div class="bar"><i style="width:38%"></i></div></td><td class="score">★★☆☆☆</td></tr>
-      <tr><td class="m">12 月</td><td>极夜极光与圣诞氛围，峡湾徒步关闭</td><td><div class="bar"><i style="width:52%"></i></div></td><td class="score">★★★☆☆</td></tr>
-    </tbody>
-  </table>
+  <div class="table-scroll reveal">
+    <table class="month-table">
+      <colgroup><col style="width:13%"><col style="width:50%"><col style="width:17%"><col style="width:20%"></colgroup>
+      <thead><tr><th>月份</th><th>景色与看点</th><th>推荐度</th><th>评分</th></tr></thead>
+      <tbody>
+        <tr><td class="m">1 月</td><td>北极极光与极夜，南部峡湾封、日照短</td><td><div class="bar"><i style="--w:42%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+        <tr><td class="m">2 月</td><td>极光与滑雪，雪质好，偶有蓝天</td><td><div class="bar"><i style="--w:56%"></i></div></td><td class="score">★★★☆☆</td></tr>
+        <tr><td class="m">3 月</td><td>极光季尾声，日照变长、雪质好</td><td><div class="bar"><i style="--w:58%"></i></div></td><td class="score">★★★☆☆</td></tr>
+        <tr><td class="m">4 月</td><td>换季融雪，部分山路未开，青黄不接</td><td><div class="bar"><i style="--w:34%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+        <tr><td class="m">5 月</td><td>果树开花、瀑布丰水，肩季人少，高海拔渐开</td><td><div class="bar"><i style="--w:62%"></i></div></td><td class="score">★★★☆☆</td></tr>
+        <tr><td class="m">6 月</td><td>全绿初成、午夜太阳，徒步全开，暑期前</td><td><div class="bar"><i style="--w:82%"></i></div></td><td class="score">★★★★☆</td></tr>
+        <tr class="pick"><td class="m">7 月</td><td>盛夏黄金季，峡湾徒步自驾全开，人最多</td><td><div class="bar"><i class="hot" style="--w:88%"></i></div></td><td class="score">★★★★★</td></tr>
+        <tr><td class="m">8 月</td><td>同上，下旬极光季临近，价格仍高</td><td><div class="bar"><i style="--w:80%"></i></div></td><td class="score">★★★★☆</td></tr>
+        <tr><td class="m">9 月</td><td>秋色绚烂、下旬极光开始（极光首推），价落</td><td><div class="bar"><i style="--w:85%"></i></div></td><td class="score">★★★★☆</td></tr>
+        <tr><td class="m">10 月</td><td>秋色延续、极光活跃，部分山路下旬关</td><td><div class="bar"><i style="--w:60%"></i></div></td><td class="score">★★★☆☆</td></tr>
+        <tr><td class="m">11 月</td><td>北部极光、南部多雨雪，部分设施停运</td><td><div class="bar"><i style="--w:38%"></i></div></td><td class="score">★★☆☆☆</td></tr>
+        <tr><td class="m">12 月</td><td>极夜极光与圣诞氛围，峡湾徒步关闭</td><td><div class="bar"><i style="--w:52%"></i></div></td><td class="score">★★★☆☆</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <h3 class="sub-title" id="no-tips"><span class="idx">6</span>实用贴士 <span class="en">Practical Tips</span></h3>
   <div class="tips">
-    <div class="tip">
+    <div class="tip reveal">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15.6v-2.2l-8.4-5.2V4.2a1.6 1.6 0 0 0-3.2 0v4L1 13.4v2.2l8.4-2.6v5l-2.1 1.6v1.8l3.7-1 3.7 1v-1.8l-2.1-1.6v-5z"/></svg></div>
       <h5>签证与航班</h5>
       <p>申根签证提前 1–2 个月办；国内多需转机（约 11–13h）。峡湾线建议斯塔万格进、卑尔根 / 克里斯蒂安松出，极光线飞特罗姆瑟，减少回头路。</p>
     </div>
-    <div class="tip">
+    <div class="tip reveal">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.6" r="1.2" fill="currentColor" stroke="none"/></svg></div>
       <h5>预算与交通</h5>
       <p>日均约 NOK 1000–3950；南部用 Nutshell 套票、西部与罗弗敦自驾、南北用飞机衔接；租车提前订，注意渡轮收费与冬季雪地胎。</p>
     </div>
-    <div class="tip">
+    <div class="tip reveal">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg></div>
       <h5>其他细节</h5>
       <p>插座为欧标 C / F 型；峡湾天气多变、分层穿衣加冲锋衣；拍极光带三脚架、备厚衣与暖宝，夏季注意防晒、北部备防蚊。</p>
     </div>
   </div>
-
 </div>
+
+<!-- ===== 继续浏览 ===== -->
+<section class="continue">
+  <div class="wrap">
+    <div class="ck">CONTINUE</div>
+    <h2>继续浏览</h2>
+    <a class="next-card" href="../greece/index.html">
+      <img src="../greece/assets/gr-oia.jpg" alt="希腊圣托里尼伊亚日落">
+      <div class="nbd">
+        <div class="reg">国外篇 · 下一国</div>
+        <h3>希腊 · 爱琴海世界</h3>
+        <p>蓝白教堂、古文明遗址、沉船湾与跳海岛旅行</p>
+        <span class="btn">进入希腊</span>
+      </div>
+    </a>
+  </div>
+</section>
 
 <!-- ===== 页脚 ===== -->
 <footer class="footer">
   <div class="wrap">
-    <div>
-      <div class="fbrand">旅行指南</div>
-      <p>国内篇 · 国外篇（按国家 → 地点）｜持续更新中</p>
+    <div class="footer-top">
+      <div>
+        <div class="fbrand"><span class="dot"></span>世界景色图鉴</div>
+        <p class="fdesc">逐国、逐地点整理的精装风景指南，附路线、四季与最佳时间，持续更新中。</p>
+      </div>
+      <div>
+        <h5>目的地</h5>
+        <ul>
+          <li><a href="../../china/index.html">国内篇 · 看遍中国山河</a></li>
+          <li><a href="../switzerland/index.html">瑞士 · 阿尔卑斯的脊梁</a></li>
+          <li><a href="../norway/index.html">挪威 · 峡湾与极光</a></li>
+          <li><a href="../greece/index.html">希腊 · 爱琴海世界</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>旅行指南</h5>
+        <ul>
+          <li><a href="#no-seasons">四季景色</a></li>
+          <li><a href="#no-best">最佳月份</a></li>
+          <li><a href="#no-tips">实用贴士</a></li>
+        </ul>
+      </div>
     </div>
-    <a class="homelink" href="../../index.html">返回首页</a>
+    <div class="footer-bottom">
+      <span>© 2026 世界景色图鉴 · 仅供旅行参考</span>
+      <span>国内篇 · 国外篇（按国家 → 地点）</span>
+    </div>
   </div>
 </footer>
 
 <script>
+// 导航
+var nav=document.getElementById('nav');
+function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
 // 路线 tabs
 document.querySelectorAll('.route-tabs button').forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -1057,16 +1193,27 @@ document.querySelectorAll('.route-tabs button').forEach(function(btn){
     document.getElementById(btn.dataset.pane).classList.add('active');
   });
 });
+
+// 滚动揭示
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+}else{
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}
+
 // 锚点高亮
 var spyLinks=document.querySelectorAll('.subnav a');
 var spyTargets=Array.prototype.map.call(spyLinks,function(a){return document.getElementById(a.dataset.spy)});
-function onScroll(){
-  var pos=window.scrollY+150,current=0;
+function spy(){
+  var pos=window.scrollY+170,current=0;
   spyTargets.forEach(function(t,i){if(t&&t.offsetTop<=pos)current=i});
   spyLinks.forEach(function(a,i){a.classList.toggle('active',i===current)});
 }
-window.addEventListener('scroll',onScroll,{passive:true});
-onScroll();
+window.addEventListener('scroll',spy,{passive:true});spy();
 </script>
 </body>
 </html>
