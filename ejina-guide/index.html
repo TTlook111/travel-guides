@@ -3,258 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>额济纳 · 世界景色图鉴</title>
+<title>额济纳 · 旅行景色图鉴</title>
 <meta name="description" content="额济纳胡杨林怎么玩：一道桥至八道桥分布、居延海日出、黑城怪树林、4天3晚行程、四季12个月景色差异与最佳观赏期、门票交通与防风沙装备。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122821'/%3E%3Cpath d='M5 24l6-9 3 4 3-5 10 10z' fill='%23C08A2E'/%3E%3Cpath d='M5 24h22' stroke='%23F4EFE2' stroke-width='1.4'/%3E%3Ccircle cx='23' cy='7' r='2.4' fill='%23CE382C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
-<style>
-:root{
-  --forest-deep:#122821; --forest:#1D4438; --pine:#33705B;
-  --paper:#F4EFE2; --card:#FBF8F0; --ink:#1E271E;
-  --swiss:#CE382C; --gold:#C08A2E; --ice:#2F6E97;
-  --muted:#6E7466; --line:#E1D9C6;
-  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
-  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
-
-/* ===== 导航 ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(244,239,226,.9);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:74px;display:flex;align-items:center;gap:28px}
-.brand{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.07em;white-space:nowrap;display:flex;align-items:center;gap:10px;color:#fff;transition:color .35s}
-.nav.scrolled .brand{color:var(--ink)}
-.brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
-.nav-links{display:flex;gap:30px;margin-left:auto;font-size:15px}
-.nav-links a{color:rgba(255,255,255,.82);padding:5px 2px;transition:color .25s}
-.nav.scrolled .nav-links a{color:var(--muted)}
-.nav-links a:hover{color:#fff}
-.nav.scrolled .nav-links a:hover{color:var(--ink)}
-.nav-links a.cur{color:#fff}
-.nav.scrolled .nav-links a.cur{color:var(--swiss)}
-
-/* ===== 横幅 ===== */
-.banner{position:relative;height:480px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
-.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.banner::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(14,26,20,.24)}
-.banner::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,22,17,.34) 0%,rgba(10,22,17,0) 38%,rgba(18,40,33,.82) 100%)}
-.banner .wrap{position:relative;z-index:2;padding-bottom:50px}
-.crumb{font-size:13px;letter-spacing:.06em;opacity:.86;margin-bottom:16px}
-.crumb a:hover{text-decoration:underline}
-.crumb span{margin:0 11px;opacity:.55}
-.banner h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,6.2vw,72px);line-height:1.08;letter-spacing:.04em}
-.banner h1 .en{font-style:italic;font-weight:500;font-size:.4em;opacity:.82;margin-left:18px}
-.banner p{font-size:16.5px;font-weight:300;margin-top:13px;opacity:.93;letter-spacing:.03em;max-width:60%}
-.coords{position:absolute;right:44px;bottom:56px;z-index:2;text-align:right;font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.68);line-height:2.1}
-.coords b{color:rgba(255,255,255,.9);font-weight:500}
-
-/* ===== 目的地档案 ===== */
-.dossier-wrap{position:relative;z-index:6;margin-top:-66px}
-.dossier{background:var(--forest-deep);border-radius:18px;box-shadow:0 32px 74px rgba(10,25,20,.42);display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden}
-.rec{padding:32px 16px;text-align:center;position:relative}
-.rec+.rec::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:1px;background:rgba(255,255,255,.14)}
-.rec .k{font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
-.rec .v{font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);font-weight:700;color:#fff;margin-top:10px}
-
-/* ===== 页内锚点条 ===== */
-.subnav{position:sticky;top:74px;z-index:90;background:rgba(244,239,226,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:8px}
-.subnav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;gap:38px;overflow-x:auto}
-.subnav a{font-size:15px;color:var(--muted);padding:16px 2px;white-space:nowrap;transition:color .2s}
-.subnav a:hover{color:var(--ink)}
-.subnav a.active{color:var(--ink);box-shadow:inset 0 -2.5px 0 var(--swiss);font-weight:500}
-
-/* ===== 章节标题 ===== */
-.sub-title{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:92px 0 44px;display:flex;align-items:center;gap:18px;scroll-margin-top:162px}
-.sub-title .idx{font-family:var(--sans);font-size:15px;font-weight:500;color:#fff;background:var(--swiss);width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.sub-title .en{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);letter-spacing:.03em}
-
-/* ===== 地点跨页 ===== */
-.place{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;margin-bottom:88px}
-.place.flip .pic{order:2}
-.place .pic{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(24,44,36,.2)}
-.place .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,17,0) 55%,rgba(10,22,17,.5) 100%)}
-.place .pic img{width:100%;height:450px;object-fit:cover}
-.place .pic img+img{height:250px;margin-top:16px}
-.place .pno{position:absolute;left:24px;bottom:14px;z-index:2;font-family:var(--serif);font-weight:900;font-size:72px;line-height:1;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);letter-spacing:.02em}
-.place h4{font-family:var(--serif);font-size:clamp(25px,2.6vw,31px);font-weight:700}
-.place h4 .en{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:6px;letter-spacing:.04em}
-.place .desc{font-size:15px;color:#434c43;margin:18px 0 20px}
-.spot-list li{font-size:14.5px;padding:12px 0 12px 28px;position:relative;border-bottom:1px dashed var(--line)}
-.spot-list li:last-child{border-bottom:none}
-.spot-list li::before{content:"";position:absolute;left:2px;top:20px;width:9px;height:9px;border:1.5px solid var(--swiss);transform:rotate(45deg)}
-.spot-list li b{color:var(--forest);font-weight:600;display:block;font-size:15px}
-.spot-list li span{color:var(--muted);font-size:13.5px}
-
-/* ===== 路线 ===== */
-.timeline{display:grid;grid-template-columns:118px 44px 1fr}
-.tl-day{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--forest);padding:26px 22px 0 0;text-align:right}
-.tl-day small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
-.tl-axis{position:relative}
-.tl-axis::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--line)}
-.tl-dot{position:absolute;left:calc(50% - 7px);top:33px;width:14px;height:14px;background:var(--card);border:2.5px solid var(--swiss);border-radius:50%;z-index:2}
-.tl-body{padding:20px 0 42px 26px}
-.tl-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
-.tl-card h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:8px}
-.tl-card p{font-size:14px;color:#48514a;line-height:1.7}
-.tl-card .stay{display:inline-block;margin-top:12px;font-size:12.5px;background:var(--paper);color:var(--pine);padding:4px 14px;border-radius:6px}
-.tl-note{margin-top:26px;background:var(--forest-deep);color:#e9f1f2;border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:1.75}
-.tl-note b{color:#FFD98A}
-
-/* ===== 四季 ===== */
-.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.season-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(24,44,36,.1);display:flex;flex-direction:column}
-.season-card .stripe{height:4px}
-.sp .stripe{background:#84AD76}.su .stripe{background:var(--pine)}.au .stripe{background:var(--gold)}.wi .stripe{background:var(--ice)}
-.season-card .pic{aspect-ratio:3/3.5;overflow:hidden}
-.season-card .pic img{width:100%;height:100%;object-fit:cover}
-.season-card .bd{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
-.season-card h5{font-family:var(--serif);font-size:21px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
-.season-card h5 .mon{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted)}
-.season-card .temp{font-size:12.5px;color:var(--ice);margin:9px 0 10px}
-.season-card p{font-size:13.5px;color:#48514a;line-height:1.72;flex:1}
-.season-card .who{margin-top:14px;font-size:12.5px;color:var(--pine);padding-top:13px;border-top:1px solid var(--line)}
-
-/* ===== 最佳月份 ===== */
-.best-banner{background:var(--forest-deep);color:#fff;border-radius:18px;padding:42px 48px;display:flex;align-items:center;gap:44px;margin-bottom:34px;flex-wrap:wrap;box-shadow:0 26px 60px rgba(10,25,20,.3)}
-.best-banner .big{font-size:14px;letter-spacing:.22em;color:rgba(255,255,255,.7)}
-.best-banner .big b{font-family:var(--serif);font-size:60px;font-weight:900;display:block;line-height:1.1;color:#FFD98A;margin-top:7px}
-.best-banner .why{font-size:14.5px;font-weight:300;flex:1;min-width:280px;color:rgba(255,255,255,.9);line-height:1.85}
-.best-chips{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 34px}
-.best-chips span{border:1px solid var(--line);background:var(--card);color:var(--gold);padding:8px 18px;border-radius:24px;font-size:13.5px;font-weight:600}
-
-/* ===== 贴士 ===== */
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 30px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
-.tip .ico{width:48px;height:48px;border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--forest)}
-.tip h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:10px}
-.tip p{font-size:14px;color:#48514a;line-height:1.75}
-.ticket-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
-.ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
-.ticket b{font-family:var(--serif);font-size:16px;color:var(--forest);display:block;margin-bottom:6px}
-.ticket span{font-size:13px;color:var(--muted);line-height:1.6;display:block}
-
-/* ===== 继续浏览 ===== */
-.continue{padding:118px 0 0;text-align:center}
-.continue .ck{font-size:13px;letter-spacing:.3em;color:var(--muted)}
-.continue h2{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:12px 0 42px}
-.next-card{display:grid;grid-template-columns:1fr;max-width:640px;margin:0 auto;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(24,44,36,.15);text-align:left;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
-.next-card:hover{transform:translateY(-8px);box-shadow:0 38px 80px rgba(24,44,36,.23)}
-.next-card .nbd{padding:34px 38px}
-.next-card .reg{font-size:12px;letter-spacing:.26em;color:var(--forest)}
-.next-card h3{font-family:var(--serif);font-size:26px;font-weight:700;margin:9px 0 8px}
-.next-card p{font-size:14px;color:var(--muted)}
-.next-card .btn{display:inline-block;margin-top:18px;font-size:14px;color:#fff;background:var(--forest);padding:11px 26px;border-radius:999px;transition:background .3s}
-.next-card:hover .btn{background:var(--swiss)}
-
-/* ===== 页脚 ===== */
-.footer{margin-top:118px;background:var(--forest-deep);color:rgba(255,255,255,.8);padding:74px 0 36px}
-.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;padding-bottom:52px}
-.footer .fbrand{font-family:var(--serif);font-size:24px;font-weight:700;color:#fff;display:flex;align-items:center;gap:11px}
-.footer .fbrand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg)}
-.footer .fdesc{font-size:14px;font-weight:300;margin-top:18px;max-width:380px;color:rgba(255,255,255,.6);line-height:1.8}
-.footer h5{font-size:12.5px;letter-spacing:.26em;color:rgba(255,255,255,.45);margin-bottom:20px}
-.footer ul li{margin-bottom:12px}
-.footer ul a{font-size:14.5px;color:rgba(255,255,255,.72);transition:color .2s}
-.footer ul a:hover{color:#fff}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.45)}
-
-/* ===== 滚动揭示 ===== */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-
-/* ===== 响应式 ===== */
-@media (max-width:1024px){
-  .dossier-wrap{margin-top:-40px}
-  .dossier{grid-template-columns:repeat(3,1fr)}
-  .rec:nth-child(3n+1)::before{display:none}
-  .seasons{grid-template-columns:repeat(2,1fr)}
-  .tips{grid-template-columns:1fr}
-  .ticket-grid{grid-template-columns:1fr 1fr}
-  .place{grid-template-columns:1fr;gap:24px;margin-bottom:60px}
-  .place.flip .pic{order:0}
-  .place .pic img{height:340px}
-  .footer-top{grid-template-columns:1fr 1fr}
-  .footer-top>div:first-child{grid-column:1/-1}
-}
-@media (max-width:680px){
-  .wrap{padding:0 20px}
-  .nav-inner{padding:0 20px;height:64px;gap:12px}
-  .nav-links{gap:18px;font-size:14px}
-  .brand{font-size:17px}
-  .coords{display:none}
-  .banner{height:400px}
-  .dossier-wrap{margin-top:0}
-  .subnav{top:64px}
-  .subnav-inner{padding:0 20px;gap:26px}
-  .dossier{grid-template-columns:repeat(2,1fr)}
-  .rec:nth-child(odd)::before{display:none}
-  .rec{padding:26px 12px}
-  .seasons{grid-template-columns:1fr}
-  .ticket-grid{grid-template-columns:1fr}
-  .timeline{grid-template-columns:82px 32px 1fr}
-  .tl-day{font-size:16px;padding:26px 14px 0 0}
-  .tl-body{padding:20px 0 38px 18px}
-  .best-banner{padding:32px 28px;gap:26px}
-  .best-banner .big b{font-size:48px}
-  .place .pic img{height:290px}
-  .place .pno{font-size:56px;left:18px}
-  .footer-top{grid-template-columns:1fr;gap:36px}
-}
-
-/* ===== 本页补充组件 ===== */
-.intro-lead{font-size:16.5px;color:#434c43;line-height:1.9;margin-bottom:22px}
-.intro-lead strong{color:var(--forest);font-weight:600}
-.intro-photo{border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(24,44,36,.2);margin:8px 0 56px}
-.intro-photo img{width:100%;height:420px;object-fit:cover}
-.intro-photo figcaption{padding:16px 22px;background:var(--card);font-size:13.5px;color:var(--muted)}
-.chart-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(24,44,36,.1);padding:34px 30px 22px;margin:34px 0 56px}
-.chart-card h5{font-family:var(--serif);font-size:20px;color:var(--forest);margin-bottom:4px}
-.chart-card .csub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
-.chart{width:100%;height:400px}
-.route-cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:14px 0 8px}
-.rcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(24,44,36,.1)}
-.rcard .rph{height:220px;overflow:hidden;position:relative}
-.rcard .rph img{width:100%;height:100%;object-fit:cover}
-.rcard .rbd{padding:26px 26px 28px}
-.rcard .rtags{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
-.rcard .rtags span{font-size:12px;background:var(--paper);color:var(--forest);padding:4px 12px;border-radius:20px}
-.rcard h5{font-family:var(--serif);font-size:21px;color:var(--forest);margin-bottom:8px}
-.rcard .rpath{font-size:13.5px;color:var(--ice);font-weight:500;background:rgba(47,110,151,.08);padding:10px 14px;border-radius:10px;margin-bottom:12px}
-.rcard ul{list-style:none;margin-bottom:14px}
-.rcard li{font-size:13.5px;color:#48514a;padding:5px 0 5px 18px;position:relative}
-.rcard li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:2px;background:var(--swiss)}
-.rcard .rfit{font-size:13px;color:var(--muted);padding-top:12px;border-top:1px dashed var(--line)}
-.rcard .rfit b{color:var(--forest)}
-.ext-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.ext-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(24,44,36,.1)}
-.ext-card .eph{height:210px;overflow:hidden}
-.ext-card .eph img{width:100%;height:100%;object-fit:cover}
-.ext-card .ebd{padding:22px}
-.ext-card .etag{font-size:12px;color:var(--swiss);font-weight:600;letter-spacing:.05em}
-.ext-card h5{font-family:var(--serif);font-size:18px;color:var(--forest);margin:5px 0 8px}
-.ext-card p{font-size:13.5px;color:#48514a;line-height:1.7}
-.best-photo{border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(24,44,36,.18);margin-bottom:34px}
-.best-photo img{width:100%;height:340px;object-fit:cover}
-.best-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
-.bp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.bp b{font-family:var(--serif);font-size:15px;color:var(--forest);display:block;margin-bottom:5px}
-.bp span{font-size:13px;color:var(--muted);line-height:1.6}
-.policy-note{margin-top:36px;font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;line-height:1.7}
-@media(max-width:680px){
-  .route-cards,.ext-grid,.best-points{grid-template-columns:1fr}
-  .intro-photo img,.best-photo img{height:280px}
-}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B1C1A'/%3E%3Cpath d='M5 24l6-9 3 4 3-5 10 10z' fill='%23C08A2E'/%3E%3Cpath d='M5 24h22' stroke='%23FFFFFF' stroke-width='1.4'/%3E%3Ccircle cx='23' cy='7' r='2.4' fill='%23C0492C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>景色图鉴</a>
+    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
     <div class="nav-links">
       <a href="../index.html">首页</a>
       <a href="../china/index.html" class="cur">国内篇</a>
@@ -614,7 +372,7 @@ a{color:inherit;text-decoration:none}
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <div class="fbrand"><span class="dot"></span>景色图鉴</div>
+        <div class="fbrand"><span class="dot"></span>旅行景色图鉴</div>
         <p class="fdesc">内蒙古额济纳 · 一年只美二十天的胡杨金秋，附八道桥序列、4 天行程、四季与最佳时间，旅行参考攻略。</p>
       </div>
       <div>
@@ -635,7 +393,7 @@ a{color:inherit;text-decoration:none}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 景色图鉴 · 仅供旅行参考</span>
+      <span>© 2026 旅行景色图鉴 · 仅供旅行参考</span>
       <span>季节时间、门票价格与车程为近年公开信息整理，可能随当年气候与政策变化</span>
     </div>
   </div>
@@ -667,7 +425,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 <script>
 (function(){
   if(typeof echarts==='undefined')return;
-  var PINE="#1D4438", GOLD="#C08A2E", TEAL="#33705B", RUST="#CE382C", INK="#6E7466";
+  var PINE="#3f3f3b", GOLD="#1b1c1a", TEAL="#2e7d6b", RUST="#c0492c", INK="#80807a";
 
   var bEl=document.getElementById("bridgeChart");
   if(bEl){
@@ -679,11 +437,11 @@ window.addEventListener('scroll',spy,{passive:true});spy();
       grid:{left:8,right:24,top:36,bottom:54,containLabel:true},
       tooltip:{trigger:"axis",axisPointer:{type:"shadow"},
         formatter:function(ps){var p=ps[0];return p.name.replace("\n"," ")+"<br/>看点指数 "+p.value+"<br/>"+tips[p.dataIndex];}},
-      xAxis:{type:"category",data:bridges,axisLabel:{color:INK,fontSize:12,lineHeight:16,interval:0},axisTick:{show:false},axisLine:{lineStyle:{color:"#d8d2c4"}}},
-      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#ece6d8"}},axisLabel:{color:"#9aa6ab",fontSize:11}},
+      xAxis:{type:"category",data:bridges,axisLabel:{color:INK,fontSize:12,lineHeight:16,interval:0},axisTick:{show:false},axisLine:{lineStyle:{color:"#d8d4c9"}}},
+      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#e6e3db"}},axisLabel:{color:"#9a9a93",fontSize:11}},
       series:[{
         type:"bar",data:bridgeScore.map(function(v){
-          var c= v>=85?GOLD : (v>=50?TEAL:"#c3c9c2");
+          var c= v>=85?GOLD : (v>=50?TEAL:"#d8d4c9");
           return {value:v,itemStyle:{color:c,borderRadius:[7,7,0,0]}};
         }),
         barWidth:"46%",
@@ -702,16 +460,16 @@ window.addEventListener('scroll',spy,{passive:true});spy();
       legend:{top:8,right:10,itemWidth:18,itemHeight:10,textStyle:{color:INK,fontSize:13},
         data:["综合适宜度","胡杨景观指数"]},
       tooltip:{trigger:"axis",valueSuffix:" 分"},
-      xAxis:{type:"category",boundaryGap:false,data:months,axisLine:{lineStyle:{color:"#d8d2c4"}},axisLabel:{color:INK}},
-      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#ece6d8"}},axisLabel:{color:"#9aa6ab",fontSize:11}},
+      xAxis:{type:"category",boundaryGap:false,data:months,axisLine:{lineStyle:{color:"#d8d4c9"}},axisLabel:{color:INK}},
+      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#e6e3db"}},axisLabel:{color:"#9a9a93",fontSize:11}},
       series:[
         {name:"综合适宜度",type:"line",smooth:true,data:[28,30,34,36,50,48,36,40,72,96,42,30],
           symbolSize:8,lineStyle:{color:GOLD,width:3.2},itemStyle:{color:GOLD},
-          areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(192,138,46,.24)"},{offset:1,color:"rgba(192,138,46,.02)"}]}},
+          areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(27,28,26,.24)"},{offset:1,color:"rgba(27,28,26,.02)"}]}},
           markPoint:{symbol:"pin",symbolSize:52,data:[{coord:[9,96],value:"巅峰",itemStyle:{color:GOLD},label:{color:"#fff",fontSize:11}}]}},
         {name:"胡杨景观指数",type:"line",smooth:true,data:[5,5,8,12,35,45,40,42,68,98,20,6],
           symbolSize:7,lineStyle:{color:TEAL,width:2.8},itemStyle:{color:TEAL},
-          areaStyle:{color:"rgba(51,112,91,.16)"}}
+          areaStyle:{color:"rgba(46,125,107,.16)"}}
       ]
     });
     window.addEventListener("resize",function(){monthChart.resize();});

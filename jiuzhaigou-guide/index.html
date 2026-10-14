@@ -3,227 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>九寨沟 · 世界景色图鉴</title>
+<title>九寨沟 · 旅行景色图鉴</title>
 <meta name="description" content="九寨沟怎么玩：Y字形三沟游览动线、三天两晚典型行程、四季月份区别与最佳季节、门票预约交通与装备贴士。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122821'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23F4EFE2'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23CE382C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
-<style>
-:root{
-  --forest-deep:#122821; --forest:#1D4438; --pine:#33705B;
-  --paper:#F4EFE2; --card:#FBF8F0; --ink:#1E271E;
-  --swiss:#CE382C; --gold:#C08A2E; --ice:#2F6E97;
-  --muted:#6E7466; --line:#E1D9C6;
-  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
-  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
-
-/* ===== 导航 ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(244,239,226,.9);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:74px;display:flex;align-items:center;gap:28px}
-.brand{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.07em;white-space:nowrap;display:flex;align-items:center;gap:10px;color:#fff;transition:color .35s}
-.nav.scrolled .brand{color:var(--ink)}
-.brand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg);display:inline-block}
-.nav-links{display:flex;gap:30px;margin-left:auto;font-size:15px}
-.nav-links a{color:rgba(255,255,255,.82);padding:5px 2px;transition:color .25s}
-.nav.scrolled .nav-links a{color:var(--muted)}
-.nav-links a:hover{color:#fff}
-.nav.scrolled .nav-links a:hover{color:var(--ink)}
-.nav-links a.cur{color:#fff}
-.nav.scrolled .nav-links a.cur{color:var(--swiss)}
-
-/* ===== 横幅 ===== */
-.banner{position:relative;height:480px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
-.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.banner::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(14,26,20,.24)}
-.banner::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,22,17,.34) 0%,rgba(10,22,17,0) 38%,rgba(18,40,33,.82) 100%)}
-.banner .wrap{position:relative;z-index:2;padding-bottom:50px}
-.crumb{font-size:13px;letter-spacing:.06em;opacity:.86;margin-bottom:16px}
-.crumb a:hover{text-decoration:underline}
-.crumb span{margin:0 11px;opacity:.55}
-.banner h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,6.2vw,72px);line-height:1.08;letter-spacing:.04em}
-.banner h1 .en{font-style:italic;font-weight:500;font-size:.4em;opacity:.82;margin-left:18px}
-.banner p{font-size:16.5px;font-weight:300;margin-top:13px;opacity:.93;letter-spacing:.03em}
-
-/* ===== 国家档案（深色压角） ===== */
-.dossier-wrap{position:relative;z-index:6;margin-top:-66px}
-.dossier{background:var(--forest-deep);border-radius:18px;box-shadow:0 32px 74px rgba(10,25,20,.42);display:grid;grid-template-columns:repeat(6,1fr);overflow:hidden}
-.rec{padding:32px 16px;text-align:center;position:relative}
-.rec+.rec::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:1px;background:rgba(255,255,255,.14)}
-.rec .k{font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
-.rec .v{font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);font-weight:700;color:#fff;margin-top:10px}
-
-/* ===== 页内锚点条 ===== */
-.subnav{position:sticky;top:74px;z-index:90;background:rgba(244,239,226,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:8px}
-.subnav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;gap:38px;overflow-x:auto}
-.subnav a{font-size:15px;color:var(--muted);padding:16px 2px;white-space:nowrap;transition:color .2s}
-.subnav a:hover{color:var(--ink)}
-.subnav a.active{color:var(--ink);box-shadow:inset 0 -2.5px 0 var(--swiss);font-weight:500}
-
-/* ===== 章节标题 ===== */
-.sub-title{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:92px 0 44px;display:flex;align-items:center;gap:18px;scroll-margin-top:162px}
-.sub-title .idx{font-family:var(--sans);font-size:15px;font-weight:500;color:#fff;background:var(--swiss);width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.sub-title .en{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);letter-spacing:.03em}
-
-/* ===== 地点跨页 ===== */
-.place{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;margin-bottom:88px}
-.place.flip .pic{order:2}
-.place .pic{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(24,44,36,.2)}
-.place .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,17,0) 55%,rgba(10,22,17,.5) 100%)}
-.place .pic img{width:100%;height:450px;object-fit:cover}
-.place .pno{position:absolute;left:24px;bottom:14px;z-index:2;font-family:var(--serif);font-weight:900;font-size:72px;line-height:1;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);letter-spacing:.02em}
-.place h4{font-family:var(--serif);font-size:clamp(25px,2.6vw,31px);font-weight:700}
-.place h4 .en{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:6px;letter-spacing:.04em}
-.place .desc{font-size:15px;color:#434c43;margin:18px 0 20px}
-.spot-list{list-style:none}
-.spot-list li{font-size:14.5px;padding:12px 0 12px 28px;position:relative;border-bottom:1px dashed var(--line)}
-.spot-list li:last-child{border-bottom:none}
-.spot-list li::before{content:"";position:absolute;left:2px;top:20px;width:9px;height:9px;border:1.5px solid var(--swiss);transform:rotate(45deg)}
-.spot-list li b{color:var(--forest);font-weight:600;display:block;font-size:15px}
-.spot-list li span{color:var(--muted);font-size:13.5px}
-
-/* ===== 路线 ===== */
-.route-tabs{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap}
-.route-tabs button{font-family:var(--sans);font-size:14.5px;padding:12px 28px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:all .25s;color:var(--ink)}
-.route-tabs button.active{background:var(--forest);color:#fff;border-color:var(--forest)}
-.route-pane{display:none}
-.route-pane.active{display:block;animation:fade .4s ease}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.timeline{display:grid;grid-template-columns:118px 44px 1fr}
-.tl-day{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--forest);padding:26px 22px 0 0;text-align:right}
-.tl-day small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
-.tl-axis{position:relative}
-.tl-axis::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--line)}
-.tl-dot{position:absolute;left:calc(50% - 7px);top:33px;width:14px;height:14px;background:var(--card);border:2.5px solid var(--swiss);border-radius:50%;z-index:2}
-.tl-body{padding:20px 0 42px 26px}
-.tl-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
-.tl-card .route{font-size:12.5px;color:var(--ice);margin-bottom:8px;font-weight:500;letter-spacing:.04em}
-.tl-card h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:8px}
-.tl-card p{font-size:14px;color:#48514a;line-height:1.7}
-.tl-card .stay{display:inline-block;margin-top:12px;font-size:12.5px;background:var(--paper);color:var(--pine);padding:4px 14px;border-radius:6px}
-
-/* ===== 通票（整卡深色） ===== */
-.pass{margin-top:12px;background:var(--forest);border-radius:16px;padding:36px 40px;color:#fff;box-shadow:0 24px 56px rgba(24,44,36,.25)}
-.pass h5{font-family:var(--serif);font-size:21px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
-.pass p{font-size:14.5px;color:rgba(255,255,255,.86);line-height:1.85}
-.pass p b{color:#FFD98A;font-weight:600}
-
-/* ===== 四季 ===== */
-.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.season-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(24,44,36,.1);display:flex;flex-direction:column}
-.season-card .stripe{height:4px}
-.sp .stripe{background:#84AD76}.su .stripe{background:var(--pine)}.au .stripe{background:var(--gold)}.wi .stripe{background:var(--ice)}
-.season-card .pic{aspect-ratio:3/3.5;overflow:hidden}
-.season-card .pic img{width:100%;height:100%;object-fit:cover}
-.season-card .bd{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
-.season-card h5{font-family:var(--serif);font-size:21px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
-.season-card h5 .mon{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted)}
-.season-card .temp{font-size:12.5px;color:var(--ice);margin:9px 0 10px}
-.season-card p{font-size:13.5px;color:#48514a;line-height:1.72;flex:1}
-.season-card .who{margin-top:14px;font-size:12.5px;color:var(--pine);padding-top:13px;border-top:1px solid var(--line)}
-
-/* ===== 最佳月份 ===== */
-.best-banner{background:var(--forest-deep);color:#fff;border-radius:18px;padding:42px 48px;display:flex;align-items:center;gap:44px;margin-bottom:34px;flex-wrap:wrap;box-shadow:0 26px 60px rgba(10,25,20,.3)}
-.best-banner .big{font-size:14px;letter-spacing:.22em;color:rgba(255,255,255,.7)}
-.best-banner .big b{font-family:var(--serif);font-size:60px;font-weight:900;display:block;line-height:1.1;color:#FFD98A;margin-top:7px}
-.best-banner .why{font-size:14.5px;font-weight:300;flex:1;min-width:280px;color:rgba(255,255,255,.9);line-height:1.85}
-
-/* ===== 贴士 ===== */
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 30px;box-shadow:0 10px 28px rgba(24,44,36,.08)}
-.tip .ico{width:48px;height:48px;border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--forest)}
-.tip h5{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:10px}
-.tip p{font-size:14px;color:#48514a;line-height:1.75}
-.tip ul{list-style:none;margin-top:6px}
-.tip ul li{font-size:13.5px;color:#48514a;padding:6px 0 6px 16px;position:relative;line-height:1.6}
-.tip ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.tip ul li b{color:var(--forest);font-weight:600}
-.tip.wide{grid-column:span 3}
-
-/* ===== 门票小卡 ===== */
-.ticket-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
-.ticket{text-align:left;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:12px;padding:16px}
-.ticket b{display:block;font-family:var(--serif);font-size:19px;color:var(--forest)}
-.ticket span{font-size:12px;color:var(--muted);line-height:1.5;display:block;margin-top:3px}
-.gear-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.gear-tags span{font-size:12.5px;background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:5px 12px;border-radius:20px}
-.chart-block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 30px 16px;margin:40px 0;box-shadow:0 10px 28px rgba(24,44,36,.08)}
-.chart-block h4{font-family:var(--serif);font-size:18px;color:var(--forest);margin-bottom:4px}
-.chart-block .csub{font-size:13px;color:var(--muted);margin-bottom:10px}
-
-/* ===== 继续浏览 ===== */
-.continue{padding:118px 0 0;text-align:center}
-.continue .ck{font-size:13px;letter-spacing:.3em;color:var(--muted)}
-.continue h2{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);font-weight:700;margin:12px 0 42px}
-
-/* ===== 页脚 ===== */
-.footer{margin-top:118px;background:var(--forest-deep);color:rgba(255,255,255,.8);padding:74px 0 36px}
-.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;padding-bottom:52px}
-.footer .fbrand{font-family:var(--serif);font-size:24px;font-weight:700;color:#fff;display:flex;align-items:center;gap:11px}
-.footer .fbrand .dot{width:9px;height:9px;background:var(--swiss);transform:rotate(45deg)}
-.footer .fdesc{font-size:14px;font-weight:300;margin-top:18px;max-width:380px;color:rgba(255,255,255,.6);line-height:1.8}
-.footer h5{font-size:12.5px;letter-spacing:.26em;color:rgba(255,255,255,.45);margin-bottom:20px}
-.footer ul li{margin-bottom:12px}
-.footer ul a{font-size:14.5px;color:rgba(255,255,255,.72);transition:color .2s}
-.footer ul a:hover{color:#fff}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.45)}
-
-/* ===== 滚动揭示 ===== */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-
-/* ===== 响应式 ===== */
-@media (max-width:1024px){
-  .dossier-wrap{margin-top:-40px}
-  .dossier{grid-template-columns:repeat(3,1fr)}
-  .rec:nth-child(3n+1)::before{display:none}
-  .seasons{grid-template-columns:repeat(2,1fr)}
-  .tips{grid-template-columns:1fr}
-  .tip.wide{grid-column:span 1}
-  .ticket-row{grid-template-columns:1fr 1fr}
-  .place{grid-template-columns:1fr;gap:24px;margin-bottom:60px}
-  .place.flip .pic{order:0}
-  .place .pic img{height:340px}
-  .footer-top{grid-template-columns:1fr 1fr}
-  .footer-top>div:first-child{grid-column:1/-1}
-}
-@media (max-width:680px){
-  .wrap{padding:0 20px}
-  .nav-inner{padding:0 20px;height:64px;gap:12px}
-  .nav-links{gap:18px;font-size:14px}
-  .brand{font-size:17px}
-  .banner{height:400px}
-  .dossier-wrap{margin-top:0}
-  .subnav{top:64px}
-  .subnav-inner{padding:0 20px;gap:26px}
-  .dossier{grid-template-columns:repeat(2,1fr)}
-  .rec:nth-child(odd)::before{display:none}
-  .rec{padding:26px 12px}
-  .seasons{grid-template-columns:1fr}
-  .timeline{grid-template-columns:82px 32px 1fr}
-  .tl-day{font-size:16px;padding:26px 14px 0 0}
-  .tl-body{padding:20px 0 38px 18px}
-  .best-banner{padding:32px 28px;gap:26px}
-  .best-banner .big b{font-size:48px}
-  .pass{padding:30px 26px}
-  .place .pic img{height:290px}
-  .place .pno{font-size:56px;left:18px}
-  .ticket-row{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr;gap:36px}
-}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B1C1A'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23C0492C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <!-- ===== 导航 ===== -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>世界景色图鉴</a>
+    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
     <div class="nav-links">
       <a href="../index.html">首页</a>
       <a href="../china/index.html" class="cur">国内篇</a>
@@ -286,12 +76,12 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 
-  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 20px">沟内分布着 <strong>108 个高山钙华海子</strong>（当地人把湖泊称作「海子」），由钙化堤埂层层串联。湖水因深浅、水底沉积物与光线角度不同，呈现宝蓝、翡翠绿、孔雀翎、藏青等千百种色彩，清澈得能看见水下沉睡的枯木。三条主沟在诺日朗交汇，整体呈一个巨大的「Y」字。景区实行封闭管理，<strong>私家车不能进沟，统一换乘观光车</strong>。观光车先把游客送到沟尾高处，再沿木质栈道一路向下步行游览——「先上后下、由高到低」，是理解九寨沟一整天动线的关键。</p>
+  <p style="font-size:15px;color:#3f3f3b;max-width:780px;margin:-20px 0 20px">沟内分布着 <strong>108 个高山钙华海子</strong>（当地人把湖泊称作「海子」），由钙化堤埂层层串联。湖水因深浅、水底沉积物与光线角度不同，呈现宝蓝、翡翠绿、孔雀翎、藏青等千百种色彩，清澈得能看见水下沉睡的枯木。三条主沟在诺日朗交汇，整体呈一个巨大的「Y」字。景区实行封闭管理，<strong>私家车不能进沟，统一换乘观光车</strong>。观光车先把游客送到沟尾高处，再沿木质栈道一路向下步行游览——「先上后下、由高到低」，是理解九寨沟一整天动线的关键。</p>
 
   <!-- ===== 2 游玩流程 ===== -->
   <h3 class="sub-title" id="route"><span class="idx">2</span>先到沟口，再乘观光车沿「Y」字先上后下 <span class="en">Itinerary · 3 天 2 晚</span></h3>
 
-  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 36px">九寨沟的交通枢纽是沟口的漳扎镇。抵达后把行李放在镇上，第二天一早进沟，观光车直达沟尾，再由高到低把三条沟串起来，一天看尽九寨水。</p>
+  <p style="font-size:15px;color:#3f3f3b;max-width:780px;margin:-20px 0 36px">九寨沟的交通枢纽是沟口的漳扎镇。抵达后把行李放在镇上，第二天一早进沟，观光车直达沟尾，再由高到低把三条沟串起来，一天看尽九寨水。</p>
 
   <div class="pass reveal">
     <h5>
@@ -368,7 +158,7 @@ a{color:inherit;text-decoration:none}
   <!-- ===== 3 沿线风景 ===== -->
   <h3 class="sub-title" id="gallery"><span class="idx">3</span>除了五花海，沟里还藏着这些不容错过的画面 <span class="en">Along the Way</span></h3>
 
-  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 40px">从中国最宽的钙华瀑布到《西游记》片头的珍珠滩，从最小最艳的五彩池到清晨无风的镜海——它们和一百零八个海子一起，构成完整的九寨。</p>
+  <p style="font-size:15px;color:#3f3f3b;max-width:780px;margin:-20px 0 40px">从中国最宽的钙华瀑布到《西游记》片头的珍珠滩，从最小最艳的五彩池到清晨无风的镜海——它们和一百零八个海子一起，构成完整的九寨。</p>
 
   <div class="place reveal">
     <div class="pic">
@@ -417,7 +207,7 @@ a{color:inherit;text-decoration:none}
   <!-- ===== 4 四季指南 ===== -->
   <h3 class="sub-title" id="seasons"><span class="idx">4</span>四季皆景，但水色与山林完全不同 <span class="en">Seasons</span></h3>
 
-  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 40px">九寨沟的景色随月份剧烈变化：春天桃花映水、夏天飞瀑生烟、秋天彩林倒映、冬天蓝冰映雪。雨季水色是否通透、秋季彩林何时最盛，是选季节时最该权衡的事。</p>
+  <p style="font-size:15px;color:#3f3f3b;max-width:780px;margin:-20px 0 40px">九寨沟的景色随月份剧烈变化：春天桃花映水、夏天飞瀑生烟、秋天彩林倒映、冬天蓝冰映雪。雨季水色是否通透、秋季彩林何时最盛，是选季节时最该权衡的事。</p>
 
   <div class="seasons">
     <div class="season-card sp reveal">
@@ -490,7 +280,7 @@ a{color:inherit;text-decoration:none}
   <!-- ===== 6 实用贴士 ===== -->
   <h3 class="sub-title" id="tips"><span class="idx">6</span>门票预约、高原反应与装备清单 <span class="en">Practical Tips</span></h3>
 
-  <p style="font-size:15px;color:#434c43;max-width:780px;margin:-20px 0 40px">九寨沟实行实名预约、每日限流，旺季务必提前订票、赶早进沟。以下信息整理自公开攻略，票价与开放政策请以景区当年官方公告为准。</p>
+  <p style="font-size:15px;color:#3f3f3b;max-width:780px;margin:-20px 0 40px">九寨沟实行实名预约、每日限流，旺季务必提前订票、赶早进沟。以下信息整理自公开攻略，票价与开放政策请以景区当年官方公告为准。</p>
 
   <div class="tips">
     <div class="tip wide reveal">
@@ -549,7 +339,7 @@ a{color:inherit;text-decoration:none}
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <div class="fbrand"><span class="dot"></span>世界景色图鉴</div>
+        <div class="fbrand"><span class="dot"></span>旅行景色图鉴</div>
         <p class="fdesc">一百零八个海子藏在雪山与彩林之间，水在这里有了千百种颜色。愿你在最好的秋天抵达，看一次被秋风打翻调色盘的九寨，懂得什么叫「九寨归来不看水」。本页为旅行信息整理，海拔、里程、票价、预约及开放政策会随季节与景区公告调整，出行前请通过九寨沟景区官方渠道核对。本页风景配图由 AI 生成，仅供示意，实际景观以当地为准。</p>
       </div>
       <div>
@@ -569,7 +359,7 @@ a{color:inherit;text-decoration:none}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 世界景色图鉴 · 仅供旅行参考</span>
+      <span>© 2026 旅行景色图鉴 · 仅供旅行参考</span>
       <span>国内篇 · 四川阿坝 · 九寨沟</span>
     </div>
   </div>
@@ -629,22 +419,22 @@ var FF="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
   var area=line+' L'+X(data.length-1).toFixed(1)+','+(T+pH).toFixed(1)+' L'+X(0).toFixed(1)+','+(T+pH).toFixed(1)+' Z';
   var g='';
   [2000,2300,2600,2900,3200].forEach(function(v){var y=Y(v);
-    g+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e6e0d3" stroke-dasharray="4 4"/>';
-    g+='<text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#75848c" font-family="'+FF+'">'+v+'</text>';});
+    g+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e6e3db" stroke-dasharray="4 4"/>';
+    g+='<text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#8a8a84" font-family="'+FF+'">'+v+'</text>';});
   var yp=Y(3101);
-  g+='<line x1="'+L+'" y1="'+yp+'" x2="'+(W-R)+'" y2="'+yp+'" stroke="#cf8a2e" stroke-dasharray="6 5" stroke-width="1.6"/>';
-  g+='<text x="'+(L+6)+'" y="'+(yp-7)+'" font-size="11.5" fill="#cf8a2e" font-weight="600" font-family="'+FF+'">最高点 · 长海约 3100m（比川西高海拔景区温和）</text>';
+  g+='<line x1="'+L+'" y1="'+yp+'" x2="'+(W-R)+'" y2="'+yp+'" stroke="#1b1c1a" stroke-dasharray="6 5" stroke-width="1.6"/>';
+  g+='<text x="'+(L+6)+'" y="'+(yp-7)+'" font-size="11.5" fill="#1b1c1a" font-weight="600" font-family="'+FF+'">最高点 · 长海约 3100m（比川西高海拔景区温和）</text>';
   labs.forEach(function(lb,i){
-    g+='<text x="'+X(i)+'" y="'+(T+pH+24)+'" text-anchor="middle" font-size="12" fill="#33464f" font-weight="600" font-family="'+FF+'">'+lb[0]+'</text>';
-    if(lb[1])g+='<text x="'+X(i)+'" y="'+(T+pH+42)+'" text-anchor="middle" font-size="10.5" fill="#8a979e" font-family="'+FF+'">'+lb[1]+'</text>';});
+    g+='<text x="'+X(i)+'" y="'+(T+pH+24)+'" text-anchor="middle" font-size="12" fill="#1b1c1a" font-weight="600" font-family="'+FF+'">'+lb[0]+'</text>';
+    if(lb[1])g+='<text x="'+X(i)+'" y="'+(T+pH+42)+'" text-anchor="middle" font-size="10.5" fill="#9a9a93" font-family="'+FF+'">'+lb[1]+'</text>';});
   g+='<path d="'+area+'" fill="url(#altGrad)"/>';
-  g+='<path d="'+line+'" fill="none" stroke="#2f8f96" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  g+='<path d="'+line+'" fill="none" stroke="#2e7d6b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
   pts.forEach(function(p,i){
-    g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="#2f8f96" stroke="#fff" stroke-width="2"><title>'+labs[i][0]+' · 海拔约 '+data[i]+' 米</title></circle>';
+    g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="#2e7d6b" stroke="#fff" stroke-width="2"><title>'+labs[i][0]+' · 海拔约 '+data[i]+' 米</title></circle>';
     var first=i===0;
-    g+='<text x="'+(first?p[0]+10:p[0])+'" y="'+(first?p[1]+4:p[1]-13)+'" text-anchor="'+(first?'start':'middle')+'" font-size="12" font-weight="700" fill="#1d5160" font-family="'+FF+'">'+data[i]+'</text>';});
+    g+='<text x="'+(first?p[0]+10:p[0])+'" y="'+(first?p[1]+4:p[1]-13)+'" text-anchor="'+(first?'start':'middle')+'" font-size="12" font-weight="700" fill="#1b1c1a" font-family="'+FF+'">'+data[i]+'</text>';});
   el.style.height='auto';
-  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="进沟海拔抬升示意图"><defs><linearGradient id="altGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f96" stop-opacity="0.34"/><stop offset="1" stop-color="#2f8f96" stop-opacity="0.03"/></linearGradient></defs>'+g+'</svg>';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="进沟海拔抬升示意图"><defs><linearGradient id="altGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d6b" stop-opacity="0.34"/><stop offset="1" stop-color="#2e7d6b" stop-opacity="0.03"/></linearGradient></defs>'+g+'</svg>';
 })();
 
 (function(){
@@ -660,21 +450,21 @@ var FF="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
   var area=line+' L'+X(months.length-1).toFixed(1)+','+(T+pH).toFixed(1)+' L'+X(0).toFixed(1)+','+(T+pH).toFixed(1)+' Z';
   var g='';
   var ax=X(8)-step/2,bx=X(9)+step/2;
-  g+='<rect x="'+ax+'" y="'+T+'" width="'+(bx-ax)+'" height="'+pH+'" fill="#bd5538" opacity="0.10"/>';
-  g+='<text x="'+((ax+bx)/2)+'" y="'+(T+pH-12)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#bd5538" font-family="'+FF+'" style="paint-order:stroke;stroke:#efe8db;stroke-width:3.5px;stroke-linejoin:round">黄金窗口 · 9月下旬–10月中旬</text>';
+  g+='<rect x="'+ax+'" y="'+T+'" width="'+(bx-ax)+'" height="'+pH+'" fill="#c0492c" opacity="0.10"/>';
+  g+='<text x="'+((ax+bx)/2)+'" y="'+(T+pH-12)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0492c" font-family="'+FF+'" style="paint-order:stroke;stroke:#f1efe9;stroke-width:3.5px;stroke-linejoin:round">黄金窗口 · 9月下旬–10月中旬</text>';
   [0,25,50,75,100].forEach(function(v){var y=Y(v);
-    g+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e6e0d3" stroke-dasharray="4 4"/>';
-    g+='<text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#75848c" font-family="'+FF+'">'+v+'</text>';});
-  months.forEach(function(m,i){g+='<text x="'+X(i)+'" y="'+(T+pH+24)+'" text-anchor="middle" font-size="12" fill="#51636d" font-family="'+FF+'">'+m+'</text>';});
+    g+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e6e3db" stroke-dasharray="4 4"/>';
+    g+='<text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#8a8a84" font-family="'+FF+'">'+v+'</text>';});
+  months.forEach(function(m,i){g+='<text x="'+X(i)+'" y="'+(T+pH+24)+'" text-anchor="middle" font-size="12" fill="#55555a" font-family="'+FF+'">'+m+'</text>';});
   g+='<path d="'+area+'" fill="url(#monGrad)"/>';
-  g+='<path d="'+line+'" fill="none" stroke="#cf8a2e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  g+='<path d="'+line+'" fill="none" stroke="#1b1c1a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
   pts.forEach(function(p,i){
     var peak=i===9;
-    g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(peak?6.5:4)+'" fill="'+(peak?'#bd5538':'#cf8a2e')+'" stroke="#fff" stroke-width="'+(peak?2.5:1.8)+'"><title>'+months[i]+' · 综合适宜度 '+score[i]+' / 100</title></circle>';
-    if(i===8)g+='<text x="'+p[0]+'" y="'+(p[1]-13)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#bd5538" font-family="'+FF+'">88</text>';
-    if(peak)g+='<text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="#bd5538" font-family="'+FF+'">96</text>';});
+    g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(peak?6.5:4)+'" fill="'+(peak?'#c0492c':'#1b1c1a')+'" stroke="#fff" stroke-width="'+(peak?2.5:1.8)+'"><title>'+months[i]+' · 综合适宜度 '+score[i]+' / 100</title></circle>';
+    if(i===8)g+='<text x="'+p[0]+'" y="'+(p[1]-13)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0492c" font-family="'+FF+'">88</text>';
+    if(peak)g+='<text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c0492c" font-family="'+FF+'">96</text>';});
   el.style.height='auto';
-  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="全年12个月综合适宜度走势"><defs><linearGradient id="monGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf8a2e" stop-opacity="0.34"/><stop offset="1" stop-color="#cf8a2e" stop-opacity="0.03"/></linearGradient></defs>'+g+'</svg>';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="全年12个月综合适宜度走势"><defs><linearGradient id="monGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1c1a" stop-opacity="0.34"/><stop offset="1" stop-color="#1b1c1a" stop-opacity="0.03"/></linearGradient></defs>'+g+'</svg>';
 })();
 </script>
 </body>

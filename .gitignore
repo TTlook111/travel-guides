@@ -6,3 +6,6 @@ _parts/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 预览/渲染缓存
+.preview/
