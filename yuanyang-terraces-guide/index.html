@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>元阳梯田 · 旅行景色图鉴</title>
 <meta name="description" content="元阳梯田什么时候去最美：灌水镜面期、多依树日出、坝达与老虎嘴日落、爱春蓝梯田，4天3晚行程、四季12个月差异、门票交通与装备贴士。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B1C1A'/%3E%3Cpath d='M4 24 C8 20 12 20 16 24 S24 28 28 24 M4 18 C8 14 12 14 16 18 S24 22 28 18 M4 12 C8 8 12 8 16 12 S24 16 28 12' fill='none' stroke='%23FFFFFF' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='7' r='2.4' fill='%23C0492C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2311141A'/%3E%3Cpath d='M4 24 C8 20 12 20 16 24 S24 28 28 24 M4 18 C8 14 12 14 16 18 S24 22 28 18 M4 12 C8 8 12 8 16 12 S24 16 28 12' fill='none' stroke='%23FFFFFF' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='7' r='2.4' fill='%23E05536'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
@@ -407,7 +408,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 <script>
 (function(){
   if(typeof echarts==='undefined')return;
-  var PINE="#3f3f3b", TEAL="#2e7d6b", GOLD="#1b1c1a", AQUA="#3f7da2", INK="#80807a";
+  var PINE="#c3beb2", TEAL="#4fb39c", GOLD="#efe9dc", AQUA="#7fb8dd", INK="#8b877c";
 
   var yearEl=document.getElementById("yearChart");
   if(yearEl){
@@ -422,7 +423,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
       tooltip:{formatter:function(p){var d=data[p.dataIndex];return rows[p.dataIndex]+"<br/>时段 "+dayLabel(d[0])+" – "+dayLabel(d[1])+"<br/>最佳 "+dayLabel(d[2])+" – "+dayLabel(d[3]);}},
       xAxis:{type:"value",min:0,max:365,interval:30,
         axisLabel:{color:INK,formatter:function(v){return dayLabel(v);}},
-        axisLine:{show:true,lineStyle:{color:"#d8d4c9"}},splitLine:{lineStyle:{color:"#e6e3db"}}},
+        axisLine:{show:true,lineStyle:{color:"#3a4049"}},splitLine:{lineStyle:{color:"#2a2f38"}}},
       yAxis:{type:"category",data:rows,axisTick:{show:false},
         axisLabel:{color:PINE,fontSize:13,fontWeight:600},axisLine:{show:false}},
       series:[{
@@ -433,7 +434,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
           var x1=api.coord([api.value(2),api.value(0)])[0];
           var h=20; var segs=[];
           segs.push({type:"rect",shape:{x:x0,y:y-h/2,width:x1-x0,height:h,r:4},
-            style:{fill:"rgba(46,125,107,.26)",stroke:TEAL,lineWidth:1}});
+            style:{fill:"rgba(79,179,156,.28)",stroke:TEAL,lineWidth:1}});
           var px0=api.coord([api.value(3),api.value(0)])[0];
           var px1=api.coord([api.value(4),api.value(0)])[0];
           segs.push({type:"rect",shape:{x:px0,y:y-h/2,width:px1-px0,height:h,r:4},
@@ -456,16 +457,16 @@ window.addEventListener('scroll',spy,{passive:true});spy();
       legend:{top:8,right:10,itemWidth:18,itemHeight:10,textStyle:{color:INK,fontSize:13},
         data:["综合适宜度","镜面光影指数"]},
       tooltip:{trigger:"axis",valueSuffix:" 分"},
-      xAxis:{type:"category",boundaryGap:false,data:months,axisLine:{lineStyle:{color:"#d8d4c9"}},axisLabel:{color:INK}},
-      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#e6e3db"}},axisLabel:{color:"#9a9a93",fontSize:11}},
+      xAxis:{type:"category",boundaryGap:false,data:months,axisLine:{lineStyle:{color:"#3a4049"}},axisLabel:{color:INK}},
+      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#2a2f38"}},axisLabel:{color:"#a49f94",fontSize:11}},
       series:[
         {name:"综合适宜度",type:"line",smooth:true,data:[95,92,80,62,55,48,45,48,60,68,82,93],
           symbolSize:8,lineStyle:{color:GOLD,width:3.2},itemStyle:{color:GOLD},
-          areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(27,28,26,.24)"},{offset:1,color:"rgba(27,28,26,.02)"}]}},
-          markPoint:{symbol:"pin",symbolSize:52,data:[{coord:[0,95],value:"最佳",itemStyle:{color:GOLD},label:{color:"#fff",fontSize:11}}]}},
+          areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(239,233,220,.22)"},{offset:1,color:"rgba(239,233,220,.02)"}]}},
+          markPoint:{symbol:"pin",symbolSize:52,data:[{coord:[0,95],value:"最佳",itemStyle:{color:GOLD},label:{color:"#171b22",fontSize:11}}]}},
         {name:"镜面光影指数",type:"line",smooth:true,data:[96,92,75,40,20,10,8,12,35,55,80,95],
           symbolSize:7,lineStyle:{color:AQUA,width:2.8},itemStyle:{color:AQUA},
-          areaStyle:{color:"rgba(63,125,162,.16)"}}
+          areaStyle:{color:"rgba(127,184,221,.20)"}}
       ]
     });
     window.addEventListener("resize",function(){monthChart.resize();});

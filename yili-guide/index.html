@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>伊犁 · 旅行景色图鉴</title>
 <meta name="description" content="伊犁什么时候去最美：霍城薰衣草、那拉提与喀拉峻草原、赛里木湖、昭苏油菜花的追花时间轴，7天6晚环线、四季12个月差异、门票交通与装备贴士。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B1C1A'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23C0492C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2311141A'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23E05536'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
@@ -440,7 +441,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 <script>
 (function(){
   if(typeof echarts==='undefined')return;
-  var PINE="#3f3f3b", TEAL="#2e7d6b", GOLD="#1b1c1a", LAV="#c0492c", INK="#80807a";
+  var PINE="#c3beb2", TEAL="#4fb39c", GOLD="#efe9dc", LAV="#e05536", INK="#8b877c";
 
   /* 追花时间轴甘特图 */
   var bloomEl=document.getElementById("bloomChart");
@@ -455,7 +456,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
       tooltip:{formatter:function(p){var d=data[p.dataIndex];return rows[p.dataIndex]+"<br/>花期 "+dayLabel(d[0])+" – "+dayLabel(d[1])+"<br/>盛花 "+dayLabel(d[2])+" – "+dayLabel(d[3]);}},
       xAxis:{type:"value",min:14,max:150,interval:15,
         axisLabel:{color:INK,formatter:function(v){return dayLabel(v);}},
-        axisLine:{show:true,lineStyle:{color:"#d8d4c9"}},splitLine:{lineStyle:{color:"#e6e3db"}}},
+        axisLine:{show:true,lineStyle:{color:"#3a4049"}},splitLine:{lineStyle:{color:"#2a2f38"}}},
       yAxis:{type:"category",data:rows,axisTick:{show:false},
         axisLabel:{color:PINE,fontSize:13,fontWeight:600},axisLine:{show:false}},
       series:[{
@@ -466,7 +467,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
           var x1=api.coord([api.value(2),api.value(0)])[0];
           var h=20; var segs=[];
           segs.push({type:"rect",shape:{x:x0,y:y-h/2,width:x1-x0,height:h,r:4},
-            style:{fill:"rgba(46,125,107,.26)",stroke:TEAL,lineWidth:1}});
+            style:{fill:"rgba(79,179,156,.28)",stroke:TEAL,lineWidth:1}});
           var px0=api.coord([api.value(3),api.value(0)])[0];
           var px1=api.coord([api.value(4),api.value(0)])[0];
           segs.push({type:"rect",shape:{x:px0,y:y-h/2,width:px1-px0,height:h,r:4},
@@ -490,16 +491,16 @@ window.addEventListener('scroll',spy,{passive:true});spy();
       legend:{top:8,right:10,itemWidth:18,itemHeight:10,textStyle:{color:INK,fontSize:13},
         data:["综合适宜度","追花 / 花海指数"]},
       tooltip:{trigger:"axis",valueSuffix:" 分"},
-      xAxis:{type:"category",boundaryGap:false,data:months,axisLine:{lineStyle:{color:"#d8d4c9"}},axisLabel:{color:INK}},
-      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#e6e3db"}},axisLabel:{color:"#9a9a93",fontSize:11}},
+      xAxis:{type:"category",boundaryGap:false,data:months,axisLine:{lineStyle:{color:"#3a4049"}},axisLabel:{color:INK}},
+      yAxis:{type:"value",max:100,splitLine:{lineStyle:{color:"#2a2f38"}},axisLabel:{color:"#a49f94",fontSize:11}},
       series:[
         {name:"综合适宜度",type:"line",smooth:true,data:[25,28,32,52,68,88,95,86,72,58,38,28],
           symbolSize:8,lineStyle:{color:GOLD,width:3.2},itemStyle:{color:GOLD},
-          areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(27,28,26,.24)"},{offset:1,color:"rgba(27,28,26,.02)"}]}},
-          markPoint:{symbol:"pin",symbolSize:52,data:[{coord:[6,95],value:"最佳",itemStyle:{color:GOLD},label:{color:"#fff",fontSize:11}}]}},
+          areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(239,233,220,.22)"},{offset:1,color:"rgba(239,233,220,.02)"}]}},
+          markPoint:{symbol:"pin",symbolSize:52,data:[{coord:[6,95],value:"最佳",itemStyle:{color:GOLD},label:{color:"#171b22",fontSize:11}}]}},
         {name:"追花 / 花海指数",type:"line",smooth:true,data:[0,0,10,45,62,92,90,60,40,20,0,0],
           symbolSize:7,lineStyle:{color:LAV,width:2.8},itemStyle:{color:LAV},
-          areaStyle:{color:"rgba(192,73,44,.16)"}}
+          areaStyle:{color:"rgba(224,85,54,.18)"}}
       ]
     });
     window.addEventListener("resize",function(){monthChart.resize();});
