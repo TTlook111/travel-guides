@@ -329,3 +329,10 @@ python -m http.server 8000
 ### 全站「地形之外」
 
 首页的罗弗敦路线可拖动、点选停靠点并切换季节。国内和国外目录各有独立的风景筛选和目的地预览。13 份攻略均有新封面、章节预览、四季图鉴和上一篇/下一篇；点击预览会进入原章节。现有路径和章节锚点照常可访问。交互支持鼠标、触屏、键盘和减少动态效果设置；无需构建，仍可直接打开 `index.html`。
+
+### 罗弗敦照片与地形来源
+
+- 首页雷讷湾全景来自 [Siegfried Rabanser / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blick_vom_Reinebringen.jpg)，原图 18,101 × 6,221；网站派生文件有裁切与 WebP 压缩，沿用 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)。
+- 哈姆诺伊照片来自 [Henrique Pinto / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lofoten_-1_Hamn%C3%B8y,_Lofoten,_Norway_2024-08-22_Henrique_Pinto_(Flickr_public_domain).jpg)，CC0；网站版本裁切与压缩。
+- 公开高程 © Kartverket（经 [Mapzen/AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)）；道路地图 © [Kartverket Topografisk Norgeskart](https://data.norge.no/en/data-services/68959b9b-1e1e-3ec3-b532-d2dbab6c1ced/topografisk-norgeskart-wms)。E10 线路为 [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 数据经 OSRM 路由、简化和投影。3D 视图为真实高程网格，垂直起伏有所夸张；所有视图都不能代替导航或实时路况。
+- 普通浏览无需构建；修改 Three.js 地形代码后可运行 `npx esbuild assets/e10/terrain3d.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --outfile=assets/e10/terrain3d.bundle.js`。
