@@ -3,6 +3,15 @@
   const $ = selector => document.querySelector(selector);
   const canvas = $('#world-canvas');
   const viewport = $('#world-viewport');
+  const mapElement=$('.world-map');
+  const peek=$('#atlas-peek');
+  const peekImage=peek.querySelector('img');
+  const peekGuide=$('#atlas-peek-guide');
+  const peekGo=$('#atlas-peek-go');
+  const peekClose=$('#atlas-peek-close');
+  const coarse=matchMedia('(hover: none)');
+  let previewPlace=null, previewAnchor=null, peekTimer=0, dismissTimer=0, photoTicket=0;
+  let suppressFocus=false, tappedPreview=false;
   const coordinates = $('#world-coordinate');
   const skip = $('#world-skip-flight');
   const landing = $('.landing-rings');
@@ -40,7 +49,31 @@
     pin.setAttribute('aria-label', '探索'+place.name);
     label.textContent = place.name;
     pin.append(label);
-    pin.addEventListener('click',() => select(place));
+    pin.dataset.destination=place.id;
+    pin.setAttribute('aria-controls','atlas-peek');
+    pin.setAttribute('aria-expanded','false');
+    let touchPress=false;
+    pin.addEventListener('pointerdown',e=>{touchPress=e.pointerType==='touch';});
+    pin.addEventListener('pointerenter',e=>{
+      if(e.pointerType==='touch' || coarse.matches || flight) return;
+      clearTimeout(dismissTimer);
+      clearTimeout(peekTimer);
+      peekTimer=setTimeout(()=>showPreview(place,pin),145);
+    });
+    pin.addEventListener('pointerleave',()=>{clearTimeout(peekTimer);if(previewPlace===place) scheduleDismiss();});
+    pin.addEventListener('focus',()=>{
+      if(!suppressFocus && pin.matches(':focus-visible') && !flight) showPreview(place,pin);
+    });
+    pin.addEventListener('blur',()=>{if(previewPlace===place)scheduleDismiss();});
+    pin.addEventListener('click',e=>{
+      const touch=e.pointerType==='touch' || (e.detail>0 && (touchPress || coarse.matches));
+      touchPress=false;
+      if(touch){
+        if(previewPlace!==place)showPreview(place,pin,true);
+        return;
+      }
+      select(place);
+    });
     pinFragment.append(pin);
     place.pin = pin;
   });
@@ -52,6 +85,7 @@
   cluster.textContent='横断山脉及周边 · 5';
   cluster.setAttribute('aria-label','放大横断山脉及周边，查看 5 个目的地');
   cluster.addEventListener('click',()=>{
+    closePreview();
     zoomGoal=null;
     coast=null;
     const target={lat:31*radians,lon:101*radians,zoom:1.48};
@@ -82,6 +116,7 @@
   let focused = false;
   function notify(phase,approach=null) {
     world.dataset.fieldPhase=phase;
+    world.classList.toggle('arrival-sequence',phase==='arrived' && Boolean(approach));
     readout.hidden=phase!=='flight';
     window.dispatchEvent(new CustomEvent('field-atlas',{detail:{phase,place:active,station:focused && active.id==='norway' ? getHash()[1] : undefined,approach}}));
   }
@@ -139,6 +174,7 @@
     }};
   }
   function select(place) {
+    closePreview();
     zoomGoal=null;
     coast=null;
     if (active===place) {
@@ -199,6 +235,7 @@
     requestDraw();
   }
   function reset() {
+    closePreview();
     zoomGoal=null;
     coast=null;
     const wasFocused=focused;
@@ -253,8 +290,10 @@
   }
 
   function restore() {
+    closePreview();
     zoomGoal=null;
     coast=null;
+    if(location.hash==='#e10' || location.hash==='#atlas')history.replaceState(history.state,'','#place-norway/reine');
     const place=location.hash.startsWith('#place-') && places.get(getHash()[0]);
     if(!place) {
       if(location.hash==='#top' && focused) reset();
@@ -352,6 +391,7 @@
       if(!reserved) labels.push(marker);
     });
     $('.pin-leaders').setAttribute('d',leaders.join(''));
+    positionPreview();
     paintTrack(axes,radius);
     const point=project(active.vector,axes,radius);
     landing.setAttribute('transform','translate('+point.x+' '+point.y+')');
@@ -488,6 +528,7 @@
     requestDraw();
   }
   function activateFallback(){
+    closePreview();
     if(flight) finishFlight();
     ready=false;
     canvas.hidden=true;
@@ -500,7 +541,7 @@
     drawnLine.setAttribute('d','');
     flightTail.setAttribute('d','');
     aircraft.style.visibility='hidden';
-    $('#map-hint').textContent='静态地球 · 可从下方选择攻略';
+    $('#map-hint').textContent='静态地球 · 点地球上的地名打开攻略';
   }
   const texture=new Image();
   texture.onload=() => {
@@ -513,7 +554,7 @@
       canvas.setAttribute('aria-label','交互地球：拖动或按方向键旋转，滚轮或加减键缩放，Home 回到总览');
       $('.planet-poster').hidden=true;
       const touchHints=matchMedia('(pointer: coarse)');
-      const hint=()=>$('#map-hint').textContent=touchHints.matches?'横拖转动 · 双指捏合 · 点路牌读攻略':'拖动转球 · 滚轮缩放 · 点路牌读攻略';
+      const hint=()=>$('#map-hint').textContent=touchHints.matches?'横拖转动 · 双指捏合 · 轻点路牌预览':'拖动转球 · 滚轮缩放 · 悬停路牌看风景';
       hint();
       touchHints.addEventListener('change',hint);
       new ResizeObserver(resize).observe(viewport);
@@ -541,7 +582,120 @@
     select(nextPlace());
     if(!viewportVisible()) $('.world-stage').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
   });
-  const mapElement=$('.world-map');
+  function showPreview(place,pin,touch=false) {
+    if(flight || pin.hidden || mapElement.inert)return;
+    clearTimeout(dismissTimer);
+    clearTimeout(peekTimer);
+    if(place===previewPlace)return;
+    previewAnchor?.setAttribute('aria-expanded','false');
+    previewPlace=place;
+    previewAnchor=pin;
+    tappedPreview=touch;
+    pin.setAttribute('aria-expanded','true');
+    const stamp=++photoTicket;
+    peek.hidden=false;
+    $('#atlas-peek-name').textContent=place.name;
+    $('#atlas-peek-region').textContent=place.region+' / '+place.number;
+    $('#atlas-peek-story').textContent=place.postcard;
+    $('#atlas-peek-credit').textContent=place.credit==='攻略配图'?'示意配图':('实拍 · '+place.credit);
+    peekGuide.href=place.link.href;
+    peekGo.firstChild.textContent='飞往'+place.name+' ';
+    peek.classList.remove('reveal');
+    peekImage.hidden=true;
+    function loaded(){
+      if(stamp!==photoTicket || peek.hidden)return;
+      peekImage.hidden=false;
+      peek.classList.add('reveal');
+    }
+    peekImage.onload=loaded;
+    peekImage.onerror=()=>{
+      if(stamp===photoTicket)$('#atlas-peek-credit').textContent='照片暂不可用';
+    };
+    peekImage.alt=place.name+(place.credit==='攻略配图'?' · 攻略配图':' · 风景实拍');
+    peekImage.src=place.photo;
+    if(peekImage.complete && peekImage.naturalWidth) loaded();
+    positionPreview();
+  }
+
+  function positionPreview() {
+    if(!previewAnchor)return;
+    if(previewAnchor.hidden || mapElement.inert){closePreview();return;}
+    if(innerWidth<=700 || coarse.matches)return;
+    const panel=peek.getBoundingClientRect();
+    const area=mapElement.getBoundingClientRect();
+    const pin=previewAnchor.getBoundingClientRect();
+    const label=previewAnchor.firstElementChild.getBoundingClientRect();
+    // Leave a safe path from the label to the postcard, even near the screen edge.
+    const right=Math.max(pin.right,label.right)-area.left;
+    const left=Math.min(pin.left,label.left)-area.left;
+    const fromRight=right+panel.width+10<=area.width-9;
+    const fromLeft=left-panel.width-10>=9;
+    const y=pin.top+pin.height/2-area.top;
+    const top=clamp(y-40,9,Math.max(9,area.height-panel.height-12));
+    const rightX=right+9, leftX=left-panel.width-9;
+    function covered(x){
+      let score=0;
+      for(const place of places.values()){
+        if(place.pin===previewAnchor || place.pin.hidden)continue;
+        const box=place.pin.getBoundingClientRect();
+        const px=box.left+box.width/2-area.left, py=box.top+box.height/2-area.top;
+        if(px>x-18 && px<x+panel.width+18 && py>top-12 && py<top+panel.height+12)score++;
+      }
+      return score;
+    }
+    const useRight=fromRight && (!fromLeft || covered(rightX)<=covered(leftX));
+    const x=useRight?rightX:fromLeft?leftX:clamp(rightX,9,Math.max(9,area.width-panel.width-9));
+    peek.dataset.side=useRight?'right':fromLeft?'left':'free';
+    peek.style.setProperty('--peek-arrow',clamp(y-top,14,Math.max(14,panel.height-14))+'px');
+    peek.style.left=x+'px';
+    peek.style.top=top+'px';
+  }
+
+  function scheduleDismiss() {
+    if(tappedPreview || coarse.matches)return;
+    clearTimeout(dismissTimer);
+    dismissTimer=setTimeout(()=>{
+      if(previewAnchor?.matches(':hover,:focus-visible') || peek.matches(':hover,:focus-within')) return;
+      closePreview();
+    },225);
+  }
+
+  function closePreview(returnFocus=false) {
+    clearTimeout(peekTimer);
+    clearTimeout(dismissTimer);
+    if(!previewPlace)return;
+    const pin=previewAnchor;
+    pin.setAttribute('aria-expanded','false');
+    peek.hidden=true;
+    photoTicket++;
+    previewPlace=null;
+    previewAnchor=null;
+    tappedPreview=false;
+    if(returnFocus && !pin.hidden){
+      suppressFocus=true;
+      pin.focus({preventScroll:true});
+      suppressFocus=false;
+    }
+  }
+
+  peek.addEventListener('pointerenter',()=>clearTimeout(dismissTimer));
+  peek.addEventListener('pointerleave',scheduleDismiss);
+  peek.addEventListener('focusin',()=>clearTimeout(dismissTimer));
+  peek.addEventListener('focusout',scheduleDismiss);
+  peekGo.addEventListener('click',()=>{
+    if(previewPlace)select(previewPlace);
+  });
+  peekClose.addEventListener('click',()=>closePreview(true));
+  document.addEventListener('pointerdown',e=>{
+    if(!previewPlace || peek.contains(e.target) || e.target.closest('.world-pin')) return;
+    closePreview();
+  },true);
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape' && previewPlace){
+      e.preventDefault();
+      closePreview(peek.contains(document.activeElement));
+    }
+  });
   mapElement.addEventListener('wheel',e=>{
     if(!ready || flight || mapElement.inert || !e.deltaY || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
     const rect=viewport.getBoundingClientRect();
@@ -550,6 +704,7 @@
     // Outside the visible sphere, the wheel still scrolls the page.
     if(distance>radius*1.05) return;
     e.preventDefault();
+    closePreview();
     const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
     changeZoom(Math.exp(-clamp(amount,-180,180)*.0017),e.clientX,e.clientY);
   },{passive:false});
@@ -569,6 +724,7 @@
   }
   canvas.addEventListener('pointerdown',e=>{
     if(flight || e.button!==0) return;
+    closePreview();
     const touch=e.pointerType==='touch';
     if(!touch&&!e.isPrimary) return;
     zoomGoal=null;

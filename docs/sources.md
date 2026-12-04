@@ -46,3 +46,7 @@
 - DejaVu Sans Mono：[字体许可证](../assets/atlas/vendor/DEJAVU-LICENSE.txt)。
 
 README 的项目截图展示实际网页，截图内的摄影与地图素材仍适用上文各自的署名与授权。仓库本身尚未声明统一的开源许可证。
+
+## 动效参考
+
+地点预览与落地阅读借鉴 MotionVideo 的 [遮罩揭示](https://motionvideo.xyz/zh/moves/transitions/wipe-transition) 与 [错峰出场](https://motionvideo.xyz/zh/moves/timing/staggered-timing)。实现、地图与照片均来自本项目，没有引入参考站的视频或源代码。

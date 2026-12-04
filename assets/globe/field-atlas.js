@@ -271,36 +271,4 @@
   addEventListener('field-atlas',e=>render(e.detail));
   render(state.current());
 
-  const search = $('#field-search');
-  const resultCount = $('#field-count');
-  const placeList = [...document.querySelectorAll('.world-option')];
-  $('.field-find').hidden=false;
-  function filter(){
-    const q=search.value.trim().toLocaleLowerCase();
-    let count=0;
-    for(const entry of placeList){
-      const text=[entry.textContent,entry.dataset.region,entry.dataset.anchor,entry.dataset.summary,...data.places[entry.dataset.place][2].map(x=>x[0])].join(' ');
-      entry.parentElement.hidden=!text.toLocaleLowerCase().includes(q);
-      if(!entry.parentElement.hidden)count++;
-    }
-    $('.world-list').classList.toggle('field-results',Boolean(q));
-    resultCount.textContent=count ? count+' 个目的地' : '没找到，试试别的地名或关键词';
-  }
-  placeList.forEach(entry=>{
-    const direct=document.createElement('a');
-    direct.href=entry.href;
-    direct.className='field-direct';
-    direct.setAttribute('aria-label','直接阅读'+entry.querySelector('span').textContent+'攻略');
-    direct.textContent='读攻略 ↗';
-    entry.after(direct);
-  });
-  search.addEventListener('input',filter);
-  search.addEventListener('keydown',event=>{
-    if(event.key==='Escape' && search.value){search.value='';filter();}
-    if(event.key==='Enter'){
-      const first=placeList.find(link=>!link.parentElement.hidden);
-      if(first){event.preventDefault();first.focus();first.click();}
-    }
-  });
-  filter();
 })();

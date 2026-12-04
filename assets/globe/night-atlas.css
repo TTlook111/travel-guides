@@ -141,3 +141,90 @@
  .world[data-field-mode=local] .pass-body h2{line-height:1.05;font-size:clamp(31px,2.9vw,51px)}
  .world[data-field-mode=local] .field-reading{border-top:0;padding-top:18px}
 }
+
+/* A single postcard follows the active sign, not a second permanent sidebar. */
+.atlas-peek{
+  position:absolute;z-index:8;left:0;top:0;width:min(260px,calc(100% - 24px));color:#202a36;
+  background:#f5efe4;border:1px solid #cac2ad;border-radius:6px;
+  box-shadow:0 14px 42px #050b15b8;isolation:isolate
+}
+.atlas-peek::before{
+  content:"";position:absolute;z-index:-1;top:var(--peek-arrow,44px);left:-6px;
+  width:10px;height:10px;background:#f5efe4;border-bottom:1px solid #cac2ad;border-left:1px solid #cac2ad;
+  transform:translateY(-50%) rotate(45deg)
+}
+.atlas-peek[data-side=left]::before{left:auto;right:-6px;border:0;border-top:1px solid #cac2ad;border-right:1px solid #cac2ad}
+.atlas-peek[data-side=free]::before{display:none}
+.atlas-peek-photo{position:relative;height:128px;margin:0;background:#182739;border-radius:5px 5px 0 0;overflow:hidden}
+.atlas-peek-image{position:absolute;inset:0;display:block;overflow:hidden}
+.atlas-peek-image img{width:100%;height:100%;object-fit:cover;display:block}
+.atlas-peek-photo figcaption{
+  position:absolute;left:9px;bottom:8px;z-index:1;
+  color:#fff4e7;background:#111b2bde;border-radius:2px;padding:2px 6px;font-size:9px;line-height:1.4
+}
+.atlas-peek-info{padding:10px 12px 11px}
+.atlas-peek-region{color:#526278;font-size:9px;font-weight:750;letter-spacing:.06em}
+.atlas-peek-info h2{
+  font:820 clamp(22px,2.45vw,33px)/1.15 "Noto Serif CJK SC","Songti SC",SimSun,serif;
+  color:#182536;margin:3px 0 5px
+}
+.atlas-peek-info p{font-size:11px;line-height:1.6;color:#344453;margin:0}
+.atlas-peek-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:8px;font-size:11px}
+.atlas-peek-actions button,.atlas-peek-actions a{min-height:32px;display:inline-flex;align-items:center;gap:5px}
+.atlas-peek-actions button{
+  border:1px solid #bf8f76;background:#f4d7c3;color:#35251e;padding:3px 9px;border-radius:3px;font-weight:750;cursor:pointer
+}
+.atlas-peek-actions button:hover,.atlas-peek-actions button:focus-visible{background:#eac0a4}
+.atlas-peek-actions a{color:#40566d;text-decoration:underline;text-underline-offset:2px}
+#atlas-peek-close{
+  position:absolute;right:7px;top:7px;z-index:2;display:grid;place-items:center;
+  border:1px solid #eed9c380;border-radius:4px;background:#111b2bea;color:#fff3e5;font-size:20px;line-height:1;
+  width:30px;height:30px;padding:0;cursor:pointer
+}
+.world-pin[aria-expanded=true]::before{inset:6px;background:#ffad76;box-shadow:0 0 0 4px #ffad7657}
+.world-pin[aria-expanded=true] span{opacity:1;background:#ffc29a;color:#172231}
+@media(max-width:700px),(hover:none){
+ .world .atlas-peek{
+   position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:auto;
+   bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-width:580px;margin-inline:auto
+ }
+ .atlas-peek::before{display:none}
+ .atlas-peek-photo{height:clamp(92px,29vw,150px)}
+ .atlas-peek-actions button,.atlas-peek-actions a{min-height:42px}
+ #atlas-peek-close{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .atlas-peek.reveal .atlas-peek-image{animation:postcard-mask .29s cubic-bezier(.18,.72,.2,1) both}
+ .atlas-peek.reveal .atlas-peek-info{animation:arrival-detail .28s ease-out .055s both}
+ .world[data-field-phase=arrived].arrival-sequence .world-pass .pass-photo img{
+   animation:postcard-mask .54s cubic-bezier(.19,.65,.22,1) .13s both
+ }
+ .world[data-field-phase=arrived].arrival-sequence .world-pass .pass-photo figcaption,
+ .world[data-field-phase=arrived].arrival-sequence .world-pass .pass-body{
+   animation:arrival-detail .32s ease-out .30s both
+ }
+ .world[data-field-phase=arrived].arrival-sequence .world-pass .field-reading,
+ .world[data-field-phase=arrived].arrival-sequence .world-pass .pass-foot{
+   animation:arrival-detail .30s ease-out .51s both
+ }
+ .world[data-field-phase=arrived].arrival-sequence .world-pass :focus-within,
+ .atlas-peek.reveal :focus-within{animation-duration:0s;animation-delay:0s}
+}
+@keyframes postcard-mask{from{clip-path:inset(0 0 100% 0);transform:scale(1.08)}to{clip-path:inset(0);transform:scale(1)}}
+@keyframes arrival-detail{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+
+/* The portal has no catalogue below the map. The static globe is the fallback menu. */
+.atlas-static-pins{
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;
+  overflow:visible;pointer-events:none
+}
+.planet-poster[hidden] ~ .atlas-static-pins{display:none}
+.atlas-static-pins a{pointer-events:auto;outline:none}
+.atlas-static-pins path{fill:none;stroke:#dbc8af;stroke-width:1.2;opacity:.66}
+.atlas-static-pins circle{fill:#fff0da;stroke:#20324a;stroke-width:1.5}
+.atlas-static-pins text{
+  font:750 14px/1 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#fff2df;
+  stroke:#0e1a2d;stroke-width:6;paint-order:stroke;stroke-linejoin:round
+}
+.atlas-static-pins a:is(:focus,:hover) text{fill:#ffb58a;text-decoration:underline}
+@media(max-width:700px){.atlas-static-pins text{font-size:20px}}
