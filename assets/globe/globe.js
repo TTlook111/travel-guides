@@ -42,7 +42,18 @@
     pinFragment.append(pin);
     place.pin = pin;
   });
-  $('#world-pins').append(pinFragment);
+  const regionMembers = new Set(['yading','meili','jiuzhaigou','linzhi','yuanyang']);
+  const cluster = document.createElement('button');
+  cluster.type='button';
+  cluster.className='world-cluster';
+  cluster.hidden=true;
+  cluster.textContent='横断山脉及周边 · 5';
+  cluster.setAttribute('aria-label','放大横断山脉及周边，查看 5 个目的地');
+  cluster.addEventListener('click',()=>{
+    view = {lat:31*radians,lon:101*radians,zoom:1.48};
+    requestDraw();
+  });
+  $('#world-pins').append(pinFragment,cluster);
 
   let view = {...initialView};
   let active = places.get('yading');
@@ -55,6 +66,13 @@
   let renderer = null;
   let ready = false;
 
+  const world = $('.world');
+  const getHash = () => location.hash.slice(7).split('/');
+  let focused = false;
+  function notify(phase) {
+    world.dataset.fieldPhase=phase;
+    window.dispatchEvent(new CustomEvent('field-atlas',{detail:{phase,place:active,station:focused && active.id==='norway' ? getHash()[1] : undefined}}));
+  }
   const nextPlace = () => places.get(tour[(tour.indexOf(active.id)+1)%tour.length]);
   function updatePass() {
     places.forEach(place => {
@@ -65,6 +83,7 @@
     const photo = $('#world-photo');
     if (photo.getAttribute('src') !== active.photo) photo.src = active.photo;
     photo.alt = active.name + ' · ' + active.credit;
+    $('#field-credit').textContent=active.credit==='攻略配图'?'攻略配图 · 非现场定位':active.credit;
     $('#world-name').textContent = active.name;
     $('#world-region').textContent = active.region;
     $('#world-summary').textContent = active.summary;
@@ -75,7 +94,9 @@
     $('#world-guide').href = active.link.href;
     const next = $('#world-next');
     next.href = nextPlace().link.href;
-    next.setAttribute('aria-label','飞往下一站：'+nextPlace().name);
+    next.setAttribute('aria-label','飞往'+nextPlace().name);
+    next.firstChild.textContent='飞往'+nextPlace().name+' ';
+    next.hidden=focused && active.id==='norway';
   }
 
   function basis() {
@@ -108,12 +129,19 @@
   function select(place) {
     if (active===place) {
       if (flight) finishFlight();
+      if(focused) return;
+      focused=true;
+      history.replaceState(history.state,'','#place-'+place.id);
+      view=sightline(place);
+      finishFlight();
+      updatePass();
       return;
     }
     const from=active;
     const divert = flight && route;
     const departure = divert ? route.pointAt(route.progress) : from.vector;
     active = place;
+    focused=true;
     updatePass();
     history.replaceState(history.state,'','#place-'+place.id);
     route = greatCircle(departure,place);
@@ -129,6 +157,7 @@
     const start = {...view};
     flight={start,target,begin:performance.now(),ms:clamp(900+route.arc*1380,1050,2300)};
     viewport.dataset.stage='flight';
+    notify('flight');
     skip.hidden=false;
     $('#world-status').textContent = '飞往 '+place.name;
     requestDraw();
@@ -143,13 +172,20 @@
     if(document.activeElement===skip) $('#world-guide').focus({preventScroll:true});
     skip.hidden=true;
     $('#world-announcement').textContent='已选中'+active.name+'，地图标注：'+active.anchor;
+    if(focused) notify('arrived');
     requestDraw();
   }
   function reset() {
+    const wasFocused=focused;
+    focused=false;
     if(flight) finishFlight();
     route=null;
     touchdown=0;
     view={...initialView};
+    if(wasFocused && location.hash.startsWith('#place-')) history.replaceState(history.state,'','#top');
+    $('#world-status').textContent='当前地点';
+    updatePass();
+    notify('overview');
     $('#world-leg').textContent='示意航线，不代表实际航班';
     requestDraw();
   }
@@ -159,8 +195,12 @@
     requestDraw();
   }
   function restore() {
-    const place=location.hash.startsWith('#place-') && places.get(location.hash.slice(7));
-    if(!place) return;
+    const place=location.hash.startsWith('#place-') && places.get(getHash()[0]);
+    if(!place) {
+      if(location.hash==='#top' && focused) reset();
+      return;
+    }
+    focused=true;
     active=place;
     route=null;
     flight=null;
@@ -170,6 +210,7 @@
     $('#world-status').textContent='当前地点';
     $('#world-leg').textContent='示意航线，不代表实际航班';
     updatePass();
+    notify('arrived');
     requestDraw();
   }
   function requestDraw() {
@@ -193,11 +234,21 @@
     renderer.paint(axes,radius/size);
     const occupied=[];
     const labels=[];
+    const clustered=!focused && view.zoom<1.13;
+    const group=project(vector(28.9*radians,100.8*radians),axes,radius);
+    const groupShown=clustered && group.z>.28 && group.x>35 && group.x<size-35 && group.y>24 && group.y<size-24;
+    cluster.hidden=!groupShown;
+    if(groupShown){
+      cluster.style.left=group.x+'px';
+      cluster.style.top=group.y+'px';
+      occupied.push(group);
+      labels.push(group);
+    }
     const leaders=[];
     const ordered=[active,...[...places.values()].filter(place=>place!==active)];
     ordered.forEach(place => {
       const p=project(place.vector,axes,radius);
-      place.pin.hidden=p.z<.20 || p.x<16 || p.x>size-16 || p.y<16 || p.y>size-16;
+      place.pin.hidden=(groupShown && regionMembers.has(place.id)) || p.z<.20 || p.x<16 || p.x>size-16 || p.y<16 || p.y>size-16;
       if(place.pin.hidden) return;
       // Give nearby coordinates independent hit areas; a leader preserves their actual location.
       let marker={x:p.x,y:p.y};
@@ -362,6 +413,7 @@
     $('.pin-leaders').setAttribute('d','');
     landing.style.visibility='hidden';
     places.forEach(place=>place.pin.hidden=true);
+    cluster.hidden=true;
     flightLine.setAttribute('d','');
     drawnLine.setAttribute('d','');
     aircraft.style.visibility='hidden';
@@ -414,15 +466,20 @@
   canvas.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0) return;
     if(flight) finishFlight();
-    drag={x:e.clientX,y:e.clientY,lat:view.lat,lon:view.lon,id:e.pointerId};
+    drag={x:e.clientX,y:e.clientY,lat:view.lat,lon:view.lon,id:e.pointerId,touch:e.pointerType==='touch',locked:e.pointerType!=='touch'};
     canvas.setPointerCapture(e.pointerId);
     canvas.classList.add('dragging');
   });
   canvas.addEventListener('pointermove',e=>{
     if(!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.locked){
+      if(Math.abs(dx)<7 || Math.abs(dx)<=Math.abs(dy)) return;
+      drag.locked=true;
+    }
     const factor=2.2/(size*view.zoom);
-    view.lon=drag.lon-(e.clientX-drag.x)*factor;
-    view.lat=clamp(drag.lat+(e.clientY-drag.y)*factor,-1.48,1.48);
+    view.lon=drag.lon-dx*factor;
+    if(!drag.touch) view.lat=clamp(drag.lat+dy*factor,-1.48,1.48);
     requestDraw();
   });
   canvas.addEventListener('lostpointercapture',()=>{
@@ -446,6 +503,10 @@
   });
   addEventListener('hashchange',restore);
   reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches){touchdown=0;if(flight) finishFlight();requestDraw();}});
+  window.fieldAtlas={
+    current:()=>({phase:world.dataset.fieldPhase||'overview',place:active,station:focused && active.id==='norway' ? getHash()[1] : undefined}),
+    overview:reset,
+  };
   updatePass();
   restore();
 })();

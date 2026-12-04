@@ -1,0 +1,126 @@
+.world{--paper:#f5ecd7;--muted:#c2cdb8;--lime:#eaf78d;--side:clamp(17px,3.4vw,68px);background:#14231d}
+.world-nav{height:65px;background:#112019;border-bottom-color:#b1caa24d}
+.world-brand strong{letter-spacing:.07em}
+.world-nav nav{font-weight:700}.world-nav nav a:last-child{border:1px solid #a0b67877;padding:6px 11px;border-radius:4px}
+.world-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,29%);min-height:clamp(620px,calc(100svh - 158px),900px);align-items:stretch;padding:0;gap:0;background:radial-gradient(ellipse at 31% 53%,#52634a,#263a2d 57%,#17271e 85%);overflow:hidden}
+.world-hero{position:absolute;left:var(--side);top:28px;padding:0;max-width:42%;z-index:3}
+.world-hero h1{font-size:clamp(42px,6.3vw,115px);margin:8px 0 13px;letter-spacing:-.08em;text-shadow:0 4px 25px #17271e}
+.world-hero h1 span{margin-left:.02em}.world-hero p{font-size:13px;line-height:1.5}
+.world-map{width:auto;min-width:0;left:0;right:29%;top:0;bottom:0;transform:none;transition:opacity .45s ease;overflow:hidden}
+.planet-viewport{width:min(100%,calc(clamp(620px,calc(100svh - 158px),900px) + 170px));transform:translateY(3%);margin:0}
+.world-controls{bottom:44px}.map-hint{bottom:13px}
+.planet-viewport canvas,.planet-viewport canvas.dragging{touch-action:pan-y}
+.world-pin span{border-radius:2px;color:#1b2c23;background:#f3efd7;border:1px solid #344d3d82;box-shadow:0 2px 6px #14292170;font-size:12px}
+.world-pin[aria-pressed=true] span{color:#1b2c23;background:var(--lime);border-color:#d8fb787c}
+.world-pin::before{background:#fff0bc}
+.world-pass{grid-column:2;align-self:stretch;max-width:none;margin:0;border-radius:0;background:#f0efd8;display:flex;min-width:0;flex-direction:column;z-index:5;width:100%;box-shadow:-13px 0 38px #0b1b154d}
+.pass-head{height:auto;min-height:41px;gap:6px;font-size:10px}
+.pass-head-right{gap:5px;white-space:nowrap}
+#field-overview{background:#253423;color:#f6f8cc;border:1px solid #253423;cursor:pointer;border-radius:3px;padding:3px 7px;font-size:10px}
+#field-overview:is(:hover,:focus-visible){background:#f3f8ba;color:#1c2c1b}
+.pass-photo{margin:0;height:clamp(164px,16vw,285px);flex:none;position:relative;isolation:isolate}
+.pass-photo figcaption{position:absolute;bottom:7px;right:8px;background:#12231bdf;color:#f7f3d2;font-size:9px;padding:3px 6px;max-width:90%}
+.pass-body{padding:clamp(15px,2.2vw,30px) clamp(13px,2vw,30px) 16px}
+.pass-body h2{font-size:clamp(34px,4.1vw,69px);margin:7px 0 8px}
+.pass-body p{font-size:13px}
+.pass-foot{margin:auto 0 0;min-height:47px;padding-inline:clamp(13px,2vw,28px)}
+.pass-foot a{min-height:43px}.pass-foot a:first-child{font-weight:850}.pass-foot #world-next{color:#294a2c}
+.field-anchor{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+.field-reading{border-top:1px solid #2e4b2b3b;margin:0 clamp(13px,2vw,30px);padding:15px 0 10px}
+.field-chapter-kicker{color:#475943;font-size:10px;letter-spacing:.11em;font-weight:700}
+.field-reading h3{font:800 clamp(20px,2.5vw,38px)/1.2 "Noto Serif CJK SC","Songti SC",SimSun,serif;margin:5px 0 7px}
+#field-story,.field-tip{font-size:13px;line-height:1.65}
+.field-tip{border-left:2px solid #536749;background:#e4e7cd;padding:6px 8px;margin:8px 0;color:#304b34}
+.field-chapters{padding:0;margin:11px 0 0;list-style:none}
+.field-chapters a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #2f4a2a38;font-size:12px;min-height:35px}
+.field-chapters a:is(:hover,:focus-visible){color:#1d571d;text-decoration:underline}
+.field-chapters small{color:#4d6547;font-weight:750}
+.field-stops,.field-steps{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.field-steps{display:grid;grid-template-columns:1fr 1fr}
+.field-stops button,.field-steps button{color:#253723;background:transparent;border:1px solid #3e573d66;border-radius:3px;font-size:11px;min-height:35px;padding:4px 7px;cursor:pointer}
+.field-stops button[aria-pressed=true],.field-steps button:not([disabled]):hover{background:#d8e695;border-color:#53764a}
+.field-steps button:disabled{color:#66735d;cursor:default;opacity:.68}
+.world[data-field-mode=local] .world-map{opacity:0;pointer-events:none}.world[data-field-mode=local] .world-hero{visibility:hidden}
+.world[data-field-mode=guide] .world-hero p,.world[data-field-phase=flight] .world-hero p{visibility:hidden}
+.world[data-field-mode=guide] .world-hero h1,.world[data-field-phase=flight] .world-hero h1{font-size:clamp(31px,4.3vw,70px)}
+.field-coast{position:absolute;inset:0 29% 0 0;z-index:3;background:#142e2b;isolation:isolate;animation:field-reveal .56s ease-out both}
+.field-coast-sheet{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.field-coast svg{display:block;width:100%;height:100%;max-width:none;overflow:visible}
+.field-coast-sheet:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#132922a0,transparent 24%,transparent 78%,#11291fd4),linear-gradient(90deg,#122b2332,transparent 27%)}
+.field-map-head,.field-map-caption{position:absolute;z-index:1;left:var(--side);pointer-events:none;color:#fff4d9}
+.field-map-head{top:24px;display:flex;flex-direction:column;gap:5px;text-shadow:0 2px 10px #091d16}
+.field-map-head span,.field-map-caption{font-size:10px;font-weight:700;letter-spacing:.07em}
+.field-map-head strong{font:850 clamp(32px,5.4vw,85px)/1.02 "Noto Serif CJK SC","Songti SC",SimSun,serif;letter-spacing:-.04em}
+.field-map-caption{bottom:18px;color:#f6eac8}
+.field-coast svg path{fill:none;stroke:#d5d9a7;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:.48}
+.field-coast svg .field-track{stroke:#edfa91;stroke-width:3.9;opacity:1;filter:drop-shadow(0 1px 2px #162e22)}
+.field-station{fill:#122a20;stroke:#f6ebc4;stroke-width:2;cursor:pointer}
+.field-station.is-current{fill:#e2fb91;stroke:#1a3420;stroke-width:2.2}
+.field-vehicle{r:6;fill:#fbf6ce;stroke:#273829;stroke-width:1.5;filter:drop-shadow(0 0 8px #e6ff76);pointer-events:none}
+@keyframes field-reveal{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+.field-find{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(75px,auto);align-items:center;gap:12px;margin-bottom:12px}
+.field-find label{font:700 clamp(17px,2.4vw,28px)/1.2 "Noto Serif CJK SC","Songti SC",SimSun,serif}
+.field-find input{width:100%;max-width:460px;min-height:41px;padding:7px 11px;border:1px solid #c0d7a47b;border-radius:4px;background:#102017;color:#f4f5d7;font:inherit;font-size:13px}
+.field-find input::placeholder{color:#b8c9b4}
+#field-count{font-size:11px;color:#c3d5bd;text-align:right}
+.world-list li{min-width:0}
+.world-list.field-results{grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),200px))}
+.field-direct{font-size:10px;padding:4px 5px;display:inline-flex;min-height:25px;color:#d5ecc9}
+.field-direct:hover{text-decoration:underline}
+@media(max-width:960px){
+ .world-stage{grid-template-columns:minmax(0,1fr) 31%}
+ .world-map,.field-coast{right:31%}
+ .planet-viewport{width:106%}
+ .world-hero h1{font-size:clamp(39px,7vw,85px)}
+}
+@media(max-width:700px){
+ .world-nav{height:54px}.world-nav nav{gap:10px;font-size:11px}
+ .world-stage{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ .world-hero{position:relative;left:auto;top:auto;margin:18px var(--side) 0;max-width:none}.world-hero h1{font-size:clamp(37px,11vw,62px);margin:4px 0 2px}.world-hero p{font-size:11px}
+ .world-map,.field-coast{position:relative;right:auto;left:auto;top:auto;bottom:auto;height:min(95vw,480px);width:100%;margin:-2px 0 0}
+ .planet-viewport{width:min(108%,500px);transform:none}
+ .world-controls{bottom:24px}.map-hint{bottom:1px}
+ .world-pass{width:calc(100% - var(--side)*2);margin:13px var(--side) 20px;border-radius:6px;display:grid;grid-template-columns:35% 1fr;box-shadow:0 6px 20px #122e2580}
+ .pass-body{padding:10px 10px 11px}.pass-body h2{font-size:clamp(24px,7vw,35px);margin:3px 0 4px}.pass-body p{font-size:11px}.pass-photo{height:100%;min-height:95px}
+ .pass-photo figcaption{right:2px;bottom:3px;font-size:7px;padding:2px 3px}
+ .field-reading{grid-column:1/-1}.pass-foot{padding-inline:10px;grid-column:1/-1}
+ .world[data-field-mode=local] .world-map,.world[data-field-mode=local] .world-hero{position:absolute;visibility:hidden}
+ .world[data-field-mode=local] .field-coast{margin-top:0;height:min(75vw,430px)}
+ .field-map-head{top:13px}.field-map-head strong{font-size:clamp(29px,8vw,56px)}.field-map-caption{bottom:11px;font-size:8px}
+ .field-find{grid-template-columns:1fr auto;gap:6px}.field-find input{grid-row:2;grid-column:1/-1}.world-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .field-direct{min-height:32px;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){.world-map{transition:none}.field-coast{animation:none}}
+.field-feature{margin:3px clamp(13px,2vw,30px) 18px;padding:15px 0 0;border-top:1px dashed #53694b73}
+.field-feature span{display:block;color:#556d4d;font-size:10px;letter-spacing:.1em;font-weight:700}
+.field-feature strong{display:block;margin:5px 0 4px;color:#1b2f22;font:800 clamp(18px,2.25vw,34px)/1.3 "Noto Serif CJK SC","Songti SC",SimSun,serif}
+.field-feature p{font-size:12px;color:#344f39}
+.world[data-field-phase=arrived] .field-feature,.world[data-field-phase=flight] .field-feature{display:none}
+.field-stop-label{font:750 11px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#fff6d5;stroke:#142d23;stroke-width:3;paint-order:stroke;cursor:pointer}
+.world-cluster{position:absolute;pointer-events:auto;z-index:6;transform:translate(-50%,-50%);background:#eaf78d;color:#193121;font-size:11px;line-height:1.35;font-weight:800;border:1px solid #283b23;border-radius:4px;padding:7px 9px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 9px #13241e84}
+.world-cluster:is(:hover,:focus-visible){outline:2px solid #fff7cf;outline-offset:2px}
+@media(min-width:701px){
+ .world-stage{height:clamp(620px,calc(100svh - 132px),900px)}
+ .world-pass{min-height:0}
+ .pass-main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9bae7b #ecebd4}
+ .pass-head,.pass-foot{flex:none}
+ .pass-foot #world-next{min-height:35px;padding:4px 9px;border-radius:4px;background:#dbe892;display:inline-flex}
+ .pass-foot #world-next[hidden]{display:none}
+}
+@media(max-width:700px){
+ .pass-main{display:contents}
+ .field-feature{grid-column:1/-1;margin:0 10px 9px;padding-top:7px}
+ .field-feature strong{font-size:16px}.field-feature p{font-size:10px}
+ .field-stop-label{font-size:15px}
+ .world-cluster{font-size:10px;padding:5px 6px}
+}
+.field-instrument{margin-top:12px;padding:9px;background:#e4e7cd;border:1px solid #49644544;border-radius:4px}
+.field-instrument strong{color:#41543d;font-weight:800;font-size:10px}
+.field-instrument p{color:#29442c;font-size:11px;margin:5px 0 0;line-height:1.55}
+.branch-buttons,.ribbon-buttons{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+.branch-buttons{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:13px}
+.branch-buttons svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.branch-buttons svg path{stroke:#728455;stroke-width:2;fill:none}
+.branch-buttons button:last-child{grid-column:1/-1;justify-self:center;min-width:45%}
+.field-instrument button{position:relative;z-index:1;min-height:32px;font-size:11px;color:#243c26;background:#f4f1dd;border:1px solid #4b624d86;border-radius:3px;cursor:pointer;padding:3px 5px}
+.field-instrument button[aria-pressed=true]{background:#d9ec91;border-color:#55724c}
