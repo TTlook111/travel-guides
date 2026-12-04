@@ -355,3 +355,24 @@ python -m http.server 8000
 首页以 13 份已发布攻略为地图目录。目的地经纬度写在首页的攻略链接上：同一条链接给地球、登机牌及静态目录使用。区域型攻略采用代表地点，不标记个人到访，不表示实际航班。飞机沿球面最短弧绘制示意轨迹；关闭动效、纹理加载失败或不支持 WebGL 时仍可打开攻略。原罗弗敦 E10 专题保留在首页的 `#e10`。
 
 地球底图为 NASA Goddard Space Flight Center 的 [Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)，图像由 Reto Stöckli 制作，Robert Simmon 完善，使用[经 Wikimedia Commons 留存的 2048 × 1024 版本](https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg)；网站版本有压缩、着色和投影改动。未叠加行政边界，不作导航用途。
+
+
+#### 世界航图取点来源
+
+下表为 WGS 84 十进制度（纬度、经度），仅供全球览图。图钉挤在一起时，只移动可点击的标签，通过引线接回原坐标，飞机落点不变。
+
+| 攻略 | 地图标注 | 纬度 | 经度 |
+| --- | --- | ---: | ---: |
+| 稻城亚丁 | [稻城亚丁游客中心](https://www.openstreetmap.org/node/6440420885) | 28.53960 | 100.31543 |
+| 漠河 | [漠河城区](https://www.geonames.org/2035730/mohe.html) | 52.97097 | 122.53052 |
+| 新疆 | [喀什城区](https://www.geonames.org/1280849/kashgar.html) | 39.46718 | 75.98675 |
+| 九寨沟 | [九寨沟沟口游客中心](https://www.openstreetmap.org/node/11395695123) | 33.26895 | 103.91677 |
+| 梅里雪山 | [卡瓦格博峰](https://www.openstreetmap.org/node/3213727594) | 28.43940 | 98.68438 |
+| 额济纳 | [达来呼布镇](https://www.openstreetmap.org/node/1957359433) | 41.96981 | 101.05969 |
+| 西藏阿里 | [冈仁波齐峰](https://www.openstreetmap.org/node/250954728) | 31.06784 | 81.31193 |
+| 林芝 | [林芝城区](https://mapcarta.com/39371094) | 29.64890 | 94.35510 |
+| 伊犁 | [伊宁市](https://www.geonames.org/1529435/ghulja.html) | 43.91515 | 81.32151 |
+| 元阳梯田 | [多依树观景台](https://www.openstreetmap.org/node/2268893319) | 23.09192 | 102.79474 |
+| 瑞士 | [因特拉肯](https://www.geonames.org/2660253/interlaken.html) | 46.68387 | 7.86638 |
+| 罗弗敦 | [雷讷村](https://lokalhistoriewiki.no/wiki/Reine) | 67.93241 | 13.08874 |
+| 希腊 | [雅典](https://www.geonames.org/264371/athens.html) | 37.98376 | 23.72784 |

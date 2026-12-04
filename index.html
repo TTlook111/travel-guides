@@ -6,7 +6,7 @@
 <title>地形之外 · 世界航图</title>
 <link rel="icon" href="assets/atlas/favicon.svg">
 <link rel="stylesheet" href="assets/e10/route.css">
-<link rel="stylesheet" href="assets/globe/globe.css">
+<link rel="stylesheet" href="assets/globe/globe.css?v=verified">
 </head>
 <body class="js-disabled">
 <main id="main">
@@ -25,36 +25,37 @@
     <div class="planet-viewport" id="world-viewport">
       <img class="planet-poster" src="assets/globe/earth-poster.webp" alt="从欧亚大陆上空俯瞰地球">
       <canvas id="world-canvas" aria-hidden="true" hidden></canvas>
-      <svg id="world-trail" aria-hidden="true"><path class="pin-leaders"></path><path class="flight-route"></path><path class="flight-drawn"></path><g class="flight-plane"><circle r="17"/><path d="M0 -13Q2 -13 2 -9L2 -3L13 4L13 6L2 3L2 10L6 13L6 14L0 12L-6 14L-6 13L-2 10L-2 3L-13 6L-13 4L-2 -3L-2 -9Q-2 -13 0 -13Z"/></g></svg>
+      <svg id="world-trail" aria-hidden="true"><path class="pin-leaders"></path><g class="landing-rings"><circle r="4"/><circle r="10"/></g><path class="flight-route"></path><path class="flight-drawn"></path><g class="flight-plane"><circle r="17"/><path d="M0 -13Q2 -13 2 -9L2 -3L13 4L13 6L2 3L2 10L6 13L6 14L0 12L-6 14L-6 13L-2 10L-2 3L-13 6L-13 4L-2 -3L-2 -9Q-2 -13 0 -13Z"/></g></svg>
       <div id="world-pins" aria-label="地图上的攻略地点"></div>
     </div>
     <div class="world-controls" hidden><button type="button" data-map="minus" aria-label="缩小地球">−</button><button type="button" data-map="plus" aria-label="放大地球">+</button><button type="button" data-map="reset" aria-label="回到全球视图">◎</button></div>
     <span class="map-hint" id="map-hint">攻略地图 · 地球影像 NASA</span>
   </div>
   <article class="world-pass" aria-labelledby="world-name">
-    <div class="pass-head"><span><i></i> <b id="world-status">当前停靠</b></span><span id="world-seq">01 / 13</span></div>
+    <div class="pass-head"><span><i></i> <b id="world-status">当前地点</b></span><span class="pass-head-right"><button id="world-skip-flight" type="button" hidden>跳过动画</button><span id="world-seq">01 / 13</span></span></div>
     <div class="pass-photo"><img id="world-photo" src="assets/expedition/yading.webp" alt="稻城亚丁 · 央迈勇"></div>
-    <div class="pass-body"><span id="world-region">四川 · 甘孜</span><h2 id="world-name">稻城亚丁</h2><p id="world-summary">雪山、海子与秋色</p></div>
+    <div class="pass-body"><span id="world-region">四川 · 稻城</span><h2 id="world-name">稻城亚丁</h2><p id="world-summary">雪山、海子与秋色</p><a id="world-coordinate" href="https://www.openstreetmap.org/node/6440420885" target="_blank" rel="noopener">标注：稻城亚丁游客中心 <span aria-hidden="true">↗</span></a></div>
     <div class="pass-foot"><a id="world-guide" href="daocheng-yading/index.html">打开攻略 <span>↗</span></a><a id="world-next" href="abroad/norway/index.html" aria-label="飞往下一站：罗弗敦">下一站 <span>→</span></a></div>
   </article>
 </div>
 <div class="world-strip" id="index">
   <span id="destinations" aria-hidden="true"></span>
-  <div class="strip-meta"><span><b>13</b> 份已发布攻略</span><span id="world-leg">选一个地点出发 · 飞行轨迹仅作示意</span><span>01 / EARTH</span></div>
-  <ul class="world-list" aria-label="全部目的地"><li><a class="world-option" href="daocheng-yading/index.html" data-place="yading" data-group="china" data-lat="28.41" data-lon="100.34" data-region="四川 · 甘孜" data-photo="assets/expedition/yading.webp" data-credit="央迈勇 · Darren Peets" data-summary="雪山、海子与秋色"><small>01</small><span>稻城亚丁</span></a></li>
-<li><a class="world-option" href="mohe-travel/index.html" data-place="mohe" data-group="china" data-lat="52.97" data-lon="122.54" data-region="黑龙江 · 大兴安岭" data-photo="assets/atlas/stills/02.webp" data-credit="攻略配图" data-summary="大兴安岭的森林与雪夜"><small>02</small><span>漠河</span></a></li>
-<li><a class="world-option" href="xinjiang-travel/index.html" data-place="xinjiang" data-group="china" data-lat="39.47" data-lon="75.99" data-region="新疆 · 以喀什为代表" data-photo="assets/atlas/stills/03.webp" data-credit="攻略配图" data-summary="从赛里木湖到南疆古城"><small>03</small><span>新疆</span></a></li>
-<li><a class="world-option" href="jiuzhaigou-guide/index.html" data-place="jiuzhaigou" data-group="china" data-lat="33.26" data-lon="103.92" data-region="四川 · 阿坝" data-photo="assets/atlas/stills/04.webp" data-credit="攻略配图" data-summary="彩林倒映在高山海子之间"><small>04</small><span>九寨沟</span></a></li>
-<li><a class="world-option" href="shangri-la-meili-guide/index.html" data-place="meili" data-group="china" data-lat="28.47" data-lon="98.92" data-region="云南 · 德钦" data-photo="assets/atlas/stills/05.webp" data-credit="攻略配图" data-summary="香格里拉、梅里与雨崩"><small>05</small><span>梅里雪山</span></a></li>
-<li><a class="world-option" href="ejina-guide/index.html" data-place="ejina" data-group="china" data-lat="41.95" data-lon="101.07" data-region="内蒙古 · 阿拉善" data-photo="assets/atlas/stills/06.webp" data-credit="攻略配图" data-summary="金色胡杨与戈壁大漠"><small>06</small><span>额济纳</span></a></li>
-<li><a class="world-option" href="tibet-ali-guide/index.html" data-place="ali" data-group="china" data-lat="31.07" data-lon="81.31" data-region="西藏 · 冈仁波齐" data-photo="assets/atlas/stills/07.webp" data-credit="攻略配图" data-summary="从珠峰公路到冈仁波齐"><small>07</small><span>西藏阿里</span></a></li>
-<li><a class="world-option" href="linzhi-peach-guide/index.html" data-place="linzhi" data-group="china" data-lat="29.65" data-lon="94.36" data-region="西藏 · 林芝" data-photo="assets/atlas/stills/08.webp" data-credit="攻略配图" data-summary="雪峰之下的桃花谷"><small>08</small><span>林芝</span></a></li>
-<li><a class="world-option" href="yili-guide/index.html" data-place="yili" data-group="china" data-lat="43.92" data-lon="81.32" data-region="新疆 · 伊犁" data-photo="assets/atlas/stills/09.webp" data-credit="攻略配图" data-summary="草原、花海与山间公路"><small>09</small><span>伊犁</span></a></li>
-<li><a class="world-option" href="yuanyang-terraces-guide/index.html" data-place="yuanyang" data-group="china" data-lat="23.10" data-lon="102.74" data-region="云南 · 红河" data-photo="assets/atlas/stills/10.webp" data-credit="攻略配图" data-summary="云海与层叠的田埂"><small>10</small><span>元阳梯田</span></a></li>
-<li><a class="world-option" href="abroad/switzerland/index.html" data-place="switzerland" data-group="abroad" data-lat="46.69" data-lon="7.86" data-region="瑞士 · 以因特拉肯为代表" data-photo="assets/atlas/stills/11.webp" data-credit="攻略配图" data-summary="雪山、湖泊与红色列车"><small>11</small><span>瑞士</span></a></li>
-<li><a class="world-option" href="abroad/norway/index.html" data-place="norway" data-group="abroad" data-lat="67.94" data-lon="13.09" data-region="挪威 · 罗弗敦" data-photo="assets/e10/reine-panorama-compact.webp" data-credit="雷讷湾 · Siegfried Rabanser" data-summary="罗弗敦、海上渔村与峡湾"><small>12</small><span>罗弗敦</span></a></li>
-<li><a class="world-option" href="abroad/greece/index.html" data-place="greece" data-group="abroad" data-lat="37.98" data-lon="23.73" data-region="希腊 · 以雅典为代表" data-photo="assets/atlas/stills/13.webp" data-credit="攻略配图" data-summary="爱琴海、白色岛屿与古城"><small>13</small><span>希腊</span></a></li></ul>
+  <div class="strip-meta"><span><b>13</b> 份已发布攻略</span><span id="world-leg">示意航线，不代表实际航班</span><span>01 / EARTH</span></div>
+  <ul class="world-list" aria-label="全部目的地"><li><a class="world-option" href="daocheng-yading/index.html" data-place="yading" data-group="china" data-lat="28.53960" data-lon="100.31543" data-region="四川 · 稻城" data-anchor="稻城亚丁游客中心" data-source="https://www.openstreetmap.org/node/6440420885" data-photo="assets/expedition/yading.webp" data-credit="央迈勇 · Darren Peets" data-summary="雪山、海子与秋色"><small>01</small><span>稻城亚丁</span></a></li>
+<li><a class="world-option" href="mohe-travel/index.html" data-place="mohe" data-group="china" data-lat="52.97097" data-lon="122.53052" data-region="黑龙江 · 大兴安岭" data-anchor="漠河城区" data-source="https://www.geonames.org/2035730/mohe.html" data-photo="assets/atlas/stills/02.webp" data-credit="攻略配图" data-summary="大兴安岭的森林与雪夜"><small>02</small><span>漠河</span></a></li>
+<li><a class="world-option" href="xinjiang-travel/index.html" data-place="xinjiang" data-group="china" data-lat="39.46718" data-lon="75.98675" data-region="新疆" data-anchor="喀什城区" data-source="https://www.geonames.org/1280849/kashgar.html" data-photo="assets/atlas/stills/03.webp" data-credit="攻略配图" data-summary="从赛里木湖到南疆古城"><small>03</small><span>新疆</span></a></li>
+<li><a class="world-option" href="jiuzhaigou-guide/index.html" data-place="jiuzhaigou" data-group="china" data-lat="33.26895" data-lon="103.91677" data-region="四川 · 阿坝" data-anchor="九寨沟沟口游客中心" data-source="https://www.openstreetmap.org/node/11395695123" data-photo="assets/atlas/stills/04.webp" data-credit="攻略配图" data-summary="彩林倒映在高山海子之间"><small>04</small><span>九寨沟</span></a></li>
+<li><a class="world-option" href="shangri-la-meili-guide/index.html" data-place="meili" data-group="china" data-lat="28.43940" data-lon="98.68438" data-region="云南 · 德钦" data-anchor="卡瓦格博峰" data-source="https://www.openstreetmap.org/node/3213727594" data-photo="assets/atlas/stills/05.webp" data-credit="攻略配图" data-summary="香格里拉、梅里与雨崩"><small>05</small><span>梅里雪山</span></a></li>
+<li><a class="world-option" href="ejina-guide/index.html" data-place="ejina" data-group="china" data-lat="41.96981" data-lon="101.05969" data-region="内蒙古 · 阿拉善" data-anchor="达来呼布镇" data-source="https://www.openstreetmap.org/node/1957359433" data-photo="assets/atlas/stills/06.webp" data-credit="攻略配图" data-summary="金色胡杨与戈壁大漠"><small>06</small><span>额济纳</span></a></li>
+<li><a class="world-option" href="tibet-ali-guide/index.html" data-place="ali" data-group="china" data-lat="31.06784" data-lon="81.31193" data-region="西藏 · 阿里" data-anchor="冈仁波齐峰" data-source="https://www.openstreetmap.org/node/250954728" data-photo="assets/atlas/stills/07.webp" data-credit="攻略配图" data-summary="从珠峰公路到冈仁波齐"><small>07</small><span>西藏阿里</span></a></li>
+<li><a class="world-option" href="linzhi-peach-guide/index.html" data-place="linzhi" data-group="china" data-lat="29.64890" data-lon="94.35510" data-region="西藏 · 林芝" data-anchor="林芝城区" data-source="https://mapcarta.com/39371094" data-photo="assets/atlas/stills/08.webp" data-credit="攻略配图" data-summary="雪峰之下的桃花谷"><small>08</small><span>林芝</span></a></li>
+<li><a class="world-option" href="yili-guide/index.html" data-place="yili" data-group="china" data-lat="43.91515" data-lon="81.32151" data-region="新疆 · 伊犁" data-anchor="伊宁市" data-source="https://www.geonames.org/1529435/ghulja.html" data-photo="assets/atlas/stills/09.webp" data-credit="攻略配图" data-summary="草原、花海与山间公路"><small>09</small><span>伊犁</span></a></li>
+<li><a class="world-option" href="yuanyang-terraces-guide/index.html" data-place="yuanyang" data-group="china" data-lat="23.09192" data-lon="102.79474" data-region="云南 · 红河" data-anchor="多依树观景台" data-source="https://www.openstreetmap.org/node/2268893319" data-photo="assets/atlas/stills/10.webp" data-credit="攻略配图" data-summary="云海与层叠的田埂"><small>10</small><span>元阳梯田</span></a></li>
+<li><a class="world-option" href="abroad/switzerland/index.html" data-place="switzerland" data-group="abroad" data-lat="46.68387" data-lon="7.86638" data-region="瑞士" data-anchor="因特拉肯" data-source="https://www.geonames.org/2660253/interlaken.html" data-photo="assets/atlas/stills/11.webp" data-credit="攻略配图" data-summary="雪山、湖泊与红色列车"><small>11</small><span>瑞士</span></a></li>
+<li><a class="world-option" href="abroad/norway/index.html" data-place="norway" data-group="abroad" data-lat="67.93241" data-lon="13.08874" data-region="挪威 · 罗弗敦" data-anchor="雷讷村" data-source="https://lokalhistoriewiki.no/wiki/Reine" data-photo="assets/e10/reine-panorama-compact.webp" data-credit="雷讷湾 · Siegfried Rabanser" data-summary="罗弗敦、海上渔村与峡湾"><small>12</small><span>罗弗敦</span></a></li>
+<li><a class="world-option" href="abroad/greece/index.html" data-place="greece" data-group="abroad" data-lat="37.98376" data-lon="23.72784" data-region="希腊" data-anchor="雅典" data-source="https://www.geonames.org/264371/athens.html" data-photo="assets/atlas/stills/13.webp" data-credit="攻略配图" data-summary="爱琴海、白色岛屿与古城"><small>13</small><span>希腊</span></a></li></ul>
   <p class="world-help" id="world-announcement" role="status"></p>
+  <p class="world-map-source">地球底图：NASA · 取点参考 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 和 <a href="https://www.geonames.org/">GeoNames</a> · 攻略涉及多个地点时，图钉标在其中一处代表地点。</p>
   <noscript><p class="world-help">未开启 JavaScript，可用上面的地点链接直接打开攻略。</p></noscript>
 </div>
 </section>
@@ -81,7 +82,7 @@
 </div>
 <div class="route-extras"><a href="abroad/norway/index.html#no-plan">去看交通、季节与行前准备 ↗</a><a href="#index">探索全部 13 个目的地 ↓</a></div>
 </div></section></main><footer class="footer"><div class="shell"><p>地形之外 / 世界航图 · <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">地球底图：NASA Blue Marble</a> · <a href="daocheng-yading/index.html#exp-photo-sources">稻城摄影出处</a> · <a href="abroad/norway/index.html#exp-photo-sources">罗弗敦摄影出处</a> · 其余部分配图仅供示意</p><p><a href="china/index.html">国内篇</a>　<a href="abroad/index.html">国外篇</a>　<a href="#top">回顶部 ↑</a></p></div></footer>
-<script defer src="assets/globe/globe.js"></script>
+<script defer src="assets/globe/globe.js?v=verified"></script>
 <script defer src="assets/e10/lofoten-data.js"></script>
 <script defer src="assets/e10/route.js?v=globe"></script>
 </body></html>

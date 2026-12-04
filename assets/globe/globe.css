@@ -87,3 +87,13 @@
 .world-brand small,.world-kicker,.world-edition,.strip-meta,.pass-head,.map-hint,.world-option small{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC","DejaVu Sans",sans-serif}
 .world-pin span{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
 .pin-leaders{fill:none;stroke:#e2e9ba;stroke-width:1;opacity:.55}
+.pass-head-right{display:inline-flex;align-items:center;gap:8px}
+#world-skip-flight{background:transparent;border:1px solid #4357308a;border-radius:3px;color:#24371b;padding:3px 6px;cursor:pointer;font-size:10px}
+#world-skip-flight:hover,#world-skip-flight:focus-visible{color:#e5ff85;background:#20341e}
+#world-coordinate{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#426147;margin-top:6px;text-decoration:underline;text-underline-offset:2px}
+#world-coordinate span{font:inherit}
+.world-map-source{color:#adc3a9;font-size:10px;line-height:1.7;margin-top:10px}
+.world-map-source a{text-decoration:underline;text-underline-offset:2px}
+.landing-rings{fill:none;stroke:#ebffab;stroke-width:1.25;visibility:hidden}
+.landing-rings circle:first-child{fill:#daef8066}
+@media(max-width:700px){#world-coordinate{margin-top:3px}}

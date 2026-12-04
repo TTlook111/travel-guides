@@ -3,7 +3,10 @@
   const $ = selector => document.querySelector(selector);
   const canvas = $('#world-canvas');
   const viewport = $('#world-viewport');
-  const trail = $('#world-trail');
+  const coordinates = $('#world-coordinate');
+  const skip = $('#world-skip-flight');
+  const landing = $('.landing-rings');
+  const landingRings = [...landing.querySelectorAll('circle')];
   const flightLine = $('.flight-route');
   const drawnLine = $('.flight-drawn');
   const aircraft = $('.flight-plane');
@@ -45,6 +48,7 @@
   let active = places.get('yading');
   let route = null;
   let flight = null;
+  let touchdown = 0;
   let drag = null;
   let frame = 0;
   let size = 0;
@@ -64,6 +68,9 @@
     $('#world-name').textContent = active.name;
     $('#world-region').textContent = active.region;
     $('#world-summary').textContent = active.summary;
+    coordinates.href=active.source;
+    coordinates.firstChild.textContent='标注：'+active.anchor+' ';
+    coordinates.title=(active.lat/radians).toFixed(5)+'° N, '+(active.lon/radians).toFixed(5)+'° E · 核对坐标来源';
     $('#world-seq').textContent = active.number+' / '+places.size;
     $('#world-guide').href = active.link.href;
     const next = $('#world-next');
@@ -86,14 +93,16 @@
     const zoom = innerWidth<=700 ? 1.08 : 1.18;
     return {lat:clamp(place.lat - 4*radians,-1.45,1.45),lon:place.lon + 10*radians,zoom};
   }
-  function greatCircle(from,to) {
-    const a=from.vector, b=to.vector;
+  function greatCircle(start,to) {
+    const initialAltitude=Math.hypot(...start);
+    const a=start.map(n=>n/initialAltitude), b=to.vector;
     const arc=Math.acos(clamp(dot(a,b),-1,1));
-    const lift=clamp(arc*.24,.025,.265);
-    return {progress:1,pointAt(t){
+    const height=clamp(arc*.23,.016,.245);
+    return {progress:0,arc,pointAt(t){
       const sine=Math.sin(arc);
-      const base=sine>1e-6 ? a.map((n,i)=>(Math.sin((1-t)*arc)*n+Math.sin(t*arc)*b[i])/sine) : a;
-      return base.map(n=>n*(1+lift*Math.sin(Math.PI*t)));
+      const surface=sine>1e-6 ? a.map((n,i)=>(Math.sin((1-t)*arc)*n+Math.sin(t*arc)*b[i])/sine) : a;
+      const altitude=1+(initialAltitude-1)*(1-t)+height*Math.sin(Math.PI*t);
+      return surface.map(n=>n*altitude);
     }};
   }
   function select(place) {
@@ -101,38 +110,47 @@
       if (flight) finishFlight();
       return;
     }
-    const from = active;
+    const from=active;
+    const divert = flight && route;
+    const departure = divert ? route.pointAt(route.progress) : from.vector;
     active = place;
     updatePass();
     history.replaceState(history.state,'','#place-'+place.id);
-    route = greatCircle(from,place);
-    $('#world-leg').textContent = from.name+' → '+place.name+' · 示意航线';
+    route = greatCircle(departure,place);
+    touchdown=0;
+    $('#world-leg').textContent = (divert?'途中改飞':from.anchor)+' → '+place.anchor+' · 示意航线';
     const target = sightline(place);
     if (!ready || reduceMotion.matches) {
+      flight=null;
       view = target;
       finishFlight();
       return;
     }
     const start = {...view};
-    flight={start,target,begin:performance.now(),ms:1800+Math.min(440,Math.abs(wrapDelta(start.lon,target.lon))*320)};
+    flight={start,target,begin:performance.now(),ms:clamp(900+route.arc*1380,1050,2300)};
     viewport.dataset.stage='flight';
+    skip.hidden=false;
     $('#world-status').textContent = '飞往 '+place.name;
     requestDraw();
   }
   function finishFlight() {
     if(flight) view = flight.target;
+    touchdown=ready && flight && !reduceMotion.matches ? performance.now() : 0;
     flight=null;
     if(route) route.progress=1;
     viewport.dataset.stage='arrival';
-    $('#world-status').textContent='当前停靠';
-    $('#world-announcement').textContent='已到达'+active.name;
+    $('#world-status').textContent='当前地点';
+    if(document.activeElement===skip) $('#world-guide').focus({preventScroll:true});
+    skip.hidden=true;
+    $('#world-announcement').textContent='已选中'+active.name+'，地图标注：'+active.anchor;
     requestDraw();
   }
   function reset() {
     if(flight) finishFlight();
     route=null;
+    touchdown=0;
     view={...initialView};
-    $('#world-leg').textContent='选一个地点出发 · 飞行轨迹仅作示意';
+    $('#world-leg').textContent='示意航线，不代表实际航班';
     requestDraw();
   }
   function changeZoom(scale) {
@@ -146,9 +164,11 @@
     active=place;
     route=null;
     flight=null;
+    touchdown=0;
+    skip.hidden=true;
     view=sightline(place);
-    $('#world-status').textContent='当前停靠';
-    $('#world-leg').textContent='选一个地点出发 · 飞行轨迹仅作示意';
+    $('#world-status').textContent='当前地点';
+    $('#world-leg').textContent='示意航线，不代表实际航班';
     updatePass();
     requestDraw();
   }
@@ -161,10 +181,10 @@
     if(flight){
       const t=clamp((now-flight.begin)/flight.ms,0,1);
       const {start,target}=flight;
-      const turn=cubic(t);
+      const turn=cubic(clamp((t-.06)/.94,0,1));
       view.lat=mix(start.lat,target.lat,turn);
       view.lon=start.lon+wrapDelta(start.lon,target.lon)*turn;
-      view.zoom=mix(start.zoom,target.zoom,turn)-.24*Math.sin(Math.PI*t);
+      view.zoom=mix(start.zoom,target.zoom,turn)-Math.min(.25,.11+route.arc*.14)*Math.sin(Math.PI*t)**2;
       route.progress=cubic(t);
       if(t>=1) finishFlight();
       else requestDraw();
@@ -202,6 +222,14 @@
     });
     $('.pin-leaders').setAttribute('d',leaders.join(''));
     paintTrack(axes,radius);
+    const point=project(active.vector,axes,radius);
+    landing.setAttribute('transform','translate('+point.x+' '+point.y+')');
+    landing.style.visibility=point.z>.2?'visible':'hidden';
+    const elapsed=touchdown ? (now-touchdown)/610 : 0;
+    landingRings[1].setAttribute('r',String(9+19*clamp(elapsed,0,1)));
+    landingRings[1].style.opacity=touchdown?String(Math.max(0,1-elapsed)):'0';
+    if(touchdown && elapsed<1) requestDraw();
+    else touchdown=0;
   }
   function paintTrack(axes,radius) {
     if(!route) {
@@ -243,7 +271,11 @@
       void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}
     `;
     const fs=`
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
       precision mediump float;
+      #endif
       uniform sampler2D earth;
       uniform vec3 east,north,front;
       uniform float radius;
@@ -328,6 +360,7 @@
     $('.planet-poster').hidden=false;
     $('.world-controls').hidden=true;
     $('.pin-leaders').setAttribute('d','');
+    landing.style.visibility='hidden';
     places.forEach(place=>place.pin.hidden=true);
     flightLine.setAttribute('d','');
     drawnLine.setAttribute('d','');
@@ -377,6 +410,7 @@
     if(name==='plus') changeZoom(1.19);
     if(name==='minus') changeZoom(1/1.19);
   });
+  skip.addEventListener('click',finishFlight);
   canvas.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0) return;
     if(flight) finishFlight();
@@ -411,7 +445,7 @@
     }
   });
   addEventListener('hashchange',restore);
-  reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches && flight) finishFlight();});
+  reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches){touchdown=0;if(flight) finishFlight();requestDraw();}});
   updatePass();
   restore();
 })();
