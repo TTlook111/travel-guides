@@ -9,29 +9,27 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atlas/atlas.css">
+<script defer src="../assets/atlas/atlas.js"></script>
 </head>
-<body>
+<body class="atlas-guide">
 <!-- ===== 导航 ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../index.html">首页</a>
-      <a href="../china/index.html" class="cur">国内篇</a>
-      <a href="../abroad/index.html">国外篇</a>
-    </div>
-  </div>
-</nav>
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../china/index.html" aria-current="page">国内</a><a href="../abroad/index.html">国外</a></div>
+<a class="atlas-explore" href="../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
 <!-- ===== 横幅 ===== -->
+<main id="main">
 <header class="banner">
-  <img src="assets/hero.jpg" alt="九寨沟秋季五花海，碧蓝梯湖与金秋彩林雪山">
+  <img src="../assets/atlas/stills/04.webp" alt="九寨沟秋季五花海，碧蓝梯湖与金秋彩林雪山">
   <div class="wrap">
     <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>九寨沟</div>
-    <h1>九寨沟<span class="en">Jiuzhaigou</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 04 / JIUZHAIGOU</div><h1>九寨沟<span class="en">Jiuzhaigou</span></h1>
     <p>九寨归来不看水 · 一百零八个海子串起的童话世界</p>
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 04 / 13<br>JIUZHAIGOU</div></header>
 
 <!-- ===== 档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -63,7 +61,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/overview.jpg" alt="九寨沟Y字形山谷与层叠海子航拍">
+      <img loading="lazy" decoding="async" src="assets/overview.jpg" alt="九寨沟Y字形山谷与层叠海子航拍">
       <span class="pno">01</span>
     </div>
     <div>
@@ -128,7 +126,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/wuhuahai.jpg" alt="五花海碧蓝翠绿多色湖水与秋日彩林">
+      <img loading="lazy" decoding="async" src="assets/wuhuahai.jpg" alt="五花海碧蓝翠绿多色湖水与秋日彩林">
       <span class="pno">02</span>
     </div>
     <div>
@@ -139,7 +137,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/changhai.jpg" alt="长海碧蓝宽阔湖面与远处雪山">
+      <img loading="lazy" decoding="async" src="assets/changhai.jpg" alt="长海碧蓝宽阔湖面与远处雪山">
       <span class="pno">03</span>
     </div>
     <div>
@@ -163,7 +161,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/nuorilang.jpg" alt="诺日朗瀑布秋季宽阔水帘与彩林">
+      <img loading="lazy" decoding="async" src="assets/nuorilang.jpg" alt="诺日朗瀑布秋季宽阔水帘与彩林">
       <span class="pno">02</span>
     </div>
     <div>
@@ -174,7 +172,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/zhenzhutan.jpg" alt="珍珠滩瀑布水流漫过钙华滩面">
+      <img loading="lazy" decoding="async" src="assets/zhenzhutan.jpg" alt="珍珠滩瀑布水流漫过钙华滩面">
       <span class="pno">03</span>
     </div>
     <div>
@@ -185,7 +183,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/wucaichi.jpg" alt="五彩池碧蓝翠绿橙黄多色池水">
+      <img loading="lazy" decoding="async" src="assets/wucaichi.jpg" alt="五彩池碧蓝翠绿橙黄多色池水">
       <span class="pno">04</span>
     </div>
     <div>
@@ -196,7 +194,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/jinghai.jpg" alt="镜海清晨雪山彩林完美倒影">
+      <img loading="lazy" decoding="async" src="assets/jinghai.jpg" alt="镜海清晨雪山彩林完美倒影">
       <span class="pno">05</span>
     </div>
     <div>
@@ -213,7 +211,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/spring.jpg" alt="春季野桃花映碧蓝海子与残雪"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/spring.jpg" alt="春季野桃花映碧蓝海子与残雪"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 – 5 月</span></h5>
         <div class="temp">桃花花季 · 人少清净</div>
@@ -223,7 +221,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/summer.jpg" alt="夏季丰水期瀑布彩虹与翠绿森林"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/summer.jpg" alt="夏季丰水期瀑布彩虹与翠绿森林"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 – 8 月</span></h5>
         <div class="temp">丰水期 · 山中避暑</div>
@@ -233,7 +231,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/autumn.jpg" alt="秋季彩林倒映在碧蓝平静海子中"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/autumn.jpg" alt="秋季彩林倒映在碧蓝平静海子中"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9下 – 11 月</span></h5>
         <div class="temp">黄金季 · 打翻调色盘</div>
@@ -243,7 +241,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/winter.jpg" alt="冬季蓝冰冰瀑与雪林碧蓝不冻海子"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/winter.jpg" alt="冬季蓝冰冰瀑与雪林碧蓝不冻海子"></div>
       <div class="bd">
         <h5>冬 <span class="mon">12 – 2 月</span></h5>
         <div class="temp">蓝冰雪季 · 万籁俱寂</div>
@@ -269,7 +267,7 @@
 
   <div class="place reveal" style="margin-top:40px">
     <div class="pic">
-      <img src="assets/best-autumn.jpg" alt="秋季九寨沟彩林倒映在碧蓝平静海子中">
+      <img loading="lazy" decoding="async" src="assets/best-autumn.jpg" alt="秋季九寨沟彩林倒映在碧蓝平静海子中">
       <span class="pno">06</span>
     </div>
     <div>
@@ -336,6 +334,7 @@
 </div>
 
 <!-- ===== 页脚 ===== -->
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 05</div><h2>接着去，<br><span>梅里雪山。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../shangri-la-meili-guide/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../assets/atlas/stills/05.webp" alt=""><span class="card-frame">FRAME 05</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">云南 / MEILI</div><h3>梅里雪山</h3></div><p>香格里拉、梅里与雨崩</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

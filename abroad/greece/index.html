@@ -8,31 +8,30 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/atlas/atlas.css">
+<script defer src="../../assets/atlas/atlas.js"></script>
 </head>
-<body>
+<body class="atlas-guide">
 <!-- ===== 导航 ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../../china/index.html">国内篇</a>
-      <a href="../index.html" class="cur">国外篇</a>
-    </div>
-  </div>
-</nav>
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../../china/index.html">国内</a><a href="../../abroad/index.html" aria-current="page">国外</a></div>
+<a class="atlas-explore" href="../../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
 <!-- ===== 横幅 ===== -->
+<main id="main">
 <header class="banner">
-  <img src="assets/gr-oia.jpg" alt="圣托里尼伊亚日落">
+  <img src="../../assets/atlas/stills/13.webp" alt="圣托里尼伊亚日落">
   <div class="wrap">
     <div class="crumb"><a href="../../index.html">首页</a><span>/</span><a href="../index.html">国外</a><span>/</span>希腊</div>
-    <h1>希腊<span class="en">Greece</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 13 / GREECE</div><h1>希腊<span class="en">Greece</span></h1>
     <p>爱琴海蓝白之境——众神的遗址、悬崖的落日与星罗棋布的岛屿</p>
   </div>
   <div class="coords">
     <b>38.0°N · 23.7°E</b><br>AEGEAN SEA WORLD · 数千岛屿星罗棋布
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 13 / 13<br>GREECE</div></header>
 
 <!-- ===== 国家档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -63,7 +62,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/gr-athens.jpg" alt="雅典卫城帕特农神庙">
+      <img loading="lazy" decoding="async" src="assets/gr-athens.jpg" alt="雅典卫城帕特农神庙">
       <span class="pno">01</span>
     </div>
     <div>
@@ -89,11 +88,11 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/gr-oia.jpg" alt="圣托里尼伊亚日落">
+      <img loading="lazy" decoding="async" src="assets/gr-oia.jpg" alt="圣托里尼伊亚日落">
       <div class="pic-grid3">
-        <img src="assets/gr-bluedome.jpg" alt="圣托里尼蓝顶教堂">
-        <img src="assets/gr-fira.jpg" alt="费拉火山口日景">
-        <img src="assets/gr-volcano.jpg" alt="圣托里尼火山温泉">
+        <img loading="lazy" decoding="async" src="assets/gr-bluedome.jpg" alt="圣托里尼蓝顶教堂">
+        <img loading="lazy" decoding="async" src="assets/gr-fira.jpg" alt="费拉火山口日景">
+        <img loading="lazy" decoding="async" src="assets/gr-volcano.jpg" alt="圣托里尼火山温泉">
       </div>
       <span class="pno">02</span>
     </div>
@@ -121,7 +120,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/gr-mykonos.jpg" alt="米克诺斯风车与小威尼斯">
+      <img loading="lazy" decoding="async" src="assets/gr-mykonos.jpg" alt="米克诺斯风车与小威尼斯">
       <span class="pno">03</span>
     </div>
     <div>
@@ -147,11 +146,11 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/gr-chania.jpg" alt="克里特哈尼亚威尼斯老港">
+      <img loading="lazy" decoding="async" src="assets/gr-chania.jpg" alt="克里特哈尼亚威尼斯老港">
       <div class="pic-grid3">
-        <img src="assets/gr-balos.jpg" alt="克里特巴洛斯泻湖">
-        <img src="assets/gr-knossos.jpg" alt="克诺索斯宫">
-        <img src="assets/gr-samaria.jpg" alt="萨马利亚峡谷">
+        <img loading="lazy" decoding="async" src="assets/gr-balos.jpg" alt="克里特巴洛斯泻湖">
+        <img loading="lazy" decoding="async" src="assets/gr-knossos.jpg" alt="克诺索斯宫">
+        <img loading="lazy" decoding="async" src="assets/gr-samaria.jpg" alt="萨马利亚峡谷">
       </div>
       <span class="pno">04</span>
     </div>
@@ -179,7 +178,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/gr-zakynthos.jpg" alt="扎金索斯沉船湾">
+      <img loading="lazy" decoding="async" src="assets/gr-zakynthos.jpg" alt="扎金索斯沉船湾">
       <span class="pno">05</span>
     </div>
     <div>
@@ -204,7 +203,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/gr-meteora.jpg" alt="梅黛奥拉空中修道院">
+      <img loading="lazy" decoding="async" src="assets/gr-meteora.jpg" alt="梅黛奥拉空中修道院">
       <span class="pno">06</span>
     </div>
     <div>
@@ -228,7 +227,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/gr-delphi.jpg" alt="德尔斐阿波罗神庙">
+      <img loading="lazy" decoding="async" src="assets/gr-delphi.jpg" alt="德尔斐阿波罗神庙">
       <span class="pno">07</span>
     </div>
     <div>
@@ -252,7 +251,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/gr-nafplio.jpg" alt="纳夫普利奥港湾与城堡">
+      <img loading="lazy" decoding="async" src="assets/gr-nafplio.jpg" alt="纳夫普利奥港湾与城堡">
       <span class="pno">08</span>
     </div>
     <div>
@@ -277,7 +276,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/gr-milos.jpg" alt="米洛斯萨拉基尼科月亮海滩">
+      <img loading="lazy" decoding="async" src="assets/gr-milos.jpg" alt="米洛斯萨拉基尼科月亮海滩">
       <span class="pno">09</span>
     </div>
     <div>
@@ -302,7 +301,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/gr-rhodes.jpg" alt="罗德岛中世纪骑士古城">
+      <img loading="lazy" decoding="async" src="assets/gr-rhodes.jpg" alt="罗德岛中世纪骑士古城">
       <span class="pno">10</span>
     </div>
     <div>
@@ -641,7 +640,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/gr-spring.jpg" alt="希腊春季野花与白教堂"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/gr-spring.jpg" alt="希腊春季野花与白教堂"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 – 5 月</span></h5>
         <div class="temp">约 12 – 25℃</div>
@@ -651,7 +650,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/gr-summer.jpg" alt="希腊盛夏海滩"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/gr-summer.jpg" alt="希腊盛夏海滩"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 – 8 月</span></h5>
         <div class="temp">岛屿约 27 – 30℃ · 雅典更热</div>
@@ -661,7 +660,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/gr-autumn.jpg" alt="希腊初秋圣岛"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/gr-autumn.jpg" alt="希腊初秋圣岛"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 – 11 月</span></h5>
         <div class="temp">约 18 – 28℃</div>
@@ -671,7 +670,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/gr-winter.jpg" alt="希腊冬季梅黛奥拉薄雪"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/gr-winter.jpg" alt="希腊冬季梅黛奥拉薄雪"></div>
       <div class="bd">
         <h5>冬 <span class="mon">12 – 2 月</span></h5>
         <div class="temp">约 5 – 15℃</div>
@@ -733,7 +732,7 @@
     <div class="ck">CONTINUE</div>
     <h2>继续浏览</h2>
     <a class="next-card" href="../../china/index.html">
-      <img src="../../daocheng-yading/assets/hero.jpg" alt="稻城亚丁雪山">
+      <img loading="lazy" decoding="async" src="../../daocheng-yading/assets/hero.jpg" alt="稻城亚丁雪山">
       <div class="nbd">
         <div class="reg">国内篇 · 下一程</div>
         <h3>稻城亚丁 · 蓝色星球最后一片净土</h3>
@@ -745,6 +744,7 @@
 </section>
 
 <!-- ===== 页脚 ===== -->
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 01</div><h2>接着去，<br><span>稻城亚丁。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../../daocheng-yading/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../../assets/atlas/stills/01.webp" alt=""><span class="card-frame">FRAME 01</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">四川 / YADING</div><h3>稻城亚丁</h3></div><p>雪山、海子与秋色</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

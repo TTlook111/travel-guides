@@ -9,29 +9,27 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atlas/atlas.css">
+<script defer src="../assets/atlas/atlas.js"></script>
 </head>
-<body>
+<body class="atlas-guide">
 <!-- ===== 导航 ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../index.html">首页</a>
-      <a href="../china/index.html" class="cur">国内篇</a>
-      <a href="../abroad/index.html">国外篇</a>
-    </div>
-  </div>
-</nav>
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../china/index.html" aria-current="page">国内</a><a href="../abroad/index.html">国外</a></div>
+<a class="atlas-explore" href="../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
 <!-- ===== 横幅 ===== -->
+<main id="main">
 <header class="banner">
-  <img src="assets/hero.jpg" alt="林芝雪山下漫野粉色桃花，南迦巴瓦与尼洋河">
+  <img src="../assets/atlas/stills/08.webp" alt="林芝雪山下漫野粉色桃花，南迦巴瓦与尼洋河">
   <div class="wrap">
     <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>林芝桃花</div>
-    <h1>林芝桃花<span class="en">Nyingchi Peach Blossom</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 08 / NYINGCHI</div><h1>林芝桃花<span class="en">Nyingchi Peach Blossom</span></h1>
     <p>雪山之下，中国最美的春天只开一次</p>
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 08 / 13<br>NYINGCHI</div></header>
 
 <!-- ===== 档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -63,7 +61,7 @@
   <h3 class="sub-title" id="ly-overview"><span class="idx">1</span>雪域江南，桃花是高原写给春天的情书 <span class="en">About Nyingchi</span></h3>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/overview.jpg" alt="林芝春日河谷高空俯瞰，尼洋河、桃花村落与雪山">
+      <img loading="lazy" decoding="async" src="assets/overview.jpg" alt="林芝春日河谷高空俯瞰，尼洋河、桃花村落与雪山">
       <span class="pno">01</span>
     </div>
     <div>
@@ -128,7 +126,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/gala.jpg" alt="嘎拉桃花村百年野桃花与田间水影、远处雪山">
+      <img loading="lazy" decoding="async" src="assets/gala.jpg" alt="嘎拉桃花村百年野桃花与田间水影、远处雪山">
       <span class="pno">02</span>
     </div>
     <div>
@@ -145,7 +143,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/suosong.jpg" alt="索松村藏式民居、桃花与南迦巴瓦雪峰">
+      <img loading="lazy" decoding="async" src="assets/suosong.jpg" alt="索松村藏式民居、桃花与南迦巴瓦雪峰">
       <span class="pno">03</span>
     </div>
     <div>
@@ -222,8 +220,8 @@
   <h3 class="sub-title" id="ly-gallery"><span class="idx">3</span>粉色之外，林芝还给了这些画面 <span class="en">Gallery · 八处立体藏地春天</span></h3>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/bomi.jpg" alt="波密桃花沟公路两侧粉色桃花长廊与雪山">
-      <img src="assets/gangxiang.jpg" alt="岗云杉林高大云杉、嘎朗湖倒影与桃花">
+      <img loading="lazy" decoding="async" src="assets/bomi.jpg" alt="波密桃花沟公路两侧粉色桃花长廊与雪山">
+      <img loading="lazy" decoding="async" src="assets/gangxiang.jpg" alt="岗云杉林高大云杉、嘎朗湖倒影与桃花">
       <span class="pno">04</span>
     </div>
     <div>
@@ -237,8 +235,8 @@
   </div>
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/yarlung.jpg" alt="雅鲁藏布大峡谷中江河、桃花台地与南迦巴瓦">
-      <img src="assets/namcha.jpg" alt="南迦巴瓦峰日照金山，前景粉色桃花">
+      <img loading="lazy" decoding="async" src="assets/yarlung.jpg" alt="雅鲁藏布大峡谷中江河、桃花台地与南迦巴瓦">
+      <img loading="lazy" decoding="async" src="assets/namcha.jpg" alt="南迦巴瓦峰日照金山，前景粉色桃花">
       <span class="pno">05</span>
     </div>
     <div>
@@ -252,8 +250,8 @@
   </div>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/niyang.jpg" alt="尼洋河碧绿河水、沙洲湿地与桃花">
-      <img src="assets/basum.jpg" alt="巴松措碧蓝圣湖、湖心岛寺庙与桃花">
+      <img loading="lazy" decoding="async" src="assets/niyang.jpg" alt="尼洋河碧绿河水、沙洲湿地与桃花">
+      <img loading="lazy" decoding="async" src="assets/basum.jpg" alt="巴松措碧蓝圣湖、湖心岛寺庙与桃花">
       <span class="pno">06</span>
     </div>
     <div>
@@ -267,8 +265,8 @@
   </div>
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/ranwu.jpg" alt="然乌湖雪山冰川环抱、湖面倒影与桃花">
-      <img src="assets/lulang.jpg" alt="鲁朗林海云杉森林、草甸小镇与雪山云雾">
+      <img loading="lazy" decoding="async" src="assets/ranwu.jpg" alt="然乌湖雪山冰川环抱、湖面倒影与桃花">
+      <img loading="lazy" decoding="async" src="assets/lulang.jpg" alt="鲁朗林海云杉森林、草甸小镇与雪山云雾">
       <span class="pno">07</span>
     </div>
     <div>
@@ -286,7 +284,7 @@
   <p class="desc" style="margin:-18px 0 30px">很少有人只为桃花飞一趟高原，最经典的走法是「拉萨进、林芝出」或反向，把桃花和布达拉宫、羊卓雍措串成一条线，一次集齐藏地人文与春色。</p>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/peach-field.jpg" alt="桃花环绕青稞田、藏寨白塔与雪山">
+      <img loading="lazy" decoding="async" src="assets/peach-field.jpg" alt="桃花环绕青稞田、藏寨白塔与雪山">
       <span class="pno">08</span>
     </div>
     <div>
@@ -296,7 +294,7 @@
   </div>
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/lhasa.jpg" alt="拉萨布达拉宫红白宫殿矗立于红山">
+      <img loading="lazy" decoding="async" src="assets/lhasa.jpg" alt="拉萨布达拉宫红白宫殿矗立于红山">
       <span class="pno">09</span>
     </div>
     <div>
@@ -306,7 +304,7 @@
   </div>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/yamdro.jpg" alt="羊卓雍措碧蓝丝带般高原湖泊与残雪山">
+      <img loading="lazy" decoding="async" src="assets/yamdro.jpg" alt="羊卓雍措碧蓝丝带般高原湖泊与残雪山">
       <span class="pno">10</span>
     </div>
     <div>
@@ -327,7 +325,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/spring.jpg" alt="春季漫野粉色桃花、嫩绿青稞田与雪山"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/spring.jpg" alt="春季漫野粉色桃花、嫩绿青稞田与雪山"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 月中 – 4 月中</span></h5>
         <div class="temp">约 10 – 18℃ · ★★★★★</div>
@@ -337,7 +335,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/summer.jpg" alt="夏季林芝浓绿森林、云雾雨季与河水"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/summer.jpg" alt="夏季林芝浓绿森林、云雾雨季与河水"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 月 – 8 月</span></h5>
         <div class="temp">约 15 – 25℃ · ★★★☆☆</div>
@@ -347,7 +345,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/autumn.jpg" alt="秋季林芝金黄橙红彩林、雪山与蓝天"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/autumn.jpg" alt="秋季林芝金黄橙红彩林、雪山与蓝天"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 月 – 10 月</span></h5>
         <div class="temp">晴日通透 · ★★★★☆</div>
@@ -357,7 +355,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/winter.jpg" alt="冬季林芝雪山森林积雪、藏村与结冰河面"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/winter.jpg" alt="冬季林芝雪山森林积雪、藏村与结冰河面"></div>
       <div class="bd">
         <h5>冬 <span class="mon">11 月 – 次年 2 月</span></h5>
         <div class="temp">清寂寒冷 · ★★☆☆☆</div>
@@ -374,7 +372,7 @@
     <p class="why">林芝桃花整体花期约 3 月中旬至 4 月中旬，海拔越低开得越早；若想同时拍到桃花、雪山与通透蓝天，<b style="color:#e05536">3 月 25 日 – 4 月 10 日</b>最为稳妥（波密 3/15 前后盛花、嘎拉村 3/22–31 盛花、索松村 3/27–4/10 黄金期），具体随当年气温前后浮动。索松村是 C 位；清晨傍晚最出片；去早先奔波密，去晚工布江达收尾。</p>
   </div>
   <figure class="reveal" style="margin:0 0 22px;border-radius:6px;overflow:hidden;box-shadow:0 14px 36px rgba(20,20,18,.10)">
-    <img src="assets/best-spring.jpg" alt="林芝桃花季巅峰高空全景，粉色桃花铺满河谷与雪山" style="width:100%;height:340px;object-fit:cover;object-position:center 46%">
+    <img loading="lazy" decoding="async" src="assets/best-spring.jpg" alt="林芝桃花季巅峰高空全景，粉色桃花铺满河谷与雪山" style="width:100%;height:340px;object-fit:cover;object-position:center 46%">
   </figure>
   <div class="table-scroll reveal">
     <table class="month-table">
@@ -430,7 +428,7 @@
     <div class="ck">CONTINUE</div>
     <h2>继续浏览</h2>
     <a class="next-card" href="../china/index.html">
-      <img src="assets/overview.jpg" alt="国内篇雪山河谷">
+      <img loading="lazy" decoding="async" src="assets/overview.jpg" alt="国内篇雪山河谷">
       <div class="nbd">
         <div class="reg">国内篇</div>
         <h3>看遍中国山河</h3>
@@ -442,6 +440,7 @@
 </section>
 
 <!-- ===== 页脚 ===== -->
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 09</div><h2>接着去，<br><span>伊犁。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../yili-guide/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../assets/atlas/stills/09.webp" alt=""><span class="card-frame">FRAME 09</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">新疆 / ILI</div><h3>伊犁</h3></div><p>草原、花海与山间公路</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

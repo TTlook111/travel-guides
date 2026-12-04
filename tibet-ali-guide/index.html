@@ -9,27 +9,25 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atlas/atlas.css">
+<script defer src="../assets/atlas/atlas.js"></script>
 </head>
-<body>
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../index.html">首页</a>
-      <a href="../china/index.html" class="cur">国内篇</a>
-      <a href="../abroad/index.html">国外篇</a>
-    </div>
-  </div>
-</nav>
+<body class="atlas-guide">
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../china/index.html" aria-current="page">国内</a><a href="../abroad/index.html">国外</a></div>
+<a class="atlas-explore" href="../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
+<main id="main">
 <header class="banner">
-  <img src="assets/hero.jpg" alt="冈仁波齐峰黄昏日照金山，前景大片五彩经幡">
+  <img src="../assets/atlas/stills/07.webp" alt="冈仁波齐峰黄昏日照金山，前景大片五彩经幡">
   <div class="wrap">
     <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>西藏阿里 · 珠峰</div>
-    <h1>西藏阿里 · 珠峰<span class="en">Ali · Kailash &amp; Everest</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 07 / NGARI</div><h1>西藏阿里 · 珠峰<span class="en">Ali · Kailash &amp; Everest</span></h1>
     <p>无阿里，不西藏——在世界屋脊的尽头，望一座最高峰，转一座最神山</p>
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 07 / 13<br>NGARI</div></header>
 
 <div class="wrap dossier-wrap reveal">
   <div class="dossier">
@@ -59,7 +57,7 @@
   <h3 class="sub-title" id="ali-overview"><span class="idx">1</span>西藏以西，是「世界屋脊的屋脊」 <span class="en">About</span></h3>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/overview.jpg" alt="冈仁波齐山脚下经幡柱与转山者，远处金字塔形雪峰">
+      <img loading="lazy" decoding="async" src="assets/overview.jpg" alt="冈仁波齐山脚下经幡柱与转山者，远处金字塔形雪峰">
       <span class="pno">01</span>
     </div>
     <div>
@@ -146,7 +144,7 @@
   </div>
   <div class="route-pane active" id="r-south">
     <div class="place" style="margin-bottom:8px">
-      <div class="pic"><img src="assets/route-everest.jpg" alt="珠峰景区绒布河谷帐篷营地，炊烟河流与珠峰"><span class="pno">02</span></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/route-everest.jpg" alt="珠峰景区绒布河谷帐篷营地，炊烟河流与珠峰"><span class="pno">02</span></div>
       <div>
         <h4>南线 · 珠峰 + 神山圣湖<span class="en">8–10 天 · 拉萨往返 · 强度中</span></h4>
         <p class="desc">路线：拉萨 → 日喀则 → 珠峰 → 萨嘎 → 塔钦（转山）→ 札达古格 → 狮泉河 → 原路回拉萨。</p>
@@ -161,7 +159,7 @@
   </div>
   <div class="route-pane" id="r-north">
     <div class="place" style="margin-bottom:8px">
-      <div class="pic"><img src="assets/namtso.jpg" alt="纳木错湛蓝湖水与念青唐古拉雪山、白牦牛"><span class="pno">02</span></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/namtso.jpg" alt="纳木错湛蓝湖水与念青唐古拉雪山、白牦牛"><span class="pno">02</span></div>
       <div>
         <h4>大北线 · 一错再错环线<span class="en">13–16 天 · 环线不回头 · 车程长</span></h4>
         <p class="desc">路线：南线进 → 狮泉河 → 班公错 → 改则 / 措勤 → 当惹雍错 → 色林错 → 纳木错 → 拉萨。</p>
@@ -176,7 +174,7 @@
   </div>
   <div class="route-pane" id="r-fly">
     <div class="place" style="margin-bottom:8px">
-      <div class="pic"><img src="assets/route-fly.jpg" alt="阿里普兰塔钦小镇民居加油站，远处冈仁波齐"><span class="pno">02</span></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/route-fly.jpg" alt="阿里普兰塔钦小镇民居加油站，远处冈仁波齐"><span class="pno">02</span></div>
       <div>
         <h4>飞阿里 · 神山圣湖轻徒步<span class="en">5–7 天 · 飞进飞出 · 强度可控</span></h4>
         <p class="desc">路线：拉萨飞昆莎 / 普兰 → 狮泉河 → 札达古格 → 玛旁雍错 → 塔钦（远观或轻转）→ 飞回。</p>
@@ -284,8 +282,8 @@
   <h3 class="sub-title" id="ali-gallery"><span class="idx">3</span>从蓝宝石圣湖，到土林深处的千年废墟 <span class="en">Gallery</span></h3>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/yamdrok.jpg" alt="羊卓雍错绿松石蓝湖水在群山间蜿蜒，盘山公路">
-      <img src="assets/jiawula.jpg" alt="加乌拉山口眺望珠峰等五座雪峰，盘山公路发卡弯">
+      <img loading="lazy" decoding="async" src="assets/yamdrok.jpg" alt="羊卓雍错绿松石蓝湖水在群山间蜿蜒，盘山公路">
+      <img loading="lazy" decoding="async" src="assets/jiawula.jpg" alt="加乌拉山口眺望珠峰等五座雪峰，盘山公路发卡弯">
       <span class="pno">03</span>
     </div>
     <div>
@@ -299,8 +297,8 @@
   </div>
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/rongbuk.jpg" alt="珠峰下绒布寺白塔僧舍，珠峰巨大山体晨光">
-      <img src="assets/manasarovar.jpg" alt="玛旁雍错碧蓝湖水倒映纳木那尼雪峰，牦牛饮水">
+      <img loading="lazy" decoding="async" src="assets/rongbuk.jpg" alt="珠峰下绒布寺白塔僧舍，珠峰巨大山体晨光">
+      <img loading="lazy" decoding="async" src="assets/manasarovar.jpg" alt="玛旁雍错碧蓝湖水倒映纳木那尼雪峰，牦牛饮水">
       <span class="pno">04</span>
     </div>
     <div>
@@ -314,8 +312,8 @@
   </div>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/kailash.jpg" alt="冈仁波齐峰金字塔山形与南壁十字冰槽">
-      <img src="assets/zhada.jpg" alt="札达土林连绵黄褐色土柱陡崖，象泉河蜿蜒">
+      <img loading="lazy" decoding="async" src="assets/kailash.jpg" alt="冈仁波齐峰金字塔山形与南壁十字冰槽">
+      <img loading="lazy" decoding="async" src="assets/zhada.jpg" alt="札达土林连绵黄褐色土柱陡崖，象泉河蜿蜒">
       <span class="pno">05</span>
     </div>
     <div>
@@ -329,8 +327,8 @@
   </div>
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/guge.jpg" alt="古格王朝遗址黄土山上层层佛塔宫殿废墟">
-      <img src="assets/bangong.jpg" alt="班公错狭长蓝绿湖水倒映山峦，水鸟低飞">
+      <img loading="lazy" decoding="async" src="assets/guge.jpg" alt="古格王朝遗址黄土山上层层佛塔宫殿废墟">
+      <img loading="lazy" decoding="async" src="assets/bangong.jpg" alt="班公错狭长蓝绿湖水倒映山峦，水鸟低飞">
       <span class="pno">06</span>
     </div>
     <div>
@@ -348,7 +346,7 @@
   <p class="desc" style="margin:-14px 0 28px">冈仁波齐外转（外圈）是成熟朝圣路线，沿途补给点与客栈齐全，开山约在每年 4 月下旬、11 月初封闭。多数人用 3 天、体力好可 2 天完成；藏传佛教传统顺时针绕行，苯教则逆时针。</p>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/zhire.jpg" alt="止热寺红墙僧舍与冈仁波齐北壁冰川">
+      <img loading="lazy" decoding="async" src="assets/zhire.jpg" alt="止热寺红墙僧舍与冈仁波齐北壁冰川">
       <span class="pno">07</span>
     </div>
     <div>
@@ -364,7 +362,7 @@
   </div>
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/zhuoma.jpg" alt="卓玛拉山口漫山经幡、残雪与碧绿小湖">
+      <img loading="lazy" decoding="async" src="assets/zhuoma.jpg" alt="卓玛拉山口漫山经幡、残雪与碧绿小湖">
       <span class="pno">08</span>
     </div>
     <div>
@@ -380,7 +378,7 @@
   </div>
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/trek-kailash.jpg" alt="冈仁波齐转山起点经幡广场，朝圣者人群与巨大经幡柱">
+      <img loading="lazy" decoding="async" src="assets/trek-kailash.jpg" alt="冈仁波齐转山起点经幡广场，朝圣者人群与巨大经幡柱">
       <span class="pno">09</span>
     </div>
     <div>
@@ -405,7 +403,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/spring.jpg" alt="五月冈仁波齐雪山、融冰湖面与粉紫杜鹃"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/spring.jpg" alt="五月冈仁波齐雪山、融冰湖面与粉紫杜鹃"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 月 – 5 月</span></h5>
         <div class="temp">开山节庆 · ★★★★☆</div>
@@ -415,7 +413,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/summer.jpg" alt="雨季阿里浓绿草甸野花、溪流与云雾中的神山光束"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/summer.jpg" alt="雨季阿里浓绿草甸野花、溪流与云雾中的神山光束"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 月 – 8 月</span></h5>
         <div class="temp">雨季绿野 · ★★☆☆☆</div>
@@ -425,7 +423,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/autumn.jpg" alt="金秋十月阿里金黄草甸牦牛、冈仁波齐清晰巍峨"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/autumn.jpg" alt="金秋十月阿里金黄草甸牦牛、冈仁波齐清晰巍峨"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 月 – 10 月</span></h5>
         <div class="temp">金山土林 · ★★★★★</div>
@@ -435,7 +433,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/winter.jpg" alt="冬季阿里冰封湖面、银白大地、极深蓝天与雪雾"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/winter.jpg" alt="冬季阿里冰封湖面、银白大地、极深蓝天与雪雾"></div>
       <div class="bd">
         <h5>冬 <span class="mon">11 月 – 次年 2 月</span></h5>
         <div class="temp">严寒封路 · ★★☆☆☆</div>
@@ -452,7 +450,7 @@
     <p class="why">雨季结束、空气通透，神山珠峰能见度登顶，土林与草甸金黄、诸错湛蓝，路况与转山体感同时达到全年最好；马年若想赶节庆，则选 5 月中下旬的萨嘎达瓦。<b style="color:#e05536">9 月中旬 – 10 月中旬</b>是走阿里 / 珠峰最稳的时间（5 月中–6 月中马年萨嘎达瓦、雪山节庆；9 月中–10 月中金山土林、能见度巅峰）。10 月通透神山不被云遮；札达土林与草甸金黄；无陷车泥泞、转山干爽安全；圣湖与北线错湖蓝得深邃。</p>
   </div>
   <figure class="reveal" style="margin:0 0 22px;border-radius:6px;overflow:hidden;box-shadow:0 14px 36px rgba(20,20,18,.10)">
-    <img src="assets/best-autumn.jpg" alt="金秋神山圣湖全景，金黄草甸、碧蓝湖水与金色冈仁波齐晚霞" style="width:100%;height:340px;object-fit:cover;object-position:center 50%">
+    <img loading="lazy" decoding="async" src="assets/best-autumn.jpg" alt="金秋神山圣湖全景，金黄草甸、碧蓝湖水与金色冈仁波齐晚霞" style="width:100%;height:340px;object-fit:cover;object-position:center 50%">
   </figure>
   <div class="table-scroll reveal">
     <table class="month-table">
@@ -507,7 +505,7 @@
     <div class="ck">CONTINUE</div>
     <h2>继续浏览</h2>
     <a class="next-card" href="../china/index.html">
-      <img src="assets/overview.jpg" alt="国内篇雪山经幡">
+      <img loading="lazy" decoding="async" src="assets/overview.jpg" alt="国内篇雪山经幡">
       <div class="nbd">
         <div class="reg">国内篇</div>
         <h3>看遍中国山河</h3>
@@ -518,6 +516,7 @@
   </div>
 </section>
 
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 08</div><h2>接着去，<br><span>林芝。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../linzhi-peach-guide/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../assets/atlas/stills/08.webp" alt=""><span class="card-frame">FRAME 08</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">西藏 / NYINGCHI</div><h3>林芝</h3></div><p>雪峰之下的桃花谷</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

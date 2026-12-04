@@ -8,31 +8,30 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/atlas/atlas.css">
+<script defer src="../../assets/atlas/atlas.js"></script>
 </head>
-<body>
+<body class="atlas-guide">
 <!-- ===== 导航 ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../../china/index.html">国内篇</a>
-      <a href="../index.html" class="cur">国外篇</a>
-    </div>
-  </div>
-</nav>
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../../china/index.html">国内</a><a href="../../abroad/index.html" aria-current="page">国外</a></div>
+<a class="atlas-explore" href="../../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
 <!-- ===== 横幅 ===== -->
+<main id="main">
 <header class="banner">
-  <img src="assets/ch-first.jpg" alt="瑞士格林德瓦First">
+  <img src="../../assets/atlas/stills/11.webp" alt="瑞士格林德瓦First">
   <div class="wrap">
     <div class="crumb"><a href="../../index.html">首页</a><span>/</span><a href="../index.html">国外</a><span>/</span>瑞士</div>
-    <h1>瑞士<span class="en">Switzerland</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 11 / SWITZERLAND</div><h1>瑞士<span class="en">Switzerland</span></h1>
     <p>阿尔卑斯的脊梁——雪山、湖泊、森林与红色小火车</p>
   </div>
   <div class="coords">
     <b>46.8°N · 8.2°E</b><br>ALPINE HEARTLAND · 平均海拔 1350m
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 11 / 13<br>SWITZERLAND</div></header>
 
 <!-- ===== 国家档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -63,8 +62,8 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/ch-gornergrat.jpg" alt="采尔马特戈尔内格拉特" style="object-position:center 28%">
-      <img src="assets/ch-matterhorn.jpg" alt="采尔马特马特洪峰">
+      <img loading="lazy" decoding="async" src="assets/ch-gornergrat.jpg" alt="采尔马特戈尔内格拉特" style="object-position:center 28%">
+      <img loading="lazy" decoding="async" src="assets/ch-matterhorn.jpg" alt="采尔马特马特洪峰">
       <span class="pno">01</span>
     </div>
     <div>
@@ -101,7 +100,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/ch-lauterbrunnen.jpg" alt="劳特布龙嫩瀑布镇">
+      <img loading="lazy" decoding="async" src="assets/ch-lauterbrunnen.jpg" alt="劳特布龙嫩瀑布镇">
       <span class="pno">02</span>
     </div>
     <div>
@@ -139,7 +138,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/ch-jungfrau.jpg" alt="阿莱奇冰川">
+      <img loading="lazy" decoding="async" src="assets/ch-jungfrau.jpg" alt="阿莱奇冰川">
       <span class="pno">03</span>
     </div>
     <div>
@@ -173,7 +172,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/ch-iseltwald.jpg" alt="伊瑟尔特瓦尔德半岛">
+      <img loading="lazy" decoding="async" src="assets/ch-iseltwald.jpg" alt="伊瑟尔特瓦尔德半岛">
       <span class="pno">04</span>
     </div>
     <div>
@@ -209,8 +208,8 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/ch-lungern.jpg" alt="龙疆湖红顶木屋">
-      <img src="assets/ch-lucerne.jpg" alt="卢塞恩卡佩尔廊桥">
+      <img loading="lazy" decoding="async" src="assets/ch-lungern.jpg" alt="龙疆湖红顶木屋">
+      <img loading="lazy" decoding="async" src="assets/ch-lucerne.jpg" alt="卢塞恩卡佩尔廊桥">
       <span class="pno">05</span>
     </div>
     <div>
@@ -246,7 +245,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/ch-lavaux.jpg" alt="拉沃葡萄园梯田">
+      <img loading="lazy" decoding="async" src="assets/ch-lavaux.jpg" alt="拉沃葡萄园梯田">
       <span class="pno">06</span>
     </div>
     <div>
@@ -282,7 +281,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/ch-stmoritz.jpg" alt="圣莫里茨湖晨光">
+      <img loading="lazy" decoding="async" src="assets/ch-stmoritz.jpg" alt="圣莫里茨湖晨光">
       <span class="pno">07</span>
     </div>
     <div>
@@ -660,7 +659,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/ch-spring.jpg" alt="瑞士春季花海"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/ch-spring.jpg" alt="瑞士春季花海"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 – 5 月</span></h5>
         <div class="temp">约 5 – 16℃</div>
@@ -670,7 +669,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/ch-summer.jpg" alt="瑞士夏季翠绿山谷"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/ch-summer.jpg" alt="瑞士夏季翠绿山谷"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 – 8 月</span></h5>
         <div class="temp">约 14 – 25℃</div>
@@ -680,7 +679,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/ch-autumn.jpg" alt="瑞士秋季金黄落叶松"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/ch-autumn.jpg" alt="瑞士秋季金黄落叶松"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 – 10 月</span></h5>
         <div class="temp">约 6 – 19℃</div>
@@ -690,7 +689,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/ch-winter.jpg" alt="瑞士冬季雪夜"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/ch-winter.jpg" alt="瑞士冬季雪夜"></div>
       <div class="bd">
         <h5>冬 <span class="mon">12 – 2 月</span></h5>
         <div class="temp">约 −2 – 7℃</div>
@@ -752,7 +751,7 @@
     <div class="ck">CONTINUE</div>
     <h2>继续浏览</h2>
     <a class="next-card" href="../norway/index.html">
-      <img src="../norway/assets/no-reine.jpg" alt="挪威雷讷渔村">
+      <img loading="lazy" decoding="async" src="../norway/assets/no-reine.jpg" alt="挪威雷讷渔村">
       <div class="nbd">
         <div class="reg">国外篇 · 下一国</div>
         <h3>挪威 · 峡湾与极光</h3>
@@ -764,6 +763,7 @@
 </section>
 
 <!-- ===== 页脚 ===== -->
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 12</div><h2>接着去，<br><span>挪威。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../../abroad/norway/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../../assets/atlas/stills/12.webp" alt=""><span class="card-frame">FRAME 12</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">欧洲 / NORWAY</div><h3>挪威</h3></div><p>罗弗敦、海上渔村与峡湾</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

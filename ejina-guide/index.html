@@ -9,30 +9,28 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atlas/atlas.css">
+<script defer src="../assets/atlas/atlas.js"></script>
 </head>
-<body>
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../index.html">首页</a>
-      <a href="../china/index.html" class="cur">国内篇</a>
-      <a href="../abroad/index.html">国外篇</a>
-    </div>
-  </div>
-</nav>
+<body class="atlas-guide">
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../china/index.html" aria-current="page">国内</a><a href="../abroad/index.html">国外</a></div>
+<a class="atlas-explore" href="../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
+<main id="main">
 <header class="banner">
-  <img src="assets/hero.jpg" alt="额济纳金秋胡杨林，金色胡杨沿湛蓝河道铺展">
+  <img src="../assets/atlas/stills/06.webp" alt="额济纳金秋胡杨林，金色胡杨沿湛蓝河道铺展">
   <div class="wrap">
     <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>额济纳</div>
-    <h1>额济纳<span class="en">Ejin · Inner Mongolia</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 06 / EJINA</div><h1>额济纳<span class="en">Ejin · Inner Mongolia</span></h1>
     <p>一年只美二十天 · 三千年的金色胡杨与大漠童话。</p>
   </div>
   <div class="coords">
     <b>约 41.9°N · 101.0°E</b><br>EJIN BANNER · 达来呼布镇海拔约 1000m
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 06 / 13<br>EJINA</div></header>
 
 <div class="wrap dossier-wrap reveal">
   <div class="dossier">
@@ -62,7 +60,7 @@
   <p class="intro-lead reveal">这里的主角是<strong>胡杨</strong>（蒙古语称「陶来」）。额济纳拥有世界仅存三大原始胡杨林之一，与新疆塔里木、南非并列。胡杨是沙漠里最坚韧的树——「<strong>生而千年不死，死而千年不倒，倒而千年不朽</strong>」，根系深扎、耐旱抗盐碱，全靠祁连山雪水汇成的<strong>黑河（额济纳河）</strong>滋养。</p>
   <p class="intro-lead reveal">每年秋风一起，整片林海在十几天里由绿转黄、再到金红，随后迅速落叶——<strong>观赏期只有约 24 天、全盛期仅约 11 天</strong>。除了胡杨林，大漠里还藏着芦苇荡与红嘴鸥齐飞的居延海、西夏要塞黑城遗址、枯木如戟的怪树林，以及沙峰与湖泊并存的巴丹吉林。</p>
   <figure class="intro-photo reveal">
-    <img src="assets/overview.jpg" alt="额济纳河谷金色胡杨林高空俯瞰，河道穿过林海">
+    <img loading="lazy" decoding="async" src="assets/overview.jpg" alt="额济纳河谷金色胡杨林高空俯瞰，河道穿过林海">
     <figcaption>黑河蜿蜒穿过金色林海 · 没有这条河，就没有额济纳的秋天</figcaption>
   </figure>
 
@@ -71,8 +69,8 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/yidaoqiao.jpg" alt="一道桥陶来林入口，胡杨黄绿交织与木栈道">
-      <img src="assets/sidaoqiao.jpg" alt="四道桥英雄林粗壮遒劲的百年胡杨与金色落叶">
+      <img loading="lazy" decoding="async" src="assets/yidaoqiao.jpg" alt="一道桥陶来林入口，胡杨黄绿交织与木栈道">
+      <img loading="lazy" decoding="async" src="assets/sidaoqiao.jpg" alt="四道桥英雄林粗壮遒劲的百年胡杨与金色落叶">
       <span class="pno">01</span>
     </div>
     <div>
@@ -87,8 +85,8 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/qidaoqiao.jpg" alt="七道桥梦境林密集金黄年轻胡杨与木栈道">
-      <img src="assets/badaoqiao.jpg" alt="八道桥沙海王国，沙丘、胡杨与驼队长剪影">
+      <img loading="lazy" decoding="async" src="assets/qidaoqiao.jpg" alt="七道桥梦境林密集金黄年轻胡杨与木栈道">
+      <img loading="lazy" decoding="async" src="assets/badaoqiao.jpg" alt="八道桥沙海王国，沙丘、胡杨与驼队长剪影">
       <span class="pno">02</span>
     </div>
     <div>
@@ -103,8 +101,8 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/heicheng.jpg" alt="黑城遗址西夏古城城墙佛塔矗立沙漠中">
-      <img src="assets/guaishulin.jpg" alt="怪树林枯胡杨剪影与火红日落">
+      <img loading="lazy" decoding="async" src="assets/heicheng.jpg" alt="黑城遗址西夏古城城墙佛塔矗立沙漠中">
+      <img loading="lazy" decoding="async" src="assets/guaishulin.jpg" alt="怪树林枯胡杨剪影与火红日落">
       <span class="pno">03</span>
     </div>
     <div>
@@ -119,8 +117,8 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/badanjilin.jpg" alt="巴丹吉林沙漠沙峰、碧绿沙湖与驼队剪影">
-      <img src="assets/heihe.jpg" alt="黑河额济纳河秋日，河水、金色胡杨与红柳">
+      <img loading="lazy" decoding="async" src="assets/badanjilin.jpg" alt="巴丹吉林沙漠沙峰、碧绿沙湖与驼队剪影">
+      <img loading="lazy" decoding="async" src="assets/heihe.jpg" alt="黑河额济纳河秋日，河水、金色胡杨与红柳">
       <span class="pno">04</span>
     </div>
     <div>
@@ -163,7 +161,7 @@
 
   <div class="route-cards reveal">
     <div class="rcard">
-      <div class="rph"><img src="assets/erdaoqiao.jpg" alt="二道桥倒影林清晨水中金色胡杨倒影与晨雾"></div>
+      <div class="rph"><img loading="lazy" decoding="async" src="assets/erdaoqiao.jpg" alt="二道桥倒影林清晨水中金色胡杨倒影与晨雾"></div>
       <div class="rbd">
         <h5>倒影林 · 英雄林 · 梦境林 · 沙海</h5>
         <div class="rtags"><span>胡杨林主景区</span><span>一整天</span><span>观光车串联</span></div>
@@ -177,7 +175,7 @@
       </div>
     </div>
     <div class="rcard">
-      <div class="rph"><img src="assets/juyanhai.jpg" alt="居延海日出，芦苇荡、红嘴鸥与湖面朝霞"></div>
+      <div class="rph"><img loading="lazy" decoding="async" src="assets/juyanhai.jpg" alt="居延海日出，芦苇荡、红嘴鸥与湖面朝霞"></div>
       <div class="rbd">
         <h5>大漠碧海日出，古城枯木黄昏</h5>
         <div class="rtags"><span>居延海 + 黑城</span><span>凌晨到傍晚</span><span>自然 + 人文</span></div>
@@ -230,7 +228,7 @@
   <p class="intro-lead reveal">绝大多数人不会为额济纳单跑一趟，而是把它和河西走廊串成一条金秋大环线：张掖七彩丹霞、嘉峪关、酒泉金塔胡杨林、额济纳，再到敦煌。下面三处，是最常顺路加进行程的点。</p>
   <div class="ext-grid reveal">
     <div class="ext-card">
-      <div class="eph"><img src="assets/jinta.jpg" alt="金塔沙漠胡杨林，金黄胡杨与水中倒影"></div>
+      <div class="eph"><img loading="lazy" decoding="async" src="assets/jinta.jpg" alt="金塔沙漠胡杨林，金黄胡杨与水中倒影"></div>
       <div class="ebd">
         <div class="etag">顺路延伸 · 酒泉</div>
         <h5>金塔沙漠胡杨林</h5>
@@ -238,7 +236,7 @@
       </div>
     </div>
     <div class="ext-card">
-      <div class="eph"><img src="assets/zhangye.jpg" alt="张掖七彩丹霞，七彩条纹山体在夕阳下艳丽"></div>
+      <div class="eph"><img loading="lazy" decoding="async" src="assets/zhangye.jpg" alt="张掖七彩丹霞，七彩条纹山体在夕阳下艳丽"></div>
       <div class="ebd">
         <div class="etag">经典起点 / 终点</div>
         <h5>张掖七彩丹霞</h5>
@@ -246,7 +244,7 @@
       </div>
     </div>
     <div class="ext-card">
-      <div class="eph"><img src="assets/ceke.jpg" alt="策克口岸中蒙边境国门与界碑"></div>
+      <div class="eph"><img loading="lazy" decoding="async" src="assets/ceke.jpg" alt="策克口岸中蒙边境国门与界碑"></div>
       <div class="ebd">
         <div class="etag">边境人文 · 中蒙口岸</div>
         <h5>策克口岸</h5>
@@ -262,7 +260,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/spring.jpg" alt="春季胡杨抽出嫩绿新叶，天空沙尘弥漫"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/spring.jpg" alt="春季胡杨抽出嫩绿新叶，天空沙尘弥漫"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 月 – 5 月初 · 风沙新绿</span></h5>
         <div class="temp">★★☆☆☆ · 风沙最盛</div>
@@ -272,7 +270,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/summer.jpg" alt="夏季胡杨浓绿茂密，戈壁强光热浪"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/summer.jpg" alt="夏季胡杨浓绿茂密，戈壁强光热浪"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 月 – 8 月 · 浓绿酷热</span></h5>
         <div class="temp">★★☆☆☆ · 戈壁 35–40℃</div>
@@ -282,7 +280,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/autumn.jpg" alt="秋季胡杨金色叶片逆光透亮"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/autumn.jpg" alt="秋季胡杨金色叶片逆光透亮"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 月下 – 10 月下 · 金色巅峰</span></h5>
         <div class="temp">★★★★★ · 全年唯一黄金窗口</div>
@@ -292,7 +290,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/winter.jpg" alt="冬季雪后光秃胡杨立于白雪戈壁"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/winter.jpg" alt="冬季雪后光秃胡杨立于白雪戈壁"></div>
       <div class="bd">
         <h5>冬 <span class="mon">11 月底 – 2 月 · 雪后苍茫</span></h5>
         <div class="temp">★★☆☆☆ · 气温常跌破 -10℃</div>
@@ -304,7 +302,7 @@
 
   <!-- 6 最佳时间 -->
   <h3 class="sub-title" id="ej-best"><span class="idx">6</span>最佳时间 <span class="en">Best Time · 12 个月</span></h3>
-  <div class="best-photo reveal"><img src="assets/best-autumn.jpg" alt="额济纳金秋巅峰金色胡杨林海高空全景"></div>
+  <div class="best-photo reveal"><img loading="lazy" decoding="async" src="assets/best-autumn.jpg" alt="额济纳金秋巅峰金色胡杨林海高空全景"></div>
   <div class="best-banner reveal">
     <div class="big">最推荐<b>10/5–10/15</b></div>
     <p class="why">额济纳旗官方口径：胡杨约在 10 月 4 日前后进入最佳观赏期，10 月 15 日前后进入落叶较佳观赏期，22 日前后结束，全年观赏期约 24 天、最佳仅约 11 天。具体随当年气温前后浮动。</p>
@@ -369,6 +367,7 @@
   </div>
 </section>
 
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 07</div><h2>接着去，<br><span>西藏阿里。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../tibet-ali-guide/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../assets/atlas/stills/07.webp" alt=""><span class="card-frame">FRAME 07</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">西藏 / NGARI</div><h3>西藏阿里</h3></div><p>从珠峰公路到冈仁波齐</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

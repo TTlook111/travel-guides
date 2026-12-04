@@ -9,29 +9,27 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atlas/atlas.css">
+<script defer src="../assets/atlas/atlas.js"></script>
 </head>
-<body>
+<body class="atlas-guide">
 <!-- ===== 导航 ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../index.html">首页</a>
-      <a href="../china/index.html" class="cur">国内篇</a>
-      <a href="../abroad/index.html">国外篇</a>
-    </div>
-  </div>
-</nav>
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../china/index.html" aria-current="page">国内</a><a href="../abroad/index.html">国外</a></div>
+<a class="atlas-explore" href="../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
 <!-- ===== 横幅 ===== -->
+<main id="main">
 <header class="banner" style="background:linear-gradient(180deg,#0b1a2c 0%,#14284a 55%,#1d3a5c 100%)">
-  <img src="assets/hero_aurora.jpg" alt="漠河北极光与雪夜森林木屋" style="opacity:.55">
+  <img src="../assets/atlas/stills/02.webp" alt="漠河北极光与雪夜森林木屋" style="opacity:.55">
   <div class="wrap">
     <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>漠河</div>
-    <h1>漠河<span class="en">Mohe</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 02 / MOHE</div><h1>漠河<span class="en">Mohe</span></h1>
     <p>中国最北的县城 · 找北、追极光，在大兴安岭的极寒与极昼之间</p>
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 02 / 13<br>MOHE</div></header>
 
 <!-- ===== 档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -64,7 +62,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/songyuan.jpg" alt="漠河松苑公园冬季雪松林">
+      <img loading="lazy" decoding="async" src="assets/songyuan.jpg" alt="漠河松苑公园冬季雪松林">
       <span class="pno">01</span>
     </div>
     <div>
@@ -114,7 +112,7 @@
 
   <div class="place reveal" style="margin-top:40px">
     <div class="pic">
-      <img src="assets/train.jpg" alt="冬季行驶在大兴安岭雪原中的绿皮火车">
+      <img loading="lazy" decoding="async" src="assets/train.jpg" alt="冬季行驶在大兴安岭雪原中的绿皮火车">
       <span class="pno">02</span>
     </div>
     <div>
@@ -158,7 +156,7 @@
 
   <div class="place reveal" style="margin-top:40px">
     <div class="pic">
-      <img src="assets/village_hut.jpg" alt="北极村冬季雪地里的木刻楞木屋与烟囱炊烟">
+      <img loading="lazy" decoding="async" src="assets/village_hut.jpg" alt="北极村冬季雪地里的木刻楞木屋与烟囱炊烟">
       <span class="pno">03</span>
     </div>
     <div>
@@ -169,7 +167,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/beihong.jpg" alt="北红村最北哨所与黑龙江界河冬季雪景">
+      <img loading="lazy" decoding="async" src="assets/beihong.jpg" alt="北红村最北哨所与黑龙江界河冬季雪景">
       <span class="pno">04</span>
     </div>
     <div>
@@ -185,7 +183,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/wetland.jpg" alt="九曲十八弯湿地夏季晨雾蜿蜒河道">
+      <img loading="lazy" decoding="async" src="assets/wetland.jpg" alt="九曲十八弯湿地夏季晨雾蜿蜒河道">
       <span class="pno">05</span>
     </div>
     <div>
@@ -196,7 +194,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/bay_autumn.jpg" alt="龙江第一湾秋季Ω形江湾与彩林">
+      <img loading="lazy" decoding="async" src="assets/bay_autumn.jpg" alt="龙江第一湾秋季Ω形江湾与彩林">
       <span class="pno">06</span>
     </div>
     <div>
@@ -207,7 +205,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/wusuli.jpg" alt="乌苏里浅滩最北点石碑与界河">
+      <img loading="lazy" decoding="async" src="assets/wusuli.jpg" alt="乌苏里浅滩最北点石碑与界河">
       <span class="pno">07</span>
     </div>
     <div>
@@ -218,7 +216,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/reindeer.jpg" alt="敖鲁古雅驯鹿部落森林中的驯鹿">
+      <img loading="lazy" decoding="async" src="assets/reindeer.jpg" alt="敖鲁古雅驯鹿部落森林中的驯鹿">
       <span class="pno">08</span>
     </div>
     <div>
@@ -229,7 +227,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/snowbirch.jpg" alt="冬季雪后白桦林银装素裹">
+      <img loading="lazy" decoding="async" src="assets/snowbirch.jpg" alt="冬季雪后白桦林银装素裹">
       <span class="pno">09</span>
     </div>
     <div>
@@ -246,7 +244,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/spring_rhodo.jpg" alt="春季兴安杜鹃漫山粉紫"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/spring_rhodo.jpg" alt="春季兴安杜鹃漫山粉紫"></div>
       <div class="bd">
         <h5>春 <span class="mon">5 月</span></h5>
         <div class="temp">兴安杜鹃花季</div>
@@ -256,7 +254,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/summer_forest.jpg" alt="夏季大兴安岭翠绿森林与极昼白夜"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/summer_forest.jpg" alt="夏季大兴安岭翠绿森林与极昼白夜"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 – 8 月</span></h5>
         <div class="temp">极昼白夜 · 避暑</div>
@@ -266,7 +264,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/autumn_birch.jpg" alt="秋季大兴安岭金黄白桦林"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/autumn_birch.jpg" alt="秋季大兴安岭金黄白桦林"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 月中 – 10 月上</span></h5>
         <div class="temp">彩林两周</div>
@@ -276,7 +274,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/winter_bay.jpg" alt="冬季冰封龙江第一湾与雪林"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/winter_bay.jpg" alt="冬季冰封龙江第一湾与雪林"></div>
       <div class="bd">
         <h5>冬 <span class="mon">11 – 次年 3 月</span></h5>
         <div class="temp">-30℃ · 泼水成冰</div>
@@ -344,6 +342,7 @@
 </div>
 
 <!-- ===== 页脚 ===== -->
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 03</div><h2>接着去，<br><span>新疆。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../xinjiang-travel/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../assets/atlas/stills/03.webp" alt=""><span class="card-frame">FRAME 03</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">中国西北 / XINJIANG</div><h3>新疆</h3></div><p>从赛里木湖到南疆古城</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

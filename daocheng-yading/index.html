@@ -9,29 +9,27 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atlas/atlas.css">
+<script defer src="../assets/atlas/atlas.js"></script>
 </head>
-<body>
+<body class="atlas-guide">
 <!-- ===== 导航 ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../index.html">首页</a>
-      <a href="../china/index.html" class="cur">国内篇</a>
-      <a href="../abroad/index.html">国外篇</a>
-    </div>
-  </div>
-</nav>
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../china/index.html" aria-current="page">国内</a><a href="../abroad/index.html">国外</a></div>
+<a class="atlas-explore" href="../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
 <!-- ===== 横幅 ===== -->
+<main id="main">
 <header class="banner">
-  <img src="assets/hero.jpg" alt="稻城亚丁央迈勇雪山与金色洛绒牛场秋景">
+  <img src="../assets/atlas/stills/wide-01.webp" alt="稻城亚丁央迈勇雪山与金色洛绒牛场秋景">
   <div class="wrap">
     <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>稻城亚丁</div>
-    <h1>稻城亚丁<span class="en">Daocheng Yading</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 01 / YADING</div><h1>稻城亚丁<span class="en">Daocheng Yading</span></h1>
     <p>蓝色星球上的最后一片净土 · 三神山与三海子的雪域秘境</p>
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 01 / 13<br>YADING</div></header>
 
 <!-- ===== 档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -63,7 +61,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/luorong.jpg" alt="洛绒牛场草甸与央迈勇雪山">
+      <img loading="lazy" decoding="async" src="assets/luorong.jpg" alt="洛绒牛场草甸与央迈勇雪山">
       <span class="pno">01</span>
     </div>
     <div>
@@ -146,7 +144,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/pearl-lake.jpg" alt="珍珠海碧绿湖面倒映仙乃日神山">
+      <img loading="lazy" decoding="async" src="assets/pearl-lake.jpg" alt="珍珠海碧绿湖面倒映仙乃日神山">
       <span class="pno">02</span>
     </div>
     <div>
@@ -157,7 +155,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/milk-lake.jpg" alt="牛奶海碧蓝高山冰蚀湖与五色海">
+      <img loading="lazy" decoding="async" src="assets/milk-lake.jpg" alt="牛奶海碧蓝高山冰蚀湖与五色海">
       <span class="pno">03</span>
     </div>
     <div>
@@ -181,7 +179,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/chonggu-temple.jpg" alt="冲古寺鎏金金顶与央迈勇雪山">
+      <img loading="lazy" decoding="async" src="assets/chonggu-temple.jpg" alt="冲古寺鎏金金顶与央迈勇雪山">
       <span class="pno">02</span>
     </div>
     <div>
@@ -192,7 +190,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/white-pagoda.jpg" alt="稻城尊胜塔林白塔群与经幡">
+      <img loading="lazy" decoding="async" src="assets/white-pagoda.jpg" alt="稻城尊胜塔林白塔群与经幡">
       <span class="pno">03</span>
     </div>
     <div>
@@ -203,7 +201,7 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/red-grassland.jpg" alt="桑堆红草地秋季艳红水草与白杨树">
+      <img loading="lazy" decoding="async" src="assets/red-grassland.jpg" alt="桑堆红草地秋季艳红水草与白杨树">
       <span class="pno">04</span>
     </div>
     <div>
@@ -214,7 +212,7 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/hike-flags.jpg" alt="长线徒步垭口的五色经幡与雪山">
+      <img loading="lazy" decoding="async" src="assets/hike-flags.jpg" alt="长线徒步垭口的五色经幡与雪山">
       <span class="pno">05</span>
     </div>
     <div>
@@ -231,7 +229,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/spring.jpg" alt="春季高山杜鹃花海与雪山"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/spring.jpg" alt="春季高山杜鹃花海与雪山"></div>
       <div class="bd">
         <h5>春 <span class="mon">4 – 6 月上旬</span></h5>
         <div class="temp">杜鹃花期 · 人少清净</div>
@@ -241,7 +239,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/summer.jpg" alt="夏季翠绿草甸与云雾雪山"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/summer.jpg" alt="夏季翠绿草甸与云雾雪山"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 下旬 – 8 月</span></h5>
         <div class="temp">雨季 · 满目翠绿</div>
@@ -251,7 +249,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/autumn.jpg" alt="秋季红草地青杨林与雪山"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/autumn.jpg" alt="秋季红草地青杨林与雪山"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 中 – 10 月底</span></h5>
         <div class="temp">黄金季 · 颜值巅峰</div>
@@ -261,7 +259,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/winter.jpg" alt="冬季银装素裹的雪山与冰封海子"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/winter.jpg" alt="冬季银装素裹的雪山与冰封海子"></div>
       <div class="bd">
         <h5>冬 <span class="mon">11 – 3 月</span></h5>
         <div class="temp">雪季 · 人少价低</div>
@@ -287,7 +285,7 @@
 
   <div class="place reveal" style="margin-top:40px">
     <div class="pic">
-      <img src="assets/best-autumn.jpg" alt="金秋稻城金黄青杨林与碧蓝溪流">
+      <img loading="lazy" decoding="async" src="assets/best-autumn.jpg" alt="金秋稻城金黄青杨林与碧蓝溪流">
       <span class="pno">06</span>
     </div>
     <div>
@@ -356,6 +354,7 @@
 </div>
 
 <!-- ===== 页脚 ===== -->
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 02</div><h2>接着去，<br><span>漠河。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../mohe-travel/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../assets/atlas/stills/02.webp" alt=""><span class="card-frame">FRAME 02</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">黑龙江 / MOHE</div><h3>漠河</h3></div><p>大兴安岭的森林与雪夜</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

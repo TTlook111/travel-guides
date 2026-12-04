@@ -9,32 +9,30 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atlas/atlas.css">
+<script defer src="../assets/atlas/atlas.js"></script>
 </head>
-<body>
+<body class="atlas-guide">
 <!-- ===== 导航 ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><span class="dot"></span>旅行景色图鉴</a>
-    <div class="nav-links">
-      <a href="../index.html">首页</a>
-      <a href="../china/index.html" class="cur">国内篇</a>
-      <a href="../abroad/index.html">国外篇</a>
-    </div>
-  </div>
-</nav>
+<a class="atlas-skip" href="#main">跳到正文</a>
+<nav class="atlas-nav nav" id="nav" aria-label="主导航"><div class="atlas-nav-inner">
+<a class="atlas-logo" href="../index.html"><span class="lens" aria-hidden="true">✳</span><span>山海<span class="logo-cut">／</span>底片<small>FIELD GUIDE</small></span></a>
+<div class="atlas-nav-links"><a href="../china/index.html" aria-current="page">国内</a><a href="../abroad/index.html">国外</a></div>
+<a class="atlas-explore" href="../index.html#atlas">目的地图鉴 <span aria-hidden="true">↗</span></a></div></nav>
 
 <!-- ===== 横幅 ===== -->
+<main id="main">
 <header class="banner">
-  <img src="assets/hero.jpg" alt="伊犁薰衣草、草原与天山雪山夏日全景">
+  <img src="../assets/atlas/stills/09.webp" alt="伊犁薰衣草、草原与天山雪山夏日全景">
   <div class="wrap">
     <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="../china/index.html">国内篇</a><span>/</span>伊犁</div>
-    <h1>伊犁<span class="en">Yili · Xinjiang</span></h1>
+    <div class="guide-film tiny"><span class="beacon"></span> 底片 09 / ILI</div><h1>伊犁<span class="en">Yili · Xinjiang</span></h1>
     <p>天山脚下，紫色花田、翠绿草原、金黄油菜与碧蓝湖泊在六七月同时铺开——这是伊犁一年里最绚烂的模样。</p>
   </div>
   <div class="coords">
     <b>约 43.9°N · 81.3°E</b><br>YILI RIVER VALLEY · 伊宁海拔约 660m
   </div>
-</header>
+<div class="guide-frame tiny" aria-hidden="true">NEG. 09 / 13<br>ILI</div></header>
 
 <!-- ===== 目的地档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -66,7 +64,7 @@
   <p class="intro-lead reveal">伊犁的核心格局可以概括为「<strong>一湖、两草原、一花田</strong>」：高山湖泊<strong>赛里木湖</strong>如蓝宝石般卧在天山垭口；<strong>那拉提</strong>与<strong>喀拉峻</strong>两大草原是世界自然遗产，一个辽阔、一个柔美；<strong>霍城</strong>则是中国最大的薰衣草种植区，被称作「中国薰衣草之乡」。再加上<strong>昭苏</strong>的天马与万亩油菜花、<strong>夏塔古道</strong>的木扎尔特冰川、<strong>特克斯</strong>八卦城、<strong>琼库什台</strong>的云杉木屋村，以及伊宁喀赞其的蓝色街巷，伊犁的层次远比想象中丰富。</p>
   <p class="intro-lead reveal">更重要的是，这里的<strong>主场在夏天</strong>：六七月间薰衣草、草原野花、湖边野花与油菜花接力或同时绽放，雪山仍有积雪，是一年中色彩最饱和、最适合避暑的时节。</p>
   <figure class="intro-photo reveal">
-    <img src="assets/overview.jpg" alt="伊犁河谷航拍，河流穿过翠绿草原与紫色、金黄花田">
+    <img loading="lazy" decoding="async" src="assets/overview.jpg" alt="伊犁河谷航拍，河流穿过翠绿草原与紫色、金黄花田">
     <figcaption>伊犁河谷 · 河流、草原与花田在雪山下铺展</figcaption>
   </figure>
 
@@ -75,8 +73,8 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/narati.jpg" alt="那拉提空中草原">
-      <img src="assets/kalajun.jpg" alt="喀拉峻人体草原曲线">
+      <img loading="lazy" decoding="async" src="assets/narati.jpg" alt="那拉提空中草原">
+      <img loading="lazy" decoding="async" src="assets/kalajun.jpg" alt="喀拉峻人体草原曲线">
       <span class="pno">01</span>
     </div>
     <div>
@@ -92,8 +90,8 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/guozigou.jpg" alt="果子沟大桥">
-      <img src="assets/xiata.jpg" alt="夏塔古道木扎尔特冰川">
+      <img loading="lazy" decoding="async" src="assets/guozigou.jpg" alt="果子沟大桥">
+      <img loading="lazy" decoding="async" src="assets/xiata.jpg" alt="夏塔古道木扎尔特冰川">
       <span class="pno">02</span>
     </div>
     <div>
@@ -108,8 +106,8 @@
 
   <div class="place reveal">
     <div class="pic">
-      <img src="assets/zhaosu.jpg" alt="昭苏油菜花与雪山">
-      <img src="assets/tekes.jpg" alt="特克斯八卦城俯瞰">
+      <img loading="lazy" decoding="async" src="assets/zhaosu.jpg" alt="昭苏油菜花与雪山">
+      <img loading="lazy" decoding="async" src="assets/tekes.jpg" alt="特克斯八卦城俯瞰">
       <span class="pno">03</span>
     </div>
     <div>
@@ -124,8 +122,8 @@
 
   <div class="place flip reveal">
     <div class="pic">
-      <img src="assets/qiongkushitai.jpg" alt="琼库什台云杉木屋村">
-      <img src="assets/tangbula.jpg" alt="唐布拉百里画廊公路">
+      <img loading="lazy" decoding="async" src="assets/qiongkushitai.jpg" alt="琼库什台云杉木屋村">
+      <img loading="lazy" decoding="async" src="assets/tangbula.jpg" alt="唐布拉百里画廊公路">
       <span class="pno">04</span>
     </div>
     <div>
@@ -168,7 +166,7 @@
 
   <div class="route-cards reveal">
     <div class="rcard">
-      <div class="rph"><img src="assets/lavender.jpg" alt="霍城薰衣草花田与雪山"></div>
+      <div class="rph"><img loading="lazy" decoding="async" src="assets/lavender.jpg" alt="霍城薰衣草花田与雪山"></div>
       <div class="rbd">
         <h5>薰衣草 + 草原花海线</h5>
         <div class="rtags"><span>6 月中下旬最佳</span><span>摄影首选</span></div>
@@ -182,7 +180,7 @@
       </div>
     </div>
     <div class="rcard">
-      <div class="rph"><img src="assets/sayram.jpg" alt="赛里木湖碧蓝湖水、雪山与湖边野花"></div>
+      <div class="rph"><img loading="lazy" decoding="async" src="assets/sayram.jpg" alt="赛里木湖碧蓝湖水、雪山与湖边野花"></div>
       <div class="rbd">
         <h5>赛湖 + 昭苏油菜花线</h5>
         <div class="rtags"><span>7 月最佳</span><span>家庭避暑</span></div>
@@ -255,7 +253,7 @@
   <p class="intro-lead reveal">除了盛夏主线，四月还能追野杏花；伊宁市内的蓝色街巷与河谷日落，则是行程里最温柔的停顿。</p>
   <div class="ext-grid reveal">
     <div class="ext-card">
-      <div class="eph"><img src="assets/xinghua.jpg" alt="吐尔根杏花沟野杏花"></div>
+      <div class="eph"><img loading="lazy" decoding="async" src="assets/xinghua.jpg" alt="吐尔根杏花沟野杏花"></div>
       <div class="ebd">
         <div class="etag">季节延伸 · 4 月初</div>
         <h5>吐尔根杏花沟</h5>
@@ -263,7 +261,7 @@
       </div>
     </div>
     <div class="ext-card">
-      <div class="eph"><img src="assets/kazanki.jpg" alt="伊宁喀赞其蓝色民俗街巷"></div>
+      <div class="eph"><img loading="lazy" decoding="async" src="assets/kazanki.jpg" alt="伊宁喀赞其蓝色民俗街巷"></div>
       <div class="ebd">
         <div class="etag">城市人文 · 免费</div>
         <h5>喀赞其民俗村</h5>
@@ -271,7 +269,7 @@
       </div>
     </div>
     <div class="ext-card">
-      <div class="eph"><img src="assets/yilihe.jpg" alt="伊犁河大桥日落"></div>
+      <div class="eph"><img loading="lazy" decoding="async" src="assets/yilihe.jpg" alt="伊犁河大桥日落"></div>
       <div class="ebd">
         <div class="etag">黄昏时刻 · 免费</div>
         <h5>伊犁河大桥日落</h5>
@@ -286,7 +284,7 @@
   <div class="seasons">
     <div class="season-card sp reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/spring.jpg" alt="伊犁春季草原新绿与杏花"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/spring.jpg" alt="伊犁春季草原新绿与杏花"></div>
       <div class="bd">
         <h5>春 <span class="mon">3 – 5 月 · 苏醒</span></h5>
         <div class="temp">3–4 月赛湖蓝冰、吐尔根杏花</div>
@@ -296,7 +294,7 @@
     </div>
     <div class="season-card su reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/summer.jpg" alt="伊犁夏季薰衣草草原花海"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/summer.jpg" alt="伊犁夏季薰衣草草原花海"></div>
       <div class="bd">
         <h5>夏 <span class="mon">6 – 8 月 · 巅峰</span></h5>
         <div class="temp">盛夏 20 – 28℃</div>
@@ -306,7 +304,7 @@
     </div>
     <div class="season-card au reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/autumn.jpg" alt="伊犁秋季金色草原与彩林"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/autumn.jpg" alt="伊犁秋季金色草原与彩林"></div>
       <div class="bd">
         <h5>秋 <span class="mon">9 – 10 月 · 鎏金</span></h5>
         <div class="temp">草原转金、瓜果丰收</div>
@@ -316,7 +314,7 @@
     </div>
     <div class="season-card wi reveal">
       <div class="stripe"></div>
-      <div class="pic"><img src="assets/winter.jpg" alt="伊犁冬季赛湖蓝冰雪原"></div>
+      <div class="pic"><img loading="lazy" decoding="async" src="assets/winter.jpg" alt="伊犁冬季赛湖蓝冰雪原"></div>
       <div class="bd">
         <h5>冬 <span class="mon">11 – 2 月 · 清寂</span></h5>
         <div class="temp">赛湖蓝冰、天地苍茫</div>
@@ -328,7 +326,7 @@
 
   <!-- ===== 6 最佳时间 ===== -->
   <h3 class="sub-title" id="yl-best"><span class="idx">6</span>最佳时间 <span class="en">Best Time · 12 个月</span></h3>
-  <div class="best-photo reveal"><img src="assets/best-summer.jpg" alt="伊犁夏日巅峰航拍，薰衣草、草原、油菜花田与雪山"></div>
+  <div class="best-photo reveal"><img loading="lazy" decoding="async" src="assets/best-summer.jpg" alt="伊犁夏日巅峰航拍，薰衣草、草原、油菜花田与雪山"></div>
   <div class="best-banner reveal">
     <div class="big">最推荐<b>6 下–7 上</b></div>
     <p class="why">一次集齐薰衣草、草原花海、赛湖野花与昭苏油菜花。摄影追花首选 6 月中下旬（人相对少、薰衣草最梦幻）；家庭避暑选 7–8 月。想看的花最多、雪山与花海同框，就把行程定在 6 月 20 日 – 7 月 10 日。</p>
@@ -379,6 +377,7 @@
 </section>
 
 <!-- ===== 页脚 ===== -->
+<section class="atlas-next atlas-container"><div><div class="tiny"><span class="beacon"></span> 下一张底片 / 10</div><h2>接着去，<br><span>元阳梯田。</span></h2><p>或者回到索引，再选一个方向。</p><a class="reel-cta" href="../index.html#destinations">返回目的地索引 ↗</a></div><a class="atlas-card" href="../yuanyang-terraces-guide/index.html"><div class="atlas-card-image"><img width="900" height="600" loading="lazy" decoding="async" src="../assets/atlas/stills/10.webp" alt=""><span class="card-frame">FRAME 10</span><span class="card-open" aria-hidden="true">↗</span></div><div class="atlas-card-info"><div><div class="tiny">云南 / YUANYANG</div><h3>元阳梯田</h3></div><p>云海与层叠的田埂</p></div></a></section></main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

@@ -7,7 +7,11 @@
 亲手整理的交互式旅行攻略，把「什么时候去、怎么走、看什么、要准备什么」讲清楚。
 按 **国内 / 国外** 分区，国外按 **国家 → 具体地点** 组织。
 
-纯 HTML / CSS / JavaScript 单页　·　零依赖　·　零构建　·　浏览器打开即用
+静态 HTML / CSS / JavaScript　·　无需构建　·　首页 Three.js 地貌按需初始化
+
+新版「山海底片」保留 13 个目的地页面及其章节链接。首页三幕由读者手动切换，3D 地貌是艺术示意，不用于导航。WebGL 不可用时显示静态等高线。第三方 Three.js 许可证见 [THREE-LICENSE.txt](assets/atlas/vendor/THREE-LICENSE.txt)。
+
+**本地预览：** 在仓库根目录运行 `python -m http.server 8000`，访问 `http://localhost:8000/`。也可直接双击 `index.html`。如需更新地貌代码，可运行 `npx esbuild assets/atlas/relief.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --outfile=assets/atlas/relief.bundle.js`；普通预览和 GitHub Pages 部署无需执行构建。
 
 ![type](https://img.shields.io/badge/type-静态网页-444?logo=html5&logoColor=white)
 ![dependencies](https://img.shields.io/badge/dependencies-无-success)
