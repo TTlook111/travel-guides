@@ -26,9 +26,9 @@
   const geo=window.lofotenTerrain;
   const stops=[
     {name:'哈姆诺伊',code:'HAMNØY',src:'assets/e10/hamnoy-hd.webp',alt:'哈姆诺伊和周围的海峡',credit:'哈姆诺伊 · Henrique Pinto (CC0)',desc:'先看海峡、桥和渔村的关系，再沿 E10 向雷讷方向走。',winter:'先核对道路和停车条件，尽量在有日光时到达，不在桥面停车拍照。',summer:'从合法停车处步行到观景位置，不在窄路或桥上临停。'},
-    {name:'萨克里索伊',code:'SAKRISØY',src:'assets/e10/reine.webp',alt:'罗弗敦雷讷一带的渔村与山景',credit:'雷讷周边 · 区域图',desc:'把这一站留给渔村：看沿岸的房屋，再往雷讷港湾走。',winter:'短停看沿岸风景；码头、路肩结冰时留在清理过的公共通道。',summer:'沿公共步道慢慢看渔村，不进入私人码头或住宅。'},
+    {name:'萨克里索伊',code:'SAKRISØY',src:'assets/expedition/sakrisoy.webp',alt:'萨克里索伊岸边的黄色渔屋',credit:'萨克里索伊 · Svein-Magne Tunli (CC BY 4.0)',desc:'把这一站留给渔村：看沿岸的房屋，再往雷讷港湾走。',winter:'短停看沿岸风景；码头、路肩结冰时留在清理过的公共通道。',summer:'沿公共步道慢慢看渔村，不进入私人码头或住宅。'},
     {name:'雷讷',code:'REINE',src:'assets/e10/reine-panorama-compact.webp',alt:'远眺雷讷港湾',credit:'雷讷湾 · Siegfried Rabanser (CC BY-SA 2.0)',desc:'山脚下的红屋面对港湾。先从低处看倒影，再决定要不要安排徒步。',winter:'冬季不登雷讷布林根。可改去公路旁的 Reinehalsen 观景点，按当天路况和停车条件决定是否停留。',summer:'步道开放、无冰雪且天气合适时，再考虑雷讷布林根；不适合攀登就看公路旁的观景点。'},
-    {name:'奥镇 Å',code:'Å',src:'assets/e10/aerial.webp',alt:'罗弗敦群岛俯瞰，区域图',credit:'罗弗敦 · 区域图',desc:'沿 E10 到奥镇，把最后一站留给海边村落，不用再为打卡折返。',winter:'留足返程的日光时间，出发前核对 E10 路况和开放信息。',summer:'可把公共码头和村内步行作为最后一段，按现场开放时间安排。'}
+    {name:'奥镇 Å',code:'Å',src:'assets/expedition/a.webp',alt:'奥镇 Å 的沿岸建筑和山海',credit:'奥镇 Å · Robert Anders (CC BY 2.0)',desc:'沿 E10 到奥镇，把最后一站留给海边村落，不用再为打卡折返。',winter:'留足返程的日光时间，出发前核对 E10 路况和开放信息。',summer:'可把公共码头和村内步行作为最后一段，按现场开放时间安排。'}
   ];
   const range=$('#route-range'),map=$('.driving-map'),trace=map.querySelector('.active-route'),pin=map.querySelector('.route-cursor');
   const length=trace.getTotalLength();

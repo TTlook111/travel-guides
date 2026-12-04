@@ -339,3 +339,13 @@ python -m http.server 8000
 
 ### 旅行图鉴内页
 国内和海外目录可以按地名搜索、按景观筛选，点击照片预览或直接打开攻略。目录缩略图由已有封面生成，预览仍使用各攻略的原始封面图片。13 篇攻略保留原内容和章节链接；新增全景封面、章节直达入口、按天查看行程和可用键盘翻页的沿途相册。
+
+### 专题编辑与图片授权
+
+国内、海外目录先展示精选故事，仍可直接进入全部目的地。稻城用海拔剖面比较两条路线；挪威用真实沿岸地形和 E10 路径串起四站。稻城海拔图是路线示意，不是导航图。
+
+- 央迈勇：[原片 / Darren Peets](https://commons.wikimedia.org/wiki/File:Yading_Jampelyang-Yangmaiyong.jpg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
+- 珍珠海：[原片 / rheins](https://commons.wikimedia.org/wiki/File:%E7%8F%8D%E7%8F%A0%E6%B5%B7%28%E5%8D%93%E7%8E%9B%E6%8B%89%E9%94%99%29_-_Pearl_Lake_-_2012.10_-_panoramio.jpg)，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
+- 牛奶海：[原片 / Izeberg007](https://commons.wikimedia.org/wiki/File:Yading_National_Park_Milk_Lake.jpg)，[CC0 1.0](https://creativecommons.org/licenses/zero/1.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
+- 萨克里索伊：[原片 / Svein-Magne Tunli](https://commons.wikimedia.org/wiki/File:Sakris%C3%B8y_Lofoten_Islands_tunliweb_landscape.jpg)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
+- 奥镇 Å：[原片 / Robert Anders](https://commons.wikimedia.org/wiki/File:%C3%85_i_Lofoten_%2828869940126%29.jpg)，[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
