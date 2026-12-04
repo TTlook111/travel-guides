@@ -336,3 +336,6 @@ python -m http.server 8000
 - 哈姆诺伊照片来自 [Henrique Pinto / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lofoten_-1_Hamn%C3%B8y,_Lofoten,_Norway_2024-08-22_Henrique_Pinto_(Flickr_public_domain).jpg)，CC0；网站版本裁切与压缩。
 - 公开高程 © Kartverket（经 [Mapzen/AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)）；道路地图 © [Kartverket Topografisk Norgeskart](https://data.norge.no/en/data-services/68959b9b-1e1e-3ec3-b532-d2dbab6c1ced/topografisk-norgeskart-wms)。E10 线路为 [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 数据经 OSRM 路由、简化和投影。3D 视图为真实高程网格，垂直起伏有所夸张；所有视图都不能代替导航或实时路况。
 - 普通浏览无需构建；修改 Three.js 地形代码后可运行 `npx esbuild assets/e10/terrain3d.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --outfile=assets/e10/terrain3d.bundle.js`。
+
+### 旅行图鉴内页
+国内和海外目录可以按地名搜索、按景观筛选，点击照片预览或直接打开攻略。目录缩略图由已有封面生成，预览仍使用各攻略的原始封面图片。13 篇攻略保留原内容和章节链接；新增全景封面、章节直达入口、按天查看行程和可用键盘翻页的沿途相册。

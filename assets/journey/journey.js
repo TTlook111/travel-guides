@@ -71,7 +71,7 @@
     function sync(){
       raf=0;
       if(!rail||!chapters.length)return;
-      const top=rail.getBoundingClientRect().bottom+16;
+      const top=rail.getBoundingClientRect().bottom+44;
       const index=chapters.findLastIndex(x=>x&&x.getBoundingClientRect().top<=top);
       const first=chapters[0].getBoundingClientRect().top+scrollY;
       const end=final.getBoundingClientRect().top+scrollY;
@@ -103,17 +103,58 @@
     };
     options(choices,choose);
     const compact=matchMedia('(max-width:720px)');
-    if(compact.matches){
-      choices.forEach(b=>b.addEventListener('click',()=>{
-        const target=$('.directory-result');
-        if(target.getBoundingClientRect().bottom<0)target.scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'nearest'});
-      }));
+    const search=$('#place-search'), result=$('.directory-result');
+    const empty=document.createElement('p');
+    empty.className='index-empty';empty.textContent='没有匹配的目的地。试试地名，或切回「全部」。';empty.hidden=true;
+    $('.directory-list').after(empty);
+    if(search)search.closest('.index-search').hidden=false;
+    count.setAttribute('aria-live','polite');
+    let landscape='全部';
+    const filter=()=>{
+      const q=(search?.value||'').trim().toLocaleLowerCase();
+      const visible=choices.filter((x,j)=>{
+        const p=data.places[j],li=x.parentElement;
+        li.hidden=(landscape!=='全部'&&li.dataset.category!==landscape)||(q&&!([p.name,p.theme,p.desc,p.portrait].join(' ').toLocaleLowerCase().includes(q)));
+        return !li.hidden;
+      });
+      count.textContent=visible.length+' 个目的地';
+      result.hidden=visible.length===0;
+      empty.hidden=visible.length!==0;
+      if(visible.length&&choices[i].parentElement.hidden)choose(choices.indexOf(visible[0]));
+    };
+    choices.forEach(b=>b.addEventListener('click',e=>{
+      if(compact.matches&&e.detail>0){
+        result.focus({preventScroll:true});
+        result.scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'start'});
+      }
+    }));
+    result.setAttribute('tabindex','-1');
+    // Match only the clicked destination. Each guide uses its own transition name.
+    let carrier;
+    function matchCover(event,photo,url){
+      if(motion.matches||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+      const slug=url.split('/').at(-2);
+      if(!slug||!photo)return;
+      if(carrier)carrier.style.viewTransitionName='';
+      carrier=photo;
+      photo.style.viewTransitionName='field-'+slug;
     }
+    const previewLink=$('.directory-info a');
+    previewLink.addEventListener('click',e=>matchCover(e,$('.directory-photo'),data.places[i].url));
+    choices.forEach((b,j)=>$('.directory-static-link',b.parentElement).addEventListener('click',e=>matchCover(e,$('.index-frame',b),data.places[j].url)));
+    addEventListener('pageshow',()=>{if(carrier)carrier.style.viewTransitionName='';});
+    search?.addEventListener('input',filter);
+    const back=document.createElement('button');
+    back.type='button';back.className='index-back';back.textContent='↑ 返回所选目的地';
+    back.addEventListener('click',()=>{
+      choices[i].focus({preventScroll:true});
+      choices[i].scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'center'});
+    });
+    result.append(back);
     filters.forEach(b=>b.addEventListener('click',()=>{
-      const t=b.dataset.landscape;filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-      choices.forEach(x=>{const li=x.parentElement;li.hidden=t!=='全部'&&li.dataset.category!==t;});
-      count.textContent=choices.filter(x=>!x.parentElement.hidden).length+' 个目的地';
-      if(choices[i].parentElement.hidden)choose(choices.findIndex(x=>!x.parentElement.hidden));
+      landscape=b.dataset.landscape;
+      filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      filter();
     }));
     document.body.classList.add('journey-interactive');
   }
