@@ -349,3 +349,9 @@ python -m http.server 8000
 - 牛奶海：[原片 / Izeberg007](https://commons.wikimedia.org/wiki/File:Yading_National_Park_Milk_Lake.jpg)，[CC0 1.0](https://creativecommons.org/licenses/zero/1.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
 - 萨克里索伊：[原片 / Svein-Magne Tunli](https://commons.wikimedia.org/wiki/File:Sakris%C3%B8y_Lofoten_Islands_tunliweb_landscape.jpg)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
 - 奥镇 Å：[原片 / Robert Anders](https://commons.wikimedia.org/wiki/File:%C3%85_i_Lofoten_%2828869940126%29.jpg)，[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)。仓库 WebP 由原片等比缩放、压缩；网页按视口裁切。
+
+### 世界航图
+
+首页以 13 份已发布攻略为地图目录。目的地经纬度写在首页的攻略链接上：同一条链接给地球、登机牌及静态目录使用。区域型攻略采用代表地点，不标记个人到访，不表示实际航班。飞机沿球面最短弧绘制示意轨迹；关闭动效、纹理加载失败或不支持 WebGL 时仍可打开攻略。原罗弗敦 E10 专题保留在首页的 `#e10`。
+
+地球底图为 NASA Goddard Space Flight Center 的 [Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)，图像由 Reto Stöckli 制作，Robert Simmon 完善，使用[经 Wikimedia Commons 留存的 2048 × 1024 版本](https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg)；网站版本有压缩、着色和投影改动。未叠加行政边界，不作导航用途。

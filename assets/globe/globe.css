@@ -1,0 +1,89 @@
+.world{--paper:#f5ead1;--muted:#adbaa9;--lime:#e5ff85;--line:#d0e5b332;--ink:#0b1916;--side:clamp(20px,4vw,68px);color:var(--paper);position:relative;background:#101f1b;isolation:isolate}
+.world [hidden]{display:none!important}
+.world-nav{height:79px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--side);border-bottom:1px solid var(--line);position:relative;z-index:4;background:#101f1b}
+.world-brand{display:flex;gap:10px;align-items:center;line-height:1.12}
+.world-brand svg{width:36px;fill:none;stroke:var(--lime);stroke-width:1.35}
+.world-brand strong{display:block;font-size:20px;letter-spacing:.12em}
+.world-brand small,.world-kicker,.world-edition,.strip-meta,.pass-head,.map-hint{font:600 10px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase}
+.world-brand small{display:block;margin-top:3px;font-size:8px;color:var(--muted)}
+.world-edition{color:var(--muted);display:flex;align-items:center;gap:12px}
+.world-edition i{width:6px;height:6px;border:1px solid var(--lime);transform:rotate(45deg)}
+.world-nav nav{display:flex;gap:clamp(15px,2.7vw,42px);font-size:13px;white-space:nowrap}
+.world-nav nav a:last-child,.world-skip span{color:var(--lime)}
+.world-stage{position:relative;min-height:clamp(565px,calc(100svh - 180px),830px);isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 54% 48%,#31483b 0%,#172922 47%,#101f1b 81%);display:grid;grid-template-columns:minmax(224px,1fr) minmax(0,2.3fr) minmax(228px,.86fr);align-items:center;padding-inline:var(--side)}
+.sky-grid{z-index:-2;position:absolute;inset:0;pointer-events:none;opacity:.56;background-image:radial-gradient(circle at 19% 29%,#c9e5b6 0 1px,transparent 1.35px),radial-gradient(circle at 45% 67%,#e6edba 0 1px,transparent 1.7px),radial-gradient(circle at 75% 12%,#afcfa5 0 1px,transparent 1.5px),linear-gradient(90deg,#a4c6a411 1px,transparent 1px),linear-gradient(#a4c6a411 1px,transparent 1px);background-size:251px 183px,167px 191px,351px 273px,74px 74px,74px 74px;mask-image:radial-gradient(ellipse at center,#000,transparent 87%)}
+.world-hero{z-index:2;grid-column:1;pointer-events:none;padding-bottom:6%}
+.world-hero a{pointer-events:auto}
+.world-kicker{color:var(--lime)}
+.world-hero h1{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-weight:900;letter-spacing:-.095em;font-size:clamp(75px,8.65vw,150px);line-height:.92;margin:23px 0 25px;text-shadow:0 5px 35px #0a1915}
+.world-hero h1 span{color:var(--lime);font-size:.58em;margin-left:.075em}
+.world-hero p{font-size:clamp(14px,1.23vw,18px);color:#dae1cc;line-height:1.72}
+.world-skip{display:inline-flex;gap:15px;align-items:center;margin-top:24px;padding-block:7px;border-bottom:1px solid #dfedba69;font-size:12px;color:#dce6cb}
+.world-map{position:absolute;top:0;bottom:0;left:50.5%;transform:translateX(-50%);width:min(77%,1040px);min-width:570px;display:grid;place-items:center;isolation:isolate}
+.planet-viewport{width:min(100%,calc(clamp(565px,calc(100svh - 180px),830px) + 12px));aspect-ratio:1;position:relative;overflow:visible;isolation:isolate}
+.planet-viewport canvas,.planet-poster,#world-trail,#world-pins{position:absolute;inset:0;width:100%;height:100%}
+.planet-poster{object-fit:contain}
+.planet-viewport canvas{cursor:grab;touch-action:none}
+.planet-viewport canvas.dragging{cursor:grabbing;touch-action:none}
+.planet-viewport canvas:focus-visible{outline:1px solid var(--lime);outline-offset:-8px}
+#world-trail,#world-pins{pointer-events:none;overflow:visible}
+.flight-route,.flight-drawn{fill:none;stroke:var(--lime);stroke-width:1.45;stroke-dasharray:4 6;opacity:.52}
+.flight-drawn{stroke-width:2.35;stroke-dasharray:none;opacity:.93;filter:drop-shadow(0 0 5px #d9fc7590)}
+.flight-plane{visibility:hidden;filter:drop-shadow(0 1px 5px #111c12)}
+.flight-plane circle{fill:#182c20;stroke:#e5ff8580;stroke-width:1}
+.flight-plane path{fill:var(--lime);transform:scale(.78)}
+.orbital-ring{position:absolute;top:50%;left:50%;width:87%;height:71%;transform:translate(-50%,-50%) rotate(-20deg);border:1px dashed #b3cb9880;border-radius:50%;pointer-events:none;z-index:-1;opacity:.48}
+.orbital-ring.second{transform:translate(-50%,-50%) rotate(32deg);width:86%;height:76%;opacity:.25}
+.map-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#c2d4b9;font-size:9px;background:#0c1f19ad;padding:4px 8px;pointer-events:none}
+.world-controls{display:flex;align-items:stretch;position:absolute;bottom:39px;left:50%;transform:translateX(-50%);z-index:4;border:1px solid var(--line);background:#10211bdf;border-radius:24px;overflow:hidden}
+.world-controls button{color:var(--paper);font-size:18px;width:44px;height:38px;line-height:1;border:0;background:transparent;cursor:pointer}
+.world-controls button+button{border-left:1px solid var(--line)}
+.world-controls button:hover{background:#4b6149}
+.world-controls button:focus-visible,.world a:focus-visible,.world-pin:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.world-pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);height:24px;width:24px;border:0;background:transparent;border-radius:50%;cursor:pointer;padding:0;color:var(--paper);z-index:1}
+.world-pin::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#f6e7be;border:1px solid #192419;box-shadow:0 0 0 2px #22372cc4,0 0 8px #f3e7be9c}
+.world-pin:hover,.world-pin:focus-visible,.world-pin[aria-pressed=true]{z-index:5}
+.world-pin:is(:hover,:focus-visible,[aria-pressed=true])::before{inset:6px;background:var(--lime);box-shadow:0 0 0 4px #d8fb7870,0 0 16px #e5ff85}
+.world-pin span{position:absolute;left:25px;top:50%;transform:translateY(-50%);font:600 12px/1.25 system-ui,sans-serif;white-space:nowrap;background:#11241cec;border:1px solid #d6eea84f;border-radius:4px;padding:4px 7px;opacity:0;pointer-events:none}
+.world-pin.is-west span{left:auto;right:25px}
+.world-pin:is(:hover,:focus-visible,[aria-pressed=true],.map-label) span{opacity:1}
+.world-pin[aria-pressed=true] span{color:var(--lime);border-color:#d8fb787c}
+.world-pass{grid-column:3;width:100%;max-width:325px;justify-self:end;position:relative;z-index:3;align-self:end;margin-bottom:clamp(59px,8vh,105px);background:#ebedd6;color:#12231a;box-shadow:0 21px 60px #0a140ee0;border-radius:8px;overflow:hidden}
+.pass-head{height:40px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;background:var(--lime);color:#213019}
+.pass-head i{background:#364a23;width:6px;height:6px;display:inline-block;border-radius:50%;margin-right:4px;vertical-align:1px}
+.pass-photo{background:#273b32;height:clamp(120px,13.5vw,192px);overflow:hidden}
+.pass-photo img{object-fit:cover;object-position:center 52%}
+.pass-body{padding:14px 14px 16px}
+.pass-body span{color:#4b604c;font-size:10px;letter-spacing:.09em}
+.pass-body h2{font:850 clamp(25px,2.7vw,44px)/1.15 "Noto Serif CJK SC","Songti SC",SimSun,serif;letter-spacing:-.035em;margin:5px 0 7px}
+.pass-body p{font-size:12px;line-height:1.5;color:#334536}
+.pass-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #30483560;padding:0 13px;gap:8px;font-size:12px;font-weight:750;min-height:46px}
+.pass-foot a{min-height:42px;display:inline-flex;align-items:center;gap:6px}
+.pass-foot a:hover,.pass-foot a:focus-visible{color:#225d33;text-decoration:underline}
+#world-next{color:#426147}
+.world-strip{padding:13px var(--side) 21px;background:#172a22;border-top:1px solid var(--line)}
+.strip-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;color:#aac3a4}
+.strip-meta b{color:var(--lime);font-size:14px;margin-right:4px}
+#world-leg{letter-spacing:.055em;text-align:center}
+.world-list{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.world-option{display:flex;flex-direction:column;justify-content:center;min-height:53px;padding:6px 8px;border:1px solid var(--line);line-height:1.25;border-radius:4px;gap:4px;color:#e1ead6;font-size:12px}
+.world-option small{color:#9fb699;font:600 9px/1 ui-monospace,Consolas,monospace}
+.world-option:is(:hover,[aria-current=true]){background:#e5ff85;color:#182618;border-color:var(--lime)}
+.world-option:is(:hover,[aria-current=true]) small{color:#495e31}
+.world-help{color:#b7cfb3;font-size:12px;margin-top:7px}
+.world-help:empty{display:none}
+@media(max-width:1000px){.world-stage{grid-template-columns:minmax(160px,1fr) minmax(0,1.7fr) minmax(192px,1fr)}.world-map{left:52%}.world-list{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:700px){
+ .world-nav{height:60px;gap:10px}.world-brand svg{width:29px}.world-brand strong{font-size:16px}.world-brand small{font-size:7px}.world-edition{display:none}.world-nav nav{gap:15px;font-size:12px}
+ .world-stage{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-inline:0}
+ .world-hero{position:relative;margin:24px var(--side) 0;padding:0}.world-kicker{font-size:9px}.world-hero h1{font-size:clamp(43px,11vw,72px);line-height:1.12;margin:5px 0 5px}.world-hero h1 br,.world-hero p br,.world-skip{display:none}.world-hero p{font-size:12px}
+ .world-map{position:relative;left:auto;top:auto;transform:none;min-width:0;width:100%;height:min(99vw,470px);margin-top:-9px}.planet-viewport{width:min(107%,490px)}
+ .world-controls{bottom:20px}.world-controls button{height:35px}.map-hint{bottom:0;font-size:8px}
+ .world-pass{margin:14px var(--side) 20px;max-width:none;width:auto;align-self:auto;display:grid;grid-template-columns:34% 1fr}.pass-head,.pass-foot{grid-column:1/-1}.pass-head{height:30px}.pass-photo{height:auto;min-height:91px}.pass-body{padding:8px 11px}.pass-body h2{font-size:26px}.pass-body p{font-size:11px}.pass-foot{min-height:40px}.pass-foot a{min-height:38px}
+ .world-strip{padding-bottom:16px}.world-list{grid-template-columns:repeat(4,minmax(0,1fr))}.strip-meta span:last-child{display:none}.strip-meta{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Explicit CJK fallbacks keep compact captions readable in CSS mono labels. */
+.world-brand small,.world-kicker,.world-edition,.strip-meta,.pass-head,.map-hint,.world-option small{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC","DejaVu Sans",sans-serif}
+.world-pin span{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+.pin-leaders{fill:none;stroke:#e2e9ba;stroke-width:1;opacity:.55}

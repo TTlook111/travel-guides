@@ -1,27 +1,9 @@
 (() => {
   'use strict';
-  const stage=document.querySelector('.stage'), intro=document.querySelector('.intro');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const $=(q)=>document.querySelector(q);
+  const ease=(x)=>x*x*(3-2*x);
   const unit=(x)=>Math.max(0,Math.min(1,x));
-  const ease=(x)=>{x=unit(x);return x*x*(3-2*x)};
-  let frame=0, lastPhase=-1;
-  function updateIntro(){
-    frame=0;
-    const p=reduced.matches?0:unit(-intro.getBoundingClientRect().top/Math.max(1,intro.offsetHeight-stage.offsetHeight));
-    const m=ease((p-.24)/.54), line=ease((p-.05)/.77);
-    stage.style.setProperty('--p',p); stage.style.setProperty('--map',m);stage.style.setProperty('--inkline',line);
-    const phase=reduced.matches?3:p>.78?2:p>.28?1:0;
-    if(phase!==lastPhase){
-      $('#shot-count').textContent=phase===1||phase===2?'02':'01';
-      $('#shot-label').textContent=['下滚，让公路显影','从影像切到路线','继续滚动，开始试驾','沿 E10 直达路线'][phase];
-      lastPhase=phase;
-    }
-  }
-  function queueIntro(){if(!frame)frame=requestAnimationFrame(updateIntro)}
-  addEventListener('scroll',queueIntro,{passive:true});
-  addEventListener('resize',queueIntro,{passive:true});
-  reduced.addEventListener('change',queueIntro);updateIntro();
 
   const geo=window.lofotenTerrain;
   const stops=[

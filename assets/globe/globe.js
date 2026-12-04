@@ -1,0 +1,417 @@
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const canvas = $('#world-canvas');
+  const viewport = $('#world-viewport');
+  const trail = $('#world-trail');
+  const flightLine = $('.flight-route');
+  const drawnLine = $('.flight-drawn');
+  const aircraft = $('.flight-plane');
+  const placeLinks = [...document.querySelectorAll('.world-option')];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const radians = Math.PI / 180;
+  const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+  const mix = (a,b,t) => a+(b-a)*t;
+  const cubic = t => t*t*(3-2*t);
+  const dot = (a,b) => a.reduce((sum,n,i) => sum + n*b[i],0);
+  const vector = (lat,lon) => [Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon)];
+  const wrapDelta = (a,b) => Math.atan2(Math.sin(b-a),Math.cos(b-a));
+  const initialView = {lat:38*radians,lon:59*radians,zoom:1};
+  const tour = ['yading','norway','greece','switzerland','xinjiang','yili','ali','linzhi','meili','yuanyang','jiuzhaigou','ejina','mohe'];
+  const places = new Map(placeLinks.map(link => {
+    const {place,lat,lon,...content} = link.dataset;
+    const id = place;
+    const coordinates = {lat:+lat*radians,lon:+lon*radians};
+    return [id,{id,link,name:link.querySelector('span').textContent,number:link.querySelector('small').textContent,
+      ...coordinates,vector:vector(coordinates.lat,coordinates.lon),...content}];
+  }));
+  const pinFragment = document.createDocumentFragment();
+  places.forEach(place => {
+    const pin = document.createElement('button');
+    const label = document.createElement('span');
+    pin.type = 'button';
+    pin.className = 'world-pin';
+    pin.hidden = true;
+    pin.setAttribute('aria-label', '探索'+place.name);
+    label.textContent = place.name;
+    pin.append(label);
+    pin.addEventListener('click',() => select(place));
+    pinFragment.append(pin);
+    place.pin = pin;
+  });
+  $('#world-pins').append(pinFragment);
+
+  let view = {...initialView};
+  let active = places.get('yading');
+  let route = null;
+  let flight = null;
+  let drag = null;
+  let frame = 0;
+  let size = 0;
+  let renderer = null;
+  let ready = false;
+
+  const nextPlace = () => places.get(tour[(tour.indexOf(active.id)+1)%tour.length]);
+  function updatePass() {
+    places.forEach(place => {
+      if(place===active) place.link.setAttribute('aria-current','true');
+      else place.link.removeAttribute('aria-current');
+      place.pin.setAttribute('aria-pressed', String(place===active));
+    });
+    const photo = $('#world-photo');
+    if (photo.getAttribute('src') !== active.photo) photo.src = active.photo;
+    photo.alt = active.name + ' · ' + active.credit;
+    $('#world-name').textContent = active.name;
+    $('#world-region').textContent = active.region;
+    $('#world-summary').textContent = active.summary;
+    $('#world-seq').textContent = active.number+' / '+places.size;
+    $('#world-guide').href = active.link.href;
+    const next = $('#world-next');
+    next.href = nextPlace().link.href;
+    next.setAttribute('aria-label','飞往下一站：'+nextPlace().name);
+  }
+
+  function basis() {
+    const {lat,lon} = view;
+    return {front:vector(lat,lon),east:[-Math.sin(lon),0,Math.cos(lon)],north:[-Math.sin(lat)*Math.cos(lon),Math.cos(lat),-Math.sin(lat)*Math.sin(lon)]};
+  }
+  function project(point,axes,radius) {
+    const x = dot(point,axes.east);
+    const y = dot(point,axes.north);
+    const z = dot(point,axes.front);
+    const hiddenByEarth = z<0 && (x*x+y*y)<1;
+    return {x:size/2+x*radius,y:size/2-y*radius,z,hiddenByEarth};
+  }
+  function sightline(place) {
+    const zoom = innerWidth<=700 ? 1.08 : 1.18;
+    return {lat:clamp(place.lat - 4*radians,-1.45,1.45),lon:place.lon + 10*radians,zoom};
+  }
+  function greatCircle(from,to) {
+    const a=from.vector, b=to.vector;
+    const arc=Math.acos(clamp(dot(a,b),-1,1));
+    const lift=clamp(arc*.24,.025,.265);
+    return {progress:1,pointAt(t){
+      const sine=Math.sin(arc);
+      const base=sine>1e-6 ? a.map((n,i)=>(Math.sin((1-t)*arc)*n+Math.sin(t*arc)*b[i])/sine) : a;
+      return base.map(n=>n*(1+lift*Math.sin(Math.PI*t)));
+    }};
+  }
+  function select(place) {
+    if (active===place) {
+      if (flight) finishFlight();
+      return;
+    }
+    const from = active;
+    active = place;
+    updatePass();
+    history.replaceState(history.state,'','#place-'+place.id);
+    route = greatCircle(from,place);
+    $('#world-leg').textContent = from.name+' → '+place.name+' · 示意航线';
+    const target = sightline(place);
+    if (!ready || reduceMotion.matches) {
+      view = target;
+      finishFlight();
+      return;
+    }
+    const start = {...view};
+    flight={start,target,begin:performance.now(),ms:1800+Math.min(440,Math.abs(wrapDelta(start.lon,target.lon))*320)};
+    viewport.dataset.stage='flight';
+    $('#world-status').textContent = '飞往 '+place.name;
+    requestDraw();
+  }
+  function finishFlight() {
+    if(flight) view = flight.target;
+    flight=null;
+    if(route) route.progress=1;
+    viewport.dataset.stage='arrival';
+    $('#world-status').textContent='当前停靠';
+    $('#world-announcement').textContent='已到达'+active.name;
+    requestDraw();
+  }
+  function reset() {
+    if(flight) finishFlight();
+    route=null;
+    view={...initialView};
+    $('#world-leg').textContent='选一个地点出发 · 飞行轨迹仅作示意';
+    requestDraw();
+  }
+  function changeZoom(scale) {
+    if(flight) finishFlight();
+    view.zoom=clamp(view.zoom*scale,.76,1.65);
+    requestDraw();
+  }
+  function restore() {
+    const place=location.hash.startsWith('#place-') && places.get(location.hash.slice(7));
+    if(!place) return;
+    active=place;
+    route=null;
+    flight=null;
+    view=sightline(place);
+    $('#world-status').textContent='当前停靠';
+    $('#world-leg').textContent='选一个地点出发 · 飞行轨迹仅作示意';
+    updatePass();
+    requestDraw();
+  }
+  function requestDraw() {
+    if(ready && !frame) frame=requestAnimationFrame(draw);
+  }
+  function draw(now) {
+    frame=0;
+    if(!size) return;
+    if(flight){
+      const t=clamp((now-flight.begin)/flight.ms,0,1);
+      const {start,target}=flight;
+      const turn=cubic(t);
+      view.lat=mix(start.lat,target.lat,turn);
+      view.lon=start.lon+wrapDelta(start.lon,target.lon)*turn;
+      view.zoom=mix(start.zoom,target.zoom,turn)-.24*Math.sin(Math.PI*t);
+      route.progress=cubic(t);
+      if(t>=1) finishFlight();
+      else requestDraw();
+    }
+    const axes=basis(),radius=size*.425*view.zoom;
+    renderer.paint(axes,radius/size);
+    const occupied=[];
+    const labels=[];
+    const leaders=[];
+    const ordered=[active,...[...places.values()].filter(place=>place!==active)];
+    ordered.forEach(place => {
+      const p=project(place.vector,axes,radius);
+      place.pin.hidden=p.z<.20 || p.x<16 || p.x>size-16 || p.y<16 || p.y>size-16;
+      if(place.pin.hidden) return;
+      // Give nearby coordinates independent hit areas; a leader preserves their actual location.
+      let marker={x:p.x,y:p.y};
+      const room = point => point.x>=13 && point.x<=size-13 && point.y>=13 && point.y<=size-13;
+      const clear = point => room(point) && occupied.every(o=>Math.hypot(o.x-point.x,o.y-point.y)>=24);
+      if(!clear(marker)){
+        search: for(const distance of [24,34,45,56]){
+          for(const angle of [0,45,-45,90,-90,135,-135,180]){
+            const point={x:p.x+distance*Math.cos(angle*radians),y:p.y+distance*Math.sin(angle*radians)};
+            if(clear(point)){marker=point;break search;}
+          }
+        }
+      }
+      if(marker.x!==p.x || marker.y!==p.y) leaders.push('M'+p.x.toFixed(1)+' '+p.y.toFixed(1)+'L'+marker.x.toFixed(1)+' '+marker.y.toFixed(1));
+      occupied.push(marker);
+      place.pin.style.left=marker.x+'px';
+      place.pin.style.top=marker.y+'px';
+      place.pin.classList.toggle('is-west',marker.x>size*.62);
+      const reserved=labels.some(o=>Math.abs(o.x-marker.x)<107 && Math.abs(o.y-marker.y)<29);
+      place.pin.classList.toggle('map-label',!reserved && size>330 && p.z>.45);
+      if(!reserved) labels.push(marker);
+    });
+    $('.pin-leaders').setAttribute('d',leaders.join(''));
+    paintTrack(axes,radius);
+  }
+  function paintTrack(axes,radius) {
+    if(!route) {
+      flightLine.setAttribute('d','');
+      drawnLine.setAttribute('d','');
+      aircraft.style.visibility='hidden';
+      return;
+    }
+    const pieces=(end) => {
+      let path='',connected=false;
+      for(let step=0;step<=72;step++){
+        const p=project(route.pointAt(step/72*end),axes,radius);
+        if(p.hiddenByEarth){connected=false;continue;}
+        path+=(connected?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1);
+        connected=true;
+      }
+      return path;
+    };
+    flightLine.setAttribute('d',pieces(1));
+    drawnLine.setAttribute('d',pieces(route.progress));
+    const t=route.progress;
+    const p=project(route.pointAt(t),axes,radius);
+    aircraft.style.visibility=flight && !p.hiddenByEarth ? 'visible' : 'hidden';
+    if(flight && !p.hiddenByEarth) {
+      const a=project(route.pointAt(clamp(t-.008,0,1)),axes,radius);
+      const b=project(route.pointAt(clamp(t+.008,0,1)),axes,radius);
+      const rotation=90+Math.atan2(b.y-a.y,b.x-a.x)/radians;
+      aircraft.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+rotation+')');
+    }
+  }
+
+  function createRenderer(image) {
+    // Orthographic sphere: the same local east/north/front axes drive imagery, pins and flight.
+    const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
+    if(!gl) throw Error('WebGL unavailable');
+    const vs=`
+      attribute vec2 position;
+      varying vec2 uv;
+      void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}
+    `;
+    const fs=`
+      precision mediump float;
+      uniform sampler2D earth;
+      uniform vec3 east,north,front;
+      uniform float radius;
+      varying vec2 uv;
+      void main(){
+        vec2 xy=(uv-.5)/radius;
+        float d=length(xy);
+        if(d>1.12) discard;
+        float glow=exp(-13.*max(0.,d-1.));
+        vec3 air=vec3(.37,.72,.66);
+        if(d>1.){
+          gl_FragColor=vec4(air,glow*.47*(1.-smoothstep(1.025,1.12,d)));
+          return;
+        }
+        float up=sqrt(max(0.,1.-d*d));
+        vec3 n=vec3(xy,up);
+        vec3 world=normalize(east*xy.x + north*xy.y + front*up);
+        float lon=atan(world.z,world.x);
+        float lat=asin(clamp(world.y,-1.,1.));
+        vec2 tex=vec2(.5+lon/6.2831853,.5-lat/3.14159265);
+        vec3 src=texture2D(earth,tex).rgb;
+        float land=1.-smoothstep(.034,.19,src.b-max(src.r,src.g));
+        vec3 water=vec3(.038,.137,.167)+src*vec3(.33,.68,.57);
+        vec3 ground=src*vec3(1.10,1.07,.79)+vec3(.055,.069,.055);
+        vec3 surface=mix(water,ground,land);
+        float light=clamp(dot(n,normalize(vec3(-.58,.68,.71))),0.,1.);
+        float lum=.47+.60*light;
+        vec2 gr=abs(fract(vec2(lon,lat)/.26179939+.5)-.5);
+        float grid=(1.-smoothstep(.004,.015,min(gr.x,gr.y)))*.16*up;
+        surface=surface*lum + grid*vec3(.46,.69,.56);
+        surface=mix(surface,air,pow(1.-up,3.)*.69);
+        gl_FragColor=vec4(surface,1.);
+      }
+    `;
+    const shader=(kind,source) => {
+      const s=gl.createShader(kind);
+      gl.shaderSource(s,source);
+      gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const program=gl.createProgram();
+    gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));
+    gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const buffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const attr=gl.getAttribLocation(program,'position');
+    gl.enableVertexAttribArray(attr);
+    gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
+    const texture=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    const uniform=Object.fromEntries(['east','north','front','radius'].map(name=>[name,gl.getUniformLocation(program,name)]));
+    return {
+      resize(pixels){canvas.width=canvas.height=pixels;gl.viewport(0,0,pixels,pixels);},
+      paint(axes,radius){
+        for(const key of ['east','north','front']) gl.uniform3fv(uniform[key],axes[key]);
+        gl.uniform1f(uniform.radius,radius);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      }
+    };
+  }
+  function resize() {
+    size=viewport.clientWidth;
+    renderer.resize(Math.max(1,Math.round(size*Math.min(devicePixelRatio||1,1.65))));
+    requestDraw();
+  }
+  function activateFallback(){
+    if(flight) finishFlight();
+    ready=false;
+    canvas.hidden=true;
+    $('.planet-poster').hidden=false;
+    $('.world-controls').hidden=true;
+    $('.pin-leaders').setAttribute('d','');
+    places.forEach(place=>place.pin.hidden=true);
+    flightLine.setAttribute('d','');
+    drawnLine.setAttribute('d','');
+    aircraft.style.visibility='hidden';
+    $('#map-hint').textContent='静态地球 · 可从下方选择攻略';
+  }
+  const texture=new Image();
+  texture.onload=() => {
+    try {
+      renderer=createRenderer(texture);
+      ready=true;
+      canvas.hidden=false;
+      canvas.tabIndex=0;
+      canvas.removeAttribute('aria-hidden');
+      canvas.setAttribute('aria-label','旋转地球，使用方向键、加减键或拖动');
+      $('.planet-poster').hidden=true;
+      $('.world-controls').hidden=false;
+      $('#map-hint').textContent='拖动旋转 · 点亮的地点有攻略';
+      new ResizeObserver(resize).observe(viewport);
+      resize();
+    } catch { activateFallback(); }
+  };
+  texture.onerror=activateFallback;
+  texture.src='assets/globe/earth.webp';
+  canvas.addEventListener('webglcontextlost',activateFallback);
+
+  const modifiedClick = e => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+  places.forEach(place=>place.link.addEventListener('click',e=>{
+    if(modifiedClick(e)) return;
+    e.preventDefault();
+    select(place);
+    if(!viewportVisible()) $('.world-stage').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
+  }));
+  function viewportVisible(){
+    const b=viewport.getBoundingClientRect();
+    return b.bottom>innerHeight*.35 && b.top<innerHeight*.7;
+  }
+  $('#world-next').addEventListener('click',e=>{
+    if(modifiedClick(e)) return;
+    e.preventDefault();
+    select(nextPlace());
+    if(!viewportVisible()) $('.world-stage').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
+  });
+  $('.world-controls').addEventListener('click',e=>{
+    const name=e.target.dataset.map;
+    if(name==='reset') reset();
+    if(name==='plus') changeZoom(1.19);
+    if(name==='minus') changeZoom(1/1.19);
+  });
+  canvas.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0) return;
+    if(flight) finishFlight();
+    drag={x:e.clientX,y:e.clientY,lat:view.lat,lon:view.lon,id:e.pointerId};
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add('dragging');
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!drag || drag.id!==e.pointerId) return;
+    const factor=2.2/(size*view.zoom);
+    view.lon=drag.lon-(e.clientX-drag.x)*factor;
+    view.lat=clamp(drag.lat+(e.clientY-drag.y)*factor,-1.48,1.48);
+    requestDraw();
+  });
+  canvas.addEventListener('lostpointercapture',()=>{
+    drag=null;
+    canvas.classList.remove('dragging');
+  });
+  canvas.addEventListener('keydown',e=>{
+    const choices={ArrowLeft:[0,-.14],ArrowRight:[0,.14],ArrowUp:[.14,0],ArrowDown:[-.14,0]};
+    if(choices[e.key]){
+      e.preventDefault();
+      if(flight) finishFlight();
+      view.lat=clamp(view.lat+choices[e.key][0],-1.48,1.48);
+      view.lon+=choices[e.key][1];
+      requestDraw();
+    } else if(['+','=','-','Home','Escape'].includes(e.key)){
+      e.preventDefault();
+      if(e.key==='Escape' && flight) finishFlight();
+      else if(e.key==='Home') reset();
+      else if(e.key!=='Escape') changeZoom(e.key==='-'?1/1.19:1.19);
+    }
+  });
+  addEventListener('hashchange',restore);
+  reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches && flight) finishFlight();});
+  updatePass();
+  restore();
+})();
