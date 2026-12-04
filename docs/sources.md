@@ -4,7 +4,7 @@
 
 ## 世界航图底图
 
-地球底图为 NASA Goddard Space Flight Center 的 [Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)，图像由 Reto Stöckli 制作，Robert Simmon 完善，使用[经 Wikimedia Commons 留存的 2048 × 1024 版本](https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg)；网站版本有压缩、着色和投影改动。未叠加行政边界，不作导航用途。
+地球底图为 NASA Goddard Space Flight Center 的 [Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)，图像由 Reto Stöckli 制作，Robert Simmon 完善，使用[经 Wikimedia Commons 留存的 2048 × 1024 版本](https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg)；全球总览使用 2,048 像素底图；放大后按设备切换到从同一记录的 21,600 × 10,800 NASA 原图生成的 4,096 或 8,192 像素纹理。这些图有缩放、压缩、着色与投影处理。地球用于全球至区域尺度浏览，未叠加行政边界，不作街道导航使用。
 
 ## 罗弗敦照片与地形
 

@@ -107,7 +107,9 @@
   let lastTick = 0;
   const pointers = new Map();
   let frame = 0;
-  let size = 0;
+  let width = 0, height = 0, size = 0;
+  let detailTexture = null, detailActive = false;
+  const earthRadius = zoom => size*.486*zoom;
   let renderer = null;
   let ready = false;
 
@@ -155,7 +157,7 @@
     const y = dot(point,axes.north);
     const z = dot(point,axes.front);
     const hiddenByEarth = z<0 && (x*x+y*y)<1;
-    return {x:size/2+x*radius,y:size/2-y*radius,z,hiddenByEarth};
+    return {x:width/2+x*radius,y:height/2-y*radius,z,hiddenByEarth};
   }
   function sightline(place) {
     const zoom = innerWidth<=700 ? 1.08 : 1.18;
@@ -221,7 +223,7 @@
     let approach=null;
     if(naturalArrival===true && touchdown){
       const rect=viewport.getBoundingClientRect();
-      const point=project(active.vector,basis(),size*.425*view.zoom);
+      const point=project(active.vector,basis(),earthRadius(view.zoom));
       if(point.z>.2 && rect.width) approach={x:rect.left+point.x,y:rect.top+point.y};
     }
     flight=null;
@@ -254,8 +256,8 @@
   function groundAt(clientX,clientY) {
     const rect=viewport.getBoundingClientRect();
     const x=clientX-rect.left, y=clientY-rect.top;
-    const radius=size*.425*view.zoom;
-    const nx=(x-size/2)/radius, ny=(size/2-y)/radius;
+    const radius=earthRadius(view.zoom);
+    const nx=(x-width/2)/radius, ny=(height/2-y)/radius;
     const z=1-nx*nx-ny*ny;
     // Do not force the tangent of a nearly edge-on surface under the pointer.
     if(z<.22) return null;
@@ -266,7 +268,7 @@
   function applyZoom(zoom,anchor) {
     view.zoom=zoom;
     if(!anchor) return;
-    const radius=size*.425*zoom;
+    const radius=earthRadius(zoom);
     for(let turn=0;turn<2;turn++){
       const observed=project(anchor.point,basis(),radius);
       if(observed.z<.27) break;
@@ -349,13 +351,15 @@
       if(t>=1) finishFlight(true);
       else requestDraw();
     }
-    const axes=basis(),radius=size*.425*view.zoom;
-    renderer.paint(axes,radius/size);
+    const axes=basis(),radius=earthRadius(view.zoom);
+    renderer.paint(axes,radius,width,height);
+    if(view.zoom>=1.16) requestDetail();
+    world.classList.toggle('is-map-close',view.zoom>1.28);
     const occupied=[];
     const labels=[];
     const clustered=!focused && view.zoom<1.13;
     const group=project(vector(28.9*radians,100.8*radians),axes,radius);
-    const groupShown=clustered && group.z>.28 && group.x>35 && group.x<size-35 && group.y>24 && group.y<size-24;
+    const groupShown=clustered && group.z>.28 && group.x>35 && group.x<width-35 && group.y>24 && group.y<height-24;
     cluster.hidden=!groupShown;
     if(groupShown){
       cluster.style.left=group.x+'px';
@@ -367,11 +371,11 @@
     const ordered=[active,...[...places.values()].filter(place=>place!==active)];
     ordered.forEach(place => {
       const p=project(place.vector,axes,radius);
-      place.pin.hidden=(groupShown && regionMembers.has(place.id)) || p.z<.20 || p.x<16 || p.x>size-16 || p.y<16 || p.y>size-16;
+      place.pin.hidden=(groupShown && regionMembers.has(place.id)) || p.z<.20 || p.x<16 || p.x>width-16 || p.y<16 || p.y>height-16;
       if(place.pin.hidden) return;
       // Give nearby coordinates independent hit areas; a leader preserves their actual location.
       let marker={x:p.x,y:p.y};
-      const room = point => point.x>=13 && point.x<=size-13 && point.y>=13 && point.y<=size-13;
+      const room = point => point.x>=13 && point.x<=width-13 && point.y>=13 && point.y<=height-13;
       const clear = point => room(point) && occupied.every(o=>Math.hypot(o.x-point.x,o.y-point.y)>=24);
       if(!clear(marker)){
         search: for(const distance of [24,34,45,56]){
@@ -385,7 +389,7 @@
       occupied.push(marker);
       place.pin.style.left=marker.x+'px';
       place.pin.style.top=marker.y+'px';
-      place.pin.classList.toggle('is-west',marker.x>size*.62);
+      place.pin.classList.toggle('is-west',marker.x>width*.62);
       const reserved=labels.some(o=>Math.abs(o.x-marker.x)<107 && Math.abs(o.y-marker.y)<29);
       place.pin.classList.toggle('map-label',!reserved && size>330 && p.z>.45);
       if(!reserved) labels.push(marker);
@@ -452,9 +456,10 @@
       uniform sampler2D earth;
       uniform vec3 east,north,front;
       uniform float radius;
+      uniform vec2 extent;
       varying vec2 uv;
       void main(){
-        vec2 xy=(uv-.5)/radius;
+        vec2 xy=(uv-.5)*extent/radius;
         float d=length(xy);
         if(d>1.12) discard;
         float glow=exp(-29.*max(0.,d-1.));
@@ -503,28 +508,68 @@
     const attr=gl.getAttribLocation(program,'position');
     gl.enableVertexAttribArray(attr);
     gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
-    const texture=gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D,texture);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    const uniform=Object.fromEntries(['east','north','front','radius'].map(name=>[name,gl.getUniformLocation(program,name)]));
+    let texture=null;
+    function upload(image){
+      const candidate=gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D,candidate);
+      try{
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        if(gl.getError()!==gl.NO_ERROR)throw Error('Earth texture could not be loaded');
+      } catch {
+        gl.deleteTexture(candidate);
+        gl.bindTexture(gl.TEXTURE_2D,texture);
+        return false;
+      }
+      if(texture)gl.deleteTexture(texture);
+      texture=candidate;
+      return true;
+    }
+    if(!upload(image))throw Error('Base earth texture unavailable');
+    const uniform=Object.fromEntries(['east','north','front','radius','extent'].map(name=>[name,gl.getUniformLocation(program,name)]));
     return {
-      resize(pixels){canvas.width=canvas.height=pixels;gl.viewport(0,0,pixels,pixels);},
-      paint(axes,radius){
+      maxTextureSize:gl.getParameter(gl.MAX_TEXTURE_SIZE),
+      upload,
+      resize(w,h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);},
+      paint(axes,radius,viewportWidth,viewportHeight){
         for(const key of ['east','north','front']) gl.uniform3fv(uniform[key],axes[key]);
         gl.uniform1f(uniform.radius,radius);
+        gl.uniform2f(uniform.extent,viewportWidth,viewportHeight);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       }
     };
   }
+  function requestDetail(){
+    if(!ready || detailTexture || detailActive || renderer.maxTextureSize<4096)return;
+    const preferLarge=renderer.maxTextureSize>=8192 && innerWidth>=1000 && !matchMedia('(pointer: coarse)').matches;
+    const sizes=preferLarge?[8192,4096]:[4096];
+    function attempt(index){
+      if(!ready || index>=sizes.length)return;
+      const w=sizes[index];
+      detailTexture=new Image();
+      detailTexture.onload=()=>{
+        if(!ready)return;
+        if(!renderer.upload(detailTexture)){attempt(index+1);return;}
+        detailActive=true;
+        viewport.dataset.texture=String(w);
+        requestDraw();
+      };
+      detailTexture.onerror=()=>attempt(index+1);
+      detailTexture.src=w===8192?'assets/globe/earth-8192.webp':'assets/globe/earth-4096.webp';
+    }
+    attempt(0);
+  }
   function resize() {
-    size=viewport.clientWidth;
-    renderer.resize(Math.max(1,Math.round(size*Math.min(devicePixelRatio||1,1.65))));
+    width=viewport.clientWidth;
+    height=viewport.clientHeight;
+    size=Math.min(width,height);
+    const density=Math.min(devicePixelRatio||1,2,3400/Math.max(1,width),2400/Math.max(1,height));
+    renderer.resize(Math.max(1,Math.round(width*density)),Math.max(1,Math.round(height*density)));
     requestDraw();
   }
   function activateFallback(){
@@ -548,6 +593,7 @@
     try {
       renderer=createRenderer(texture);
       ready=true;
+      viewport.dataset.texture='2048';
       canvas.hidden=false;
       canvas.tabIndex=0;
       canvas.removeAttribute('aria-hidden');
@@ -699,8 +745,8 @@
   mapElement.addEventListener('wheel',e=>{
     if(!ready || flight || mapElement.inert || !e.deltaY || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
     const rect=viewport.getBoundingClientRect();
-    const radius=size*.425*view.zoom;
-    const distance=Math.hypot(e.clientX-rect.left-size/2,e.clientY-rect.top-size/2);
+    const radius=earthRadius(view.zoom);
+    const distance=Math.hypot(e.clientX-rect.left-width/2,e.clientY-rect.top-height/2);
     // Outside the visible sphere, the wheel still scrolls the page.
     if(distance>radius*1.05) return;
     e.preventDefault();
