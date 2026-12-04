@@ -50,7 +50,11 @@
   cluster.textContent='横断山脉及周边 · 5';
   cluster.setAttribute('aria-label','放大横断山脉及周边，查看 5 个目的地');
   cluster.addEventListener('click',()=>{
-    view = {lat:31*radians,lon:101*radians,zoom:1.48};
+    zoomGoal=null;
+    coast=null;
+    const target={lat:31*radians,lon:101*radians,zoom:1.48};
+    if(reduceMotion.matches) view=target;
+    else coast={start:{...view},target,begin:performance.now(),ms:540};
     requestDraw();
   });
   $('#world-pins').append(pinFragment,cluster);
@@ -61,6 +65,11 @@
   let flight = null;
   let touchdown = 0;
   let drag = null;
+  let pinch = null;
+  let zoomGoal = null;
+  let coast = null;
+  let lastTick = 0;
+  const pointers = new Map();
   let frame = 0;
   let size = 0;
   let renderer = null;
@@ -127,6 +136,8 @@
     }};
   }
   function select(place) {
+    zoomGoal=null;
+    coast=null;
     if (active===place) {
       if (flight) finishFlight();
       if(focused) return;
@@ -176,6 +187,8 @@
     requestDraw();
   }
   function reset() {
+    zoomGoal=null;
+    coast=null;
     const wasFocused=focused;
     focused=false;
     if(flight) finishFlight();
@@ -189,12 +202,47 @@
     $('#world-leg').textContent='示意航线，不代表实际航班';
     requestDraw();
   }
-  function changeZoom(scale) {
-    if(flight) finishFlight();
-    view.zoom=clamp(view.zoom*scale,.76,1.65);
+  function groundAt(clientX,clientY) {
+    const rect=viewport.getBoundingClientRect();
+    const x=clientX-rect.left, y=clientY-rect.top;
+    const radius=size*.425*view.zoom;
+    const nx=(x-size/2)/radius, ny=(size/2-y)/radius;
+    const z=1-nx*nx-ny*ny;
+    // Do not force the tangent of a nearly edge-on surface under the pointer.
+    if(z<.22) return null;
+    const axes=basis();
+    const point=axes.front.map((v,i)=>v*Math.sqrt(z)+axes.east[i]*nx+axes.north[i]*ny);
+    return {point,x,y,clientX,clientY};
+  }
+  function applyZoom(zoom,anchor) {
+    view.zoom=zoom;
+    if(!anchor) return;
+    const radius=size*.425*zoom;
+    for(let turn=0;turn<2;turn++){
+      const observed=project(anchor.point,basis(),radius);
+      if(observed.z<.27) break;
+      const pitch=(anchor.y-observed.y)/(radius*observed.z);
+      const yaw=(observed.x-anchor.x)/(radius*observed.z*Math.max(.32,Math.cos(view.lat)));
+      view.lat=clamp(view.lat+clamp(pitch,-.22,.22),-1.48,1.48);
+      view.lon+=clamp(yaw,-.24,.24);
+    }
+  }
+  function changeZoom(scale,x,y) {
+    if(flight) return;
+    coast=null;
+    const still=zoomGoal && Math.hypot(zoomGoal.x-x,zoomGoal.y-y)<5;
+    const anchor=Number.isFinite(x) ? (still ? zoomGoal.anchor : groundAt(x,y)) : null;
+    const target=clamp((zoomGoal?.target??view.zoom)*scale,.62,2.50);
+    if(reduceMotion.matches){
+      applyZoom(target,anchor);
+      zoomGoal=null;
+    }else zoomGoal={target,anchor,x,y};
     requestDraw();
   }
+
   function restore() {
+    zoomGoal=null;
+    coast=null;
     const place=location.hash.startsWith('#place-') && places.get(getHash()[0]);
     if(!place) {
       if(location.hash==='#top' && focused) reset();
@@ -219,6 +267,23 @@
   function draw(now) {
     frame=0;
     if(!size) return;
+    const step=clamp(now-lastTick,5,30);
+    lastTick=now;
+    if(!flight && zoomGoal){
+      const {target,anchor}=zoomGoal;
+      const done=Math.abs(target-view.zoom)<.001;
+      applyZoom(done?target:mix(view.zoom,target,1-Math.exp(-step/63)),anchor);
+      if(done)zoomGoal=null;
+      else requestDraw();
+    }
+    if(!flight && coast){
+      const t=clamp((now-coast.begin)/coast.ms,0,1);
+      const smooth=1-(1-t)**3;
+      const {start,target}=coast;
+      view={lat:mix(start.lat,target.lat,smooth),lon:start.lon+wrapDelta(start.lon,target.lon)*smooth,zoom:mix(start.zoom,target.zoom,smooth)};
+      if(t>=1)coast=null;
+      else requestDraw();
+    }
     if(flight){
       const t=clamp((now-flight.begin)/flight.ms,0,1);
       const {start,target}=flight;
@@ -409,7 +474,6 @@
     ready=false;
     canvas.hidden=true;
     $('.planet-poster').hidden=false;
-    $('.world-controls').hidden=true;
     $('.pin-leaders').setAttribute('d','');
     landing.style.visibility='hidden';
     places.forEach(place=>place.pin.hidden=true);
@@ -427,10 +491,12 @@
       canvas.hidden=false;
       canvas.tabIndex=0;
       canvas.removeAttribute('aria-hidden');
-      canvas.setAttribute('aria-label','旋转地球，使用方向键、加减键或拖动');
+      canvas.setAttribute('aria-label','交互地球：拖动或按方向键旋转，滚轮或加减键缩放，Home 回到总览');
       $('.planet-poster').hidden=true;
-      $('.world-controls').hidden=false;
-      $('#map-hint').textContent='拖动旋转 · 点亮的地点有攻略';
+      const touchHints=matchMedia('(pointer: coarse)');
+      const hint=()=>$('#map-hint').textContent=touchHints.matches?'横拖转动 · 双指捏合 · 点路牌读攻略':'拖动转球 · 滚轮缩放 · 点路牌读攻略';
+      hint();
+      touchHints.addEventListener('change',hint);
       new ResizeObserver(resize).observe(viewport);
       resize();
     } catch { activateFallback(); }
@@ -456,21 +522,63 @@
     select(nextPlace());
     if(!viewportVisible()) $('.world-stage').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
   });
-  $('.world-controls').addEventListener('click',e=>{
-    const name=e.target.dataset.map;
-    if(name==='reset') reset();
-    if(name==='plus') changeZoom(1.19);
-    if(name==='minus') changeZoom(1/1.19);
-  });
+  const mapElement=$('.world-map');
+  mapElement.addEventListener('wheel',e=>{
+    if(!ready || flight || mapElement.inert || !e.deltaY || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+    const rect=viewport.getBoundingClientRect();
+    const radius=size*.425*view.zoom;
+    const distance=Math.hypot(e.clientX-rect.left-size/2,e.clientY-rect.top-size/2);
+    // Outside the visible sphere, the wheel still scrolls the page.
+    if(distance>radius*1.05) return;
+    e.preventDefault();
+    const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+    changeZoom(Math.exp(-clamp(amount,-180,180)*.0017),e.clientX,e.clientY);
+  },{passive:false});
   skip.addEventListener('click',finishFlight);
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&flight){e.preventDefault();finishFlight();}
+  });
+
+  const finger = e => ({x:e.clientX,y:e.clientY});
+  function pair(){
+    const [a,b]=pointers.values();
+    if(!a||!b)return null;
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.max(18,Math.hypot(a.x-b.x,a.y-b.y))};
+  }
+  function startDrag(e,touch,locked){
+    drag={x:e.clientX,y:e.clientY,lat:view.lat,lon:view.lon,id:e.pointerId,touch,locked,time:performance.now(),vx:0,vy:0};
+  }
   canvas.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary || e.button!==0) return;
-    if(flight) finishFlight();
-    drag={x:e.clientX,y:e.clientY,lat:view.lat,lon:view.lon,id:e.pointerId,touch:e.pointerType==='touch',locked:e.pointerType!=='touch'};
+    if(flight || e.button!==0) return;
+    const touch=e.pointerType==='touch';
+    if(!touch&&!e.isPrimary) return;
+    zoomGoal=null;
+    coast=null;
     canvas.setPointerCapture(e.pointerId);
+    if(touch){
+      pointers.set(e.pointerId,finger(e));
+      if(pointers.size===2){
+        const position=pair();
+        pinch={distance:position.distance,startZoom:view.zoom,anchor:groundAt(position.x,position.y)};
+        drag=null;
+        return;
+      }
+      if(pointers.size>2)return;
+    }
+    startDrag(e,touch,!touch);
     canvas.classList.add('dragging');
   });
   canvas.addEventListener('pointermove',e=>{
+    if(pointers.has(e.pointerId))pointers.set(e.pointerId,finger(e));
+    if(pinch){
+      const position=pair();
+      if(!position)return;
+      const rect=viewport.getBoundingClientRect();
+      const anchor=pinch.anchor && {...pinch.anchor,x:position.x-rect.left,y:position.y-rect.top};
+      applyZoom(clamp(pinch.startZoom*position.distance/pinch.distance,.62,2.5),anchor);
+      requestDraw();
+      return;
+    }
     if(!drag || drag.id!==e.pointerId) return;
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.locked){
@@ -478,19 +586,43 @@
       drag.locked=true;
     }
     const factor=2.2/(size*view.zoom);
-    view.lon=drag.lon-dx*factor;
-    if(!drag.touch) view.lat=clamp(drag.lat+dy*factor,-1.48,1.48);
+    const lon=drag.lon-dx*factor;
+    const lat=drag.touch?view.lat:clamp(drag.lat+dy*factor,-1.48,1.48);
+    const now=performance.now(), dt=Math.max(7,now-drag.time);
+    drag.vx=mix(drag.vx,(lon-view.lon)/dt,.55);
+    drag.vy=mix(drag.vy,(lat-view.lat)/dt,.55);
+    drag.time=now;
+    view.lon=lon;
+    view.lat=lat;
     requestDraw();
   });
-  canvas.addEventListener('lostpointercapture',()=>{
+  function endPointer(e, glide) {
+    pointers.delete(e.pointerId);
+    if(pinch){
+      if(pointers.size<2)pinch=null;
+      if(!pointers.size)canvas.classList.remove('dragging');
+      return;
+    }
+    if(drag?.id!==e.pointerId)return;
+    if(glide && drag.locked && !reduceMotion.matches && performance.now()-drag.time<85 && Math.hypot(drag.vx,drag.vy)>.0005){
+      const target={zoom:view.zoom,lon:view.lon+clamp(drag.vx*160,-.42,.42),lat:clamp(view.lat+clamp(drag.vy*145,-.31,.31),-1.48,1.48)};
+      coast={start:{...view},target,begin:performance.now(),ms:455};
+      requestDraw();
+    }
     drag=null;
-    canvas.classList.remove('dragging');
-  });
+    if(!pointers.size)canvas.classList.remove('dragging');
+  }
+  canvas.addEventListener('pointerup',e=>endPointer(e,true));
+  canvas.addEventListener('pointercancel',e=>endPointer(e,false));
+  canvas.addEventListener('lostpointercapture',e=>endPointer(e,false));
+
   canvas.addEventListener('keydown',e=>{
     const choices={ArrowLeft:[0,-.14],ArrowRight:[0,.14],ArrowUp:[.14,0],ArrowDown:[-.14,0]};
     if(choices[e.key]){
       e.preventDefault();
       if(flight) finishFlight();
+      coast=null;
+      zoomGoal=null;
       view.lat=clamp(view.lat+choices[e.key][0],-1.48,1.48);
       view.lon+=choices[e.key][1];
       requestDraw();
@@ -502,7 +634,7 @@
     }
   });
   addEventListener('hashchange',restore);
-  reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches){touchdown=0;if(flight) finishFlight();requestDraw();}});
+  reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches){touchdown=0;if(flight)finishFlight();if(zoomGoal)applyZoom(zoomGoal.target,zoomGoal.anchor);zoomGoal=null;coast=null;requestDraw();}});
   window.fieldAtlas={
     current:()=>({phase:world.dataset.fieldPhase||'overview',place:active,station:focused && active.id==='norway' ? getHash()[1] : undefined}),
     overview:reset,
