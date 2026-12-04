@@ -23,6 +23,14 @@
   const guide = $('#world-guide');
   const track = $('.field-track');
   const glyph = $('.field-vehicle');
+  const travelled=track.cloneNode();
+  travelled.setAttribute('class','field-travelled');
+  travelled.setAttribute('pathLength','1');
+  travelled.setAttribute('stroke-dasharray','0 1');
+  track.after(travelled);
+  const arrivalMarker=$('.night-arrival-anchor');
+  const coastSheet=$('.field-coast-sheet');
+  let arrivalMotion;
   const stops = [...map.querySelectorAll('[data-coast-dot]')];
   const stationIds = ['hamnoy','sakrisoy','reine','a'];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,6 +59,8 @@
     const point=track.getPointAtLength(value);
     glyph.setAttribute('cx',point.x);
     glyph.setAttribute('cy',point.y);
+    const last=distances?.at(-1);
+    travelled.setAttribute('stroke-dasharray',(last?Math.min(1,value/last):0)+' 1');
   }
   function chapterEntries(place, rows) {
     const full=new URL(place.link.href);
@@ -195,7 +205,31 @@
     choose(spec.shape?2:0);
   }
 
-  function render({phase,place,station}) {
+  function alignLanding(point){
+    const target=glyph.getBoundingClientRect();
+    const sheet=coastSheet.getBoundingClientRect();
+    if(!target.width || !sheet.width) return;
+    const cx=target.left+target.width/2, cy=target.top+target.height/2;
+    const dx=Math.max(-sheet.width*.48,Math.min(sheet.width*.48,point.x-cx));
+    const dy=Math.max(-sheet.height*.48,Math.min(sheet.height*.48,point.y-cy));
+    coastSheet.style.transformOrigin=(cx-sheet.left)+'px '+(cy-sheet.top)+'px';
+    world.classList.add('atlas-aligning');
+    arrivalMarker.style.transform='translate('+point.x+'px,'+point.y+'px)';
+    arrivalMarker.hidden=false;
+    arrivalMotion=coastSheet.animate([
+      {transform:'translate('+dx+'px,'+dy+'px) scale(.87)'},
+      {transform:'translate(0,0) scale(1)'}
+    ],{duration:610,easing:'cubic-bezier(.18,.72,.24,1)'});
+    arrivalMotion.finished.then(()=>{
+      world.classList.remove('atlas-aligning');
+      arrivalMarker.hidden=true;
+    }).catch(()=>{});
+  }
+
+  function render({phase,place,station,approach}) {
+    arrivalMotion?.cancel();
+    world.classList.remove('atlas-aligning');
+    arrivalMarker.hidden=true;
     currentPlace=place;
     const arrived=phase==='arrived';
     const local=arrived && place.id==='norway';
@@ -225,6 +259,7 @@
       distances ||= trackMarks();
       const selected=stationIds.indexOf(station);
       changeStation(selected<0?2:selected,{writeLocation:true,instant:true});
+      if(approach && !motion.matches) alignLanding(approach);
     }else{
       const [title,intro,sections]=data.places[place.id];
       $('.field-chapter-kicker').textContent='旅行攻略 / '+place.number;

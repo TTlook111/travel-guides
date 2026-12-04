@@ -10,6 +10,8 @@
   const flightLine = $('.flight-route');
   const drawnLine = $('.flight-drawn');
   const aircraft = $('.flight-plane');
+  const flightTail = $('.flight-tail');
+  const readout = $('.night-flight-readout');
   const placeLinks = [...document.querySelectorAll('.world-option')];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const radians = Math.PI / 180;
@@ -78,9 +80,10 @@
   const world = $('.world');
   const getHash = () => location.hash.slice(7).split('/');
   let focused = false;
-  function notify(phase) {
+  function notify(phase,approach=null) {
     world.dataset.fieldPhase=phase;
-    window.dispatchEvent(new CustomEvent('field-atlas',{detail:{phase,place:active,station:focused && active.id==='norway' ? getHash()[1] : undefined}}));
+    readout.hidden=phase!=='flight';
+    window.dispatchEvent(new CustomEvent('field-atlas',{detail:{phase,place:active,station:focused && active.id==='norway' ? getHash()[1] : undefined,approach}}));
   }
   const nextPlace = () => places.get(tour[(tour.indexOf(active.id)+1)%tour.length]);
   function updatePass() {
@@ -168,14 +171,23 @@
     const start = {...view};
     flight={start,target,begin:performance.now(),ms:clamp(900+route.arc*1380,1050,2300)};
     viewport.dataset.stage='flight';
+    $('#night-flight-dest').textContent=place.name;
+    $('#night-flight-leg').textContent=(divert?'途中改飞':from.name)+' → '+place.name;
+    readout.style.setProperty('--flight-progress',0);
     notify('flight');
     skip.hidden=false;
     $('#world-status').textContent = '飞往 '+place.name;
     requestDraw();
   }
-  function finishFlight() {
+  function finishFlight(naturalArrival=false) {
     if(flight) view = flight.target;
     touchdown=ready && flight && !reduceMotion.matches ? performance.now() : 0;
+    let approach=null;
+    if(naturalArrival===true && touchdown){
+      const rect=viewport.getBoundingClientRect();
+      const point=project(active.vector,basis(),size*.425*view.zoom);
+      if(point.z>.2 && rect.width) approach={x:rect.left+point.x,y:rect.top+point.y};
+    }
     flight=null;
     if(route) route.progress=1;
     viewport.dataset.stage='arrival';
@@ -183,7 +195,7 @@
     if(document.activeElement===skip) $('#world-guide').focus({preventScroll:true});
     skip.hidden=true;
     $('#world-announcement').textContent='已选中'+active.name+'，地图标注：'+active.anchor;
-    if(focused) notify('arrived');
+    if(focused) notify('arrived',approach);
     requestDraw();
   }
   function reset() {
@@ -290,9 +302,12 @@
       const turn=cubic(clamp((t-.06)/.94,0,1));
       view.lat=mix(start.lat,target.lat,turn);
       view.lon=start.lon+wrapDelta(start.lon,target.lon)*turn;
-      view.zoom=mix(start.zoom,target.zoom,turn)-Math.min(.25,.11+route.arc*.14)*Math.sin(Math.PI*t)**2;
+      const climb=cubic(clamp(t/.34,0,1));
+      const descent=cubic(clamp((t-.55)/.45,0,1));
+      view.zoom=mix(mix(start.zoom,Math.min(start.zoom,.76),climb),target.zoom,descent);
       route.progress=cubic(t);
-      if(t>=1) finishFlight();
+      readout.style.setProperty('--flight-progress',route.progress);
+      if(t>=1) finishFlight(true);
       else requestDraw();
     }
     const axes=basis(),radius=size*.425*view.zoom;
@@ -351,13 +366,14 @@
     if(!route) {
       flightLine.setAttribute('d','');
       drawnLine.setAttribute('d','');
+      flightTail.setAttribute('d','');
       aircraft.style.visibility='hidden';
       return;
     }
-    const pieces=(end) => {
+    const pieces=(end,start=0,steps=72) => {
       let path='',connected=false;
-      for(let step=0;step<=72;step++){
-        const p=project(route.pointAt(step/72*end),axes,radius);
+      for(let step=0;step<=steps;step++){
+        const p=project(route.pointAt(mix(start,end,step/steps)),axes,radius);
         if(p.hiddenByEarth){connected=false;continue;}
         path+=(connected?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1);
         connected=true;
@@ -367,6 +383,7 @@
     flightLine.setAttribute('d',pieces(1));
     drawnLine.setAttribute('d',pieces(route.progress));
     const t=route.progress;
+    flightTail.setAttribute('d',flight?pieces(t,Math.max(0,t-.074),16):'');
     const p=project(route.pointAt(t),axes,radius);
     aircraft.style.visibility=flight && !p.hiddenByEarth ? 'visible' : 'hidden';
     if(flight && !p.hiddenByEarth) {
@@ -400,10 +417,10 @@
         vec2 xy=(uv-.5)/radius;
         float d=length(xy);
         if(d>1.12) discard;
-        float glow=exp(-13.*max(0.,d-1.));
-        vec3 air=vec3(.37,.72,.66);
+        float glow=exp(-29.*max(0.,d-1.));
+        vec3 air=vec3(.38,.51,.73);
         if(d>1.){
-          gl_FragColor=vec4(air,glow*.47*(1.-smoothstep(1.025,1.12,d)));
+          gl_FragColor=vec4(air,glow*.32*(1.-smoothstep(1.01,1.105,d)));
           return;
         }
         float up=sqrt(max(0.,1.-d*d));
@@ -414,15 +431,16 @@
         vec2 tex=vec2(.5+lon/6.2831853,.5-lat/3.14159265);
         vec3 src=texture2D(earth,tex).rgb;
         float land=1.-smoothstep(.034,.19,src.b-max(src.r,src.g));
-        vec3 water=vec3(.038,.137,.167)+src*vec3(.33,.68,.57);
-        vec3 ground=src*vec3(1.10,1.07,.79)+vec3(.055,.069,.055);
+        vec3 water=vec3(.024,.063,.112)+src*vec3(.31,.50,.59);
+        float gray=dot(src,vec3(.27,.56,.17));
+        vec3 ground=mix(vec3(gray),src,.84)*vec3(1.08,1.04,1.00)+vec3(.047,.048,.055);
         vec3 surface=mix(water,ground,land);
-        float light=clamp(dot(n,normalize(vec3(-.58,.68,.71))),0.,1.);
-        float lum=.47+.60*light;
+        float light=clamp(dot(n,normalize(vec3(-.62,.69,.49))),0.,1.);
+        float lum=.33+.77*light;
         vec2 gr=abs(fract(vec2(lon,lat)/.26179939+.5)-.5);
-        float grid=(1.-smoothstep(.004,.015,min(gr.x,gr.y)))*.16*up;
-        surface=surface*lum + grid*vec3(.46,.69,.56);
-        surface=mix(surface,air,pow(1.-up,3.)*.69);
+        float grid=(1.-smoothstep(.004,.015,min(gr.x,gr.y)))*.09*up;
+        surface=surface*lum + grid*vec3(.56,.66,.83);
+        surface=mix(surface,air,pow(1.-up,4.)*.47);
         gl_FragColor=vec4(surface,1.);
       }
     `;
@@ -480,6 +498,7 @@
     cluster.hidden=true;
     flightLine.setAttribute('d','');
     drawnLine.setAttribute('d','');
+    flightTail.setAttribute('d','');
     aircraft.style.visibility='hidden';
     $('#map-hint').textContent='静态地球 · 可从下方选择攻略';
   }
