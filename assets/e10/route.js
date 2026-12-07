@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const motion=window.gsap;
+  let driveTween=null;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const $=(q)=>document.querySelector(q);
   const ease=(x)=>x*x*(3-2*x);
@@ -66,11 +68,24 @@
     const x=parseFloat(pin.getAttribute('cx')),y=parseFloat(pin.getAttribute('cy'));
     window.lofotenModel?.update(x,y,stop);
   }
+  function stopDriving(){
+    driveTween?.kill();driveTween=null;
+    if(move)cancelAnimationFrame(move);
+    move=0;
+  }
   function jump(i){
     const allowed=Math.max(0,Math.min(3,i));
-    if(move)cancelAnimationFrame(move);move=0;
+    stopDriving();
     range.value=String(allowed*100);select(allowed);
     if(reduced.matches){paintPosition(allowed);return;}
+    if(motion){
+      const car={position:pos};
+      driveTween=motion.to(car,{
+        position:allowed,duration:Math.min(.88,.42+Math.abs(allowed-pos)*.14),ease:'power2.inOut',
+        onUpdate:()=>paintPosition(car.position),onComplete:()=>{driveTween=null;}
+      });
+      return;
+    }
     const start=pos,time=performance.now();
     function travel(now){
       const p=unit((now-time)/480);
@@ -82,7 +97,7 @@
   buttons.forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.stop)));
   $('#stop-prev').addEventListener('click',()=>jump(stop-1));$('#stop-next').addEventListener('click',()=>jump(stop+1));
   range.addEventListener('input',()=>{
-    if(move)cancelAnimationFrame(move);move=0;
+    stopDriving();
     const t=+range.value/100;paintPosition(t);select(t);
   });
   range.addEventListener('change',()=>jump(Math.round(+range.value/100)));

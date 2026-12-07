@@ -18,7 +18,7 @@
 
 ### 本地预览
 
-这是一个静态网站，使用 HTML、CSS、JavaScript 和 WebGL，无后端，普通预览不需要安装前端依赖。在仓库根目录运行：
+这是一个静态网站，使用 HTML、CSS、JavaScript、Three.js 和 GSAP，无后端，普通预览不需要安装前端依赖。在仓库根目录运行：
 
 ```bash
 python -m http.server 8000

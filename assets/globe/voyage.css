@@ -1,0 +1,53 @@
+/* Night-navigation instruments frame the atlas without taking space away from the globe. */
+.world{--voyage-ice:#9cdfde;--voyage-deep:#070f18}
+.world .world-nav{background:#080f19;border-color:#8eafb82b}
+.world .sky-grid{opacity:.72;background:
+ radial-gradient(circle at 17% 26%,#a2cbd1 0 .8px,transparent 1.25px) 0 0/157px 113px,
+ radial-gradient(circle at 64% 53%,#d0e2e7 0 .7px,transparent 1.2px) 0 0/241px 183px,
+ radial-gradient(circle at 84% 74%,#adc4cb 0 1px,transparent 1.6px) 0 0/389px 263px}
+.world-stage,.world:is([data-field-mode=globe],:not([data-field-mode])) .world-stage{
+  background:radial-gradient(ellipse at 50% 47%,#15363e 0%,#102530 35%,#080f19 74%,#060b13);
+}
+.world[data-field-mode=globe] .world-hero h1{
+  font-size:clamp(31px,5.6vw,83px);line-height:1.04;letter-spacing:-.078em;color:#f8efdb;
+  margin:.18em 0 .2em;text-shadow:0 7px 30px #070c17;
+}
+.world .world-hero .world-kicker{color:var(--voyage-ice);letter-spacing:.20em}
+.world .world-hero .world-kicker i{background:var(--voyage-ice)}
+.world-hero .night-edition{color:#bdd1d1;letter-spacing:.18em}
+.voyage-reticle{position:absolute;inset:14px;z-index:1;pointer-events:none;color:#9cdfde;
+  opacity:.6;background:
+  linear-gradient(currentColor,currentColor) left top/15px 1px,
+  linear-gradient(currentColor,currentColor) left top/1px 15px,
+  linear-gradient(currentColor,currentColor) right top/15px 1px,
+  linear-gradient(currentColor,currentColor) right top/1px 15px,
+  linear-gradient(currentColor,currentColor) left bottom/15px 1px,
+  linear-gradient(currentColor,currentColor) left bottom/1px 15px,
+  linear-gradient(currentColor,currentColor) right bottom/15px 1px,
+  linear-gradient(currentColor,currentColor) right bottom/1px 15px;
+  background-repeat:no-repeat;
+}
+.world:not([data-field-mode=globe]) .voyage-reticle{display:none}
+.world .map-hint{background:#081920df;border-color:#77c2bc55;color:#d4ece8;font-weight:620}
+.world .night-flight-readout{background:#080f19e8;border-color:#9cdfde52;border-radius:2px;border-left:2px solid #ffa16a}
+.world .night-flight-readout span{letter-spacing:.18em;color:#a5e2db}
+.world .flight-route{stroke:#a4d1d2}
+.world .flight-drawn{filter:drop-shadow(0 0 5px #ff8c5880)}
+.world .atlas-peek{border-radius:3px;box-shadow:0 18px 58px #0008}
+.world .atlas-peek-info{border-top:2px solid #df9567}
+.world .atlas-peek-info h2{letter-spacing:-.045em}
+.world .atlas-peek-photo{border-radius:2px 2px 0 0}
+.world #atlas-peek-go,.world .pass-foot #world-guide{font-weight:790}
+.world .field-map-head strong{letter-spacing:-.06em}
+.world[data-field-mode=globe] #world-canvas{touch-action:none}
+@media (max-width:700px){
+  .voyage-reticle{inset:8px;opacity:.45}
+  .world[data-field-mode=globe] .world-hero h1{font-size:clamp(32px,9vw,65px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .world-pin:is(:focus-visible,:hover)::before{transition:box-shadow .22s ease,background-color .16s ease}
+}
+@media (min-width:701px){
+  .world[data-field-mode=local] .pass-body{margin-top:-108px;min-height:108px}
+  .world[data-field-mode=local] .pass-photo::after{background:linear-gradient(transparent,#07121dec)}
+}

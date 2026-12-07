@@ -1,0 +1,25 @@
+/* A shared reading treatment, with the original destination-specific accent and image. */
+.journey-guide .journey-cover{
+  background:radial-gradient(ellipse at 76% 13%,color-mix(in srgb,var(--j-accent) 23%,#111d22),#111c22 74%);
+}
+.journey-guide .cover-image{box-shadow:0 25px 60px #0006}
+.journey-guide .cover-image img{animation:none}
+.journey-guide .cover-image::after{
+  content:"";position:absolute;pointer-events:none;inset:9px;
+  background:
+    linear-gradient(#eee9dca0,#eee9dca0) left top/16px 1px,
+    linear-gradient(#eee9dca0,#eee9dca0) left top/1px 16px,
+    linear-gradient(#eee9dca0,#eee9dca0) right bottom/16px 1px,
+    linear-gradient(#eee9dca0,#eee9dca0) right bottom/1px 16px;
+  background-repeat:no-repeat;
+}
+.journey-guide .subnav a[aria-current=location]{
+  color:#fff6e7;font-weight:750;text-decoration:underline;
+  text-decoration-color:#ad644a;text-decoration-thickness:2px;text-underline-offset:6px;
+}
+.journey-guide .journey-read-rule{
+  height:3px;background:#b07158;opacity:.9;
+}
+.journey-guide .chapter-info,.journey-list .directory-info{font-variant-numeric:tabular-nums}
+.expedition-directory .edition-cover h1{letter-spacing:-.085em;text-shadow:0 8px 30px #12202670}
+.stop-panel :is(button,a):focus-visible,.route-console button:focus-visible{outline:2px solid #ff9a60;outline-offset:3px}

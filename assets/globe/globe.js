@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
+  const motion = window.gsap;
+  const moduleURL = new URL('orbital-renderer.js?v=voyage',document.currentScript.src);
+  const three = location.protocol==='file:' ? Promise.resolve(null) : import(moduleURL).catch(()=>null);
   const canvas = $('#world-canvas');
   const viewport = $('#world-viewport');
   const mapElement=$('.world-map');
@@ -63,6 +66,12 @@
     pin.addEventListener('pointerleave',()=>{clearTimeout(peekTimer);if(previewPlace===place) scheduleDismiss();});
     pin.addEventListener('focus',()=>{
       if(!suppressFocus && pin.matches(':focus-visible') && !flight) showPreview(place,pin);
+    });
+    pin.addEventListener('keydown',e=>{
+      if(e.key==='Tab' && !e.shiftKey && previewPlace===place && !peek.hidden){
+        e.preventDefault();
+        peekGo.focus({preventScroll:true});
+      }
     });
     pin.addEventListener('blur',()=>{if(previewPlace===place)scheduleDismiss();});
     pin.addEventListener('click',e=>{
@@ -179,6 +188,7 @@
     closePreview();
     zoomGoal=null;
     coast=null;
+    stopFlightMotion();
     if (active===place) {
       if (flight) finishFlight();
       if(focused) return;
@@ -215,10 +225,36 @@
     notify('flight');
     skip.hidden=false;
     $('#world-status').textContent = '飞往 '+place.name;
+    if(motion){
+      const current=flight;
+      const stage={lift:0,turn:0,land:0,path:0};
+      const duration=current.ms/1000;
+      current.timeline=motion.timeline({
+        onUpdate:()=>{
+          if(flight!==current)return;
+          view.lat=mix(start.lat,target.lat,stage.turn);
+          view.lon=start.lon+wrapDelta(start.lon,target.lon)*stage.turn;
+          view.zoom=mix(mix(start.zoom,Math.min(start.zoom,.77),stage.lift),target.zoom,stage.land);
+          route.progress=stage.path;
+          readout.style.setProperty('--flight-progress',stage.path);
+          requestDraw();
+        },
+        onComplete:()=>{if(flight===current)finishFlight(true);}
+      })
+      .to(stage,{lift:1,duration:duration*.36,ease:'sine.inOut'},0)
+      .to(stage,{turn:1,duration:duration*.98,ease:'power2.inOut'},duration*.02)
+      .to(stage,{land:1,duration:duration*.58,ease:'power2.inOut'},duration*.42)
+      .to(stage,{path:1,duration,ease:'sine.inOut'},0);
+      motion.fromTo(readout,{opacity:0,y:-10},{opacity:1,y:0,duration:.4,ease:'power2.out',clearProps:'opacity,transform',overwrite:true});
+    }
     requestDraw();
+  }
+  function stopFlightMotion(){
+    flight?.timeline?.kill();
   }
   function finishFlight(naturalArrival=false) {
     if(flight) view = flight.target;
+    stopFlightMotion();
     touchdown=ready && flight && !reduceMotion.matches ? performance.now() : 0;
     let approach=null;
     if(naturalArrival===true && touchdown){
@@ -304,6 +340,7 @@
     focused=true;
     active=place;
     route=null;
+    stopFlightMotion();
     flight=null;
     touchdown=0;
     skip.hidden=true;
@@ -337,7 +374,7 @@
       if(t>=1)coast=null;
       else requestDraw();
     }
-    if(flight){
+    if(flight && !flight.timeline){
       const t=clamp((now-flight.begin)/flight.ms,0,1);
       const {start,target}=flight;
       const turn=cubic(clamp((t-.06)/.94,0,1));
@@ -360,6 +397,7 @@
     const clustered=!focused && view.zoom<1.13;
     const group=project(vector(28.9*radians,100.8*radians),axes,radius);
     const groupShown=clustered && group.z>.28 && group.x>35 && group.x<width-35 && group.y>24 && group.y<height-24;
+    const moveClusterFocus=!groupShown && document.activeElement===cluster;
     cluster.hidden=!groupShown;
     if(groupShown){
       cluster.style.left=group.x+'px';
@@ -394,6 +432,12 @@
       place.pin.classList.toggle('map-label',!reserved && size>330 && p.z>.45);
       if(!reserved) labels.push(marker);
     });
+    if(moveClusterFocus){
+      suppressFocus=true;
+      ([...places.values()].find(place=>regionMembers.has(place.id) && !place.pin.hidden)?.pin || canvas)
+        .focus({preventScroll:true});
+      suppressFocus=false;
+    }
     $('.pin-leaders').setAttribute('d',leaders.join(''));
     positionPreview();
     paintTrack(axes,radius);
@@ -438,10 +482,8 @@
     }
   }
 
-  function createRenderer(image) {
-    // Orthographic sphere: the same local east/north/front axes drive imagery, pins and flight.
-    const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
-    if(!gl) throw Error('WebGL unavailable');
+  function createRenderer(image, threeModule) {
+    // One projection and palette for Three.js and the offline/WebGL 1 fallback.
     const vs=`
       attribute vec2 position;
       varying vec2 uv;
@@ -463,9 +505,9 @@
         float d=length(xy);
         if(d>1.12) discard;
         float glow=exp(-29.*max(0.,d-1.));
-        vec3 air=vec3(.38,.51,.73);
+        vec3 air=vec3(.30,.70,.80);
         if(d>1.){
-          gl_FragColor=vec4(air,glow*.32*(1.-smoothstep(1.01,1.105,d)));
+          gl_FragColor=vec4(air,glow*.44*(1.-smoothstep(1.002,1.105,d)));
           return;
         }
         float up=sqrt(max(0.,1.-d*d));
@@ -475,20 +517,28 @@
         float lat=asin(clamp(world.y,-1.,1.));
         vec2 tex=vec2(.5+lon/6.2831853,.5-lat/3.14159265);
         vec3 src=texture2D(earth,tex).rgb;
-        float land=1.-smoothstep(.034,.19,src.b-max(src.r,src.g));
-        vec3 water=vec3(.024,.063,.112)+src*vec3(.31,.50,.59);
+        float land=1.-smoothstep(.035,.19,src.b-max(src.r,src.g));
+        vec3 water=vec3(.018,.065,.09)+src*vec3(.30,.65,.73);
         float gray=dot(src,vec3(.27,.56,.17));
-        vec3 ground=mix(vec3(gray),src,.84)*vec3(1.08,1.04,1.00)+vec3(.047,.048,.055);
+        vec3 ground=mix(vec3(gray),src,.78)*vec3(1.13,1.065,1.0)+vec3(.041,.05,.047);
         vec3 surface=mix(water,ground,land);
-        float light=clamp(dot(n,normalize(vec3(-.62,.69,.49))),0.,1.);
-        float lum=.33+.77*light;
+        vec3 sun=normalize(vec3(-.53,.67,.55));
+        float lambert=dot(n,sun);
+        float luminance=mix(.23,1.12,smoothstep(-.29,.84,lambert));
         vec2 gr=abs(fract(vec2(lon,lat)/.26179939+.5)-.5);
-        float grid=(1.-smoothstep(.004,.015,min(gr.x,gr.y)))*.09*up;
-        surface=surface*lum + grid*vec3(.56,.66,.83);
-        surface=mix(surface,air,pow(1.-up,4.)*.47);
+        float grid=(1.-smoothstep(.001,.009,min(gr.x,gr.y)))*.075*up;
+        surface=surface*luminance + grid*vec3(.46,.73,.75);
+        float reflection=pow(max(0.,dot(n,normalize(sun+vec3(0.,0.,1.)))),22.);
+        surface+=vec3(.07,.18,.18)*reflection*(1.-land);
+        surface=mix(surface,air,pow(1.-up,4.4)*(.21+.28*max(lambert,0.)));
         gl_FragColor=vec4(surface,1.);
       }
     `;
+    const orbital=threeModule?.createOrbitalRenderer(canvas,image,vs,fs);
+    if(orbital){viewport.dataset.renderer='three';return orbital;}
+    const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
+    if(!gl) throw Error('WebGL unavailable');
+    viewport.dataset.renderer='webgl';
     const shader=(kind,source) => {
       const s=gl.createShader(kind);
       gl.shaderSource(s,source);
@@ -576,6 +626,7 @@
     closePreview();
     if(flight) finishFlight();
     ready=false;
+    viewport.dataset.renderer='poster';
     canvas.hidden=true;
     $('.planet-poster').hidden=false;
     $('.pin-leaders').setAttribute('d','');
@@ -589,9 +640,9 @@
     $('#map-hint').textContent='静态地球 · 点地球上的地名打开攻略';
   }
   const texture=new Image();
-  texture.onload=() => {
+  texture.onload=async () => {
     try {
-      renderer=createRenderer(texture);
+      renderer=createRenderer(texture,await three);
       ready=true;
       viewport.dataset.texture='2048';
       canvas.hidden=false;
@@ -600,7 +651,7 @@
       canvas.setAttribute('aria-label','交互地球：拖动或按方向键旋转，滚轮或加减键缩放，Home 回到总览');
       $('.planet-poster').hidden=true;
       const touchHints=matchMedia('(pointer: coarse)');
-      const hint=()=>$('#map-hint').textContent=touchHints.matches?'横拖转动 · 双指捏合 · 轻点路牌预览':'拖动转球 · 滚轮缩放 · 悬停路牌看风景';
+      const hint=()=>$('#map-hint').textContent=touchHints.matches?'拖动转球 · 双指捏合 · 轻点路牌预览':'拖动转球 · 滚轮缩放 · 悬停路牌看风景';
       hint();
       touchHints.addEventListener('change',hint);
       new ResizeObserver(resize).observe(viewport);
@@ -786,7 +837,7 @@
       }
       if(pointers.size>2)return;
     }
-    startDrag(e,touch,!touch);
+    startDrag(e,touch,!touch || world.dataset.fieldMode==='globe');
     canvas.classList.add('dragging');
   });
   canvas.addEventListener('pointermove',e=>{
@@ -808,7 +859,7 @@
     }
     const factor=2.2/(size*view.zoom);
     const lon=drag.lon-dx*factor;
-    const lat=drag.touch?view.lat:clamp(drag.lat+dy*factor,-1.48,1.48);
+    const lat=drag.touch && world.dataset.fieldMode!=='globe'?view.lat:clamp(drag.lat+dy*factor,-1.48,1.48);
     const now=performance.now(), dt=Math.max(7,now-drag.time);
     drag.vx=mix(drag.vx,(lon-view.lon)/dt,.55);
     drag.vy=mix(drag.vy,(lat-view.lat)/dt,.55);
