@@ -49,12 +49,14 @@
     const data=JSON.parse(g.textContent);
     const buttons=all('[data-chapter]'), pane=$('.chapter-info');
     const image=photoSwitcher($('.chapter-photo'));
-    let active=+$('.chapter-desk').dataset.initial;
+    const desk=$('.chapter-desk');
+    let active=+desk.dataset.initial;
     options(buttons,i=>{
       if(active===i)return;
       active=i;const c=data.chapters[i];press(buttons,i);
       $('h3',pane).textContent=c.title;$('p',pane).textContent=c.desc;$('a',pane).href='#'+c.id;
       image(c.src,c.alt,c.label);
+      desk.dispatchEvent(new CustomEvent('folio:chapter-change',{bubbles:true}));
     });
     const season=all('[data-season-preview]');
     if(season.length) {

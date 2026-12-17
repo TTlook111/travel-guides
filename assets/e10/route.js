@@ -55,6 +55,7 @@
   function select(i){
     i=Math.round(Math.max(0,Math.min(3,i)));
     if(stop===i)return;
+    const changed=stop!==-1;
     stop=i;
     const s=stops[i];
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stop===i)));
@@ -64,6 +65,9 @@
     $('#stop-title').textContent=s.name;$('#stop-desc').textContent=s.desc;$('#stop-season').textContent=s[season];
     $('#stop-prev').disabled=i===0;$('#stop-next').disabled=i===3;
     $('#route-status').textContent='第 '+(i+1)+' 站，'+s.name;
+    const atlasReturn=$('#route-atlas-return');
+    if(atlasReturn) atlasReturn.hash='place-norway/'+['hamnoy','sakrisoy','reine','a'][i];
+    if(changed) map.dispatchEvent(new CustomEvent('folio:stop-change',{bubbles:true}));
     stopImage(s);
     const x=parseFloat(pin.getAttribute('cx')),y=parseFloat(pin.getAttribute('cy'));
     window.lofotenModel?.update(x,y,stop);

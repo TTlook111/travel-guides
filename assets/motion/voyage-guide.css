@@ -23,3 +23,120 @@
 .journey-guide .chapter-info,.journey-list .directory-info{font-variant-numeric:tabular-nums}
 .expedition-directory .edition-cover h1{letter-spacing:-.085em;text-shadow:0 8px 30px #12202670}
 .stop-panel :is(button,a):focus-visible,.route-console button:focus-visible{outline:2px solid #ff9a60;outline-offset:3px}
+
+/* A continuous field guide: a photographic arrival, a paper folio,
+   then the existing long-form route, budget and seasonal chapters. */
+.journey-guide{
+  --folio-night:#0c1822;
+  --folio-ink:#192733;
+  --folio-paper:#f4efe3;
+  --folio-rule:#293a483b;
+  --folio-accent:var(--j-accent);
+}
+.journey-guide .journey-nav{backdrop-filter:none}
+.journey-guide .journey-nav .j-shell>div{gap:12px}
+.journey-guide .journey-nav [data-atlas-back]{
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 14px;border:1px solid currentColor;border-radius:2px;
+  font-weight:700;white-space:nowrap;text-underline-offset:4px;
+}
+.journey-guide .journey-nav [data-atlas-back]:is(:hover,:focus-visible){text-decoration:underline}
+.journey-guide .journey-cover .cover-image{box-shadow:none}
+.journey-guide .journey-cover .cover-image::after{
+  inset:0;
+  background:
+    linear-gradient(180deg,#06121add 0%,#07121a12 20%,transparent 56%,#07121ad9 100%),
+    linear-gradient(90deg,#09131acf 0%,#09131a72 35%,transparent 71%);
+}
+.journey-guide .journey-cover .cover-copy h1{
+  line-height:1.13;letter-spacing:-.065em;
+  max-width:12em;text-wrap:balance;
+}
+.journey-guide .journey-cover .cover-copy .j-mono{color:#fff0db}
+.journey-guide .cover-copy .cover-actions a{min-height:46px;padding-inline:18px}
+.journey-guide .cover-copy .cover-actions .j-secondary{background:#102432b5;border-color:#fff4df9c}
+.journey-guide .cover-copy .cover-actions .j-secondary:is(:focus-visible,:hover){background:#253b4d}
+.journey-guide .cover-index{
+  scrollbar-width:thin;
+  scrollbar-color:var(--folio-accent) transparent;
+  border-top-color:#f2e8d28c;
+}
+.journey-guide .cover-index a{min-height:46px;padding-inline:clamp(10px,1.6vw,23px);display:inline-flex;align-items:center}
+.journey-guide .cover-index a:hover{background:#0d1e2ce0}
+.journey-guide .chapter-desk{
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#4352500c calc(25% - 1px) 25%),
+    var(--folio-paper);
+  color:var(--folio-ink);
+}
+.journey-guide .desk-head{
+  margin-bottom:clamp(20px,3.2vw,47px);
+  padding-top:14px;border-color:var(--folio-rule);
+}
+.journey-guide .chapter-desk .desk-head h2{letter-spacing:-.06em;text-wrap:balance}
+.journey-guide .chapter-desk .desk-head p{max-width:25em;color:#3e4e5a;font-size:14px;line-height:1.7}
+.journey-guide .chapter-desk .desk-grid{gap:clamp(18px,3.2vw,49px)}
+.journey-guide .chapter-desk .desk-buttons{align-self:start;border-top:1px solid var(--folio-rule)}
+.journey-guide .chapter-desk .desk-buttons button{
+  position:relative;color:var(--folio-ink);min-height:52px;
+  border:0;border-bottom:1px solid var(--folio-rule);border-radius:0;
+  padding-inline:12px;background:transparent;text-align:left;
+  transition:background-color .2s ease,color .2s ease;
+}
+.journey-guide .chapter-desk .desk-buttons button .j-mono{color:#526472}
+.journey-guide .chapter-desk .desk-buttons button svg{color:inherit}
+.journey-guide .chapter-desk .desk-buttons button[aria-pressed=false]:is(:hover,:focus-visible){background:#e5dfd1}
+.journey-guide .chapter-desk .desk-buttons button[aria-pressed=true]{background:var(--folio-night);color:#fff4df}
+.journey-guide .chapter-desk .desk-buttons button[aria-pressed=true]::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--folio-accent);
+}
+.journey-guide .chapter-desk .desk-buttons button[aria-pressed=true] .j-mono{color:var(--folio-accent)}
+.journey-guide .chapter-show{overflow:hidden;background:var(--folio-night);border:1px solid #10242f;box-shadow:0 18px 30px -21px #0c18229c}
+.journey-guide .chapter-desk .chapter-photo{aspect-ratio:2.05;margin:0;border:0}
+.journey-guide .chapter-desk :is(.chapter-photo,.season-photo) img.arriving{animation:field-folio-arrive .42s ease-out both}
+@keyframes field-folio-arrive{from{opacity:0}to{opacity:1}}
+.journey-guide .chapter-desk .chapter-photo figcaption{
+  background:#0c1822de;color:#fff4df;backdrop-filter:blur(5px);
+}
+.journey-guide .chapter-desk .chapter-info{
+  margin:0;padding:clamp(16px,2.3vw,30px);gap:14px;
+  background:var(--folio-night);color:#f8eddd;border:0;
+}
+.journey-guide .chapter-desk .chapter-info h3{color:#fbf2e2;font-size:clamp(21px,2.65vw,36px);line-height:1.2}
+.journey-guide .chapter-desk .chapter-info p{color:#becbd6;line-height:1.65}
+.journey-guide .chapter-desk .chapter-info a{
+  display:inline-flex;align-items:center;min-height:44px;padding-inline:13px;
+  background:var(--folio-accent);color:#18232c!important;border:1px solid transparent;white-space:nowrap;
+}
+.journey-guide .chapter-desk .chapter-info a:is(:hover,:focus-visible){background:#fff4df;text-decoration:underline}
+.journey-guide .subnav a{min-height:44px}
+.journey-guide .subnav a[aria-current=location]{text-decoration-color:var(--folio-accent)}
+.journey-guide .journey-read-rule{background:var(--folio-accent)}
+.journey-guide :is(.cover-index,.chapter-desk,.subnav,.journey-nav) :is(a,button):focus-visible{
+  outline:2px solid currentColor;outline-offset:-4px;
+}
+@media(max-width:720px){
+  .journey-guide .cover-copy .cover-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .journey-guide .cover-copy .cover-actions a{padding-inline:11px}
+  .journey-guide .chapter-desk .chapter-photo{aspect-ratio:1.57}
+  .journey-guide .chapter-desk .chapter-info{grid-template-columns:1fr}
+  .journey-guide .chapter-desk .chapter-info a{justify-self:start}
+  .journey-guide .chapter-desk .desk-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey-guide .chapter-desk .desk-buttons button{font-size:13px;padding-inline:9px;gap:6px}
+  .journey-guide .chapter-desk .desk-buttons button:nth-child(odd){border-right:1px solid var(--folio-rule)}
+  .journey-guide .chapter-desk .desk-buttons button span:nth-child(2){overflow-wrap:anywhere}
+}
+.journey-guide:not(.journey-interactive) .chapter-desk .desk-buttons{display:none}
+@media(prefers-reduced-motion:reduce){
+  .journey-guide .chapter-desk :is(.chapter-photo,.season-photo) img.arriving{animation:none!important;opacity:1}
+}
+
+/* The E10 drive is its own page and keeps its map along the reading route. */
+.route-heading h1{
+  font:800 clamp(43px,7.6vw,115px)/1.1 "Noto Serif CJK SC","Songti SC",serif;
+  letter-spacing:-.075em;margin:12px 0 0;color:inherit;
+}
+.route-heading h1 span{color:#a63926}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+}

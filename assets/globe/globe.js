@@ -127,7 +127,9 @@
   const pointers = new Map();
   let frame = 0;
   let width = 0, height = 0, size = 0;
-  let detailTexture = null, detailActive = false;
+  let detailPending = false, detailActive = false;
+  let detailSize = 0;
+  const attemptedDetail = new Set();
   const SLOTS = ['earth','detail','landmask','relief','night','clouds'];
   // A world-space sun: the lit hemisphere stays put while the globe turns under it.
   const SUN = vector(28*radians, 32*radians);
@@ -727,24 +729,36 @@
     };
   }
   function requestDetail(){
-    if(!ready || detailTexture || detailActive || renderer.maxTextureSize<4096)return;
-    const preferLarge=renderer.maxTextureSize>=8192 && innerWidth>=1400 && !matchMedia('(pointer: coarse)').matches && (navigator.deviceMemory||4)>=8;
-    const sizes=preferLarge?[8192,4096]:[4096];
-    function attempt(index){
-      if(!ready || index>=sizes.length)return;
-      const w=sizes[index];
-      detailTexture=new Image();
-      detailTexture.onload=()=>{
-        if(!ready)return;
-        if(!renderer.upload(detailTexture,'detail')){attempt(index+1);return;}
+    if(!ready || detailPending || renderer.maxTextureSize<4096)return;
+    // A desktop at deep zoom can outgrow the 4K map even below 1400 CSS px
+    // (e.g. a high-DPI laptop). Load 8K on demand, not on the first landing.
+    const highDetail=renderer.maxTextureSize>=8192
+      && !matchMedia('(pointer: coarse)').matches
+      && (navigator.deviceMemory||4)>=8
+      && view.zoom>=1.5 && Math.PI*2*earthRadius(view.zoom)*density>=4400;
+    const target=!detailSize && !attemptedDetail.has(4096) ? 4096
+      : highDetail && detailSize<8192 && !fades.has('detail') ? 8192 : 0;
+    if(!target || attemptedDetail.has(target))return;
+    attemptedDetail.add(target);
+    detailPending=true;
+    const image=new Image();
+    image.decoding='async';
+    const finish=()=>{
+      detailPending=false;
+      if(ready) requestDraw();
+    };
+    image.onload=()=>{
+      if(ready && renderer.upload(image,'detail')){
+        const first=!detailActive;
         detailActive=true;
-        viewport.dataset.texture=String(w);
-        fadeTo('detail',1);
-      };
-      detailTexture.onerror=()=>attempt(index+1);
-      detailTexture.src=w===8192?'assets/globe/earth-8192.webp':'assets/globe/earth-4096.webp';
-    }
-    attempt(0);
+        detailSize=target;
+        viewport.dataset.texture=String(target);
+        if(first) fadeTo('detail',1);
+      }
+      finish();
+    };
+    image.onerror=finish;
+    image.src=target===8192?'assets/globe/earth-8192.webp':'assets/globe/earth-4096.webp';
   }
   function resize() {
     width=viewport.clientWidth;

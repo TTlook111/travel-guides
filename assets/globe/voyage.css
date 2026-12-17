@@ -51,3 +51,7 @@
   .world[data-field-mode=local] .pass-body{margin-top:-108px;min-height:108px}
   .world[data-field-mode=local] .pass-photo::after{background:linear-gradient(transparent,#07121dec)}
 }
+/* Reduced-motion navigation skips the cross-document transition entirely. */
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+}
