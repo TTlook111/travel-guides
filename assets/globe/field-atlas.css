@@ -8,7 +8,7 @@
 .world-hero h1 span{margin-left:.02em}.world-hero p{font-size:13px;line-height:1.5}
 .world-map{width:auto;min-width:0;left:0;right:29%;top:0;bottom:0;transform:none;transition:opacity .45s ease;overflow:hidden}
 .planet-viewport{width:min(100%,calc(clamp(620px,calc(100svh - 158px),900px) + 170px));transform:translateY(3%);margin:0}
-.world-controls{bottom:44px}.map-hint{bottom:13px}
+.map-hint{bottom:13px}
 .planet-viewport canvas,.planet-viewport canvas.dragging{touch-action:pan-y}
 .world-pin span{border-radius:2px;color:#1b2c23;background:#f3efd7;border:1px solid #344d3d82;box-shadow:0 2px 6px #14292170;font-size:12px}
 .world-pin[aria-pressed=true] span{color:#1b2c23;background:var(--lime);border-color:#d8fb787c}
@@ -58,15 +58,8 @@
 .field-station.is-current{fill:#e2fb91;stroke:#1a3420;stroke-width:2.2}
 .field-vehicle{r:6;fill:#fbf6ce;stroke:#273829;stroke-width:1.5;filter:drop-shadow(0 0 8px #e6ff76);pointer-events:none}
 @keyframes field-reveal{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
-.field-find{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(75px,auto);align-items:center;gap:12px;margin-bottom:12px}
-.field-find label{font:700 clamp(17px,2.4vw,28px)/1.2 "Noto Serif CJK SC","Songti SC",SimSun,serif}
-.field-find input{width:100%;max-width:460px;min-height:41px;padding:7px 11px;border:1px solid #c0d7a47b;border-radius:4px;background:#102017;color:#f4f5d7;font:inherit;font-size:13px}
-.field-find input::placeholder{color:#b8c9b4}
-#field-count{font-size:11px;color:#c3d5bd;text-align:right}
 .world-list li{min-width:0}
 .world-list.field-results{grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),200px))}
-.field-direct{font-size:10px;padding:4px 5px;display:inline-flex;min-height:25px;color:#d5ecc9}
-.field-direct:hover{text-decoration:underline}
 @media(max-width:960px){
  .world-stage{grid-template-columns:minmax(0,1fr) 31%}
  .world-map,.field-coast{right:31%}
@@ -79,7 +72,7 @@
  .world-hero{position:relative;left:auto;top:auto;margin:18px var(--side) 0;max-width:none}.world-hero h1{font-size:clamp(37px,11vw,62px);margin:4px 0 2px}.world-hero p{font-size:11px}
  .world-map,.field-coast{position:relative;right:auto;left:auto;top:auto;bottom:auto;height:min(95vw,480px);width:100%;margin:-2px 0 0}
  .planet-viewport{width:min(108%,500px);transform:none}
- .world-controls{bottom:24px}.map-hint{bottom:1px}
+ .map-hint{bottom:1px}
  .world-pass{width:calc(100% - var(--side)*2);margin:13px var(--side) 20px;border-radius:6px;display:grid;grid-template-columns:35% 1fr;box-shadow:0 6px 20px #122e2580}
  .pass-body{padding:10px 10px 11px}.pass-body h2{font-size:clamp(24px,7vw,35px);margin:3px 0 4px}.pass-body p{font-size:11px}.pass-photo{height:100%;min-height:95px}
  .pass-photo figcaption{right:2px;bottom:3px;font-size:7px;padding:2px 3px}
@@ -87,8 +80,7 @@
  .world[data-field-mode=local] .world-map,.world[data-field-mode=local] .world-hero{position:absolute;visibility:hidden}
  .world[data-field-mode=local] .field-coast{margin-top:0;height:min(75vw,430px)}
  .field-map-head{top:13px}.field-map-head strong{font-size:clamp(29px,8vw,56px)}.field-map-caption{bottom:11px;font-size:8px}
- .field-find{grid-template-columns:1fr auto;gap:6px}.field-find input{grid-row:2;grid-column:1/-1}.world-list{grid-template-columns:repeat(3,minmax(0,1fr))}
- .field-direct{min-height:32px;align-items:center}
+ .world-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.world-map{transition:none}.field-coast{animation:none}}
 .field-feature{margin:3px clamp(13px,2vw,30px) 18px;padding:15px 0 0;border-top:1px dashed #53694b73}
@@ -172,5 +164,5 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .world-pin::before{transition:inset .16s ease,background .16s ease,box-shadow .16s ease}
- .world-pin span{transition:opacity .16s ease}
+ .world-pin span{transition:opacity .16s ease,visibility .16s ease}
 }

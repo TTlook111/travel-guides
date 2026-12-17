@@ -6,6 +6,19 @@
 
 地球底图为 NASA Goddard Space Flight Center 的 [Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)，图像由 Reto Stöckli 制作，Robert Simmon 完善，使用[经 Wikimedia Commons 留存的 2048 × 1024 版本](https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg)；全球总览使用 2,048 像素底图；放大后按设备切换到从同一记录的 21,600 × 10,800 NASA 原图生成的 4,096 或 8,192 像素纹理。这些图有缩放、压缩、着色与投影处理。地球用于全球至区域尺度浏览，未叠加行政边界，不作街道导航使用。
 
+## 世界航图辅助图层
+
+`assets/globe/layers/` 下的图层只用于着色器里的海陆区分、地形起伏、夜面灯光和云层，都经过缩放、裁切、灰度化与 WebP 压缩，全部为等距柱状投影、以本初子午线居中。
+
+| 文件 | 来源 | 授权 | 处理 |
+| --- | --- | --- | --- |
+| `landmask-2048.webp` | [Natural Earth 1:50m Land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/)（`ne_50m_land.geojson`） | 公有领域 | 矢量按 360° × 180° 栅格化为 2048 × 1024，轻微模糊后转灰度 |
+| `relief-2048.webp` | [World elevation map.png](https://commons.wikimedia.org/wiki/File:World_elevation_map.png) / Avsa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 21600 × 10800 原图取 4096 像素版本，缩放为 2048 × 1024 灰度 |
+| `night-4096.webp` | [Earth's City Lights by DMSP](https://commons.wikimedia.org/wiki/File:Earth%27s_City_Lights_by_DMSP,_1994-1995_(large).jpg)，数据 Marc Imhoff / NASA GSFC、Christopher Elvidge / NOAA NGDC，图像 Craig Mayhew、Robert Simmon / NASA GSFC | 公有领域 | 4800 × 2400 缩放为 4096 × 2048，只保留红色通道以分离暖色灯光与蓝色底色 |
+| `clouds-2048.webp` | [Earth-clouds.png](https://commons.wikimedia.org/wiki/File:Earth-clouds.png) / Design of Spacefrontier（Mitaka Ver 1.2.0） | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 取 alpha 通道的云量，做阈值曲线与模糊后存为 2048 × 1024 灰度 |
+
+`relief-2048.webp` 与 `clouds-2048.webp` 是上述 CC BY-SA 作品的改编版本，沿用各自的授权条款；其余图层为公有领域。夜景灯光是 1994–1995 年的历史数据，只作示意，不代表当前城市分布。
+
 ## 罗弗敦照片与地形
 
 - 首页雷讷湾全景来自 [Siegfried Rabanser / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blick_vom_Reinebringen.jpg)，原图 18,101 × 6,221；网站派生文件有裁切与 WebP 压缩，沿用 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)。

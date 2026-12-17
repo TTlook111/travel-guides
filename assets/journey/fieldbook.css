@@ -1,5 +1,5 @@
 /* Fieldbook: printed indexes, cinematic covers, and an editorial reading rail. */
-.journey-list,.journey-guide{--j-paper:#f0ecdf;--j-ink:#202a22;--field-red:#963b2d;--field-rule:#bdb5a3}
+.journey-list,.journey-guide{--j-paper:var(--a-paper);--j-ink:var(--a-ink-dark);--field-red:var(--a-red);--field-rule:var(--a-rule)}
 .journey-list{background:var(--j-paper)}
 .directory-cover,.journey-guide .journey-cover{background:#182821}
 .directory-cover{min-height:clamp(480px,74svh,740px)}

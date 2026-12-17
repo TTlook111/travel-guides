@@ -1,0 +1,154 @@
+/* Shared design tokens for every secondary page (guides + directories), plus the
+   refinement layer that gives chips, buttons and the lightbox the same language as
+   the night atlas. Loaded last; removing the <link> reverts the whole layer. */
+:root{
+  /* night ground */
+  --a-bg:#12201a;--a-bg-deep:#0e1813;--a-surface:#1a2c23;--a-surface-2:#263b2f;--a-surface-3:#304438;
+  /* paper */
+  --a-paper:#f0ecdf;--a-paper-2:#e6e1d2;--a-paper-3:#dcd6c5;
+  /* ink on night */
+  --a-ink:#f2ead9;--a-body:#cfd7c9;--a-muted:#b4beb0;
+  /* ink on paper */
+  --a-ink-dark:#202a22;--a-body-dark:#394339;--a-muted-dark:#5d685e;
+  /* rules */
+  --a-line:#58665b;--a-line-strong:#829082;--a-rule:#bdb5a3;--a-rule-soft:#888d7e;
+  --a-night-line:#8799b34d;
+  /* accents */
+  --a-accent:#f49a80;--a-accent-line:#ead1ba80;--a-accent-soft:#d3cdb529;--a-red:#963b2d;--a-focus:#d2552f;
+  /* shape */
+  --a-radius:3px;--a-radius-md:6px;
+  --a-shadow:0 26px 60px -32px rgba(0,0,0,.72);
+  --a-shadow-pop:0 30px 80px -20px rgba(2,6,9,.8);
+  /* spacing scale */
+  --a-space-1:4px;--a-space-2:8px;--a-space-3:12px;--a-space-4:16px;--a-space-5:22px;--a-space-6:30px;--a-space-7:44px;
+  /* type scale */
+  --a-step--2:11px;--a-step--1:12px;--a-step-0:14px;--a-step-1:16px;--a-step-2:19px;--a-step-3:24px;--a-step-4:32px;--a-step-5:44px;
+  /* families */
+  --a-sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --a-serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+  --a-ease:cubic-bezier(.22,.75,.23,1);
+}
+
+/* ── Focus ─────────────────────────────────────────────────────────────── */
+.journey-guide :focus-visible,.journey-list :focus-visible,.journey-lightbox :focus-visible{
+  outline:2px solid var(--a-focus);outline-offset:3px;border-radius:var(--a-radius);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.j-primary,.j-secondary{
+  min-height:44px;padding:9px 16px;border-radius:var(--a-radius);
+  font:700 var(--a-step-0)/1 var(--a-sans);letter-spacing:.04em;
+  transition:background .2s var(--a-ease),color .2s var(--a-ease),border-color .2s var(--a-ease);
+}
+.j-primary{box-shadow:0 10px 26px -14px rgba(0,0,0,.8)}
+.route-tabs button,.season-picks button,.directory-filters button,.day-strip button,.desk-buttons button{
+  border-radius:var(--a-radius);
+  transition:background .2s var(--a-ease),color .2s var(--a-ease),border-color .2s var(--a-ease);
+}
+
+/* ── Chips on photography ─────────────────────────────────────────────── */
+.j-photo figcaption{
+  left:12px;top:12px;padding:6px 11px;border-radius:var(--a-radius);
+  background:#0f1d17d9;border:1px solid #f1ebe026;color:#f6efe2;
+  font:650 var(--a-step--1)/1.4 var(--a-sans);letter-spacing:.06em;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.zoom-photo,.photo-open{
+  right:12px;padding:7px 12px;min-height:38px;border-radius:var(--a-radius);
+  background:#0f1d17d9;border:1px solid #f1ebe033;color:#f6efe2;
+  font:650 var(--a-step--1)/1.4 var(--a-sans);letter-spacing:.05em;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .2s var(--a-ease),color .2s var(--a-ease),border-color .2s var(--a-ease);
+}
+.zoom-photo{right:12px;bottom:12px;top:auto}
+.photo-open{top:12px}
+.zoom-photo:hover,.photo-open:hover,.zoom-photo:focus-visible,.photo-open:focus-visible{
+  background:var(--a-accent);border-color:var(--a-accent);color:#20261f;
+}
+.edition-card figcaption{
+  right:10px;top:10px;padding:5px 9px;border-radius:var(--a-radius);
+  background:#0f1d17d9;border:1px solid #f1ebe026;
+  font:650 var(--a-step--2)/1.4 var(--a-sans);letter-spacing:.05em;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+
+/* ── Chapter desk ─────────────────────────────────────────────────────── */
+.desk-buttons button{position:relative;padding:12px 6px}
+.desk-buttons button:hover{background:var(--a-paper-2)}
+.desk-buttons button[aria-pressed=true]{background:var(--a-ink-dark);color:#f5e7d7;border-radius:var(--a-radius)}
+.desk-buttons button[aria-pressed=true]::before{
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--a-accent);
+}
+.chapter-info a,.directory-info a,.season-desk a,.cross-head a,.directory-end a{
+  text-underline-offset:4px;transition:color .2s var(--a-ease),border-color .2s var(--a-ease);
+}
+
+/* ── Dossier band ─────────────────────────────────────────────────────── */
+.dossier{border-radius:var(--a-radius);border-color:var(--a-line);box-shadow:var(--a-shadow)}
+.dossier .rec{padding:30px 16px}
+.dossier .rec .k{font:650 var(--a-step--1)/1.4 var(--a-sans);letter-spacing:.2em}
+.dossier .rec .v{margin-top:10px}
+
+/* ── Quick-entry card ─────────────────────────────────────────────────── */
+.atlas-guide-card{
+  background:var(--a-paper);color:var(--a-ink-dark);
+  border:1px solid var(--a-rule);border-radius:var(--a-radius-md);
+  box-shadow:inset 0 2px 0 var(--a-accent),var(--a-shadow);
+  padding:18px clamp(14px,2.1vw,28px);
+}
+.atlas-guide-card>div span{color:var(--a-muted-dark);font:700 var(--a-step--1)/1.4 var(--a-sans);letter-spacing:.14em}
+.atlas-guide-card nav a{
+  border-radius:var(--a-radius);border-color:var(--a-rule);
+  background:var(--a-paper-2);color:var(--a-ink-dark);font-weight:650;
+  transition:background .2s var(--a-ease),border-color .2s var(--a-ease);
+}
+.atlas-guide-card nav a:last-child{background:var(--a-ink-dark);border-color:var(--a-ink-dark);color:#f5e7d7}
+.atlas-guide-card nav a:hover,.atlas-guide-card nav a:focus-visible{background:var(--a-accent);border-color:var(--a-accent);color:#20261f;outline:none}
+.atlas-directory-links a{border-radius:var(--a-radius);transition:background .2s var(--a-ease),color .2s var(--a-ease)}
+
+/* ── Reading rail ─────────────────────────────────────────────────────── */
+.subnav-inner{gap:38px}
+.subnav a{font-size:var(--a-step-0);letter-spacing:.08em;padding:16px 2px}
+.journey-guide .wrap>.sub-title{padding-top:24px}
+.journey-guide .wrap>.sub-title .idx{
+  border-radius:var(--a-radius);border-color:var(--a-rule);
+  font:italic 600 18px Georgia,serif;color:var(--a-accent);
+}
+
+/* ── Directory pages ──────────────────────────────────────────────────── */
+.directory-list li{border-radius:var(--a-radius);border-color:var(--a-rule);overflow:hidden;transition:border-color .2s var(--a-ease),box-shadow .2s var(--a-ease)}
+.directory-list li:hover{border-color:var(--a-ink-dark);box-shadow:0 14px 30px -22px rgba(0,0,0,.6)}
+.directory-result{border-radius:var(--a-radius);overflow:hidden;box-shadow:var(--a-shadow)}
+.index-search input{border-radius:var(--a-radius);transition:border-color .2s var(--a-ease)}
+.index-search input:focus-visible{outline:2px solid var(--a-focus);outline-offset:2px}
+.directory-static-link{border-radius:var(--a-radius)}
+
+/* ── Lightbox ─────────────────────────────────────────────────────────── */
+dialog.journey-lightbox{
+  width:min(980px,calc(100% - 28px));max-height:92svh;padding:0;
+  background:#0d1a15;color:var(--a-ink);
+  border:1px solid var(--a-night-line);border-radius:var(--a-radius-md);
+  box-shadow:var(--a-shadow-pop);
+}
+dialog.journey-lightbox::backdrop{background:#040a12d9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lightbox-bar{
+  padding:12px 16px;border-bottom:1px solid var(--a-night-line);
+  font:650 var(--a-step--1)/1.4 var(--a-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--a-muted);
+}
+.lightbox-bar button{
+  min-height:36px;padding:6px 13px;border-radius:var(--a-radius);
+  border:1px solid var(--a-night-line);background:transparent;color:var(--a-ink);
+  font:650 var(--a-step--1)/1 var(--a-sans);letter-spacing:.06em;cursor:pointer;
+  transition:background .2s var(--a-ease),color .2s var(--a-ease),border-color .2s var(--a-ease);
+}
+.lightbox-bar button:hover,.lightbox-bar button:focus-visible{background:var(--a-accent);border-color:var(--a-accent);color:#20261f}
+.journey-lightbox figure{padding:14px 16px 16px}
+.journey-lightbox img{border-radius:var(--a-radius);background:#0a1410}
+.journey-lightbox figcaption{padding-top:11px;font-size:var(--a-step-0);color:var(--a-body)}
+.lightbox-counter{font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:reduce){
+ .j-primary,.j-secondary,.route-tabs button,.season-picks button,.directory-filters button,
+ .day-strip button,.desk-buttons button,.zoom-photo,.photo-open,.atlas-guide-card nav a,
+ .directory-list li,.lightbox-bar button{transition:none}
+}

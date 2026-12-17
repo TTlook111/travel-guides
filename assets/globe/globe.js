@@ -12,6 +12,10 @@
   const peekGuide=$('#atlas-peek-guide');
   const peekGo=$('#atlas-peek-go');
   const peekClose=$('#atlas-peek-close');
+  const scrim=$('.peek-scrim');
+  // On a touch screen the postcard is a modal bottom sheet: scrim, dialog role, focus trap.
+  const modalPreview = () => innerWidth<=700 || coarse.matches;
+  const peekControls = () => [...peek.querySelectorAll('button,a[href]')].filter(el=>!el.hidden);
   const coarse=matchMedia('(hover: none)');
   let previewPlace=null, previewAnchor=null, peekTimer=0, dismissTimer=0, photoTicket=0;
   let suppressFocus=false, tappedPreview=false;
@@ -49,6 +53,7 @@
     pin.type = 'button';
     pin.className = 'world-pin';
     pin.hidden = true;
+    pin.dataset.label = 'off';
     pin.setAttribute('aria-label', '探索'+place.name);
     label.textContent = place.name;
     pin.append(label);
@@ -103,6 +108,11 @@
     requestDraw();
   });
   $('#world-pins').append(pinFragment,cluster);
+  // Cached label boxes follow the webfont once it lands.
+  document.fonts?.ready.then(()=>{
+    places.forEach(place=>{place.labelW=0;place.labelH=0;});
+    requestDraw();
+  });
 
   let view = {...initialView};
   let active = places.get('yading');
@@ -118,6 +128,48 @@
   let frame = 0;
   let width = 0, height = 0, size = 0;
   let detailTexture = null, detailActive = false;
+  const SLOTS = ['earth','detail','landmask','relief','night','clouds'];
+  // A world-space sun: the lit hemisphere stays put while the globe turns under it.
+  const SUN = vector(28*radians, 32*radians);
+  const RELIEF_TEXEL = [1/2048, 1/1024];
+  const AUX_LAYERS = [
+    {slot:'landmask', key:'land', src:'assets/globe/layers/landmask-2048.webp'},
+    {slot:'relief', key:'relief', src:'assets/globe/layers/relief-2048.webp'},
+    {slot:'night', key:'night', src:'assets/globe/layers/night-4096.webp'},
+    {slot:'clouds', key:'clouds', src:'assets/globe/layers/clouds-2048.webp'}
+  ];
+  const fadeState = {detail:0, land:0, relief:0, night:0, clouds:0};
+  const fades = new Map();
+  let density = 1;
+  function fadeTo(key, to, ms=600) {
+    fades.set(key, {from:fadeState[key], to, begin:performance.now(), ms});
+    requestDraw();
+  }
+  function stepFades(now) {
+    if(!fades.size) return;
+    for(const [key,fade] of fades){
+      const t=clamp((now-fade.begin)/fade.ms,0,1);
+      fadeState[key]=mix(fade.from,fade.to,cubic(t));
+      if(t>=1){
+        fades.delete(key);
+        if(key==='detail' && detailActive) renderer.release('earth');
+      }
+    }
+    requestDraw();
+  }
+  function loadAux(index=0) {
+    if(!ready || index>=AUX_LAYERS.length) return;
+    const {slot,key,src}=AUX_LAYERS[index];
+    const image=new Image();
+    image.decoding='async';
+    image.onload=()=>{
+      if(!ready) return;
+      if(renderer.upload(image,slot)) fadeTo(key,1);
+      loadAux(index+1);
+    };
+    image.onerror=()=>loadAux(index+1);
+    image.src=src;
+  }
   const earthRadius = zoom => size*.486*zoom;
   let renderer = null;
   let ready = false;
@@ -389,11 +441,19 @@
       else requestDraw();
     }
     const axes=basis(),radius=earthRadius(view.zoom);
-    renderer.paint(axes,radius,width,height);
+    stepFades(now);
+    renderer.paint(axes,radius,width,height,{
+      sunDir:SUN,
+      pixelScale:1/Math.max(1,radius*density),
+      detailMix:fadeState.detail,
+      cloudShift:(now*0.0000042)%1,
+      reliefTexel:RELIEF_TEXEL,
+      layer:[fadeState.land,fadeState.relief,fadeState.night,fadeState.clouds]
+    });
     if(view.zoom>=1.16) requestDetail();
     world.classList.toggle('is-map-close',view.zoom>1.28);
     const occupied=[];
-    const labels=[];
+    const boxes=[];
     const clustered=!focused && view.zoom<1.13;
     const group=project(vector(28.9*radians,100.8*radians),axes,radius);
     const groupShown=clustered && group.z>.28 && group.x>35 && group.x<width-35 && group.y>24 && group.y<height-24;
@@ -403,10 +463,12 @@
       cluster.style.left=group.x+'px';
       cluster.style.top=group.y+'px';
       occupied.push(group);
-      labels.push(group);
+      const box=cluster.getBoundingClientRect();
+      if(box.width) boxes.push({x:group.x-box.width/2,y:group.y-box.height/2,w:box.width,h:box.height});
     }
     const leaders=[];
     const ordered=[active,...[...places.values()].filter(place=>place!==active)];
+    const touch=coarse.matches;
     ordered.forEach(place => {
       const p=project(place.vector,axes,radius);
       place.pin.hidden=(groupShown && regionMembers.has(place.id)) || p.z<.20 || p.x<16 || p.x>width-16 || p.y<16 || p.y>height-16;
@@ -416,7 +478,7 @@
       const room = point => point.x>=13 && point.x<=width-13 && point.y>=13 && point.y<=height-13;
       const clear = point => room(point) && occupied.every(o=>Math.hypot(o.x-point.x,o.y-point.y)>=24);
       if(!clear(marker)){
-        search: for(const distance of [24,34,45,56]){
+        search: for(const distance of [26,38,52,68]){
           for(const angle of [0,45,-45,90,-90,135,-135,180]){
             const point={x:p.x+distance*Math.cos(angle*radians),y:p.y+distance*Math.sin(angle*radians)};
             if(clear(point)){marker=point;break search;}
@@ -425,12 +487,30 @@
       }
       if(marker.x!==p.x || marker.y!==p.y) leaders.push('M'+p.x.toFixed(1)+' '+p.y.toFixed(1)+'L'+marker.x.toFixed(1)+' '+marker.y.toFixed(1));
       occupied.push(marker);
-      place.pin.style.left=marker.x+'px';
-      place.pin.style.top=marker.y+'px';
-      place.pin.classList.toggle('is-west',marker.x>width*.62);
-      const reserved=labels.some(o=>Math.abs(o.x-marker.x)<107 && Math.abs(o.y-marker.y)<29);
-      place.pin.classList.toggle('map-label',!reserved && size>330 && p.z>.45);
-      if(!reserved) labels.push(marker);
+      const west=marker.x>width*.62;
+      if(!place.pos || Math.abs(place.pos.x-marker.x)>.5 || Math.abs(place.pos.y-marker.y)>.5){
+        place.pos={x:marker.x,y:marker.y};
+        place.pin.style.left=marker.x.toFixed(1)+'px';
+        place.pin.style.top=marker.y.toFixed(1)+'px';
+      }
+      if(place.west!==west){place.west=west;place.pin.classList.toggle('is-west',west);}
+      // Labels are measured, not assumed, so collision follows the real text box.
+      if(!place.labelW || !place.labelH){
+        const box=place.pin.firstElementChild.getBoundingClientRect();
+        if(box.width){place.labelW=box.width;place.labelH=box.height;}
+      }
+      const w=place.labelW||107, h=place.labelH||29;
+      const rect={x:west?marker.x-25-w:marker.x+25,y:marker.y-h/2,w,h};
+      const reserved=boxes.some(o=>rect.x<o.x+o.w+6 && rect.x+rect.w+6>o.x && rect.y<o.y+o.h+4 && rect.y+rect.h+4>o.y);
+      // Hysteresis keeps a label from flickering while the globe is being turned.
+      const eligible=touch || (place.labelOn ? size>305 && p.z>.36 : size>330 && p.z>.45);
+      const on=eligible && !reserved;
+      if(place.labelOn!==on){
+        place.labelOn=on;
+        place.pin.dataset.label=on?'on':'off';
+        place.pin.classList.toggle('map-label',on);
+      }
+      if(on) boxes.push(rect);
     });
     if(moveClusterFocus){
       suppressFocus=true;
@@ -495,43 +575,58 @@
       #else
       precision mediump float;
       #endif
-      uniform sampler2D earth;
-      uniform vec3 east,north,front;
-      uniform float radius;
-      uniform vec2 extent;
+      uniform sampler2D earth,detail,landmask,relief,night,clouds;
+      uniform vec3 east,north,front,sunDir;
+      uniform vec2 extent,reliefTexel;
+      uniform float radius,pixelScale,detailMix,cloudShift;
+      uniform vec4 layer;
       varying vec2 uv;
       void main(){
         vec2 xy=(uv-.5)*extent/radius;
         float d=length(xy);
-        if(d>1.12) discard;
-        float glow=exp(-29.*max(0.,d-1.));
-        vec3 air=vec3(.30,.70,.80);
-        if(d>1.){
-          gl_FragColor=vec4(air,glow*.44*(1.-smoothstep(1.002,1.105,d)));
-          return;
-        }
-        float up=sqrt(max(0.,1.-d*d));
-        vec3 n=vec3(xy,up);
+        if(d>1.26){gl_FragColor=vec4(0.,0.,0.,0.);return;}
+        float dc=min(d,1.);
+        float up=sqrt(max(0.,1.-dc*dc));
         vec3 world=normalize(east*xy.x + north*xy.y + front*up);
         float lon=atan(world.z,world.x);
         float lat=asin(clamp(world.y,-1.,1.));
         vec2 tex=vec2(.5+lon/6.2831853,.5-lat/3.14159265);
-        vec3 src=texture2D(earth,tex).rgb;
-        float land=1.-smoothstep(.035,.19,src.b-max(src.r,src.g));
+        // The sun stays fixed in the world, so the terminator travels with the globe.
+        float sun=dot(world,sunDir);
+        float day=smoothstep(-.18,.42,sun);
+        float glow=exp(-26.*max(0.,d-1.))*(1.-smoothstep(1.02,1.24,d));
+        vec3 halo=mix(vec3(.07,.18,.36),vec3(.36,.76,.86),smoothstep(-.4,.55,sun));
+        float aa=pixelScale*1.5;
+        float inside=1.-smoothstep(1.-aa,1.+aa,d);
+        if(inside<=0.){gl_FragColor=vec4(halo,glow*.5);return;}
+        vec3 src=mix(texture2D(earth,tex).rgb,texture2D(detail,tex).rgb,detailMix);
+        float legacy=1.-smoothstep(.035,.19,src.b-max(src.r,src.g));
+        float land=mix(legacy,1.-smoothstep(.35,.65,texture2D(landmask,tex).r),layer.x);
         vec3 water=vec3(.018,.065,.09)+src*vec3(.30,.65,.73);
         float gray=dot(src,vec3(.27,.56,.17));
         vec3 ground=mix(vec3(gray),src,.78)*vec3(1.13,1.065,1.0)+vec3(.041,.05,.047);
         vec3 surface=mix(water,ground,land);
-        vec3 sun=normalize(vec3(-.53,.67,.55));
-        float lambert=dot(n,sun);
-        float luminance=mix(.23,1.12,smoothstep(-.29,.84,lambert));
+        // Height field from the relief layer; the offset samples stay one texel apart.
+        float h=texture2D(relief,tex).r;
+        float hx=texture2D(relief,tex+vec2(reliefTexel.x,0.)).r;
+        float hy=texture2D(relief,tex+vec2(0.,reliefTexel.y)).r;
+        vec3 nrm=normalize(world-layer.y*2.2*(vec3(hx-h)*east-vec3(hy-h)*north));
+        float lit=mix(sun,dot(nrm,sunDir),land*layer.y);
+        float light=mix(.19,1.13,smoothstep(-.18,.42,lit));
         vec2 gr=abs(fract(vec2(lon,lat)/.26179939+.5)-.5);
-        float grid=(1.-smoothstep(.001,.009,min(gr.x,gr.y)))*.075*up;
-        surface=surface*luminance + grid*vec3(.46,.73,.75);
-        float reflection=pow(max(0.,dot(n,normalize(sun+vec3(0.,0.,1.)))),22.);
-        surface+=vec3(.07,.18,.18)*reflection*(1.-land);
-        surface=mix(surface,air,pow(1.-up,4.4)*(.21+.28*max(lambert,0.)));
-        gl_FragColor=vec4(surface,1.);
+        float grid=(1.-smoothstep(.001,.009,min(gr.x,gr.y)))*.07*up;
+        surface=surface*light + grid*vec3(.46,.73,.75);
+        float reflection=pow(max(0.,dot(nrm,normalize(sunDir+front))),64.);
+        surface+=vec3(.08,.19,.20)*reflection*(1.-land)*(.35+.65*pow(1.-up,3.))*day;
+        float twilight=smoothstep(-.14,.04,lit)*(1.-smoothstep(.04,.36,lit));
+        surface+=vec3(.20,.09,.03)*twilight*(.22+.5*land);
+        float cloud=smoothstep(.30,1.,texture2D(clouds,vec2(tex.x+cloudShift,tex.y)).r)*layer.w;
+        surface=mix(surface,vec3(.94,.96,.98)*mix(.17,1.06,day),cloud*.34);
+        float lamps=pow(texture2D(night,tex).r,1.3)*layer.z;
+        surface+=vec3(1.,.76,.46)*lamps*(1.-smoothstep(-.24,.10,sun))*(1.-cloud)*1.25;
+        vec3 air=mix(vec3(.10,.20,.40),vec3(.30,.70,.80),day);
+        surface=mix(surface,air,pow(1.-up,3.2)*(.24+.36*max(lit,0.)));
+        gl_FragColor=vec4(mix(halo,surface,inside),mix(glow*.5,1.,inside));
       }
     `;
     const orbital=threeModule?.createOrbitalRenderer(canvas,image,vs,fs);
@@ -558,37 +653,74 @@
     const attr=gl.getAttribLocation(program,'position');
     gl.enableVertexAttribArray(attr);
     gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
-    let texture=null;
-    function upload(image){
+    const anisotropic=gl.getExtension('EXT_texture_filter_anisotropic');
+    const maxAnisotropy=anisotropic?Math.min(8,gl.getParameter(anisotropic.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):0;
+    const maxSize=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const textures={};
+    // Every sampler owns a unit and starts on a 1x1 placeholder, so a layer that
+    // never arrives simply keeps its weight at zero.
+    function blank(unit){
+      const texture=gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0+unit);
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      return texture;
+    }
+    SLOTS.forEach((slot,unit)=>{
+      textures[slot]=blank(unit);
+      gl.uniform1i(gl.getUniformLocation(program,slot),unit);
+    });
+    function upload(source,slot='earth'){
+      if(!source.naturalWidth || source.naturalWidth>maxSize) return false;
+      const unit=SLOTS.indexOf(slot);
+      gl.activeTexture(gl.TEXTURE0+unit);
       const candidate=gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D,candidate);
       try{
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,source);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        if(anisotropic&&maxAnisotropy) gl.texParameterf(gl.TEXTURE_2D,anisotropic.TEXTURE_MAX_ANISOTROPY_EXT,maxAnisotropy);
         gl.generateMipmap(gl.TEXTURE_2D);
-        if(gl.getError()!==gl.NO_ERROR)throw Error('Earth texture could not be loaded');
+        if(gl.getError()!==gl.NO_ERROR)throw Error('Texture could not be loaded');
       } catch {
         gl.deleteTexture(candidate);
-        gl.bindTexture(gl.TEXTURE_2D,texture);
+        gl.activeTexture(gl.TEXTURE0+unit);
+        gl.bindTexture(gl.TEXTURE_2D,textures[slot]);
         return false;
       }
-      if(texture)gl.deleteTexture(texture);
-      texture=candidate;
+      if(textures[slot])gl.deleteTexture(textures[slot]);
+      textures[slot]=candidate;
       return true;
     }
-    if(!upload(image))throw Error('Base earth texture unavailable');
-    const uniform=Object.fromEntries(['east','north','front','radius','extent'].map(name=>[name,gl.getUniformLocation(program,name)]));
+    function release(slot){
+      const unit=SLOTS.indexOf(slot);
+      if(textures[slot])gl.deleteTexture(textures[slot]);
+      textures[slot]=blank(unit);
+    }
+    if(!upload(image,'earth'))throw Error('Base earth texture unavailable');
+    const uniform=Object.fromEntries(['east','north','front','sunDir','radius','extent','pixelScale','detailMix','cloudShift','reliefTexel','layer'].map(name=>[name,gl.getUniformLocation(program,name)]));
     return {
-      maxTextureSize:gl.getParameter(gl.MAX_TEXTURE_SIZE),
+      maxTextureSize:maxSize,
       upload,
+      release,
       resize(w,h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);},
-      paint(axes,radius,viewportWidth,viewportHeight){
+      paint(axes,radius,viewportWidth,viewportHeight,state){
         for(const key of ['east','north','front']) gl.uniform3fv(uniform[key],axes[key]);
+        gl.uniform3fv(uniform.sunDir,state.sunDir);
         gl.uniform1f(uniform.radius,radius);
         gl.uniform2f(uniform.extent,viewportWidth,viewportHeight);
+        gl.uniform1f(uniform.pixelScale,state.pixelScale);
+        gl.uniform1f(uniform.detailMix,state.detailMix);
+        gl.uniform1f(uniform.cloudShift,state.cloudShift);
+        gl.uniform2f(uniform.reliefTexel,state.reliefTexel);
+        gl.uniform4fv(uniform.layer,state.layer);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       }
@@ -596,7 +728,7 @@
   }
   function requestDetail(){
     if(!ready || detailTexture || detailActive || renderer.maxTextureSize<4096)return;
-    const preferLarge=renderer.maxTextureSize>=8192 && innerWidth>=1000 && !matchMedia('(pointer: coarse)').matches;
+    const preferLarge=renderer.maxTextureSize>=8192 && innerWidth>=1400 && !matchMedia('(pointer: coarse)').matches && (navigator.deviceMemory||4)>=8;
     const sizes=preferLarge?[8192,4096]:[4096];
     function attempt(index){
       if(!ready || index>=sizes.length)return;
@@ -604,10 +736,10 @@
       detailTexture=new Image();
       detailTexture.onload=()=>{
         if(!ready)return;
-        if(!renderer.upload(detailTexture)){attempt(index+1);return;}
+        if(!renderer.upload(detailTexture,'detail')){attempt(index+1);return;}
         detailActive=true;
         viewport.dataset.texture=String(w);
-        requestDraw();
+        fadeTo('detail',1);
       };
       detailTexture.onerror=()=>attempt(index+1);
       detailTexture.src=w===8192?'assets/globe/earth-8192.webp':'assets/globe/earth-4096.webp';
@@ -618,7 +750,8 @@
     width=viewport.clientWidth;
     height=viewport.clientHeight;
     size=Math.min(width,height);
-    const density=Math.min(devicePixelRatio||1,2,3400/Math.max(1,width),2400/Math.max(1,height));
+    const touch=matchMedia('(pointer: coarse)').matches;
+    density=Math.min(devicePixelRatio||1,touch?2:2.5,(touch?3400:4600)/Math.max(1,width),(touch?2400:3200)/Math.max(1,height));
     renderer.resize(Math.max(1,Math.round(width*density)),Math.max(1,Math.round(height*density)));
     requestDraw();
   }
@@ -656,6 +789,10 @@
       touchHints.addEventListener('change',hint);
       new ResizeObserver(resize).observe(viewport);
       resize();
+      // Auxiliary layers load one by one after the first frame; a missing file only
+      // leaves its weight at zero.
+      const idle=window.requestIdleCallback || (fn=>setTimeout(fn,320));
+      idle(()=>loadAux());
     } catch { activateFallback(); }
   };
   texture.onerror=activateFallback;
@@ -711,6 +848,13 @@
     peekImage.alt=place.name+(place.credit==='攻略配图'?' · 攻略配图':' · 风景实拍');
     peekImage.src=place.photo;
     if(peekImage.complete && peekImage.naturalWidth) loaded();
+    if(modalPreview()){
+      peek.setAttribute('role','dialog');
+      peek.setAttribute('aria-modal','true');
+      scrim.hidden=false;
+      requestAnimationFrame(()=>scrim.classList.add('on'));
+      if(touch && !peek.contains(document.activeElement)) peekGo.focus({preventScroll:true});
+    }
     positionPreview();
   }
 
@@ -764,6 +908,10 @@
     const pin=previewAnchor;
     pin.setAttribute('aria-expanded','false');
     peek.hidden=true;
+    peek.removeAttribute('role');
+    peek.removeAttribute('aria-modal');
+    scrim.classList.remove('on');
+    scrim.hidden=true;
     photoTicket++;
     previewPlace=null;
     previewAnchor=null;
@@ -783,6 +931,20 @@
     if(previewPlace)select(previewPlace);
   });
   peekClose.addEventListener('click',()=>closePreview(true));
+  scrim.addEventListener('click',()=>closePreview(true));
+  addEventListener('keydown',e=>{
+    if(e.key!=='Tab' || !previewPlace || peek.hidden) return;
+    const controls=peekControls();
+    if(!controls.length) return;
+    const first=controls[0], last=controls[controls.length-1];
+    if(peek.contains(document.activeElement)){
+      if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+    }else if(modalPreview()){
+      e.preventDefault();
+      (e.shiftKey?last:first).focus();
+    }
+  });
   document.addEventListener('pointerdown',e=>{
     if(!previewPlace || peek.contains(e.target) || e.target.closest('.world-pin')) return;
     closePreview();

@@ -1,0 +1,239 @@
+/* Refinement layer for the night atlas: one card language for every overlay.
+   Loaded last on purpose — dropping this file reverts the whole restyle. */
+.world{
+  --card:#f4f0e7;--card-2:#ebe5da;--card-3:#e1dbce;
+  --card-line:#24324326;--card-line-2:#24324347;
+  --card-ink:#15202c;--card-body:#35465a;--card-quiet:#5d7086;
+  --signal:#ff9a60;--signal-soft:#f5d8c4;--signal-line:#bf8f76;--signal-ink:#3b2a22;
+  --night:#0b1422;--night-2:#101c2d;--night-line:#8799b34d;
+  --r-xs:3px;--r-sm:5px;--r-md:9px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:22px;--sp-6:30px;
+  --step--2:9px;--step--1:10px;--step-0:12px;--step-1:14px;--step-2:17px;--step-3:21px;--step-4:28px;--step-5:38px;
+  --shadow-card:-18px 0 44px #050b1580;--shadow-pop:0 26px 64px #040912c4;
+  --serif:"Noto Serif CJK SC","Songti SC",SimSun,serif;
+  --sans:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+}
+
+/* ── Place preview (postcard) ─────────────────────────────────────────── */
+.world .atlas-peek{
+  width:min(296px,calc(100% - 24px));
+  background:var(--card);color:var(--card-ink);
+  border:1px solid #cfc4ae;border-radius:var(--r-md);
+  box-shadow:var(--shadow-pop);
+}
+.world .atlas-peek::before{background:var(--card);border-color:#cfc4ae}
+.world .atlas-peek[data-side=left]::before{border-color:#cfc4ae}
+.world .atlas-peek-photo{
+  height:auto;aspect-ratio:16/10;background:#16263a;
+  border-radius:calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0;
+}
+.world .atlas-peek-photo::after{
+  content:"";position:absolute;inset:auto 0 0;height:48%;pointer-events:none;
+  background:linear-gradient(transparent,#0b1422a6);
+}
+.world .atlas-peek-photo figcaption{
+  left:10px;bottom:9px;z-index:2;padding:3px 7px;
+  background:#0b1422c4;border:1px solid #f1ebe026;border-radius:var(--r-xs);
+  font:600 var(--step--2)/1.4 var(--sans);letter-spacing:.04em;color:#f6efe4;
+  backdrop-filter:blur(6px);
+}
+.world .atlas-peek-info{border-top:2px solid var(--signal);padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+.world .atlas-peek-region{
+  font:700 var(--step--1)/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--card-quiet);
+}
+.world .atlas-peek-info h2{
+  font:800 clamp(23px,2.5vw,34px)/1.12 var(--serif);letter-spacing:-.03em;
+  color:var(--card-ink);margin:5px 0 6px;
+}
+.world .atlas-peek-info p{font:var(--step-0)/1.68 var(--sans);color:var(--card-body);margin:0}
+.world .atlas-peek-actions{gap:10px;margin-top:var(--sp-3);font-size:var(--step-0)}
+.world .atlas-peek-actions button{
+  min-height:40px;padding:0 15px;border-radius:var(--r-sm);
+  border:1px solid var(--signal-line);background:var(--signal-soft);color:var(--signal-ink);
+  font:750 var(--step-0)/1 var(--sans);letter-spacing:.02em;
+  transition:background .16s ease,border-color .16s ease;
+}
+.world .atlas-peek-actions button:hover,.world .atlas-peek-actions button:focus-visible{background:#efc3a6;border-color:#a9775d}
+.world .atlas-peek-actions a{min-height:40px;color:var(--card-quiet);font-weight:650;text-underline-offset:3px}
+.world .atlas-peek-actions a:hover,.world .atlas-peek-actions a:focus-visible{color:var(--card-ink)}
+.world #atlas-peek-close{
+  right:8px;top:8px;width:32px;height:32px;border-radius:var(--r-sm);
+  border:1px solid #f1ebe033;background:#0b1422d9;color:#f6efe4;font-size:19px;
+  backdrop-filter:blur(6px);transition:background .16s ease,color .16s ease;
+}
+.world #atlas-peek-close:hover,.world #atlas-peek-close:focus-visible{background:var(--signal);color:#2a1c15}
+
+/* Mobile: the postcard becomes a bottom sheet behind a scrim. */
+.peek-scrim{position:fixed;inset:0;z-index:7;background:#050a12a6;backdrop-filter:blur(3px);opacity:0;transition:opacity .22s ease}
+.peek-scrim.on{opacity:1}
+@media(min-width:701px) and (hover:hover){.peek-scrim{display:none}}
+@media(max-width:700px),(hover:none){
+ .world .atlas-peek{
+   border-radius:var(--r-md);padding-bottom:env(safe-area-inset-bottom);
+   box-shadow:0 -10px 40px #040912b0;
+ }
+ .world .atlas-peek-photo{aspect-ratio:auto;height:clamp(96px,28vw,150px)}
+ .world .atlas-peek-info{padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+ .world .atlas-peek-actions button,.world .atlas-peek-actions a{min-height:44px}
+ .world #atlas-peek-close{width:38px;height:38px}
+}
+
+/* ── Boarding-pass side card ──────────────────────────────────────────── */
+.world-pass{background:var(--card);color:var(--card-ink);box-shadow:var(--shadow-card);border-left:1px solid #0b142233}
+.pass-head{
+  min-height:44px;padding:0 var(--sp-4);letter-spacing:.16em;
+  background:var(--card-2);color:var(--card-quiet);border-bottom:1px solid var(--card-line);
+}
+.pass-head i{background:var(--signal)}
+.pass-photo{background:#16263a}
+.world[data-field-mode=guide] .pass-photo::after{
+  content:"";position:absolute;inset:auto 0 0;height:42%;pointer-events:none;
+  background:linear-gradient(transparent,#0b142277);
+}
+.pass-photo figcaption{
+  z-index:2;background:#0b1422c4;border:1px solid #f1ebe026;border-radius:var(--r-xs);
+  font:600 var(--step--2)/1.4 var(--sans);letter-spacing:.03em;color:#f6efe4;
+}
+.pass-body span{
+  font:700 var(--step--1)/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--card-quiet);
+}
+.pass-body h2{
+  font:800 clamp(30px,3.2vw,52px)/1.1 var(--serif);letter-spacing:-.035em;
+  color:var(--card-ink);margin:6px 0 8px;
+}
+.pass-body p{font:var(--step-1)/1.66 var(--sans);color:var(--card-body)}
+#world-coordinate{color:var(--card-quiet);font-size:var(--step--1);text-underline-offset:3px}
+#world-coordinate:hover,#world-coordinate:focus-visible{color:var(--card-ink)}
+.pass-foot{border-top:1px solid var(--card-line);padding:0 var(--sp-4);min-height:52px}
+.pass-foot a{font:750 var(--step-0)/1 var(--sans);letter-spacing:.02em;transition:color .16s ease}
+.pass-foot a:hover,.pass-foot a:focus-visible{color:var(--signal-ink)}
+.pass-foot #world-next{
+  min-height:36px;padding:0 12px;border-radius:var(--r-sm);
+  border:1px solid var(--card-line-2);background:var(--card-2);color:var(--card-ink);
+}
+.pass-foot #world-next:hover,.pass-foot #world-next:focus-visible{background:var(--signal-soft);border-color:var(--signal-line)}
+#field-overview{
+  min-height:28px;padding:0 10px;border-radius:var(--r-sm);
+  background:var(--night-2);color:#f3e9df;border:1px solid var(--night-line);
+  font:700 var(--step--1)/1 var(--sans);letter-spacing:.06em;
+  transition:background .16s ease,color .16s ease;
+}
+#field-overview:is(:hover,:focus-visible){background:var(--signal-soft);color:var(--signal-ink);border-color:var(--signal-line)}
+#world-skip-flight{
+  min-height:34px;padding:0 13px;border-radius:var(--r-sm);
+  background:#0b1422d9;border:1px solid #f1ebe033;color:#f3e9df;
+  font:650 var(--step--1)/1 var(--sans);letter-spacing:.06em;
+  transition:background .16s ease,color .16s ease;
+}
+#world-skip-flight:is(:hover,:focus-visible){background:var(--signal);color:#2a1c15}
+
+/* ── Reading panel inside the card ───────────────────────────────────── */
+.field-reading{border-top:1px solid var(--card-line);margin:0 clamp(14px,2vw,30px);padding:var(--sp-4) 0 var(--sp-3)}
+.field-chapter-kicker{
+  font:700 var(--step--1)/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--signal-ink);
+}
+.field-reading h3{
+  font:800 clamp(21px,2.4vw,36px)/1.18 var(--serif);letter-spacing:-.03em;
+  color:var(--card-ink);margin:6px 0 8px;
+}
+#field-story,.field-tip{font:var(--step-1)/1.7 var(--sans);color:var(--card-body)}
+.field-tip{
+  border-left:2px solid var(--signal);border-radius:0 var(--r-xs) var(--r-xs) 0;
+  background:var(--card-2);padding:8px 11px;margin:10px 0;
+}
+.field-chapters{margin-top:var(--sp-3)}
+.field-chapters a{
+  gap:10px;min-height:44px;padding:8px 0;border-top:1px solid var(--card-line);
+  font:var(--step-0)/1.4 var(--sans);color:var(--card-ink);
+  transition:color .16s ease,padding-left .16s ease;
+}
+.field-chapters a:is(:hover,:focus-visible){color:var(--signal-ink);padding-left:6px;text-decoration:none}
+.field-chapters small{color:var(--signal);font:750 var(--step--1)/1 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.field-chapters a span:last-child{color:var(--card-quiet);font-size:var(--step-0)}
+.field-stops,.field-steps{gap:6px;margin-top:var(--sp-3)}
+.field-stops button,.field-steps button,.field-instrument button{
+  min-height:36px;padding:4px 10px;border-radius:var(--r-xs);
+  border:1px solid var(--card-line-2);background:transparent;color:var(--card-ink);
+  font:650 var(--step--1)/1.25 var(--sans);letter-spacing:.02em;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.field-stops button[aria-pressed=true],.field-instrument button[aria-pressed=true]{
+  background:var(--signal-soft);border-color:var(--signal-line);color:var(--signal-ink);
+}
+.field-steps button:not([disabled]):hover,.field-instrument button:not([aria-pressed=true]):hover{
+  background:var(--card-2);border-color:var(--card-line-2);
+}
+.field-steps button:disabled{color:#9aa5b1;opacity:.7}
+.field-instrument{
+  margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-sm);
+  background:var(--card-2);border:1px solid var(--card-line);
+}
+.field-instrument strong{color:var(--card-quiet);font:700 var(--step--1)/1.4 var(--sans);letter-spacing:.1em}
+.field-instrument p{color:var(--card-body);font:var(--step-0)/1.6 var(--sans);margin:6px 0 0}
+.branch-buttons svg path{stroke:var(--card-quiet);opacity:.55}
+.field-feature{border-top:1px dashed var(--card-line-2);margin:3px clamp(14px,2vw,30px) var(--sp-5);padding-top:var(--sp-4)}
+.field-feature span{color:var(--signal-ink);font:700 var(--step--1)/1.4 var(--sans);letter-spacing:.14em}
+.field-feature strong{color:var(--card-ink);font:800 clamp(18px,2.2vw,33px)/1.3 var(--serif);letter-spacing:-.02em;margin:5px 0 5px}
+.field-feature p{color:var(--card-body);font:var(--step-0)/1.65 var(--sans)}
+
+/* ── Coastal E10 sheet ───────────────────────────────────────────────── */
+.field-coast{background:#0f1f36}
+.field-coast-sheet::before{
+  content:"";position:absolute;inset:12px;z-index:1;pointer-events:none;
+  border:1px solid #f3ebe024;border-radius:var(--r-xs);
+  background:
+    linear-gradient(#f3ebe066,#f3ebe066) left top/1px 14px no-repeat,
+    linear-gradient(#f3ebe066,#f3ebe066) left top/14px 1px no-repeat,
+    linear-gradient(#f3ebe066,#f3ebe066) right top/1px 14px no-repeat,
+    linear-gradient(#f3ebe066,#f3ebe066) right top/14px 1px no-repeat,
+    linear-gradient(#f3ebe066,#f3ebe066) left bottom/1px 14px no-repeat,
+    linear-gradient(#f3ebe066,#f3ebe066) left bottom/14px 1px no-repeat,
+    linear-gradient(#f3ebe066,#f3ebe066) right bottom/1px 14px no-repeat,
+    linear-gradient(#f3ebe066,#f3ebe066) right bottom/14px 1px no-repeat;
+}
+.field-map-head span,.field-map-caption{font:700 var(--step--1)/1.5 var(--sans);letter-spacing:.14em}
+.field-map-head small{color:var(--signal);font:700 var(--step--1)/1.5 var(--sans);letter-spacing:.2em}
+.field-coast svg .field-track{stroke:#e6e1da;opacity:.72}
+.field-coast svg .field-travelled{stroke:var(--signal);filter:drop-shadow(0 0 4px #ff985766)}
+.field-station{fill:#13263d;stroke:#f3e8d9;stroke-width:1.6;transition:fill .16s ease,r .16s ease}
+.field-station.is-current{fill:#ffb382;stroke:#1a2839}
+.field-stop-label{font:750 var(--step--1)/1 var(--sans);letter-spacing:.04em}
+
+/* ── Flight instruments ──────────────────────────────────────────────── */
+.night-flight-readout{
+  width:min(34vw,380px);padding:16px 18px 18px;
+  background:linear-gradient(#101c2df2,#0b1524f2);
+  border:1px solid var(--night-line);border-left:2px solid var(--signal);
+  border-radius:var(--r-md);box-shadow:0 18px 44px #03060f80;
+  backdrop-filter:blur(10px);
+}
+.night-flight-readout span{font:700 var(--step--1)/1.4 var(--sans);letter-spacing:.2em;color:var(--signal)}
+.night-flight-readout small{font:600 var(--step--1)/1.4 var(--sans);letter-spacing:.08em;color:#b6c4d6}
+.night-flight-readout strong{
+  font:800 clamp(24px,3.2vw,48px)/1.2 var(--serif);letter-spacing:-.03em;
+  color:#f7efe4;margin:5px 0 7px;
+}
+.night-flight-readout i{
+  height:3px;background:linear-gradient(90deg,#ff9a60,#ffd2a6);
+  box-shadow:0 0 12px #ff9857aa;
+}
+.world .map-hint{
+  bottom:16px;padding:6px 14px;border-radius:999px;
+  background:#0b1524cc;border:1px solid var(--night-line);color:#dfe6ee;
+  font:600 var(--step--1)/1.4 var(--sans);letter-spacing:.08em;
+  backdrop-filter:blur(8px);box-shadow:0 6px 18px #040b1457;
+}
+.voyage-reticle{opacity:.34;mix-blend-mode:screen}
+.world .flight-drawn{stroke-width:2.2;stroke-linecap:round}
+.world .flight-tail{stroke-width:3;stroke-linecap:round}
+.world .flight-plane circle{fill:#0d1829;stroke:#ffc095}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+@media(prefers-reduced-motion:reduce){
+ .peek-scrim{transition:none}
+ .pass-foot a,.field-chapters a,.field-stops button,.field-steps button,
+ .field-instrument button,#field-overview,#world-skip-flight{transition:none}
+}

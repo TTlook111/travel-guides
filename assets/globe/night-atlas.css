@@ -8,9 +8,6 @@
 .world-brand svg{stroke:#e9ded1}.world-brand strong{color:#f4eee5}
 .world-brand small{color:#aebcd0}.world-edition{color:#aab8cb}.world-edition i{border-color:#d7cbbf}
 .world .world-nav nav a{color:#dddfdf}
-.world .world-nav nav a.field-search-link{background:transparent;color:#f6eae0;border-color:#9caac273}
-.world .world-nav nav a.field-search-link:hover{background:#e9d7c51e;border-color:#ffa979}
-.world .world-nav nav a.field-search-link span{color:var(--signal)}
 .world-stage,.world:is([data-field-mode=globe],:not([data-field-mode])) .world-stage{
   background:radial-gradient(ellipse at 52% 50%,#1b2a42 0%,#101e31 42%,#0a1321 78%)
 }
@@ -93,11 +90,7 @@
 .field-chapters a:is(:hover,:focus-visible){color:#754126}
 .world[data-field-phase=arrived] .world-pass{animation:atlas-arrive .49s cubic-bezier(.16,.75,.24,1) .07s both}
 .world[data-field-mode=local][data-field-phase=arrived] .world-pass{animation-delay:.18s}
-.world-strip{background:#101d2d;border-color:#8298b93b}
-.strip-meta,#field-count,.field-direct,.world-map-source{color:#c1ccda}
-.strip-meta b{color:#ffb987}
-.field-find input{background:#0b1625;border-color:#9bacc275;color:#f0e9e1}
-.field-find input::placeholder{color:#a7b7c9}
+.world-map-source{color:#c1ccda}
 .world-option{color:#e4e7eb;border-color:#91a8c747}
 .world-option small{color:#a9bacd}
 .world-option:is(:hover,[aria-current=true]){background:#f1dccf;border-color:#f1dccf;color:#293444}
