@@ -175,7 +175,7 @@
 <script>
 (function(){
 "use strict";
-var PTS = [[[235, 346], [191, 145], [348, 114], [386, 110], [355, 236]]], ROUTE = 'M235.3 346.0C230.6 327.6 214.6 269.3 207.1 235.9C199.7 202.5 179.7 163.8 190.7 145.5C201.6 127.1 246.7 131.1 273.0 125.8C299.2 120.6 329.4 116.6 348.2 114.0C367.0 111.4 381.9 99.6 385.8 110.1C389.8 120.6 376.8 156.0 371.7 176.9C366.6 197.9 358.0 226.1 355.3 235.9', ST=[{"name": "漠河市区 · 松苑公园", "roman": "MOHE CITY", "photo": "assets/songyuan.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "中午前后抵达漠河，先逛市区的松苑原始森林公园——城内的一片原始松林，午后乘车向北。", "stay": "Day 1 中午前后", "best": "见攻略（最佳季节 12–2 月 / 6 月）", "transport": "哈尔滨火车卧铺约 15–17 小时 / 飞机约 1.5 小时抵达", "tags": ["原始松林", "找北起点", "哈尔滨中转"], "advice": "冬季火车卧铺比飞机更可靠，飞机易因天气延误，预留弹性。", "dx": -20, "dy": 20, "anchor": "end"}, {"name": "北极村", "roman": "ARCTIC VILLAGE", "photo": "assets/village_hut.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "傍晚找「神州北极」石碑，看黑龙江对岸俄罗斯村庄的日落；木刻楞小屋、最北邮局都在这里。", "stay": "宿 1 晚（Day 1）", "best": "傍晚日落 · 清晨江面晨雾", "transport": "漠河市区乘车约 1.5 小时", "tags": ["神州北极石碑", "木刻楞小屋", "最北邮局"], "advice": "北极村设施较完善；旺季住宿需提前 2–4 周预订。", "dx": -20, "dy": -8, "anchor": "end"}, {"name": "北红村", "roman": "BEIHONG VILLAGE", "photo": "assets/beihong.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "比北极村更北、更原生态，是真正地理上最北的行政村。下午找最北哨所、最北邮局、最北小学，夜里蹲守极光。", "stay": "宿 1 晚（Day 2）", "best": "夜里蹲极光（冬季晴朗夜概率更高）", "transport": "北极村乘车约 1.5 小时", "tags": ["最北行政村", "最北哨所", "东北火炕", "极光"], "advice": "极光是自然现象、非 guaranteed；北红村条件简陋但原生态。", "dx": 0, "dy": -24, "anchor": "middle"}, {"name": "龙江第一湾", "roman": "FIRST BAY OF AMUR", "photo": "assets/bay_autumn.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "清晨看黑龙江在此画出一个完美的 Ω 形大湾，对岸是俄罗斯。秋季彩林环绕江湾，是漠河最震撼的广角画面。", "stay": "Day 3 清晨（停留见攻略）", "best": "清晨 · 秋季彩林最浓", "transport": "Day 3 段车程约 2 小时（北红村出发折返）", "tags": ["Ω 形江湾", "界江", "秋日彩林"], "advice": "彩林期极短、约 2 周（9 月中 – 10 月上），与冬季极光不可兼得，先选季节。", "dx": 20, "dy": -6, "anchor": "start"}, {"name": "九曲十八弯", "roman": "NINE BENDS WETLAND", "photo": "assets/wetland.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "经九曲十八弯观景台俯瞰额木尔河湿地蜿蜒河道，清晨雾气在河道间流淌，下午返回漠河市区返程。", "stay": "Day 3（停留见攻略）", "best": "清晨雾气 · 秋季色彩浓烈", "transport": "观景台后下午返漠河市区，赶火车或飞机", "tags": ["额木尔河湿地", "观景台", "返程站"], "advice": "景点分散、相距几十到上百公里，包车 / 拼小团是最主流方式，返程时间留足。", "dx": 20, "dy": 16, "anchor": "start"}];
+var PTS = [[235, 346], [191, 145], [348, 114], [386, 110], [355, 236]], ROUTE = 'M235.3 346.0C230.6 327.6 214.6 269.3 207.1 235.9C199.7 202.5 179.7 163.8 190.7 145.5C201.6 127.1 246.7 131.1 273.0 125.8C299.2 120.6 329.4 116.6 348.2 114.0C367.0 111.4 381.9 99.6 385.8 110.1C389.8 120.6 376.8 156.0 371.7 176.9C366.6 197.9 358.0 226.1 355.3 235.9', ST=[{"name": "漠河市区 · 松苑公园", "roman": "MOHE CITY", "photo": "assets/songyuan.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "中午前后抵达漠河，先逛市区的松苑原始森林公园——城内的一片原始松林，午后乘车向北。", "stay": "Day 1 中午前后", "best": "见攻略（最佳季节 12–2 月 / 6 月）", "transport": "哈尔滨火车卧铺约 15–17 小时 / 飞机约 1.5 小时抵达", "tags": ["原始松林", "找北起点", "哈尔滨中转"], "advice": "冬季火车卧铺比飞机更可靠，飞机易因天气延误，预留弹性。", "dx": -20, "dy": 20, "anchor": "end"}, {"name": "北极村", "roman": "ARCTIC VILLAGE", "photo": "assets/village_hut.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "傍晚找「神州北极」石碑，看黑龙江对岸俄罗斯村庄的日落；木刻楞小屋、最北邮局都在这里。", "stay": "宿 1 晚（Day 1）", "best": "傍晚日落 · 清晨江面晨雾", "transport": "漠河市区乘车约 1.5 小时", "tags": ["神州北极石碑", "木刻楞小屋", "最北邮局"], "advice": "北极村设施较完善；旺季住宿需提前 2–4 周预订。", "dx": -20, "dy": -8, "anchor": "end"}, {"name": "北红村", "roman": "BEIHONG VILLAGE", "photo": "assets/beihong.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "比北极村更北、更原生态，是真正地理上最北的行政村。下午找最北哨所、最北邮局、最北小学，夜里蹲守极光。", "stay": "宿 1 晚（Day 2）", "best": "夜里蹲极光（冬季晴朗夜概率更高）", "transport": "北极村乘车约 1.5 小时", "tags": ["最北行政村", "最北哨所", "东北火炕", "极光"], "advice": "极光是自然现象、非 guaranteed；北红村条件简陋但原生态。", "dx": 0, "dy": -24, "anchor": "middle"}, {"name": "龙江第一湾", "roman": "FIRST BAY OF AMUR", "photo": "assets/bay_autumn.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "清晨看黑龙江在此画出一个完美的 Ω 形大湾，对岸是俄罗斯。秋季彩林环绕江湾，是漠河最震撼的广角画面。", "stay": "Day 3 清晨（停留见攻略）", "best": "清晨 · 秋季彩林最浓", "transport": "Day 3 段车程约 2 小时（北红村出发折返）", "tags": ["Ω 形江湾", "界江", "秋日彩林"], "advice": "彩林期极短、约 2 周（9 月中 – 10 月上），与冬季极光不可兼得，先选季节。", "dx": 20, "dy": -6, "anchor": "start"}, {"name": "九曲十八弯", "roman": "NINE BENDS WETLAND", "photo": "assets/wetland.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "经九曲十八弯观景台俯瞰额木尔河湿地蜿蜒河道，清晨雾气在河道间流淌，下午返回漠河市区返程。", "stay": "Day 3（停留见攻略）", "best": "清晨雾气 · 秋季色彩浓烈", "transport": "观景台后下午返漠河市区，赶火车或飞机", "tags": ["额木尔河湿地", "观景台", "返程站"], "advice": "景点分散、相距几十到上百公里，包车 / 拼小团是最主流方式，返程时间留足。", "dx": 20, "dy": 16, "anchor": "start"}];
 var cur=0,prog=0,anim=0,MAX=(ST.length-1)*100;
 var $=function(id){return document.getElementById(id);};
 var svg=$('rv2-mh-svg'),NS='http://www.w3.org/2000/svg';
@@ -616,5 +616,105 @@ function spy(){
 }
 window.addEventListener('scroll',spy,{passive:true});spy();
 </script>
+
+<!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
+<style>
+#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.28)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
+#route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
+#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
+@keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
+#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards}
+@keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+#route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+#route-v2 input[type=range]::-webkit-slider-runnable-track,#lofoten-route-v2 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2762e var(--rv2-fill,0%),rgba(157,180,204,.35) var(--rv2-fill,0%))}
+#route-v2 input[type=range]::-webkit-slider-thumb,#lofoten-route-v2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#route-v2 input[type=range]::-moz-range-track,#lofoten-route-v2 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(157,180,204,.35)}
+#route-v2 input[type=range]::-moz-range-progress,#lofoten-route-v2 input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#f2762e}
+#route-v2 input[type=range]::-moz-range-thumb,#lofoten-route-v2 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e}
+.rv2-rise{animation:rv2Rise .45s ease-out both}
+@keyframes rv2Rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop,.rv2-rise{animation:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var sec=document.getElementById('route-v2')||document.getElementById('lofoten-route-v2');
+if(!sec)return;
+var svg=sec.querySelector('svg'),slider=sec.querySelector('input[type=range]');
+if(!svg||!slider)return;
+var NS='http://www.w3.org/2000/svg';
+var pins=[].slice.call(svg.querySelectorAll('g[role="button"]'));
+pins.forEach(function(g){
+  var c=g.querySelector('circle');if(!c)return;
+  var halo=document.createElementNS(NS,'circle');
+  halo.setAttribute('class','rv2-halo');
+  halo.setAttribute('cx',c.getAttribute('cx'));halo.setAttribute('cy',c.getAttribute('cy'));
+  halo.setAttribute('r',16);
+  g.insertBefore(halo,g.firstChild);
+});
+var prev=sec.querySelector('[id$="-prev"]'),next=sec.querySelector('[id$="-next"]');
+var progEl=sec.querySelector('[id$="-progress"]');
+var nameEl=sec.querySelector('[id$="-name"]'),ghostEl=sec.querySelector('[id$="-ghost"]');
+function stationCount(){return Math.round(parseFloat(slider.max)/100)+1;}
+function curStation(){
+  if(progEl){var m=/(\d{3})/.exec(progEl.textContent||'');if(m)return Math.min(stationCount()-1,parseInt(m[1],10)-1);}
+  return Math.round(parseFloat(slider.value)/100);
+}
+function sync(){
+  var max=parseFloat(slider.max)||1,v=parseFloat(slider.value)||0;
+  slider.style.setProperty('--rv2-fill',(v/max*100)+'%');
+  var cur=curStation();
+  pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);});
+  if(prev)prev.disabled=cur<=0;
+  if(next)next.disabled=cur>=stationCount()-1;
+}
+slider.addEventListener('input',sync);
+if(progEl&&window.MutationObserver)new MutationObserver(sync).observe(progEl,{childList:true,characterData:true,subtree:true});
+[nameEl,ghostEl].forEach(function(el){
+  if(!el||!window.MutationObserver)return;
+  new MutationObserver(function(){el.classList.remove('rv2-rise');void el.offsetWidth;el.classList.add('rv2-rise');})
+    .observe(el,{childList:true,characterData:true,subtree:true});
+});
+sync();
+/* keep fill + halo in step while the page's own go() animation drives slider.value */
+var rafOn=false;
+function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
+sec.addEventListener('pointerdown',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+sec.addEventListener('click',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+/* entrance: pins pop in stagger, seam draws across then settles back to current station */
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var played=false,introAnim=0,userTouched=false;
+sec.addEventListener('pointerdown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+sec.addEventListener('keydown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
+function intro(){
+  if(played||reduced||userTouched)return;played=true;
+  pins.forEach(function(g,j){g.style.animationDelay=(j*90)+'ms';g.classList.add('rv2-pin-pop');});
+  var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
+  if(max<=0)return;
+  var t0=performance.now(),DUR=1250;
+  (function step(now){
+    if(userTouched)return;
+    var t=Math.min(1,(now-t0)/DUR);
+    var v;
+    if(t<0.72){var e=1-Math.pow(1-t/0.72,3);v=max*e;}
+    else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
+    setSlider(v);
+    if(t<1)introAnim=requestAnimationFrame(step);
+    else{setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+  })(t0);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){intro();io.disconnect();}});
+  },{threshold:0.25});
+  io.observe(sec);
+}else{intro();}
+})();
+</script>
+
 </body>
 </html>

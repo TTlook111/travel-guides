@@ -176,7 +176,7 @@
 <script>
 (function(){
 "use strict";
-var PTS = [[[426, 254], [463, 256], [566, 222], [367, 202], [60, 249]]], LABELS = [[[18, -14, "start"], [18, 22, "start"], [-18, -16, "end"], [18, -12, "start"], [18, 18, "start"]]], ROUTE = 'M426.3 253.8C432.5 254.2 448.4 259.2 463.2 256.3C478.0 253.3 498.1 241.9 515.3 236.3C532.4 230.6 571.7 224.6 566.2 222.5C560.8 220.4 508.2 219.4 482.7 223.7C457.2 228.1 432.6 252.3 413.3 248.8C393.9 245.2 394.8 206.7 366.6 202.5C338.4 198.3 295.2 216.0 244.1 223.7C192.9 231.5 90.4 244.6 59.7 248.8', STATIONS=[{"name": "嘎拉桃花村", "roman": "GALA · DAY 1", "photo": "assets/gala.jpg", "alt": "嘎拉桃花村野桃林与田间水影", "story": "抵达林芝先热身：桃花节主会场山谷野桃林配田间水面倒影，傍晚沿尼洋河散步，适应约 2900 m 海拔。攻略近郊线：嘎拉桃花村 → 尼洋河风光带 → 雅尼湿地 → 米瑞乡。", "stay": "半天–1 天 · 宿巴宜（八一镇）", "best": "盛花 3 月 22–31 日", "trans": "距市区约 15 分钟车程 · 有公交", "tags": ["桃花节主会场", "桃林水影", "尼洋河", "抵达热身"], "advice": "抵达当天不洗澡、慢动作适应（攻略 Day 1）；不攀折桃花、不擅入农田。"}, {"name": "索松村 · 大峡谷", "roman": "SUOSONG · DAY 2", "photo": "assets/suosong.jpg", "alt": "索松村桃花与南迦巴瓦雪山同框", "story": "重头戏：派镇游客中心 → 大渡卡 → 南迦巴瓦观景台 → 直白村 → 宿索松村。观景台正对南迦巴瓦，屋顶可同框雪山、峡谷、桃花，住一晚等日照金山。", "stay": "1–2 天 · 住索松村", "best": "黄金期 3 月 27 日–4 月 10 日", "trans": "派镇乘观光车进峡谷", "tags": ["雪山桃花 C 位", "日照金山", "雅鲁藏布大峡谷"], "advice": "索松村民宿提前 1 个月订；峡谷春季多小飞虫，备好防护面罩（攻略）。"}, {"name": "波密桃花沟", "roman": "BOMI · DAY 3–4", "photo": "assets/bomi.jpg", "alt": "波密桃花沟桃花长廊沿河谷铺展", "story": "清晨再等金山，翻色季拉山口、经鲁朗林海沿帕隆藏布江进入波密；一整天泡在中国最大桃花谷——近 60 公里桃花长廊、20 余万株野桃，如纳村、倾多寺、玉许乡一路粉色。", "stay": "Day 4 一整天 · 宿波密", "best": "盛花 3 月 14–24 日（开得最早）", "trans": "经色季拉山口 · 鲁朗赴波密", "tags": ["桃花长廊", "中国最大桃花谷", "岗云杉林", "嘎朗湖"], "advice": "可加嘎朗湖、岗云杉林，时间充裕再赴然乌湖、来古冰川（攻略 Day 4）。"}, {"name": "巴松措 · 工布江达", "roman": "BASUM · DAY 5", "photo": "assets/basum.jpg", "alt": "巴松措碧蓝湖水与湖心岛", "story": "返程方向的高海拔晚桃收尾：工布江达桃花最晚、别有晚樱意味；游巴松措碧蓝圣湖、湖心岛与新措轻徒步，宿景区或返回林芝。", "stay": "Day 5 · 宿巴松措 / 林芝", "best": "盛花 3 月 31 日–4 月 15 日（最晚）", "trans": "工布江达方向返程", "tags": ["5A 圣湖", "湖心岛", "新措轻徒步", "晚桃收尾"], "advice": "门票与观光车、新措直通车价格以官方当年公告为准（攻略贴士）。"}, {"name": "拉萨 / 返程", "roman": "LHASA · DAY 6", "photo": "assets/lhasa.jpg", "alt": "拉萨布达拉宫", "story": "时间充裕可乘拉林铁路到拉萨，加 1–2 天看布达拉宫、羊卓雍措；否则从林芝直接返程。攻略经典走法是「拉萨进、林芝出」或反向串联。", "stay": "加 1–2 天，或林芝直接返程", "best": "见攻略", "trans": "拉林铁路动车约 2.5–3.5 小时", "tags": ["布达拉宫", "羊卓雍措", "拉林铁路"], "advice": "布达拉宫提前预约门票（攻略）；续往拉萨（3650 m）仍需预留适应时间。"}];
+var PTS = [[426, 254], [463, 256], [566, 222], [367, 202], [60, 249]], LABELS = [[18, -14, "start"], [18, 22, "start"], [-18, -16, "end"], [18, -12, "start"], [18, 18, "start"]], ROUTE = 'M426.3 253.8C432.5 254.2 448.4 259.2 463.2 256.3C478.0 253.3 498.1 241.9 515.3 236.3C532.4 230.6 571.7 224.6 566.2 222.5C560.8 220.4 508.2 219.4 482.7 223.7C457.2 228.1 432.6 252.3 413.3 248.8C393.9 245.2 394.8 206.7 366.6 202.5C338.4 198.3 295.2 216.0 244.1 223.7C192.9 231.5 90.4 244.6 59.7 248.8', STATIONS=[{"name": "嘎拉桃花村", "roman": "GALA · DAY 1", "photo": "assets/gala.jpg", "alt": "嘎拉桃花村野桃林与田间水影", "story": "抵达林芝先热身：桃花节主会场山谷野桃林配田间水面倒影，傍晚沿尼洋河散步，适应约 2900 m 海拔。攻略近郊线：嘎拉桃花村 → 尼洋河风光带 → 雅尼湿地 → 米瑞乡。", "stay": "半天–1 天 · 宿巴宜（八一镇）", "best": "盛花 3 月 22–31 日", "trans": "距市区约 15 分钟车程 · 有公交", "tags": ["桃花节主会场", "桃林水影", "尼洋河", "抵达热身"], "advice": "抵达当天不洗澡、慢动作适应（攻略 Day 1）；不攀折桃花、不擅入农田。"}, {"name": "索松村 · 大峡谷", "roman": "SUOSONG · DAY 2", "photo": "assets/suosong.jpg", "alt": "索松村桃花与南迦巴瓦雪山同框", "story": "重头戏：派镇游客中心 → 大渡卡 → 南迦巴瓦观景台 → 直白村 → 宿索松村。观景台正对南迦巴瓦，屋顶可同框雪山、峡谷、桃花，住一晚等日照金山。", "stay": "1–2 天 · 住索松村", "best": "黄金期 3 月 27 日–4 月 10 日", "trans": "派镇乘观光车进峡谷", "tags": ["雪山桃花 C 位", "日照金山", "雅鲁藏布大峡谷"], "advice": "索松村民宿提前 1 个月订；峡谷春季多小飞虫，备好防护面罩（攻略）。"}, {"name": "波密桃花沟", "roman": "BOMI · DAY 3–4", "photo": "assets/bomi.jpg", "alt": "波密桃花沟桃花长廊沿河谷铺展", "story": "清晨再等金山，翻色季拉山口、经鲁朗林海沿帕隆藏布江进入波密；一整天泡在中国最大桃花谷——近 60 公里桃花长廊、20 余万株野桃，如纳村、倾多寺、玉许乡一路粉色。", "stay": "Day 4 一整天 · 宿波密", "best": "盛花 3 月 14–24 日（开得最早）", "trans": "经色季拉山口 · 鲁朗赴波密", "tags": ["桃花长廊", "中国最大桃花谷", "岗云杉林", "嘎朗湖"], "advice": "可加嘎朗湖、岗云杉林，时间充裕再赴然乌湖、来古冰川（攻略 Day 4）。"}, {"name": "巴松措 · 工布江达", "roman": "BASUM · DAY 5", "photo": "assets/basum.jpg", "alt": "巴松措碧蓝湖水与湖心岛", "story": "返程方向的高海拔晚桃收尾：工布江达桃花最晚、别有晚樱意味；游巴松措碧蓝圣湖、湖心岛与新措轻徒步，宿景区或返回林芝。", "stay": "Day 5 · 宿巴松措 / 林芝", "best": "盛花 3 月 31 日–4 月 15 日（最晚）", "trans": "工布江达方向返程", "tags": ["5A 圣湖", "湖心岛", "新措轻徒步", "晚桃收尾"], "advice": "门票与观光车、新措直通车价格以官方当年公告为准（攻略贴士）。"}, {"name": "拉萨 / 返程", "roman": "LHASA · DAY 6", "photo": "assets/lhasa.jpg", "alt": "拉萨布达拉宫", "story": "时间充裕可乘拉林铁路到拉萨，加 1–2 天看布达拉宫、羊卓雍措；否则从林芝直接返程。攻略经典走法是「拉萨进、林芝出」或反向串联。", "stay": "加 1–2 天，或林芝直接返程", "best": "见攻略", "trans": "拉林铁路动车约 2.5–3.5 小时", "tags": ["布达拉宫", "羊卓雍措", "拉林铁路"], "advice": "布达拉宫提前预约门票（攻略）；续往拉萨（3650 m）仍需预留适应时间。"}];
 var cur=0, prog=0, anim=0, MAX=(STATIONS.length-1)*100;
 var $=function(id){return document.getElementById(id);};
 var svg=$('rv2-lz-svg'), NS='http://www.w3.org/2000/svg';
@@ -733,5 +733,105 @@ function spy(){
 }
 window.addEventListener('scroll',spy,{passive:true});spy();
 </script>
+
+<!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
+<style>
+#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.28)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
+#route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
+#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
+@keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
+#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards}
+@keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+#route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+#route-v2 input[type=range]::-webkit-slider-runnable-track,#lofoten-route-v2 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2762e var(--rv2-fill,0%),rgba(157,180,204,.35) var(--rv2-fill,0%))}
+#route-v2 input[type=range]::-webkit-slider-thumb,#lofoten-route-v2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#route-v2 input[type=range]::-moz-range-track,#lofoten-route-v2 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(157,180,204,.35)}
+#route-v2 input[type=range]::-moz-range-progress,#lofoten-route-v2 input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#f2762e}
+#route-v2 input[type=range]::-moz-range-thumb,#lofoten-route-v2 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e}
+.rv2-rise{animation:rv2Rise .45s ease-out both}
+@keyframes rv2Rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop,.rv2-rise{animation:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var sec=document.getElementById('route-v2')||document.getElementById('lofoten-route-v2');
+if(!sec)return;
+var svg=sec.querySelector('svg'),slider=sec.querySelector('input[type=range]');
+if(!svg||!slider)return;
+var NS='http://www.w3.org/2000/svg';
+var pins=[].slice.call(svg.querySelectorAll('g[role="button"]'));
+pins.forEach(function(g){
+  var c=g.querySelector('circle');if(!c)return;
+  var halo=document.createElementNS(NS,'circle');
+  halo.setAttribute('class','rv2-halo');
+  halo.setAttribute('cx',c.getAttribute('cx'));halo.setAttribute('cy',c.getAttribute('cy'));
+  halo.setAttribute('r',16);
+  g.insertBefore(halo,g.firstChild);
+});
+var prev=sec.querySelector('[id$="-prev"]'),next=sec.querySelector('[id$="-next"]');
+var progEl=sec.querySelector('[id$="-progress"]');
+var nameEl=sec.querySelector('[id$="-name"]'),ghostEl=sec.querySelector('[id$="-ghost"]');
+function stationCount(){return Math.round(parseFloat(slider.max)/100)+1;}
+function curStation(){
+  if(progEl){var m=/(\d{3})/.exec(progEl.textContent||'');if(m)return Math.min(stationCount()-1,parseInt(m[1],10)-1);}
+  return Math.round(parseFloat(slider.value)/100);
+}
+function sync(){
+  var max=parseFloat(slider.max)||1,v=parseFloat(slider.value)||0;
+  slider.style.setProperty('--rv2-fill',(v/max*100)+'%');
+  var cur=curStation();
+  pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);});
+  if(prev)prev.disabled=cur<=0;
+  if(next)next.disabled=cur>=stationCount()-1;
+}
+slider.addEventListener('input',sync);
+if(progEl&&window.MutationObserver)new MutationObserver(sync).observe(progEl,{childList:true,characterData:true,subtree:true});
+[nameEl,ghostEl].forEach(function(el){
+  if(!el||!window.MutationObserver)return;
+  new MutationObserver(function(){el.classList.remove('rv2-rise');void el.offsetWidth;el.classList.add('rv2-rise');})
+    .observe(el,{childList:true,characterData:true,subtree:true});
+});
+sync();
+/* keep fill + halo in step while the page's own go() animation drives slider.value */
+var rafOn=false;
+function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
+sec.addEventListener('pointerdown',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+sec.addEventListener('click',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+/* entrance: pins pop in stagger, seam draws across then settles back to current station */
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var played=false,introAnim=0,userTouched=false;
+sec.addEventListener('pointerdown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+sec.addEventListener('keydown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
+function intro(){
+  if(played||reduced||userTouched)return;played=true;
+  pins.forEach(function(g,j){g.style.animationDelay=(j*90)+'ms';g.classList.add('rv2-pin-pop');});
+  var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
+  if(max<=0)return;
+  var t0=performance.now(),DUR=1250;
+  (function step(now){
+    if(userTouched)return;
+    var t=Math.min(1,(now-t0)/DUR);
+    var v;
+    if(t<0.72){var e=1-Math.pow(1-t/0.72,3);v=max*e;}
+    else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
+    setSlider(v);
+    if(t<1)introAnim=requestAnimationFrame(step);
+    else{setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+  })(t0);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){intro();io.disconnect();}});
+  },{threshold:0.25});
+  io.observe(sec);
+}else{intro();}
+})();
+</script>
+
 </body>
 </html>

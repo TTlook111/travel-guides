@@ -175,7 +175,7 @@
 <script>
 (function(){
 "use strict";
-var PTS = [[[313, 416], [273, 117], [283, 40], [303, 58], [428, 161]]], ROUTE = 'M313.2 416.3C304.4 404.1 284.0 365.1 260.1 343.1C236.2 321.1 176.0 309.4 170.0 284.3C163.9 259.2 206.7 214.5 223.6 192.3C240.5 170.0 263.3 163.4 271.5 150.8C279.8 138.3 272.0 129.5 273.1 116.9C274.2 104.3 276.7 88.2 278.3 75.4C280.0 62.6 278.8 42.9 283.0 40.0C287.2 37.1 302.8 49.0 303.3 58.1C303.8 67.1 291.2 84.5 286.1 94.3C281.1 104.1 266.2 108.7 273.1 116.9C280.1 125.1 304.5 133.2 327.8 143.3C351.1 153.3 396.1 174.3 412.7 177.2C429.4 180.1 425.3 163.4 427.8 160.6', ST=[{"name": "乌鲁木齐 · 集合", "roman": "URUMQI", "photo": "assets/summer-grassland.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "集合日：乌鲁木齐集合、租车、补给，国际大巴扎吃手抓饭、买干果。", "stay": "Day 1（集合日）", "best": "出发前补给齐整", "transport": "飞抵乌鲁木齐", "tags": ["集合", "租车补给", "大巴扎"], "advice": "新疆一天开 500 km 是常态，别排太满，每天车程控制在 6–8 小时以内。", "dx": 20, "dy": 18, "anchor": "start"}, {"name": "布尔津 · 五彩滩", "roman": "BURQIN / WUCAITAN", "photo": "assets/autumn-mist-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "穿古尔班通古特沙漠到布尔津，傍晚到五彩滩看雅丹日落。", "stay": "Day 2（停留见攻略）", "best": "傍晚雅丹日落", "transport": "乌鲁木齐出发约 680 km", "tags": ["五彩滩", "雅丹日落", "沙漠公路"], "advice": "这一天车程最长，早出发，把日落留给五彩滩。", "dx": -20, "dy": -8, "anchor": "end"}, {"name": "喀纳斯", "roman": "KANAS LAKE", "photo": "assets/autumn-moon-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "喀纳斯湖与三湾（神仙湾 / 月亮湾 / 卧龙湾），9 月中下旬白桦林金黄，月亮湾晨雾最出片。", "stay": "Day 3（停留见攻略）", "best": "9 月中下旬秋色", "transport": "布尔津出发约 180 km", "tags": ["喀纳斯湖", "月亮湾晨雾", "白桦林"], "advice": "阿尔泰山深处的变色湖，9 月湖水蓝得像宝石；旺季住宿提前 2–4 周订。", "dx": 20, "dy": -10, "anchor": "start"}, {"name": "禾木", "roman": "HEMU VILLAGE", "photo": "assets/winter-hemu.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "禾木村、晨雾炊烟，清晨登观景台看禾木晨曦，是新疆最经典的画面。", "stay": "Day 4（停留见攻略）", "best": "清晨晨雾炊烟", "transport": "喀纳斯出发约 70 km", "tags": ["禾木村", "晨雾炊烟", "观景台"], "advice": "昼夜温差可达 15℃ 以上，冲锋衣 + 短袖都要带；紫外线强，做好防晒。", "dx": 20, "dy": 16, "anchor": "start"}, {"name": "可可托海", "roman": "KEKETUOHAI", "photo": "assets/kanas-lake.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "可可托海、额尔齐斯大峡谷，花岗岩奇峰与额尔齐斯河源头；次日约 500 km 返回乌鲁木齐。", "stay": "Day 5（停留见攻略）", "best": "峡谷与河源（见攻略）", "transport": "禾木出发约 300 km", "tags": ["额尔齐斯大峡谷", "花岗岩奇峰", "河源"], "advice": "Day 6 返程还车、解散，长途驾驶轮换休息。", "dx": 0, "dy": 36, "anchor": "middle"}];
+var PTS = [[313, 416], [273, 117], [283, 40], [303, 58], [428, 161]], ROUTE = 'M313.2 416.3C304.4 404.1 284.0 365.1 260.1 343.1C236.2 321.1 176.0 309.4 170.0 284.3C163.9 259.2 206.7 214.5 223.6 192.3C240.5 170.0 263.3 163.4 271.5 150.8C279.8 138.3 272.0 129.5 273.1 116.9C274.2 104.3 276.7 88.2 278.3 75.4C280.0 62.6 278.8 42.9 283.0 40.0C287.2 37.1 302.8 49.0 303.3 58.1C303.8 67.1 291.2 84.5 286.1 94.3C281.1 104.1 266.2 108.7 273.1 116.9C280.1 125.1 304.5 133.2 327.8 143.3C351.1 153.3 396.1 174.3 412.7 177.2C429.4 180.1 425.3 163.4 427.8 160.6', ST=[{"name": "乌鲁木齐 · 集合", "roman": "URUMQI", "photo": "assets/summer-grassland.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "集合日：乌鲁木齐集合、租车、补给，国际大巴扎吃手抓饭、买干果。", "stay": "Day 1（集合日）", "best": "出发前补给齐整", "transport": "飞抵乌鲁木齐", "tags": ["集合", "租车补给", "大巴扎"], "advice": "新疆一天开 500 km 是常态，别排太满，每天车程控制在 6–8 小时以内。", "dx": 20, "dy": 18, "anchor": "start"}, {"name": "布尔津 · 五彩滩", "roman": "BURQIN / WUCAITAN", "photo": "assets/autumn-mist-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "穿古尔班通古特沙漠到布尔津，傍晚到五彩滩看雅丹日落。", "stay": "Day 2（停留见攻略）", "best": "傍晚雅丹日落", "transport": "乌鲁木齐出发约 680 km", "tags": ["五彩滩", "雅丹日落", "沙漠公路"], "advice": "这一天车程最长，早出发，把日落留给五彩滩。", "dx": -20, "dy": -8, "anchor": "end"}, {"name": "喀纳斯", "roman": "KANAS LAKE", "photo": "assets/autumn-moon-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "喀纳斯湖与三湾（神仙湾 / 月亮湾 / 卧龙湾），9 月中下旬白桦林金黄，月亮湾晨雾最出片。", "stay": "Day 3（停留见攻略）", "best": "9 月中下旬秋色", "transport": "布尔津出发约 180 km", "tags": ["喀纳斯湖", "月亮湾晨雾", "白桦林"], "advice": "阿尔泰山深处的变色湖，9 月湖水蓝得像宝石；旺季住宿提前 2–4 周订。", "dx": 20, "dy": -10, "anchor": "start"}, {"name": "禾木", "roman": "HEMU VILLAGE", "photo": "assets/winter-hemu.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "禾木村、晨雾炊烟，清晨登观景台看禾木晨曦，是新疆最经典的画面。", "stay": "Day 4（停留见攻略）", "best": "清晨晨雾炊烟", "transport": "喀纳斯出发约 70 km", "tags": ["禾木村", "晨雾炊烟", "观景台"], "advice": "昼夜温差可达 15℃ 以上，冲锋衣 + 短袖都要带；紫外线强，做好防晒。", "dx": 20, "dy": 16, "anchor": "start"}, {"name": "可可托海", "roman": "KEKETUOHAI", "photo": "assets/kanas-lake.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "可可托海、额尔齐斯大峡谷，花岗岩奇峰与额尔齐斯河源头；次日约 500 km 返回乌鲁木齐。", "stay": "Day 5（停留见攻略）", "best": "峡谷与河源（见攻略）", "transport": "禾木出发约 300 km", "tags": ["额尔齐斯大峡谷", "花岗岩奇峰", "河源"], "advice": "Day 6 返程还车、解散，长途驾驶轮换休息。", "dx": 0, "dy": 36, "anchor": "middle"}];
 var cur=0,prog=0,anim=0,MAX=(ST.length-1)*100;
 var $=function(id){return document.getElementById(id);};
 var svg=$('rv2-xj-svg'),NS='http://www.w3.org/2000/svg';
@@ -639,5 +639,105 @@ function spy(){
 }
 window.addEventListener('scroll',spy,{passive:true});spy();
 </script>
+
+<!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
+<style>
+#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.28)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
+#route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
+#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
+@keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
+#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards}
+@keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+#route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+#route-v2 input[type=range]::-webkit-slider-runnable-track,#lofoten-route-v2 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2762e var(--rv2-fill,0%),rgba(157,180,204,.35) var(--rv2-fill,0%))}
+#route-v2 input[type=range]::-webkit-slider-thumb,#lofoten-route-v2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#route-v2 input[type=range]::-moz-range-track,#lofoten-route-v2 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(157,180,204,.35)}
+#route-v2 input[type=range]::-moz-range-progress,#lofoten-route-v2 input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#f2762e}
+#route-v2 input[type=range]::-moz-range-thumb,#lofoten-route-v2 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e}
+.rv2-rise{animation:rv2Rise .45s ease-out both}
+@keyframes rv2Rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop,.rv2-rise{animation:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var sec=document.getElementById('route-v2')||document.getElementById('lofoten-route-v2');
+if(!sec)return;
+var svg=sec.querySelector('svg'),slider=sec.querySelector('input[type=range]');
+if(!svg||!slider)return;
+var NS='http://www.w3.org/2000/svg';
+var pins=[].slice.call(svg.querySelectorAll('g[role="button"]'));
+pins.forEach(function(g){
+  var c=g.querySelector('circle');if(!c)return;
+  var halo=document.createElementNS(NS,'circle');
+  halo.setAttribute('class','rv2-halo');
+  halo.setAttribute('cx',c.getAttribute('cx'));halo.setAttribute('cy',c.getAttribute('cy'));
+  halo.setAttribute('r',16);
+  g.insertBefore(halo,g.firstChild);
+});
+var prev=sec.querySelector('[id$="-prev"]'),next=sec.querySelector('[id$="-next"]');
+var progEl=sec.querySelector('[id$="-progress"]');
+var nameEl=sec.querySelector('[id$="-name"]'),ghostEl=sec.querySelector('[id$="-ghost"]');
+function stationCount(){return Math.round(parseFloat(slider.max)/100)+1;}
+function curStation(){
+  if(progEl){var m=/(\d{3})/.exec(progEl.textContent||'');if(m)return Math.min(stationCount()-1,parseInt(m[1],10)-1);}
+  return Math.round(parseFloat(slider.value)/100);
+}
+function sync(){
+  var max=parseFloat(slider.max)||1,v=parseFloat(slider.value)||0;
+  slider.style.setProperty('--rv2-fill',(v/max*100)+'%');
+  var cur=curStation();
+  pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);});
+  if(prev)prev.disabled=cur<=0;
+  if(next)next.disabled=cur>=stationCount()-1;
+}
+slider.addEventListener('input',sync);
+if(progEl&&window.MutationObserver)new MutationObserver(sync).observe(progEl,{childList:true,characterData:true,subtree:true});
+[nameEl,ghostEl].forEach(function(el){
+  if(!el||!window.MutationObserver)return;
+  new MutationObserver(function(){el.classList.remove('rv2-rise');void el.offsetWidth;el.classList.add('rv2-rise');})
+    .observe(el,{childList:true,characterData:true,subtree:true});
+});
+sync();
+/* keep fill + halo in step while the page's own go() animation drives slider.value */
+var rafOn=false;
+function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
+sec.addEventListener('pointerdown',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+sec.addEventListener('click',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+/* entrance: pins pop in stagger, seam draws across then settles back to current station */
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var played=false,introAnim=0,userTouched=false;
+sec.addEventListener('pointerdown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+sec.addEventListener('keydown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
+function intro(){
+  if(played||reduced||userTouched)return;played=true;
+  pins.forEach(function(g,j){g.style.animationDelay=(j*90)+'ms';g.classList.add('rv2-pin-pop');});
+  var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
+  if(max<=0)return;
+  var t0=performance.now(),DUR=1250;
+  (function step(now){
+    if(userTouched)return;
+    var t=Math.min(1,(now-t0)/DUR);
+    var v;
+    if(t<0.72){var e=1-Math.pow(1-t/0.72,3);v=max*e;}
+    else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
+    setSlider(v);
+    if(t<1)introAnim=requestAnimationFrame(step);
+    else{setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+  })(t0);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){intro();io.disconnect();}});
+  },{threshold:0.25});
+  io.observe(sec);
+}else{intro();}
+})();
+</script>
+
 </body>
 </html>
