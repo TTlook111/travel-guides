@@ -1710,8 +1710,9 @@ $('#dest-search').addEventListener('input', function(e){ state.query = e.target.
 /* ---------- view switching ---------- */
 function showView(name){
   state.view = name;
-  ['globe','overview','route','guide'].forEach(function(v){
+  ['globe','overview','route'].forEach(function(v){
     var el = $('#view-'+v);
+    if (!el) return;
     el.hidden = v !== name;
     el.classList.toggle('view-enter', v === name);
   });
