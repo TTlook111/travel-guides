@@ -59,6 +59,18 @@ body.expedition-norway .subnav a.active{color:#fff!important;font-weight:700}
 
 <!-- ===== 罗弗敦路线探索 v2（球形地球首页同款：真实海岸线 + 缝线路线） ===== -->
 <section class="lv2" id="lofoten-route-v2" aria-label="罗弗敦 E10 路线探索">
+<style>/* drag-select-fix: slider/map drag must not select text */
+#route-v2 svg,#route-v2 input[type=range],#route-v2 button,#route-v2 img,
+#lofoten-route-v2 svg,#lofoten-route-v2 input[type=range],#lofoten-route-v2 button,#lofoten-route-v2 img,
+#route-v2 [class*="-map-head"],#route-v2 [class*="-legend"],#route-v2 [class*="-controls"],
+#route-v2 [class*="-photo"],#route-v2 [class*="-kicker"],#route-v2 .rv2-crumbs,#route-v2 h2,
+#lofoten-route-v2 .lv2-map-head,#lofoten-route-v2 .lv2-legend,#lofoten-route-v2 .lv2-controls,
+#lofoten-route-v2 .lv2-photo,#lofoten-route-v2 .lv2-kicker,#lofoten-route-v2 .rv2-crumbs,#lofoten-route-v2 h2{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#route-v2 img,#lofoten-route-v2 img{-webkit-user-drag:none;user-drag:none}
+#route-v2 input[type=range],#lofoten-route-v2 input[type=range]{touch-action:pan-y}
+#route-v2 svg,#lofoten-route-v2 svg{touch-action:manipulation}
+</style>
 <style>
 /* merged IA: route explorer = guide opening */
 #route-v2,#lofoten-route-v2{scroll-margin-top:76px}

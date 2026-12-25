@@ -449,6 +449,19 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important}
   }
+
+  /* drag-select-fix: dragging the globe must not select page text */
+  #view-globe,.topbar,.chart-wrap,#globe-canvas,#signs,.sign,#map-labels,.ml,
+  .globe-head,.model-bar,.zoom-ctl,.compass,.globe-side,.globe-credit,
+  .coord-tag,.cursor-hint,.flight,.toast{
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .chart-wrap,#globe-canvas,#signs,.sign{touch-action:none}
+  #view-globe img,.preview .pv-photo img,.dest-item img{
+    -webkit-user-drag:none;user-drag:none}
+  /* keep genuinely copyable text selectable */
+  .pv-actions button,.pv-close{-webkit-user-select:none;user-select:none}
+  .drawer,.preview .pv-body,.cluster-pop p{
+    -webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -518,7 +531,7 @@
 <!-- ============ PREVIEW ============ -->
 <section class="preview" id="preview" role="dialog" aria-modal="false" aria-label="目的地预览" hidden>
   <div class="pv-photo">
-    <img id="pv-photo" src="assets/atlas/stills/12.webp" alt="">
+    <img id="pv-photo" draggable="false" src="assets/atlas/stills/12.webp" alt="">
     <div class="postmark" aria-hidden="true"><span>AIR MAIL</span><b id="pv-stamp-no">12</b><span>FIELD ATLAS</span></div>
     <button class="pv-close" id="pv-close" aria-label="关闭预览">✕</button>
     <div class="pv-title">
@@ -1087,6 +1100,9 @@ $('#zoom-reset').addEventListener('click', function(){
 (function(){
   var wrap = $('#chart-wrap'), drag = null, moved = false, lastT = 0;
   wrap.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    var sel = window.getSelection && window.getSelection();
+    if (sel) sel.removeAllRanges();
     if (e.target.closest('.sign')) return;
     globe.camAnim = null;
     globe.dragging = true; moved = false;
@@ -1099,6 +1115,7 @@ $('#zoom-reset').addEventListener('click', function(){
   });
   wrap.addEventListener('pointermove', function(e){
     if (!drag) return;
+    e.preventDefault();
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
     if (!moved) return;
@@ -1122,6 +1139,8 @@ $('#zoom-reset').addEventListener('click', function(){
     if (reduced.matches || !moved){ globe.velLon = 0; globe.velLat = 0; }
     requestGlobe();
   }
+  wrap.addEventListener('selectstart', function(e){ e.preventDefault(); });
+  wrap.addEventListener('dragstart', function(e){ e.preventDefault(); });
   wrap.addEventListener('pointerup', end);
   wrap.addEventListener('pointercancel', end);
   var wheelTarget = null;
@@ -1272,7 +1291,7 @@ function destItemEl(d, onClick){
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'dest-item';
   b.innerHTML =
-    '<img src="'+d.photo+'" alt="" loading="lazy">' +
+    '<img src="'+d.photo+'" alt="" loading="lazy" draggable="false">' +
     '<span class="di-main"><span class="di-name"><small>'+d.no+'</small>'+d.name+'</span>' +
     '<span class="di-sub" style="display:block">'+d.summary+'</span></span>' +
     '<span class="di-meta">'+d.region.split(' ·')[0]+'<br>'+d.days+'</span>';
