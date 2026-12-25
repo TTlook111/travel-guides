@@ -303,6 +303,9 @@
   .preview .pv-coord{color:#6f4a12;font-weight:700}
   .preview .pv-post{color:#2c3e52;font-size:15px}
   .preview .pv-hand{font-family:var(--hand);font-size:19px;color:#b3541e;margin:10px 0 0;transform:rotate(-1deg)}
+  .preview .pv-cross{margin:10px 0 0;font-size:13.5px}
+  .preview .pv-cross a{color:#b3541e;font-weight:600;text-decoration:none;border-bottom:1px dashed rgba(179,84,30,.55);padding-bottom:1px}
+  .preview .pv-cross a:hover{color:#8f3f12}
   .pv-facts .fact{background:rgba(255,252,244,.65);border:1px dashed rgba(138,106,59,.45)}
   .pv-facts .fact dt{color:#8a6a3b}
   .pv-facts .fact dd{color:var(--ink)}
@@ -543,6 +546,7 @@
     <div class="pv-coord" id="pv-coord"></div>
     <p class="pv-post" id="pv-post"></p>
     <p class="pv-hand" id="pv-hand"></p>
+    <p class="pv-cross" id="pv-cross" hidden><a id="pv-cross-a" href="#"></a></p>
     <dl class="pv-facts">
       <div class="fact"><dt>最佳季节</dt><dd id="pv-season"></dd></div>
       <div class="fact"><dt>怎么去</dt><dd id="pv-transport"></dd></div>
@@ -601,10 +605,11 @@ var DESTS = [
   photo:'assets/atlas/stills/02.webp',credit:'攻略配图',summary:'大兴安岭的森林与雪夜',
   postcard:'木屋、白桦林和雪夜，一路往北看冬天的颜色。',
   season:'12–2 月雪夜',seasons:['winter'],transport:'哈尔滨飞漠河 / 火车 + 包车',days:'3 天',sign:true,dx:36,dy:-14},
- {id:'xinjiang',url:'xinjiang-travel/index.html',no:'03',name:'新疆',region:'新疆 · 喀什标注',area:'china',lat:39.46718,lon:75.98675,anchor:'喀什城区',
-  photo:'assets/atlas/stills/03.webp',credit:'攻略配图',summary:'从赛里木湖到南疆古城',
-  postcard:'从湖畔草原到老城街巷，一篇攻略看懂南北疆怎么选。',
-  season:'6–9 月北疆 / 9–10 月南疆',seasons:['summer','autumn'],transport:'飞乌鲁木齐或喀什 + 自驾',days:'7–10 天',sign:true,dx:-80,dy:2},
+ {id:'xinjiang',url:'xinjiang-travel/index.html',no:'03',name:'北疆',region:'新疆 · 北疆环线',area:'china',lat:48.7,lon:87.0,anchor:'喀纳斯湖',
+  photo:'assets/atlas/stills/03.webp',credit:'攻略配图',summary:'喀纳斯、禾木与北疆秋色',
+  postcard:'沿喀纳斯环线走北疆：布尔津五彩滩、喀纳斯湖、禾木晨雾与可可托海，秋色巅峰在 9 月；攻略里也收了赛里木湖、独库与南疆的选线。',
+  cross:{text:'深度玩伊犁河谷，见伊犁专篇 →',url:'yili-guide/index.html'},
+  season:'9 月喀纳斯秋色 / 6–9 月北疆',seasons:['summer','autumn'],transport:'飞乌鲁木齐 + 自驾环线',days:'6 天喀纳斯环线',sign:true,dx:14,dy:-20},
  {id:'jiuzhaigou',url:'jiuzhaigou-guide/index.html',no:'04',name:'九寨沟',region:'四川 · 阿坝',area:'china',lat:33.26895,lon:103.91677,anchor:'九寨沟沟口游客中心',
   photo:'assets/atlas/stills/04.webp',credit:'攻略配图',summary:'彩林倒映在高山海子之间',
   postcard:'沿三条沟走，看看彩林怎样倒映进一片片海子。',
@@ -625,9 +630,10 @@ var DESTS = [
   photo:'assets/atlas/stills/08.webp',credit:'攻略配图',summary:'雪峰之下的桃花谷',
   postcard:'在雪山下追春天，沿着花期从河谷往高处走。',
   season:'3 月底–4 月桃花',seasons:['spring'],transport:'飞林芝米林机场 + 包车',days:'4–6 天',sign:true,minor:true,dx:-18,dy:46},
- {id:'yili',url:'yili-guide/index.html',no:'09',name:'伊犁',region:'新疆 · 伊犁',area:'china',lat:43.91515,lon:81.32151,anchor:'伊宁市',
-  photo:'assets/atlas/stills/09.webp',credit:'攻略配图',summary:'草原、花海与山间公路',
-  postcard:'把湖面、雪山和草原连成一段天山脚下的公路。',
+ {id:'yili',url:'yili-guide/index.html',no:'09',name:'伊犁',region:'新疆 · 伊犁河谷专线',area:'china',lat:43.91515,lon:81.32151,anchor:'伊宁市',
+  photo:'assets/atlas/stills/09.webp',credit:'攻略配图',summary:'那拉提、喀拉峻、夏塔的河谷专线',
+  postcard:'伊犁河谷专线：把那拉提、喀拉峻与夏塔连成一段天山脚下的公路，草原与花海是主角。',
+  cross:{text:'北疆大环线（喀纳斯—禾木）见北疆篇 →',url:'xinjiang-travel/index.html'},
   season:'5–6 月花海 / 7–8 月草原',seasons:['spring','summer'],transport:'飞伊宁 + 自驾环线',days:'5–7 天',sign:true,dx:-20,dy:0},
  {id:'yuanyang',url:'yuanyang-terraces-guide/index.html',no:'10',name:'元阳梯田',region:'云南 · 红河',area:'china',lat:23.09192,lon:102.79474,anchor:'多依树观景台',
   photo:'assets/atlas/stills/10.webp',credit:'攻略配图',summary:'云海与层叠的田埂',
@@ -1200,6 +1206,9 @@ function openPreview(id){
   $('#pv-post').textContent = d.postcard;
   $('#pv-stamp-no').textContent = d.no;
   $('#pv-hand').textContent = '— 先看一眼，再决定飞不飞';
+  var cross = $('#pv-cross');
+  if (d.cross){ $('#pv-cross-a').textContent = d.cross.text; $('#pv-cross-a').href = d.cross.url; cross.hidden = false; }
+  else { cross.hidden = true; }
   $('#pv-season').textContent = d.season;
   $('#pv-transport').textContent = d.transport;
   $('#pv-days').textContent = d.days;
@@ -1338,7 +1347,7 @@ function renderList(){
   var list = DESTS.filter(function(d){
     if (state.region !== 'all' && d.area !== state.region) return false;
     if (state.season !== 'all' && d.seasons.indexOf(state.season) < 0) return false;
-    if (q && (d.name+d.region+d.summary+d.postcard).indexOf(q) < 0) return false;
+    if (q && (d.name+d.region+d.summary+d.postcard+(d.cross?d.cross.text:'')).indexOf(q) < 0) return false;
     return true;
   });
   $('#dest-count').innerHTML = '找到 <b>'+list.length+'</b> / '+DESTS.length+' 站';
