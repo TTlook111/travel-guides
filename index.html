@@ -395,10 +395,10 @@
     .ml-ocean{font-size:12.5px}
     .sign .halo{width:130px;height:130px}
     .globe-credit{display:none}
-    .sign[data-id="xinjiang"] .pill{--dx:-46px!important;--dy:-30px!important}
+    .sign[data-id="xinjiang"] .pill{--dx:-46px!important;--dy:-46px!important}
     .sign[data-id="yili"] .pill{--dx:16px!important;--dy:-28px!important}
     .sign[data-id="ejina"] .pill{--dx:28px!important;--dy:20px!important}
-    .sign.cluster .pill{--dx:2px!important;--dy:-42px!important}
+    .sign.cluster .pill{--dx:2px!important;--dy:38px!important}
     .sign[data-id="switzerland"] .pill{--dx:-34px!important;--dy:0px!important}
     .sign[data-id="greece"] .pill{--dx:34px!important;--dy:-6px!important}
     .sign[data-id="mohe"] .pill{--dx:20px!important;--dy:-10px!important}
@@ -484,7 +484,7 @@
     <p>拖动地球转一转，在球面上挑一站，落地后沿着地图读攻略。点路牌先看一眼，再决定飞不飞。</p>
     <p class="hand" style="color:var(--orange2);font-size:20px;margin-top:8px">— 沿着橙线，慢慢走</p>
   </div>
-  <div class="chart-wrap" id="chart-wrap" aria-label="球形地球，可拖动旋转">
+  <div class="chart-wrap" id="chart-wrap" tabindex="0" role="group" aria-label="球形地球，可拖动旋转；聚焦后用方向键旋转，+/- 缩放，Home 复位">
     <canvas id="globe-canvas" aria-hidden="true"></canvas>
     <div id="map-labels" aria-hidden="true"></div>
     <div id="signs"></div>
@@ -595,7 +595,7 @@ var $ = function(s){ return document.querySelector(s); };
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- data: names / coords / copy from the original project;
-   season / transport / days are demo data for the prototype ---------- */
+   season / transport / days summarised from each guide ---------- */
 var DESTS = [
  {id:'yading',url:'daocheng-yading/index.html',no:'01',name:'稻城亚丁',region:'四川 · 稻城',area:'china',lat:28.53960,lon:100.31543,anchor:'稻城亚丁游客中心',
   photo:'assets/atlas/stills/01.webp',credit:'央迈勇 · Darren Peets',summary:'雪山、海子与秋色',
@@ -639,18 +639,18 @@ var DESTS = [
   photo:'assets/atlas/stills/10.webp',credit:'攻略配图',summary:'云海与层叠的田埂',
   postcard:'在日出和日落之间，看梯田一层一层接住天光。',
   season:'11–3 月水镜梯田',seasons:['winter','spring'],transport:'昆明高铁建水 + 包车',days:'2–3 天',sign:true,minor:true,dx:44,dy:22},
- {id:'switzerland',url:'abroad/switzerland/index.html',no:'11',name:'瑞士',region:'瑞士 · 因特拉肯标注',area:'europe',lat:46.68387,lon:7.86638,anchor:'因特拉肯',
+ {id:'switzerland',url:'abroad/switzerland/index.html',no:'11',name:'瑞士',region:'瑞士 · 铁路环线',area:'europe',lat:46.68387,lon:7.86638,anchor:'因特拉肯',
   photo:'assets/atlas/stills/11.webp',credit:'攻略配图',summary:'雪山、湖泊与红色列车',
   postcard:'从湖边上火车，在雪峰和山谷小镇之间换站。',
-  season:'6–9 月徒步 / 12–2 月滑雪',seasons:['summer','winter'],transport:'飞苏黎世 + 铁路通票',days:'6–9 天',sign:true,dx:-56,dy:0},
+  season:'6–9 月徒步 / 12–2 月滑雪',seasons:['summer','winter'],transport:'飞苏黎世 + 铁路通票',days:'8 天 7 晚经典环线',sign:true,dx:-56,dy:0},
  {id:'norway',url:'abroad/norway/index.html',no:'12',name:'罗弗敦',region:'挪威 · 罗弗敦',area:'europe',lat:67.93241,lon:13.08874,anchor:'雷讷村',
   photo:'assets/atlas/stills/12.webp',credit:'雷讷湾 · Siegfried Rabanser',summary:'罗弗敦、海上渔村与峡湾',
   postcard:'沿着峡湾开到公路尽头。下一站，是海边渔村。',
   season:'9–3 月极光 / 6–8 月午夜太阳',seasons:['winter','summer'],transport:'奥斯陆转机博德 + 渡轮 / E10 自驾',days:'E10 南段 2–3 天',sign:true,dx:-8,dy:-12},
- {id:'greece',url:'abroad/greece/index.html',no:'13',name:'希腊',region:'希腊 · 雅典标注',area:'europe',lat:37.98376,lon:23.72784,anchor:'雅典',
+ {id:'greece',url:'abroad/greece/index.html',no:'13',name:'希腊',region:'希腊 · 大陆与爱琴海',area:'europe',lat:37.98376,lon:23.72784,anchor:'雅典',
   photo:'assets/atlas/stills/13.webp',credit:'攻略配图',summary:'爱琴海、白色岛屿与古城',
   postcard:'从雅典出发，在白色岛屿之间挑一站看日落。',
-  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'飞雅典 + 渡轮跳岛',days:'7–10 天',sign:true,dx:58,dy:-8}
+  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'飞雅典 + 渡轮跳岛',days:'8 天双岛 / 12 天全景',sign:true,dx:58,dy:-8}
 ];
 var byId = {};
 DESTS.forEach(function(d){ byId[d.id]=d; });
@@ -969,6 +969,11 @@ function placeSignsLabels(now, m, ease){
       L.el.style.transform = base + 'translate(-50%,-50%) rotate(' + L.rot + 'deg) scale(' + scale + ')';
   });
 }
+function syncZoomButtons(){
+  var zi = $('#zoom-in'), zo = $('#zoom-out');
+  if (zi) zi.disabled = globe.zoom >= 2.599;
+  if (zo) zo.disabled = globe.zoom <= 1.001;
+}
 function requestGlobe(){
   if (!globe.raf) globe.raf = requestAnimationFrame(globeFrame);
 }
@@ -994,13 +999,16 @@ function globeFrame(now){
       if (Math.abs(globe.velLon) <= 0.004 && Math.abs(globe.velLat) <= 0.004) snapToNearestSign();
     } else if (!reduced.matches && previewId === null &&
                !$('#preview').classList.contains('on') &&
+               !$('#drawer').classList.contains('on') &&
+               !$('#cluster-pop').classList.contains('on') &&
+               $('#flight').hidden &&
                now - globe.lastInteract > 5200 && now - globe.entrance > 1600){
       globe.rotLon += 0.008; /* slow idle drift */
       animating = true;
     }
   }
   if (now - globe.entrance < 1700) animating = true;
-  renderGlobe(now);
+  renderGlobe(now); syncZoomButtons();
   if (animating || globe.dragging) requestGlobe();
 }
 function animateGlobe(to, dur, done){
@@ -1105,11 +1113,21 @@ $('#zoom-reset').addEventListener('click', function(){
 });
 (function(){
   var wrap = $('#chart-wrap'), drag = null, moved = false, lastT = 0;
+  var pointers = {}, pinchDist = 0;
   wrap.addEventListener('pointerdown', function(e){
     e.preventDefault();
     var sel = window.getSelection && window.getSelection();
     if (sel) sel.removeAllRanges();
     if (e.target.closest('.sign')) return;
+    pointers[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2){
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      pinchDist = Math.hypot(a.x-b.x, a.y-b.y); drag = null; globe.dragging = true;
+      globe.camAnim = null; globe.velLon = 0; globe.velLat = 0;
+      try { wrap.setPointerCapture(e.pointerId); } catch(err){}
+      requestGlobe(); return;
+    }
     globe.camAnim = null;
     globe.dragging = true; moved = false;
     drag = { x:e.clientX, y:e.clientY };
@@ -1120,6 +1138,19 @@ $('#zoom-reset').addEventListener('click', function(){
     requestGlobe();
   });
   wrap.addEventListener('pointermove', function(e){
+    if (pointers[e.pointerId]) pointers[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2 && pinchDist > 0){
+      e.preventDefault();
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (d > 0){
+        globe.zoom = Math.max(1, Math.min(2.6, globe.zoom * d / pinchDist));
+        state.zoom = globe.zoom; pinchDist = d;
+        globe.lastInteract = performance.now(); requestGlobe();
+      }
+      return;
+    }
     if (!drag) return;
     e.preventDefault();
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -1137,8 +1168,10 @@ $('#zoom-reset').addEventListener('click', function(){
     globe.lastInteract = now;
     requestGlobe();
   });
-  function end(){
-    if (!drag) return;
+  function end(e){
+    if (e && pointers[e.pointerId]) delete pointers[e.pointerId];
+    if (Object.keys(pointers).length < 2) pinchDist = 0;
+    if (!drag){ if (!Object.keys(pointers).length) globe.dragging = false; requestGlobe(); return; }
     drag = null; globe.dragging = false;
     wrap.classList.remove('dragging');
     globe.lastInteract = performance.now();
@@ -1193,12 +1226,13 @@ $('#zoom-reset').addEventListener('click', function(){
 
 
 /* ---------- preview (click sign = preview only, never fly) ---------- */
-var previewId = null;
+var previewId = null, lastFocus = null;
 function openPreview(id){
   var d = byId[id]; if (!d) return;
+  if (!previewId) lastFocus = document.activeElement;
   hideCursorHint();
   previewId = id;
-  $('#pv-photo').src = d.photo;
+  var pvImg = $('#pv-photo'); pvImg.onerror = function(){ pvImg.style.visibility = 'hidden'; }; pvImg.style.visibility = ''; pvImg.src = d.photo;
   $('#pv-photo').alt = d.name+' · '+d.summary;
   $('#pv-region').textContent = d.no+' / 13 · '+d.region;
   $('#pv-name').textContent = d.name;
@@ -1230,6 +1264,9 @@ function closePreview(){
   if (previewId) announce('已关闭预览，回到地球');
   previewId = null;
   markActiveSign(null);
+  var back = (lastFocus && lastFocus.closest && lastFocus.closest('#drawer')) ? $('#btn-open-list') : lastFocus;
+  if (back && back.focus && document.contains(back)) back.focus();
+  lastFocus = null;
 }
 $('#pv-close').addEventListener('click', closePreview);
 var suppressFlyClick = 0;
@@ -1300,7 +1337,7 @@ function destItemEl(d, onClick){
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'dest-item';
   b.innerHTML =
-    '<img src="'+d.photo+'" alt="" loading="lazy" draggable="false">' +
+    '<img src="'+d.photo+'" alt="" loading="lazy" draggable="false" onerror="this.style.visibility=\'hidden\'">' +
     '<span class="di-main"><span class="di-name"><small>'+d.no+'</small>'+d.name+'</span>' +
     '<span class="di-sub" style="display:block">'+d.summary+'</span></span>' +
     '<span class="di-meta">'+d.region.split(' ·')[0]+'<br>'+d.days+'</span>';
@@ -1347,7 +1384,7 @@ function renderList(){
   var list = DESTS.filter(function(d){
     if (state.region !== 'all' && d.area !== state.region) return false;
     if (state.season !== 'all' && d.seasons.indexOf(state.season) < 0) return false;
-    if (q && (d.name+d.region+d.summary+d.postcard+(d.cross?d.cross.text:'')).indexOf(q) < 0) return false;
+    if (q && (d.id+' '+d.name+d.region+d.anchor+d.summary+d.postcard+d.season+d.transport+d.days+(d.cross?d.cross.text:'')).toLowerCase().indexOf(q.toLowerCase()) < 0) return false;
     return true;
   });
   $('#dest-count').innerHTML = '找到 <b>'+list.length+'</b> / '+DESTS.length+' 站';
@@ -1368,16 +1405,21 @@ function renderList(){
 }
 function openDrawer(){
   hideCursorHint();
+  lastFocus = document.activeElement;
   renderList();
   announce('已打开全部目的地列表，共 '+DESTS.length+' 站。');
   $('#drawer').hidden = false;
   requestAnimationFrame(function(){
     $('#drawer').classList.add('on');
     $('#scrim').classList.add('on');
+    $('#drawer-close').focus();
   });
 }
 function closeDrawer(){
-  if ($('#drawer').classList.contains('on')) announce('已关闭目的地列表');
+  var wasOn = $('#drawer').classList.contains('on');
+  if (wasOn) announce('已关闭目的地列表');
+  if (wasOn && lastFocus && lastFocus.focus && document.contains(lastFocus) &&
+      $('#drawer').contains(document.activeElement)) lastFocus.focus();
   $('#drawer').classList.remove('on');
   $('#scrim').classList.remove('on');
   setTimeout(function(){ if (!$('#drawer').classList.contains('on')) $('#drawer').hidden = true; }, reduced.matches ? 0 : 320);
@@ -1460,6 +1502,14 @@ function startFlight(id){
   $('#fl-skip').focus();
   announce('镜头正在推近'+d.name+'，可以跳过');
 }
+function cancelFlight(){
+  clearTimeout(flightTimer); cancelAnimationFrame(flightRaf);
+  globe.camAnim = null; $('#flight').hidden = true;
+  $('#view-globe').classList.remove('dollying'); hideCursorHint();
+  var id = flightDest; flightDest = null;
+  announce('已取消飞行，回到预览');
+  if (id) openPreview(id);
+}
 function finishFlight(){
   clearTimeout(flightTimer);
   cancelAnimationFrame(flightRaf);
@@ -1486,12 +1536,15 @@ function landAt(id){
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape'){
-    if (!$('#flight').hidden){ finishFlight(); return; }
+    if (!$('#flight').hidden){ cancelFlight(); return; }
     closePreview(); closeDrawer(); closeCluster();
     return;
   }
+  var tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
   if (state.view === 'globe'){
     globe.lastInteract = performance.now();
+    if (['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home'].indexOf(e.key) >= 0) e.preventDefault();
     if (e.key === '+' || e.key === '=') animateGlobe({ zoom:Math.min(2.6, globe.zoom * 1.4) }, 460);
     if (e.key === '-') animateGlobe({ zoom:Math.max(1, globe.zoom / 1.4) }, 460);
     if (e.key === 'Home') resetGlobeView(640);
@@ -1504,9 +1557,21 @@ document.addEventListener('keydown', function(e){
 
 /* ---------- init ---------- */
 buildSigns();
+document.addEventListener('focusin', function(){ globe.lastInteract = performance.now(); });
 (function(){
-  var m = /^#place-([a-z]+)$/.exec(window.location.hash || '');
-  if (m && byId[m[1]]) setTimeout(function(){ openPreview(m[1]); }, 350);
+  function fromHash(){
+    var m = /^#place-([a-z]+)$/.exec(window.location.hash || '');
+    if (m && byId[m[1]]) setTimeout(function(){ openPreview(m[1]); }, 350);
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('pageshow', function(e){
+    if (!e.persisted) return;
+    flightDest = null; $('#flight').hidden = true;
+    $('#view-globe').classList.remove('dollying');
+    closePreview(); closeDrawer(); closeCluster();
+    resetGlobeView(reduced.matches ? 0 : 680);
+  });
 })();
 buildChips('#region-chips', REGION_CHIPS, 'region');
 buildChips('#season-chips', SEASON_CHIPS, 'season');

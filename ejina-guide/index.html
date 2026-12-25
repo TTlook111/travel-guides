@@ -165,7 +165,7 @@
  <div class="rv2-ejina-controls">
   <button class="rv2-ejina-btn rv2-ejina-btn-ghost" id="rv2-ejina-prev" type="button">← 上一站</button>
   <input class="rv2-ejina-slider" id="rv2-ejina-slider" type="range" min="0" max="500" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
-  <span class="rv2-ejina-progress" id="rv2-ejina-progress">001 / 006</span>
+  <span class="rv2-ejina-progress" aria-live="polite" id="rv2-ejina-progress">001 / 006</span>
   <button class="rv2-ejina-btn" id="rv2-ejina-next" type="button">下一站 →</button>
  </div>
  <div class="rv2-ejina-atlas" id="rv2-ejina-atlas" aria-label="沿线图鉴"></div>
@@ -174,10 +174,11 @@
 <script>
 (function(){
 "use strict";
-var P="rv2-ejina",PTS = [[378, 156], [317, 258], [296, 170], [286, 179], [275, 198], [269, 212]],LAB = [[0, -24, "middle"], [-20, 16, "end"], [-20, -6, "end"], [-20, 20, "end"], [20, -8, "start"], [20, 18, "start"]],STATIONS=[{"name": "居延海日出", "roman": "JUYANHAI", "photo": "assets/juyanhai.jpg", "credit": "攻略配图 · 居延海", "story": "大漠碧海日出：芦苇荡边看日出，万羽红嘴鸥掠水。攻略 D2 约 5 点出发，车程 40 分钟，在 2/3 号码头等光。", "stay": "D2 凌晨出发 · 看日出", "best": "旺季 5:30 开园 · 秋季日出约 6:30", "trans": "达镇出发约 40 分钟车程", "tags": ["芦苇荡", "红嘴鸥", "2/3 号码头"], "advice": "湖边清晨极冷，景区可租防寒服；提前查当日日出时间、赶开园占位。"}, {"name": "黑城遗址 · 怪树林", "roman": "HEICHENG & GUAISHULIN", "photo": "assets/heicheng.jpg", "credit": "攻略配图 · 黑城遗址", "story": "下午进黑城弱水风景区：西夏黑水城、元代亦集乃路故城，黄沙半掩城墙与佛塔；傍晚在怪树林等枯木如戟的逆光剪影与火烧云。", "stay": "D2 下午黑城 · 傍晚怪树林日落", "best": "怪树林逆光剪影配火烧云", "trans": "返镇早餐补觉后出发 · 多在同一套票内含摆渡车", "tags": ["西夏黑水城", "佛塔", "枯木剪影"], "advice": "黑城与怪树林多在同一风景区套票内（含摆渡车）；套票参考价约 210 元，以当年公告为准。"}, {"name": "二道桥 · 倒影林", "roman": "ERDAOQIAO", "photo": "assets/erdaoqiao.jpg", "credit": "攻略配图 · 二道桥倒影林", "story": "胡杨林全天核心日的第一站：水面开阔，清晨无风时金树倒影最完整，晨雾一起宛如仙境。", "stay": "D3 清晨 · 胡杨林一整天", "best": "清晨 6–8 点无风倒影", "trans": "景区观光车串联、招手即停", "tags": ["倒影林", "晨雾", "金树倒影"], "advice": "赶开园先到二道桥拍无风倒影；门票有效期内可二次入园，摄影可分两天拍晨光与日落。"}, {"name": "四道桥 · 英雄林", "roman": "SIDAOQIAO", "photo": "assets/sidaoqiao.jpg", "credit": "攻略配图 · 四道桥英雄林", "story": "胡杨最粗壮苍劲、落叶铺金，是电影《英雄》飞雪与如月金色打斗的取景地。", "stay": "D3 上午（时长见攻略）", "best": "见攻略（避开正午顶光）", "trans": "乘观光车自二道桥前往", "tags": ["英雄林", "百年胡杨", "落叶铺金"], "advice": "八道桥沿额济纳河自西向东排开；三道桥为红柳海，观光车一般不停。"}, {"name": "七道桥 · 梦境林", "roman": "QIDAOQIAO", "photo": "assets/qidaoqiao.jpg", "credit": "攻略配图 · 七道桥梦境林", "story": "年轻胡杨黄得最早最透，金色树冠连成海，秋意最浓——午后在这里拍最密的金黄。", "stay": "D3 午后（时长见攻略）", "best": "午后最密金黄", "trans": "乘观光车自四道桥前往", "tags": ["梦境林", "金色树冠", "黄得最早最透"], "advice": "全盛黄金期 10 月上中旬仅约 11 天；错峰首选 10/8–10/15，避开国庆人潮。"}, {"name": "八道桥 · 沙海王国", "roman": "BADAOQIAO", "photo": "assets/badaoqiao.jpg", "credit": "攻略配图 · 八道桥沙海", "story": "巴丹吉林沙漠边缘，胡杨与沙海相接。骑骆驼、等驼队走过沙脊，用一场大漠日落为一整天金色收尾。", "stay": "D3 傍晚 · 大漠日落收尾", "best": "傍晚大漠日落", "trans": "观光车终点 · 景区内禁私家车", "tags": ["沙海王国", "驼影", "大漠日落"], "advice": "景区内禁止私家车，车停游客中心停车场换乘观光车；清晨与傍晚最出片，避开正午顶光。"}];
-var cur=0,prog=0,anim=0,maxP=(STATIONS.length-1)*100;
+var P="rv2-ejina",PTS = [[378, 156], [317, 258], [296, 170], [286, 179], [275, 198], [269, 212]],LAB = [[0, -24, "middle"], [-20, 16, "end"], [-16, -10, "end"], [-16, 4, "end"], [20, -4, "start"], [16, 16, "start"]],STATIONS=[{"name": "居延海日出", "roman": "JUYANHAI", "photo": "assets/juyanhai.jpg", "credit": "攻略配图（示意）· 居延海", "story": "大漠碧海日出：芦苇荡边看日出，万羽红嘴鸥掠水。攻略 D2 约 5 点出发，车程 40 分钟，在 2/3 号码头等光。", "stay": "D2 凌晨出发 · 看日出", "best": "旺季 5:30 开园 · 秋季日出约 6:30", "trans": "达镇出发约 40 分钟车程", "tags": ["芦苇荡", "红嘴鸥", "2/3 号码头"], "advice": "湖边清晨极冷，景区可租防寒服；提前查当日日出时间、赶开园占位。"}, {"name": "黑城遗址 · 怪树林", "roman": "HEICHENG & GUAISHULIN", "photo": "assets/heicheng.jpg", "credit": "攻略配图（示意）· 黑城遗址", "story": "下午进黑城弱水风景区：西夏黑水城、元代亦集乃路故城，黄沙半掩城墙与佛塔；傍晚在怪树林等枯木如戟的逆光剪影与火烧云。", "stay": "D2 下午黑城 · 傍晚怪树林日落", "best": "怪树林逆光剪影配火烧云", "trans": "返镇早餐补觉后出发 · 多在同一套票内含摆渡车", "tags": ["西夏黑水城", "佛塔", "枯木剪影"], "advice": "黑城与怪树林多在同一风景区套票内（含摆渡车）；套票参考价约 210 元，以当年公告为准。"}, {"name": "二道桥 · 倒影林", "roman": "ERDAOQIAO", "photo": "assets/erdaoqiao.jpg", "credit": "攻略配图（示意）· 二道桥倒影林", "story": "胡杨林全天核心日的第一站：水面开阔，清晨无风时金树倒影最完整，晨雾一起宛如仙境。", "stay": "D3 清晨 · 胡杨林一整天", "best": "清晨 6–8 点无风倒影", "trans": "景区观光车串联、招手即停", "tags": ["倒影林", "晨雾", "金树倒影"], "advice": "赶开园先到二道桥拍无风倒影；门票有效期内可二次入园，摄影可分两天拍晨光与日落。"}, {"name": "四道桥 · 英雄林", "roman": "SIDAOQIAO", "photo": "assets/sidaoqiao.jpg", "credit": "攻略配图（示意）· 四道桥英雄林", "story": "胡杨最粗壮苍劲、落叶铺金，是电影《英雄》飞雪与如月金色打斗的取景地。", "stay": "D3 上午（时长见攻略）", "best": "见攻略（避开正午顶光）", "trans": "乘观光车自二道桥前往", "tags": ["英雄林", "百年胡杨", "落叶铺金"], "advice": "一至八道桥沿额济纳河向南排开；三道桥为红柳海，观光车一般不停。"}, {"name": "七道桥 · 梦境林", "roman": "QIDAOQIAO", "photo": "assets/qidaoqiao.jpg", "credit": "攻略配图（示意）· 七道桥梦境林", "story": "年轻胡杨黄得最早最透，金色树冠连成海，秋意最浓——午后在这里拍最密的金黄。", "stay": "D3 午后（时长见攻略）", "best": "午后最密金黄", "trans": "乘观光车自四道桥前往", "tags": ["梦境林", "金色树冠", "黄得最早最透"], "advice": "全盛黄金期 10 月上中旬仅约 11 天；错峰首选 10/8–10/15，避开国庆人潮。"}, {"name": "八道桥 · 沙海王国", "roman": "BADAOQIAO", "photo": "assets/badaoqiao.jpg", "credit": "攻略配图（示意）· 八道桥沙海", "story": "巴丹吉林沙漠边缘，胡杨与沙海相接。骑骆驼、等驼队走过沙脊，用一场大漠日落为一整天金色收尾。", "stay": "D3 傍晚 · 大漠日落收尾", "best": "傍晚大漠日落", "trans": "观光车终点 · 景区内禁私家车", "tags": ["沙海王国", "驼影", "大漠日落"], "advice": "景区内禁止私家车，车停游客中心停车场换乘观光车；清晨与傍晚最出片，避开正午顶光。"}];
+var cur=0,prog=0,anim=0,imgSeq=0,maxP=(STATIONS.length-1)*100;
 var $=function(id){return document.getElementById(id);};
 var svg=$(P+"-svg"),NS="http://www.w3.org/2000/svg";
+if(!svg||!$(P+"-slider")||!$(P+"-photo"))return;
 function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
 var mask=el("mask",{id:P+"-mask"});
 var reveal=el("path",{d:"M378.3 156.4C371.4 164.1 347.4 185.5 337.1 202.4C326.9 219.3 322.3 256.1 316.6 257.6C310.9 259.1 306.3 226.2 302.9 211.6C299.4 197.0 298.9 175.6 296.0 170.2C293.1 164.8 289.1 174.8 285.7 179.4C282.3 184.0 278.3 192.4 275.4 197.8C272.6 203.2 269.7 209.3 268.6 211.6",fill:"none",stroke:"#fff","stroke-width":14,"stroke-linecap":"round",pathLength:1000,"stroke-dasharray":"0 1000"});
@@ -194,8 +195,8 @@ svg.appendChild(north);
 var disc=el("text",{x:624,y:444,"text-anchor":"end","font-size":12,fill:"#9db4cc"});disc.textContent="示意 · 非导航";svg.appendChild(disc);
 STATIONS.forEach(function(s,i){
   var g=el("g",{cursor:"pointer",tabindex:0,role:"button","aria-label":"跳到第 "+(i+1)+" 站 "+s.name});
-  g.appendChild(el("circle",{cx:PTS[i][0],cy:PTS[i][1],r:12,fill:"#f6ecd9",stroke:"#f2762e","stroke-width":2}));
-  var t=el("text",{x:PTS[i][0],y:PTS[i][1]+4,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#0a2038"});
+  g.appendChild(el("circle",{cx:PTS[i][0],cy:PTS[i][1],r:9.5,fill:"#f6ecd9",stroke:"#f2762e","stroke-width":2}));
+  var t=el("text",{x:PTS[i][0],y:PTS[i][1]+4,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#0a2038"});
   t.textContent=i+1;g.appendChild(t);
   var lab=el("text",{x:PTS[i][0]+LAB[i][0],y:PTS[i][1]+LAB[i][1],"text-anchor":LAB[i][2],"font-size":13,fill:"#f6ecd9"});
   lab.textContent=s.name;g.appendChild(lab);
@@ -204,11 +205,14 @@ STATIONS.forEach(function(s,i){
   svg.appendChild(g);
 });
 var total=done.getTotalLength();
+/* station arc-lengths along the drawn route (sequential nearest sample; routes revisit points) */
+var ARC=(function(){var N=Math.max(1,Math.ceil(total/2)),samples=[],a=[];for(var k=0;k<=N;k++){var l=total*k/N;samples.push([l,done.getPointAtLength(l)]);}var start=0;PTS.forEach(function(p){var best=1e9,bi=start;for(var k=start;k<samples.length;k++){var dx=samples[k][1].x-p[0],dy=samples[k][1].y-p[1],dd=Math.sqrt(dx*dx+dy*dy);if(dd<best){best=dd;bi=k;}else if(best<10&&dd>best+36)break;}a.push(samples[bi][0]);start=bi;});return a;})();
+function arcAt(p){p=Math.max(0,Math.min(maxP,p));var seg=Math.min(ARC.length-2,Math.max(0,Math.floor(p/100))),fr=Math.min(1,Math.max(0,p/100-seg));return ARC[seg]+(ARC[seg+1]-ARC[seg])*fr;}
 function pad(n){return ("00"+n).slice(-3);}
 function render(){
-  var s=STATIONS[cur],img=$(P+"-photo");
+  var s=STATIONS[cur],img=$(P+"-photo"),seq=++imgSeq;
   img.style.opacity=0;
-  setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  setTimeout(function(){if(seq!==imgSeq)return;img.onload=function(){if(seq===imgSeq)img.style.opacity=1;};img.onerror=function(){if(seq===imgSeq)img.style.opacity=0;};img.src=s.photo;img.alt=s.name;if(img.complete&&img.naturalWidth)img.style.opacity=1;},120);
   $(P+"-ghost").textContent=pad(cur+1);
   $(P+"-roman").textContent=pad(cur+1)+" · "+s.roman;
   $(P+"-name").textContent=s.name;
@@ -219,15 +223,19 @@ function render(){
   $(P+"-advice").textContent="提醒："+s.advice;
   $(P+"-progress").textContent=pad(cur+1)+" / "+pad(STATIONS.length)+" · "+s.name;
   $(P+"-prev").disabled=cur===0;$(P+"-next").disabled=cur===STATIONS.length-1;
-  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);});
+  $(P+"-prev").setAttribute("aria-label",cur>0?"上一站："+STATIONS[cur-1].name:"已是第一站");
+  $(P+"-next").setAttribute("aria-label",cur<STATIONS.length-1?"下一站："+STATIONS[cur+1].name:"已是最后一站");
+  $(P+"-slider").setAttribute("aria-valuetext","第 "+(cur+1)+" 站，共 "+STATIONS.length+" 站："+s.name);
+  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);if(j===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
 }
 function paint(p){
-  prog=p;
-  var f=maxP?Math.min(1,p/maxP):0;
+  p=Math.max(0,Math.min(maxP,p));prog=p;
+  var L=arcAt(p),f=total?L/total:0;
   reveal.setAttribute("stroke-dasharray",(f*1000)+" 1000");
-  var pt=done.getPointAtLength(total*f);
+  var pt=done.getPointAtLength(L);
   needle.setAttribute("cx",pt.x);needle.setAttribute("cy",pt.y);
-  $(P+"-slider").value=Math.round(p);
+  var sl=$(P+"-slider");sl.value=Math.round(p);
+  sl.style.setProperty("--rv2-fill","calc(11px + (100% - 22px)*"+(maxP?p/maxP:0)+")");
 }
 function go(i){
   cur=Math.max(0,Math.min(STATIONS.length-1,i));render();
@@ -707,14 +715,17 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 
 <!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
 <style>
-#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"]>circle:not(.rv2-halo),#route-v2 svg g[role="button"]>text[font-weight="700"],#lofoten-route-v2 svg g[role="button"]>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]>text[font-weight="700"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"]:focus,#lofoten-route-v2 svg g[role="button"]:focus{outline:none}
+#route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo){stroke:#fff!important;stroke-width:3.5}
+#route-v2 button:focus-visible,#route-v2 input[type=range]:focus-visible,#route-v2 a:focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
 #route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.28)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-on>text[font-weight="700"],#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>text[font-weight="700"]{transform:scale(1.18)}
 #route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
 #route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
 #route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
 @keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
-#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards}
+#route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-pop>text{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards;animation-delay:var(--rv2-pop-delay,0ms)}
 @keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 #route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
 #route-v2 input[type=range]::-webkit-slider-runnable-track,#lofoten-route-v2 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2762e var(--rv2-fill,0%),rgba(157,180,204,.35) var(--rv2-fill,0%))}
@@ -724,7 +735,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 #route-v2 input[type=range]::-moz-range-thumb,#lofoten-route-v2 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e}
 .rv2-rise{animation:rv2Rise .45s ease-out both}
 @keyframes rv2Rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop,.rv2-rise{animation:none}}
+@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop>circle,#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle,#lofoten-route-v2 svg g.rv2-pin-pop>text,.rv2-rise{animation:none}#route-v2 svg g[role="button"]>circle,#route-v2 svg g[role="button"]>text{transition:none}}
 </style>
 <script>
 (function(){
@@ -753,7 +764,7 @@ function curStation(){
 }
 function sync(){
   var max=parseFloat(slider.max)||1,v=parseFloat(slider.value)||0;
-  slider.style.setProperty('--rv2-fill',(v/max*100)+'%');
+  slider.style.setProperty('--rv2-fill','calc(11px + (100% - 22px)*'+(v/max)+')');
   var cur=curStation();
   pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);});
   if(prev)prev.disabled=cur<=0;
@@ -770,20 +781,20 @@ sync();
 /* keep fill + halo in step while the page's own go() animation drives slider.value */
 var rafOn=false;
 function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
-sec.addEventListener('pointerdown',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
-sec.addEventListener('click',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+['pointerdown','click','keydown','change'].forEach(function(ev){sec.addEventListener(ev,function(){if(!rafOn){rafOn=true;requestAnimationFrame(tick);}setTimeout(function(){rafOn=false;sync();},1600);},true);});
 /* entrance: pins pop in stagger, seam draws across then settles back to current station */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var played=false,introAnim=0,userTouched=false;
-sec.addEventListener('pointerdown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
-sec.addEventListener('keydown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+var played=false,introAnim=0,userTouched=false,introActive=false;
+function interruptIntro(){if(userTouched)return;userTouched=true;cancelAnimationFrame(introAnim);if(introActive){introActive=false;slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}}
+sec.addEventListener('pointerdown',interruptIntro,true);
+sec.addEventListener('keydown',interruptIntro,true);
 function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
 function intro(){
   if(played||reduced||userTouched)return;played=true;
-  pins.forEach(function(g,j){g.style.animationDelay=(j*90)+'ms';g.classList.add('rv2-pin-pop');});
+  pins.forEach(function(g,j){g.style.setProperty('--rv2-pop-delay',(j*90)+'ms');g.classList.add('rv2-pin-pop');});
   var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
   if(max<=0)return;
-  var t0=performance.now(),DUR=1250;
+  var t0=performance.now(),DUR=1250;introActive=true;
   (function step(now){
     if(userTouched)return;
     var t=Math.min(1,(now-t0)/DUR);
@@ -792,7 +803,7 @@ function intro(){
     else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
     setSlider(v);
     if(t<1)introAnim=requestAnimationFrame(step);
-    else{setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+    else{introActive=false;setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
   })(t0);
 }
 if('IntersectionObserver' in window){

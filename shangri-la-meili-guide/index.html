@@ -165,7 +165,7 @@
  <div class="rv2-meili-controls">
   <button class="rv2-meili-btn rv2-meili-btn-ghost" id="rv2-meili-prev" type="button">← 上一站</button>
   <input class="rv2-meili-slider" id="rv2-meili-slider" type="range" min="0" max="500" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
-  <span class="rv2-meili-progress" id="rv2-meili-progress">001 / 006</span>
+  <span class="rv2-meili-progress" aria-live="polite" id="rv2-meili-progress">001 / 006</span>
   <button class="rv2-meili-btn" id="rv2-meili-next" type="button">下一站 →</button>
  </div>
  <div class="rv2-meili-atlas" id="rv2-meili-atlas" aria-label="沿线图鉴"></div>
@@ -174,10 +174,11 @@
 <script>
 (function(){
 "use strict";
-var P="rv2-meili",PTS = [[456, 340], [371, 199], [202, 137], [208, 127], [175, 154], [169, 165]],LAB = [[20, 4, "start"], [-20, 4, "end"], [-20, -14, "end"], [20, -8, "start"], [-20, 16, "end"], [20, 20, "start"]],STATIONS=[{"name": "独克宗古城", "roman": "DUKEZONG · 香格里拉", "photo": "assets/dukezong.jpg", "credit": "攻略配图 · 独克宗古城", "story": "藏语意为「月光城」。先在这里宿下适应约 3300 m，傍晚登龟山公园，和众人合力转动巨型转经筒，看古城灯火。", "stay": "Day 1 宿古城 · 前段适应 2–3 天", "best": "傍晚登龟山公园", "trans": "动车至香格里拉站 / 飞迪庆机场（距市区约 5 km）", "tags": ["月光城", "转经筒", "适应海拔"], "advice": "抵达首日不饮酒、不剧烈运动、谨慎洗头洗澡，让身体先适应 3300 m（攻略 Day 1）。"}, {"name": "金沙江月亮湾", "roman": "MOON BEND", "photo": "assets/yueliangwan.jpg", "credit": "攻略配图 · 金沙江月亮湾", "story": "江水在峡谷中画出完美的 Ω 形大拐弯，是进德钦路上第一处震撼。海拔也在这里下到江边约 2000 m。", "stay": "Day 4 进山途中停留（时长见攻略）", "best": "见攻略（进德钦路上）", "trans": "G214 香格里拉→德钦约 180 km / 4 小时途经", "tags": ["Ω 形江湾", "金沙江", "进山第一震撼"], "advice": "这是翻山到德钦的一站，之后经白马雪山垭口、雾浓顶，傍晚抵飞来寺（攻略 Day 4）。"}, {"name": "雾浓顶迎宾台", "roman": "WUNONGDING", "photo": "assets/wunongding.jpg", "credit": "攻略配图 · 雾浓顶十三白塔", "story": "十三座白塔对应梅里十三峰，视野无遮挡，是白天拍群峰全景的最佳机位之一。", "stay": "Day 4 途经（时长见攻略）", "best": "白天拍群峰全景", "trans": "G214 途经 · 月亮湾之后、飞来寺之前", "tags": ["十三白塔", "梅里十三峰", "群峰全景"], "advice": "与十三白塔、梅里十三峰合影后再去飞来寺入住；务必住飞来寺而非德钦县城，方便次日看日出。"}, {"name": "飞来寺 · 日照金山", "roman": "FEILAI TEMPLE", "photo": "assets/jinshan.jpg", "credit": "攻略配图 · 日照金山", "story": "观赏梅里十三峰日照金山的 C 位。日出前约 40 分钟到观景台，看金光逐一点亮卡瓦格博与缅茨姆——成败由晴天概率决定。", "stay": "Day 4 宿飞来寺 · Day 5 清晨守候", "best": "日出前约 40 分钟到观景台", "trans": "G214 抵达 · 次日赴西当进雨崩", "tags": ["日照金山", "卡瓦格博 6740 m", "C 位观景台"], "advice": "10 月是日照金山成功率最高的月份；最佳窗口 10 月中旬–11 月中旬（攻略最佳时间章）。"}, {"name": "雨崩村", "roman": "YUBENG", "photo": "assets/yubeng-village.jpg", "credit": "攻略配图 · 雨崩上下村", "story": "木屋、青稞架与草甸铺在雪山脚下：上村（约 3150 m）离冰湖近、下村（约 3050 m）离神瀑近，夜晚银河清晰。", "stay": "徒步 2–3 天 · Day 5 宿上雨崩", "best": "10 月中旬–11 月中旬（全线窗口）", "trans": "西当换越野车约 40 分钟翻南宗垭口，或徒步约 12 km 进村", "tags": ["徒步者的天堂", "上村 / 下村", "银河"], "advice": "私家车停西当温泉停车场；越野车上雨崩约 200 元/人、下雨崩约 260 元/人（参考价，以现场为准）。"}, {"name": "神瀑", "roman": "SHENPU · 神瀑线", "photo": "assets/shenpu.jpg", "credit": "攻略配图 · 雨崩神瀑", "story": "新手友好的朝圣线：下雨崩出发，穿原始森林与玛尼堆经幡通道到神瀑，当地人顺时针绕瀑三圈、让瀑水淋身祈福。", "stay": "往返约 11–12 km · 4–6 小时", "best": "晴天 10 点–14 点常挂彩虹", "trans": "下雨崩徒步往返 · 最高约 3650 m", "tags": ["朝圣水幕", "经幡通道", "彩虹同框"], "advice": "进阶可另走冰湖线（往返约 14–16 km、7–10 小时）；出村走尼农峡谷约 13 km 下坡，雨季（7–8 月）不建议走尼农线。"}];
-var cur=0,prog=0,anim=0,maxP=(STATIONS.length-1)*100;
+var P="rv2-meili",PTS = [[456, 340], [371, 199], [202, 137], [208, 127], [175, 154], [169, 165]],LAB = [[20, 4, "start"], [-20, 4, "end"], [-20, -14, "end"], [20, -8, "start"], [-20, 16, "end"], [20, 20, "start"]],STATIONS=[{"name": "独克宗古城", "roman": "DUKEZONG · 香格里拉", "photo": "assets/dukezong.jpg", "credit": "攻略配图（示意）· 独克宗古城", "story": "藏语意为「月光城」。先在这里宿下适应约 3300 m，傍晚登龟山公园，和众人合力转动巨型转经筒，看古城灯火。", "stay": "Day 1 宿古城 · 前段适应 2–3 天", "best": "傍晚登龟山公园", "trans": "动车至香格里拉站 / 飞迪庆机场（距市区约 5 km）", "tags": ["月光城", "转经筒", "适应海拔"], "advice": "抵达首日不饮酒、不剧烈运动、谨慎洗头洗澡，让身体先适应 3300 m（攻略 Day 1）。"}, {"name": "金沙江月亮湾", "roman": "MOON BEND", "photo": "assets/yueliangwan.jpg", "credit": "攻略配图（示意）· 金沙江月亮湾", "story": "江水在峡谷中画出完美的 Ω 形大拐弯，是进德钦路上第一处震撼。海拔也在这里下到江边约 2000 m。", "stay": "Day 4 进山途中停留（时长见攻略）", "best": "见攻略（进德钦路上）", "trans": "G214 香格里拉→德钦约 180 km / 4 小时途经", "tags": ["Ω 形江湾", "金沙江", "进山第一震撼"], "advice": "这是翻山到德钦的一站，之后经白马雪山垭口、雾浓顶，傍晚抵飞来寺（攻略 Day 4）。"}, {"name": "雾浓顶迎宾台", "roman": "WUNONGDING", "photo": "assets/wunongding.jpg", "credit": "攻略配图（示意）· 雾浓顶十三白塔", "story": "十三座白塔对应梅里十三峰，视野无遮挡，是白天拍群峰全景的最佳机位之一。", "stay": "Day 4 途经（时长见攻略）", "best": "白天拍群峰全景", "trans": "G214 途经 · 月亮湾之后、飞来寺之前", "tags": ["十三白塔", "梅里十三峰", "群峰全景"], "advice": "与十三白塔、梅里十三峰合影后再去飞来寺入住；务必住飞来寺而非德钦县城，方便次日看日出。"}, {"name": "飞来寺 · 日照金山", "roman": "FEILAI TEMPLE", "photo": "assets/jinshan.jpg", "credit": "攻略配图（示意）· 日照金山", "story": "观赏梅里十三峰日照金山的 C 位。日出前约 40 分钟到观景台，看金光逐一点亮卡瓦格博与缅茨姆——成败由晴天概率决定。", "stay": "Day 4 宿飞来寺 · Day 5 清晨守候", "best": "日出前约 40 分钟到观景台", "trans": "G214 抵达 · 次日赴西当进雨崩", "tags": ["日照金山", "卡瓦格博 6740 m", "C 位观景台"], "advice": "10 月是日照金山成功率最高的月份；最佳窗口 10 月中旬–11 月中旬（攻略最佳时间章）。"}, {"name": "雨崩村", "roman": "YUBENG", "photo": "assets/yubeng-village.jpg", "credit": "攻略配图（示意）· 雨崩上下村", "story": "木屋、青稞架与草甸铺在雪山脚下：上村（约 3150 m）离冰湖近、下村（约 3050 m）离神瀑近，夜晚银河清晰。", "stay": "徒步 2–3 天 · Day 5 宿上雨崩", "best": "10 月中旬–11 月中旬（全线窗口）", "trans": "西当换越野车约 40 分钟翻南宗垭口，或徒步约 12 km 进村", "tags": ["徒步者的天堂", "上村 / 下村", "银河"], "advice": "私家车停西当温泉停车场；越野车上雨崩约 200 元/人、下雨崩约 260 元/人（参考价，以现场为准）。"}, {"name": "神瀑", "roman": "SHENPU · 神瀑线", "photo": "assets/shenpu.jpg", "credit": "攻略配图（示意）· 雨崩神瀑", "story": "新手友好的朝圣线：下雨崩出发，穿原始森林与玛尼堆经幡通道到神瀑，当地人顺时针绕瀑三圈、让瀑水淋身祈福。", "stay": "往返约 11–12 km · 4–6 小时", "best": "晴天 10 点–14 点常挂彩虹", "trans": "下雨崩徒步往返 · 最高约 3650 m", "tags": ["朝圣水幕", "经幡通道", "彩虹同框"], "advice": "进阶可另走冰湖线（往返约 14–16 km、7–10 小时）；出村走尼农峡谷约 13 km 下坡，雨季（7–8 月）不建议走尼农线。"}];
+var cur=0,prog=0,anim=0,imgSeq=0,maxP=(STATIONS.length-1)*100;
 var $=function(id){return document.getElementById(id);};
 var svg=$(P+"-svg"),NS="http://www.w3.org/2000/svg";
+if(!svg||!$(P+"-slider")||!$(P+"-photo"))return;
 function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
 var mask=el("mask",{id:P+"-mask"});
 var reveal=el("path",{d:"M456.2 339.9C448.6 327.3 424.9 287.8 410.8 264.3C396.7 240.9 396.7 216.3 371.5 199.1C346.2 181.9 287.7 171.6 259.5 161.3C231.2 151.0 210.5 143.0 202.0 137.3C193.4 131.6 210.0 125.9 208.0 127.0C206.0 128.2 195.4 139.6 189.8 144.2C184.3 148.8 178.2 151.0 174.7 154.5C171.2 157.9 169.7 163.1 168.7 164.8",fill:"none",stroke:"#fff","stroke-width":14,"stroke-linecap":"round",pathLength:1000,"stroke-dasharray":"0 1000"});
@@ -194,8 +195,8 @@ svg.appendChild(north);
 var disc=el("text",{x:624,y:444,"text-anchor":"end","font-size":12,fill:"#9db4cc"});disc.textContent="示意 · 非导航";svg.appendChild(disc);
 STATIONS.forEach(function(s,i){
   var g=el("g",{cursor:"pointer",tabindex:0,role:"button","aria-label":"跳到第 "+(i+1)+" 站 "+s.name});
-  g.appendChild(el("circle",{cx:PTS[i][0],cy:PTS[i][1],r:12,fill:"#f6ecd9",stroke:"#f2762e","stroke-width":2}));
-  var t=el("text",{x:PTS[i][0],y:PTS[i][1]+4,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#0a2038"});
+  g.appendChild(el("circle",{cx:PTS[i][0],cy:PTS[i][1],r:9,fill:"#f6ecd9",stroke:"#f2762e","stroke-width":2}));
+  var t=el("text",{x:PTS[i][0],y:PTS[i][1]+4,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#0a2038"});
   t.textContent=i+1;g.appendChild(t);
   var lab=el("text",{x:PTS[i][0]+LAB[i][0],y:PTS[i][1]+LAB[i][1],"text-anchor":LAB[i][2],"font-size":13,fill:"#f6ecd9"});
   lab.textContent=s.name;g.appendChild(lab);
@@ -204,11 +205,14 @@ STATIONS.forEach(function(s,i){
   svg.appendChild(g);
 });
 var total=done.getTotalLength();
+/* station arc-lengths along the drawn route (sequential nearest sample; routes revisit points) */
+var ARC=(function(){var N=Math.max(1,Math.ceil(total/2)),samples=[],a=[];for(var k=0;k<=N;k++){var l=total*k/N;samples.push([l,done.getPointAtLength(l)]);}var start=0;PTS.forEach(function(p){var best=1e9,bi=start;for(var k=start;k<samples.length;k++){var dx=samples[k][1].x-p[0],dy=samples[k][1].y-p[1],dd=Math.sqrt(dx*dx+dy*dy);if(dd<best){best=dd;bi=k;}else if(best<10&&dd>best+36)break;}a.push(samples[bi][0]);start=bi;});return a;})();
+function arcAt(p){p=Math.max(0,Math.min(maxP,p));var seg=Math.min(ARC.length-2,Math.max(0,Math.floor(p/100))),fr=Math.min(1,Math.max(0,p/100-seg));return ARC[seg]+(ARC[seg+1]-ARC[seg])*fr;}
 function pad(n){return ("00"+n).slice(-3);}
 function render(){
-  var s=STATIONS[cur],img=$(P+"-photo");
+  var s=STATIONS[cur],img=$(P+"-photo"),seq=++imgSeq;
   img.style.opacity=0;
-  setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  setTimeout(function(){if(seq!==imgSeq)return;img.onload=function(){if(seq===imgSeq)img.style.opacity=1;};img.onerror=function(){if(seq===imgSeq)img.style.opacity=0;};img.src=s.photo;img.alt=s.name;if(img.complete&&img.naturalWidth)img.style.opacity=1;},120);
   $(P+"-ghost").textContent=pad(cur+1);
   $(P+"-roman").textContent=pad(cur+1)+" · "+s.roman;
   $(P+"-name").textContent=s.name;
@@ -219,15 +223,19 @@ function render(){
   $(P+"-advice").textContent="提醒："+s.advice;
   $(P+"-progress").textContent=pad(cur+1)+" / "+pad(STATIONS.length)+" · "+s.name;
   $(P+"-prev").disabled=cur===0;$(P+"-next").disabled=cur===STATIONS.length-1;
-  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);});
+  $(P+"-prev").setAttribute("aria-label",cur>0?"上一站："+STATIONS[cur-1].name:"已是第一站");
+  $(P+"-next").setAttribute("aria-label",cur<STATIONS.length-1?"下一站："+STATIONS[cur+1].name:"已是最后一站");
+  $(P+"-slider").setAttribute("aria-valuetext","第 "+(cur+1)+" 站，共 "+STATIONS.length+" 站："+s.name);
+  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);if(j===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
 }
 function paint(p){
-  prog=p;
-  var f=maxP?Math.min(1,p/maxP):0;
+  p=Math.max(0,Math.min(maxP,p));prog=p;
+  var L=arcAt(p),f=total?L/total:0;
   reveal.setAttribute("stroke-dasharray",(f*1000)+" 1000");
-  var pt=done.getPointAtLength(total*f);
+  var pt=done.getPointAtLength(L);
   needle.setAttribute("cx",pt.x);needle.setAttribute("cy",pt.y);
-  $(P+"-slider").value=Math.round(p);
+  var sl=$(P+"-slider");sl.value=Math.round(p);
+  sl.style.setProperty("--rv2-fill","calc(11px + (100% - 22px)*"+(maxP?p/maxP:0)+")");
 }
 function go(i){
   cur=Math.max(0,Math.min(STATIONS.length-1,i));render();
@@ -759,14 +767,17 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 
 <!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
 <style>
-#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"]>circle:not(.rv2-halo),#route-v2 svg g[role="button"]>text[font-weight="700"],#lofoten-route-v2 svg g[role="button"]>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]>text[font-weight="700"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"]:focus,#lofoten-route-v2 svg g[role="button"]:focus{outline:none}
+#route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo){stroke:#fff!important;stroke-width:3.5}
+#route-v2 button:focus-visible,#route-v2 input[type=range]:focus-visible,#route-v2 a:focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
 #route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.28)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-on>text[font-weight="700"],#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>text[font-weight="700"]{transform:scale(1.18)}
 #route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
 #route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
 #route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
 @keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
-#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards}
+#route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-pop>text{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards;animation-delay:var(--rv2-pop-delay,0ms)}
 @keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 #route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
 #route-v2 input[type=range]::-webkit-slider-runnable-track,#lofoten-route-v2 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2762e var(--rv2-fill,0%),rgba(157,180,204,.35) var(--rv2-fill,0%))}
@@ -776,7 +787,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 #route-v2 input[type=range]::-moz-range-thumb,#lofoten-route-v2 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e}
 .rv2-rise{animation:rv2Rise .45s ease-out both}
 @keyframes rv2Rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop,.rv2-rise{animation:none}}
+@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop>circle,#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle,#lofoten-route-v2 svg g.rv2-pin-pop>text,.rv2-rise{animation:none}#route-v2 svg g[role="button"]>circle,#route-v2 svg g[role="button"]>text{transition:none}}
 </style>
 <script>
 (function(){
@@ -805,7 +816,7 @@ function curStation(){
 }
 function sync(){
   var max=parseFloat(slider.max)||1,v=parseFloat(slider.value)||0;
-  slider.style.setProperty('--rv2-fill',(v/max*100)+'%');
+  slider.style.setProperty('--rv2-fill','calc(11px + (100% - 22px)*'+(v/max)+')');
   var cur=curStation();
   pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);});
   if(prev)prev.disabled=cur<=0;
@@ -822,20 +833,20 @@ sync();
 /* keep fill + halo in step while the page's own go() animation drives slider.value */
 var rafOn=false;
 function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
-sec.addEventListener('pointerdown',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
-sec.addEventListener('click',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+['pointerdown','click','keydown','change'].forEach(function(ev){sec.addEventListener(ev,function(){if(!rafOn){rafOn=true;requestAnimationFrame(tick);}setTimeout(function(){rafOn=false;sync();},1600);},true);});
 /* entrance: pins pop in stagger, seam draws across then settles back to current station */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var played=false,introAnim=0,userTouched=false;
-sec.addEventListener('pointerdown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
-sec.addEventListener('keydown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+var played=false,introAnim=0,userTouched=false,introActive=false;
+function interruptIntro(){if(userTouched)return;userTouched=true;cancelAnimationFrame(introAnim);if(introActive){introActive=false;slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}}
+sec.addEventListener('pointerdown',interruptIntro,true);
+sec.addEventListener('keydown',interruptIntro,true);
 function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
 function intro(){
   if(played||reduced||userTouched)return;played=true;
-  pins.forEach(function(g,j){g.style.animationDelay=(j*90)+'ms';g.classList.add('rv2-pin-pop');});
+  pins.forEach(function(g,j){g.style.setProperty('--rv2-pop-delay',(j*90)+'ms');g.classList.add('rv2-pin-pop');});
   var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
   if(max<=0)return;
-  var t0=performance.now(),DUR=1250;
+  var t0=performance.now(),DUR=1250;introActive=true;
   (function step(now){
     if(userTouched)return;
     var t=Math.min(1,(now-t0)/DUR);
@@ -844,7 +855,7 @@ function intro(){
     else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
     setSlider(v);
     if(t<1)introAnim=requestAnimationFrame(step);
-    else{setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+    else{introActive=false;setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
   })(t0);
 }
 if('IntersectionObserver' in window){

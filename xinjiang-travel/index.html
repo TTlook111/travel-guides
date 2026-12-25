@@ -166,7 +166,7 @@
  <div class="rv2-xj-controls">
   <button class="rv2-xj-btn ghost" id="rv2-xj-prev" type="button">← 上一站</button>
   <input class="rv2-xj-slider" id="rv2-xj-slider" type="range" min="0" max="400" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
-  <span class="rv2-xj-progress" id="rv2-xj-progress">001 / 005</span>
+  <span class="rv2-xj-progress" aria-live="polite" id="rv2-xj-progress">001 / 005</span>
   <button class="rv2-xj-btn" id="rv2-xj-next" type="button">下一站 →</button>
  </div>
  <div class="rv2-xj-atlas" id="rv2-xj-atlas" style="grid-template-columns:repeat(5,1fr)" aria-label="沿线图鉴"></div>
@@ -175,10 +175,11 @@
 <script>
 (function(){
 "use strict";
-var PTS = [[313, 416], [273, 117], [283, 40], [303, 58], [428, 161]], ROUTE = 'M313.2 416.3C304.4 404.1 284.0 365.1 260.1 343.1C236.2 321.1 176.0 309.4 170.0 284.3C163.9 259.2 206.7 214.5 223.6 192.3C240.5 170.0 263.3 163.4 271.5 150.8C279.8 138.3 272.0 129.5 273.1 116.9C274.2 104.3 276.7 88.2 278.3 75.4C280.0 62.6 278.8 42.9 283.0 40.0C287.2 37.1 302.8 49.0 303.3 58.1C303.8 67.1 291.2 84.5 286.1 94.3C281.1 104.1 266.2 108.7 273.1 116.9C280.1 125.1 304.5 133.2 327.8 143.3C351.1 153.3 396.1 174.3 412.7 177.2C429.4 180.1 425.3 163.4 427.8 160.6', ST=[{"name": "乌鲁木齐 · 集合", "roman": "URUMQI", "photo": "assets/summer-grassland.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "集合日：乌鲁木齐集合、租车、补给，国际大巴扎吃手抓饭、买干果。", "stay": "Day 1（集合日）", "best": "出发前补给齐整", "transport": "飞抵乌鲁木齐", "tags": ["集合", "租车补给", "大巴扎"], "advice": "新疆一天开 500 km 是常态，别排太满，每天车程控制在 6–8 小时以内。", "dx": 20, "dy": 18, "anchor": "start"}, {"name": "布尔津 · 五彩滩", "roman": "BURQIN / WUCAITAN", "photo": "assets/autumn-mist-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "穿古尔班通古特沙漠到布尔津，傍晚到五彩滩看雅丹日落。", "stay": "Day 2（停留见攻略）", "best": "傍晚雅丹日落", "transport": "乌鲁木齐出发约 680 km", "tags": ["五彩滩", "雅丹日落", "沙漠公路"], "advice": "这一天车程最长，早出发，把日落留给五彩滩。", "dx": -20, "dy": -8, "anchor": "end"}, {"name": "喀纳斯", "roman": "KANAS LAKE", "photo": "assets/autumn-moon-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "喀纳斯湖与三湾（神仙湾 / 月亮湾 / 卧龙湾），9 月中下旬白桦林金黄，月亮湾晨雾最出片。", "stay": "Day 3（停留见攻略）", "best": "9 月中下旬秋色", "transport": "布尔津出发约 180 km", "tags": ["喀纳斯湖", "月亮湾晨雾", "白桦林"], "advice": "阿尔泰山深处的变色湖，9 月湖水蓝得像宝石；旺季住宿提前 2–4 周订。", "dx": 20, "dy": -10, "anchor": "start"}, {"name": "禾木", "roman": "HEMU VILLAGE", "photo": "assets/winter-hemu.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "禾木村、晨雾炊烟，清晨登观景台看禾木晨曦，是新疆最经典的画面。", "stay": "Day 4（停留见攻略）", "best": "清晨晨雾炊烟", "transport": "喀纳斯出发约 70 km", "tags": ["禾木村", "晨雾炊烟", "观景台"], "advice": "昼夜温差可达 15℃ 以上，冲锋衣 + 短袖都要带；紫外线强，做好防晒。", "dx": 20, "dy": 16, "anchor": "start"}, {"name": "可可托海", "roman": "KEKETUOHAI", "photo": "assets/kanas-lake.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "可可托海、额尔齐斯大峡谷，花岗岩奇峰与额尔齐斯河源头；次日约 500 km 返回乌鲁木齐。", "stay": "Day 5（停留见攻略）", "best": "峡谷与河源（见攻略）", "transport": "禾木出发约 300 km", "tags": ["额尔齐斯大峡谷", "花岗岩奇峰", "河源"], "advice": "Day 6 返程还车、解散，长途驾驶轮换休息。", "dx": 0, "dy": 36, "anchor": "middle"}];
-var cur=0,prog=0,anim=0,MAX=(ST.length-1)*100;
+var PTS = [[313, 416], [273, 117], [283, 40], [303, 58], [428, 161]], ROUTE = 'M313.2 416.3C304.4 404.1 284.0 365.1 260.1 343.1C236.2 321.1 176.0 309.4 170.0 284.3C163.9 259.2 206.7 214.5 223.6 192.3C240.5 170.0 263.3 163.4 271.5 150.8C279.8 138.3 272.0 129.5 273.1 116.9C274.2 104.3 276.7 88.2 278.3 75.4C280.0 62.6 278.8 42.9 283.0 40.0C287.2 37.1 302.8 49.0 303.3 58.1C303.8 67.1 291.2 84.5 286.1 94.3C281.1 104.1 266.2 108.7 273.1 116.9C280.1 125.1 304.5 133.2 327.8 143.3C351.1 153.3 396.1 174.3 412.7 177.2C429.4 180.1 425.3 163.4 427.8 160.6', ST=[{"name": "乌鲁木齐 · 集合", "roman": "URUMQI", "photo": "assets/summer-grassland.jpg", "credit": "示意配图 · 非本站实景（AI 生成，见页脚说明）", "story": "集合日：乌鲁木齐集合、租车、补给，国际大巴扎吃手抓饭、买干果。", "stay": "Day 1（集合日）", "best": "出发前补给齐整", "transport": "飞抵乌鲁木齐", "tags": ["集合", "租车补给", "大巴扎"], "advice": "新疆一天开 500 km 是常态，别排太满，每天车程控制在 6–8 小时以内。", "dx": 20, "dy": 18, "anchor": "start"}, {"name": "布尔津 · 五彩滩", "roman": "BURQIN / WUCAITAN", "photo": "assets/autumn-mist-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "穿古尔班通古特沙漠到布尔津，傍晚到五彩滩看雅丹日落。", "stay": "Day 2（停留见攻略）", "best": "傍晚雅丹日落", "transport": "乌鲁木齐出发约 680 km", "tags": ["五彩滩", "雅丹日落", "沙漠公路"], "advice": "这一天车程最长，早出发，把日落留给五彩滩。", "dx": -20, "dy": -8, "anchor": "end"}, {"name": "喀纳斯", "roman": "KANAS LAKE", "photo": "assets/autumn-moon-bay.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "喀纳斯湖与三湾（神仙湾 / 月亮湾 / 卧龙湾），9 月中下旬白桦林金黄，月亮湾晨雾最出片。", "stay": "Day 3（停留见攻略）", "best": "9 月中下旬秋色", "transport": "布尔津出发约 180 km", "tags": ["喀纳斯湖", "月亮湾晨雾", "白桦林"], "advice": "阿尔泰山深处的变色湖，9 月湖水蓝得像宝石；旺季住宿提前 2–4 周订。", "dx": 20, "dy": -14, "anchor": "start"}, {"name": "禾木", "roman": "HEMU VILLAGE", "photo": "assets/winter-hemu.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "禾木村、晨雾炊烟，清晨登观景台看禾木晨曦，是新疆最经典的画面。", "stay": "Day 4（停留见攻略）", "best": "清晨晨雾炊烟", "transport": "喀纳斯出发约 70 km", "tags": ["禾木村", "晨雾炊烟", "观景台"], "advice": "昼夜温差可达 15℃ 以上，冲锋衣 + 短袖都要带；紫外线强，做好防晒。", "dx": 20, "dy": 20, "anchor": "start"}, {"name": "可可托海", "roman": "KEKETUOHAI", "photo": "assets/kanas-lake.jpg", "credit": "示意配图 · 非本站实景（AI 生成，见页脚说明）", "story": "可可托海、额尔齐斯大峡谷，花岗岩奇峰与额尔齐斯河源头；次日约 500 km 返回乌鲁木齐。", "stay": "Day 5（停留见攻略）", "best": "峡谷与河源（见攻略）", "transport": "禾木出发约 300 km", "tags": ["额尔齐斯大峡谷", "花岗岩奇峰", "河源"], "advice": "Day 6 返程还车、解散，长途驾驶轮换休息。", "dx": 0, "dy": 36, "anchor": "middle"}];
+var cur=0,prog=0,anim=0,imgSeq=0,MAX=(ST.length-1)*100;
 var $=function(id){return document.getElementById(id);};
 var svg=$('rv2-xj-svg'),NS='http://www.w3.org/2000/svg';
+if(!svg||!$('rv2-xj-slider')||!$('rv2-xj-photo'))return;
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
 var defs=el('defs',{}),mask=el('mask',{id:'rv2-xj-mask',maskUnits:'userSpaceOnUse',x:0,y:0,width:640,height:460});
 var maskPath=el('path',{d:ROUTE,fill:'none',stroke:'#fff','stroke-width':10,'stroke-linecap':'round'});
@@ -189,7 +190,7 @@ svg.appendChild(done);
 var needle=el('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3});svg.appendChild(needle);
 ST.forEach(function(s,i){
  var g=el('g',{cursor:'pointer',tabindex:0,role:'button','aria-label':'跳到第 '+(i+1)+' 站 '+s.name});
- g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+ g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:12,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
  var t=el('text',{x:PTS[i][0],y:PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});t.textContent=i+1;g.appendChild(t);
  var lab=el('text',{x:PTS[i][0]+s.dx,y:PTS[i][1]+s.dy,'font-size':13,fill:'#f6ecd9','text-anchor':s.anchor||'start'});lab.textContent=s.name;g.appendChild(lab);
  g.addEventListener('click',function(){go(i);});
@@ -197,11 +198,14 @@ ST.forEach(function(s,i){
  svg.appendChild(g);
 });
 var total=done.getTotalLength();
+/* station arc-lengths along the drawn route (sequential nearest sample; routes revisit points) */
+var ARC=(function(){var N=Math.max(1,Math.ceil(total/2)),samples=[],a=[];for(var k=0;k<=N;k++){var l=total*k/N;samples.push([l,done.getPointAtLength(l)]);}var start=0;PTS.forEach(function(p){var best=1e9,bi=start;for(var k=start;k<samples.length;k++){var dx=samples[k][1].x-p[0],dy=samples[k][1].y-p[1],dd=Math.sqrt(dx*dx+dy*dy);if(dd<best){best=dd;bi=k;}else if(best<10&&dd>best+36)break;}a.push(samples[bi][0]);start=bi;});return a;})();
+function arcAt(p){p=Math.max(0,Math.min(MAX,p));var seg=Math.min(ARC.length-2,Math.max(0,Math.floor(p/100))),fr=Math.min(1,Math.max(0,p/100-seg));return ARC[seg]+(ARC[seg+1]-ARC[seg])*fr;}
 function pad(i){return ('00'+(i+1)).slice(-3);}
 function render(){
- var s=ST[cur],img=$('rv2-xj-photo');
+ var s=ST[cur],img=$('rv2-xj-photo'),seq=++imgSeq;
  img.style.opacity=0;
- setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+ setTimeout(function(){if(seq!==imgSeq)return;img.onload=function(){if(seq===imgSeq)img.style.opacity=1;};img.onerror=function(){if(seq===imgSeq)img.style.opacity=0;};img.src=s.photo;img.alt=s.name;if(img.complete&&img.naturalWidth)img.style.opacity=1;},120);
  $('rv2-xj-ghost').textContent=pad(cur);
  $('rv2-xj-roman').textContent=pad(cur)+' · '+s.roman;
  $('rv2-xj-name').textContent=s.name;
@@ -212,14 +216,18 @@ function render(){
  $('rv2-xj-advice').textContent=s.advice;
  $('rv2-xj-progress').textContent=pad(cur)+' / '+pad(ST.length-1)+' · '+s.name;
  $('rv2-xj-prev').disabled=cur===0;$('rv2-xj-next').disabled=cur===ST.length-1;
- document.querySelectorAll('#rv2-xj-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);});
+ $('rv2-xj-prev').setAttribute('aria-label',cur>0?'上一站：'+ST[cur-1].name:'已是第一站');
+ $('rv2-xj-next').setAttribute('aria-label',cur<ST.length-1?'下一站：'+ST[cur+1].name:'已是最后一站');
+ $('rv2-xj-slider').setAttribute('aria-valuetext','第 '+(cur+1)+' 站，共 '+ST.length+' 站：'+s.name);
+ document.querySelectorAll('#rv2-xj-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);if(j===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
 }
 function paint(p){
- prog=p;var L=total*(MAX?p/MAX:0);
+ p=Math.max(0,Math.min(MAX,p));prog=p;var L=arcAt(p);
  maskPath.setAttribute('stroke-dasharray',L+' '+(total+10));
  var pt=done.getPointAtLength(Math.min(total,L));
  needle.setAttribute('cx',pt.x);needle.setAttribute('cy',pt.y);
- $('rv2-xj-slider').value=Math.round(p);
+ var sl=$('rv2-xj-slider');sl.value=Math.round(p);
+ sl.style.setProperty('--rv2-fill','calc(11px + (100% - 22px)*'+(MAX?p/MAX:0)+')');
 }
 function go(i){
  cur=Math.max(0,Math.min(ST.length-1,i));render();cancelAnimationFrame(anim);
@@ -642,14 +650,17 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 
 <!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
 <style>
-#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"]>circle:not(.rv2-halo),#route-v2 svg g[role="button"]>text[font-weight="700"],#lofoten-route-v2 svg g[role="button"]>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]>text[font-weight="700"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"]:focus,#lofoten-route-v2 svg g[role="button"]:focus{outline:none}
+#route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo){stroke:#fff!important;stroke-width:3.5}
+#route-v2 button:focus-visible,#route-v2 input[type=range]:focus-visible,#route-v2 a:focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
 #route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.28)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-on>text[font-weight="700"],#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>text[font-weight="700"]{transform:scale(1.18)}
 #route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
 #route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
 #route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
 @keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
-#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards}
+#route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-pop>text{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards;animation-delay:var(--rv2-pop-delay,0ms)}
 @keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 #route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
 #route-v2 input[type=range]::-webkit-slider-runnable-track,#lofoten-route-v2 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2762e var(--rv2-fill,0%),rgba(157,180,204,.35) var(--rv2-fill,0%))}
@@ -659,7 +670,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 #route-v2 input[type=range]::-moz-range-thumb,#lofoten-route-v2 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6ecd9;border:3px solid #f2762e}
 .rv2-rise{animation:rv2Rise .45s ease-out both}
 @keyframes rv2Rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop,.rv2-rise{animation:none}}
+@media(prefers-reduced-motion:reduce){#route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo,#route-v2 svg g.rv2-pin-pop>circle,#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle,#lofoten-route-v2 svg g.rv2-pin-pop>text,.rv2-rise{animation:none}#route-v2 svg g[role="button"]>circle,#route-v2 svg g[role="button"]>text{transition:none}}
 </style>
 <script>
 (function(){
@@ -688,7 +699,7 @@ function curStation(){
 }
 function sync(){
   var max=parseFloat(slider.max)||1,v=parseFloat(slider.value)||0;
-  slider.style.setProperty('--rv2-fill',(v/max*100)+'%');
+  slider.style.setProperty('--rv2-fill','calc(11px + (100% - 22px)*'+(v/max)+')');
   var cur=curStation();
   pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);});
   if(prev)prev.disabled=cur<=0;
@@ -705,20 +716,20 @@ sync();
 /* keep fill + halo in step while the page's own go() animation drives slider.value */
 var rafOn=false;
 function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
-sec.addEventListener('pointerdown',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
-sec.addEventListener('click',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+['pointerdown','click','keydown','change'].forEach(function(ev){sec.addEventListener(ev,function(){if(!rafOn){rafOn=true;requestAnimationFrame(tick);}setTimeout(function(){rafOn=false;sync();},1600);},true);});
 /* entrance: pins pop in stagger, seam draws across then settles back to current station */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var played=false,introAnim=0,userTouched=false;
-sec.addEventListener('pointerdown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
-sec.addEventListener('keydown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+var played=false,introAnim=0,userTouched=false,introActive=false;
+function interruptIntro(){if(userTouched)return;userTouched=true;cancelAnimationFrame(introAnim);if(introActive){introActive=false;slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}}
+sec.addEventListener('pointerdown',interruptIntro,true);
+sec.addEventListener('keydown',interruptIntro,true);
 function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
 function intro(){
   if(played||reduced||userTouched)return;played=true;
-  pins.forEach(function(g,j){g.style.animationDelay=(j*90)+'ms';g.classList.add('rv2-pin-pop');});
+  pins.forEach(function(g,j){g.style.setProperty('--rv2-pop-delay',(j*90)+'ms');g.classList.add('rv2-pin-pop');});
   var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
   if(max<=0)return;
-  var t0=performance.now(),DUR=1250;
+  var t0=performance.now(),DUR=1250;introActive=true;
   (function step(now){
     if(userTouched)return;
     var t=Math.min(1,(now-t0)/DUR);
@@ -727,7 +738,7 @@ function intro(){
     else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
     setSlider(v);
     if(t<1)introAnim=requestAnimationFrame(step);
-    else{setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+    else{introActive=false;setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
   })(t0);
 }
 if('IntersectionObserver' in window){

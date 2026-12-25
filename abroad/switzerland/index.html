@@ -115,6 +115,9 @@
 .rv2-ch-pin{cursor:pointer}
 .rv2-ch-pin:focus{outline:none}
 .rv2-ch-pin:focus circle{stroke:#fff;stroke-width:3}
+.rv2-ch-btn{min-height:44px}.rv2-ch-slider{height:36px}
+.rv2-ch-btn:focus-visible,.rv2-ch-slider:focus-visible,.rv2-ch-atlas button:focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
+@media(max-width:560px){.rv2-ch-slider{order:3;flex-basis:100%}.rv2-ch-progress{order:2}.rv2-ch-controls{gap:10px}}
 .rv2-ch-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
 @media(max-width:820px){.rv2-ch-grid{grid-template-columns:1fr}.rv2-ch-atlas{grid-template-columns:repeat(2,1fr)}.rv2-ch-info{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rv2-ch-photo img{transition:none}}
@@ -168,7 +171,7 @@
  <div class="rv2-ch-controls">
   <button class="rv2-ch-btn ghost" id="rv2-ch-prev" type="button">← 上一站</button>
   <input class="rv2-ch-slider" id="rv2-ch-slider" type="range" min="0" max="500" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
-  <span class="rv2-ch-progress" id="rv2-ch-progress">001 / 006</span>
+  <span class="rv2-ch-progress" id="rv2-ch-progress" aria-live="polite">001 / 006</span>
   <button class="rv2-ch-btn" id="rv2-ch-next" type="button">下一站 →</button>
  </div>
  <div class="rv2-ch-atlas" id="rv2-ch-atlas" aria-label="沿线图鉴"></div>
@@ -178,16 +181,24 @@
 (function(){
 "use strict";
 var STATIONS=[{"name": "卢塞恩", "roman": "LUCERNE", "photo": "assets/ch-lucerne.jpg", "credit": "攻略配图", "story": "抵达瑞士，走进中世纪湖滨城：卡佩尔廊桥与水塔、垂死狮子像、老城广场，傍晚在琉森湖畔散步。", "stay": "1 晚（Day 1 宿老城 / 湖畔）", "best": "下午至傍晚（攻略 Day 1 时刻）", "transport": "苏黎世机场火车约 41 分钟 · 通票覆盖", "tags": ["卡佩尔廊桥", "水塔", "琉森湖", "金色环线起点"], "advice": "苏黎世机场地下直接上火车、班次密集；机场站激活通票、随到随走。"}, {"name": "龙疆湖", "roman": "LUNGERN", "photo": "assets/ch-lungern.jpg", "credit": "攻略配图", "story": "蓝绿色龙疆湖配红顶木屋，山坡教堂俯瞰 S 弯——它就在卢塞恩到因特拉肯的火车线上，下车拍红屋蓝湖。", "stay": "Day 2 午后下车停留（见攻略）", "best": "14:40 上坡教堂拍 S 弯（攻略时刻）", "transport": "卢塞恩 → 因特拉肯火车线中途下车", "tags": ["红顶木屋", "S 弯俯拍", "碧绿湖水"], "advice": "经典俯拍机位在村后山坡的小教堂 Bruderklausenkapelle，从车站步行上坡约 15 分钟，别只在火车站平拍。"}, {"name": "因特拉肯与两湖", "roman": "INTERLAKEN", "photo": "assets/ch-iseltwald.jpg", "credit": "攻略配图", "story": "图恩湖与布里恩茨湖夹着的小镇，少女峰地区门户。布里恩茨湖水色最碧，伊瑟尔特瓦尔德半岛木质栈桥是《爱的迫降》取景处。", "stay": "基地 2–3 晚（住宿章建议）", "best": "见攻略（两湖游船通票免费覆盖）", "transport": "Day 2 瑞吉游船 + 齿轨火车后南下，傍晚抵达", "tags": ["两湖游船", "伊瑟尔特瓦尔德", "滑翔伞", "少女峰门户"], "advice": "两湖方向别坐反：Iseltwald 在布里恩茨湖（东）、施皮茨在图恩湖（西）；滑翔伞受天气影响大，建议预留半天弹性。住 Interlaken Ost 东站附近上峰最方便。"}, {"name": "少女峰地区", "roman": "JUNGFRAU REGION", "photo": "assets/ch-lauterbrunnen.jpg", "credit": "攻略配图", "story": "艾格、僧侣、少女三座名峰围合的高山谷地：Day 3 登少女峰「欧洲之巅」，Day 4 格林德瓦 First 悬崖栈道，再下到 72 条瀑布的劳特布龙嫩。", "stay": "Day 3–4 两日（宿因特拉肯 / 文根）", "best": "早班上山（Day 3 攻略 07:30 出发）", "transport": "齿轨火车 / 艾格快线登顶；First 缆车", "tags": ["少女峰 3454m", "First 悬崖栈道", "劳特布龙嫩瀑布"], "advice": "山顶 3454m 易高反、别剧烈运动；天气差时山顶一片白，可果断改去 First。出发前看官网 webcam。"}, {"name": "采尔马特", "roman": "ZERMATT", "photo": "assets/ch-matterhorn.jpg", "credit": "攻略配图", "story": "无车高山小镇，抬头就是金字塔形的马特洪峰。Day 6 清晨齿轨火车上戈尔内格拉特，再走五湖徒步，在倒影湖里看峰。", "stay": "2 晚（Day 5–6 宿镇中心 / 靠南）", "best": "日出日照金山（夏季约 5:30–6:00）", "transport": "火车约 2 小时（施皮茨换乘）· 通票覆盖", "tags": ["马特洪峰 4478m", "戈尔内格拉特", "五湖徒步", "无车小镇"], "advice": "看马特洪峰全凭天气，午后极易起云；经典机位是教堂桥 Kirchbrücke 与镇南河畔，别只在镇中心干等。"}, {"name": "蒙特勒与拉沃", "roman": "MONTREUX · LAVAUX", "photo": "assets/ch-lavaux.jpg", "credit": "攻略配图", "story": "湖畔城堡与葡萄园梯田：水上西庸城堡入内参观，沿拉沃葡萄园精华段走到沃韦，看日内瓦湖日落。次日 Day 8 日内瓦离境。", "stay": "1 晚（Day 7 宿蒙特勒 / 沃韦）", "best": "傍晚沃韦湖畔日落（攻略 Day 7）", "transport": "火车约 2.5 小时 · 通票覆盖", "tags": ["西庸城堡", "拉沃梯田", "日内瓦湖日落"], "advice": "这里是法语区，周日酒庄与商店多关门，徒步安排在工作日；梯田几乎无遮挡，夏季务必防晒、带足水。"}];
-var cur=0,prog=0,anim=0,MAX=(STATIONS.length-1)*100;
+var cur=0,prog=0,anim=0,MAX=(STATIONS.length-1)*100,renderSeq=0;
+/* arc-length fraction of each station along the seam (stations are NOT
+   equally spaced on the path; slider ticks are) */
+var ARC=[0,0.0926,0.1702,0.2168,0.5677,1];
 var $=function(id){return document.getElementById(id);};
 var P="rv2-ch";
 var done=$(P+"-done"),reveal=$(P+"-reveal"),needle=$(P+"-needle"),slider=$(P+"-slider");
+if(!done||!reveal||!needle||!slider||!$(P+"-atlas"))return;
 var total=done.getTotalLength();
 function pad(n){return ("00"+n).slice(-3);}
 function render(){
   var s=STATIONS[cur];
-  var img=$(P+"-photo");img.style.opacity=0;
-  setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  var img=$(P+"-photo"),seq=++renderSeq;img.style.opacity=0;
+  setTimeout(function(){if(seq!==renderSeq)return;
+    img.onload=function(){if(seq===renderSeq)img.style.opacity=1;};
+    img.onerror=function(){if(seq===renderSeq){img.style.opacity=1;img.alt=s.name+"（配图加载失败）";}};
+    img.src=s.photo;img.alt=s.name+"（攻略配图）";
+    if(img.complete&&img.naturalWidth)img.style.opacity=1;},120);
   $(P+"-ghost").textContent=pad(cur+1);
   $(P+"-roman").textContent=pad(cur+1)+" \u00b7 "+s.roman;
   $(P+"-name").textContent=s.name;
@@ -197,19 +208,25 @@ function render(){
   $(P+"-tags").innerHTML=s.tags.map(function(t){return "<span>"+t+"</span>";}).join("");
   $(P+"-advice").textContent=s.advice;
   $(P+"-progress").textContent=pad(cur+1)+" / "+pad(STATIONS.length)+" \u00b7 "+s.name;
-  $(P+"-prev").disabled=cur===0;$(P+"-next").disabled=cur===STATIONS.length-1;
-  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);});
-  document.querySelectorAll("#route-v2 ."+P+"-pin circle").forEach(function(c,j){c.setAttribute("fill",j===cur?"#f2762e":"#f6ecd9");});
+  var pv=$(P+"-prev"),nx=$(P+"-next");
+  pv.disabled=cur===0;nx.disabled=cur===STATIONS.length-1;
+  pv.textContent=cur===0?"← 上一站":"← 上一站 · "+STATIONS[cur-1].name;
+  nx.textContent=cur===STATIONS.length-1?"下一站 →":"下一站 · "+STATIONS[cur+1].name+" →";
+  slider.setAttribute("aria-valuetext","第 "+(cur+1)+" 站 / 共 "+STATIONS.length+" 站 · "+s.name);
+  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);b.setAttribute("aria-pressed",String(j===cur));});
+  document.querySelectorAll("#route-v2 ."+P+"-pin circle:not(.rv2-halo):not(.rv2-hit)").forEach(function(c,j){c.setAttribute("fill",j===cur?"#f2762e":"#f6ecd9");});
 }
 function paint(p){
-  prog=p;var frac=MAX?Math.min(1,p/MAX):0;
+  p=Math.max(0,Math.min(MAX,isFinite(p)?p:0));prog=p;
+  var seg=Math.min(STATIONS.length-2,Math.floor(p/100)),t=(p-seg*100)/100;
+  var frac=ARC[seg]+(ARC[seg+1]-ARC[seg])*t;
   reveal.setAttribute("stroke-dashoffset",String(1000*(1-frac)));
   var pt=done.getPointAtLength(total*frac);
   needle.setAttribute("cx",pt.x);needle.setAttribute("cy",pt.y);
   slider.value=Math.round(p);
 }
 function go(i){
-  cur=Math.max(0,Math.min(STATIONS.length-1,i));render();
+  if(!isFinite(i))return;cur=Math.max(0,Math.min(STATIONS.length-1,Math.round(i)));render();
   cancelAnimationFrame(anim);
   var from=prog,to=cur*100,t0=performance.now();
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){paint(to);return;}
@@ -231,7 +248,7 @@ document.querySelectorAll("#route-v2 ."+P+"-pin").forEach(function(g){
 var atlas=$(P+"-atlas");
 STATIONS.forEach(function(s,i){
   var b=document.createElement("button");b.type="button";
-  b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="'+P+'-atlas-body"><span class="no">'+pad(i+1)+" \u00b7 "+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+" \u00b7 "+s.tags.slice(0,2).join(" / ")+"</span></span>";
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'（攻略配图）" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="'+P+'-atlas-body"><span class="no">'+pad(i+1)+" \u00b7 "+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+" \u00b7 "+s.tags.slice(0,2).join(" / ")+"</span></span>";
   b.addEventListener("click",function(){go(i);document.getElementById("route-v2").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
   atlas.appendChild(b);
 });
@@ -1047,13 +1064,13 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 
 <!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
 <style>
-#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"],#lofoten-route-v2 svg g[role="button"]{transform-box:view-box;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
 #route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.28)}
-#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
+#route-v2 svg g.rv2-pin-on,#lofoten-route-v2 svg g.rv2-pin-on{transform:scale(1.15)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo):not(.rv2-hit),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo):not(.rv2-hit){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
 #route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
 #route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
-@keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
+@keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:24}100%{opacity:0;r:24}}
 #route-v2 svg g.rv2-pin-pop,#lofoten-route-v2 svg g.rv2-pin-pop{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards}
 @keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 #route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
@@ -1082,6 +1099,8 @@ pins.forEach(function(g){
   halo.setAttribute('cx',c.getAttribute('cx'));halo.setAttribute('cy',c.getAttribute('cy'));
   halo.setAttribute('r',16);
   g.insertBefore(halo,g.firstChild);
+  /* scale the active pin around its own centre, not the label bbox */
+  g.style.transformOrigin=c.getAttribute('cx')+'px '+c.getAttribute('cy')+'px';
 });
 var prev=sec.querySelector('[id$="-prev"]'),next=sec.querySelector('[id$="-next"]');
 var progEl=sec.querySelector('[id$="-progress"]');
@@ -1095,7 +1114,7 @@ function sync(){
   var max=parseFloat(slider.max)||1,v=parseFloat(slider.value)||0;
   slider.style.setProperty('--rv2-fill',(v/max*100)+'%');
   var cur=curStation();
-  pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);});
+  pins.forEach(function(g,j){g.classList.toggle('rv2-pin-on',j===cur);if(j===cur)g.setAttribute('aria-current','true');else g.removeAttribute('aria-current');});
   if(prev)prev.disabled=cur<=0;
   if(next)next.disabled=cur>=stationCount()-1;
 }
@@ -1107,21 +1126,38 @@ if(progEl&&window.MutationObserver)new MutationObserver(sync).observe(progEl,{ch
     .observe(el,{childList:true,characterData:true,subtree:true});
 });
 sync();
-/* keep fill + halo in step while the page's own go() animation drives slider.value */
-var rafOn=false;
-function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
-sec.addEventListener('pointerdown',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
-sec.addEventListener('click',function(){rafOn=true;requestAnimationFrame(tick);setTimeout(function(){rafOn=false;sync();},1600);},true);
+/* keep fill + halo in step while the page's own go() animation drives
+   slider.value (paint() sets value without firing input). Watch until the
+   value has been stable 900ms, so long drags and keyboard jumps settle too. */
+var rafOn=false,lastVal=null,stableSince=0;
+function tick(now){
+  sync();
+  if(slider.value!==lastVal){lastVal=slider.value;stableSince=now;}
+  if(now-stableSince<900)requestAnimationFrame(tick);else{rafOn=false;sync();}
+}
+function watch(){lastVal=null;stableSince=performance.now();
+  if(!rafOn){rafOn=true;requestAnimationFrame(tick);}}
+['pointerdown','click','keydown','change','input'].forEach(function(ev){
+  sec.addEventListener(ev,watch,true);});
 /* entrance: pins pop in stagger, seam draws across then settles back to current station */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var played=false,introAnim=0,userTouched=false;
-sec.addEventListener('pointerdown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
-sec.addEventListener('keydown',function(){userTouched=true;cancelAnimationFrame(introAnim);},true);
+var played=false,introAnim=0,userTouched=false,introRunning=false,introHome=0;
+function interruptIntro(){
+  userTouched=true;
+  if(!introRunning)return;
+  introRunning=false;cancelAnimationFrame(introAnim);
+  /* settle back to the station the intro started from; the interrupting
+     click/drag/key then takes it from a consistent state */
+  setSlider(introHome);
+  slider.dispatchEvent(new Event('change',{bubbles:true}));sync();
+}
+sec.addEventListener('pointerdown',interruptIntro,true);
+sec.addEventListener('keydown',interruptIntro,true);
 function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
 function intro(){
-  if(played||reduced||userTouched)return;played=true;
+  if(played||reduced||userTouched)return;played=true;introRunning=true;
   pins.forEach(function(g,j){g.style.animationDelay=(j*90)+'ms';g.classList.add('rv2-pin-pop');});
-  var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
+  var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;introHome=home;
   if(max<=0)return;
   var t0=performance.now(),DUR=1250;
   (function step(now){
@@ -1132,7 +1168,7 @@ function intro(){
     else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
     setSlider(v);
     if(t<1)introAnim=requestAnimationFrame(step);
-    else{setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+    else{introRunning=false;setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
   })(t0);
 }
 if('IntersectionObserver' in window){
