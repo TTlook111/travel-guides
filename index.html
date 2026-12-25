@@ -1,99 +1,2206 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="在可旋转的地球上探索地形之外的 13 份旅行攻略。">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
 <title>地形之外 · 世界航图</title>
-<link rel="icon" href="assets/atlas/favicon.svg">
-<link rel="stylesheet" href="assets/e10/route.css">
-<link rel="stylesheet" href="assets/globe/globe.css?v=verified"><link rel="stylesheet" href="assets/globe/field-atlas.css?v=orbit"><link rel="stylesheet" href="assets/globe/night-atlas.css?v=clear">
-<link rel="stylesheet" href="assets/globe/voyage.css?v=folio-2">
-<link rel="stylesheet" href="assets/globe/refine.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06121f; --bg2:#0a1c31; --panel:#0c2138; --panel2:#102a47;
+    --cream:#f4ead6; --cream-dim:#d9cdb2; --ink:#16283c;
+    --orange:#f2762e; --orange2:#ffa25e; --grey-route:#5b7186;
+    --text:#e8eef4; --muted:#9db4cc; --faint:#6d87a3;
+    --line:rgba(157,180,204,.22); --line-soft:rgba(157,180,204,.13);
+    --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --hand:"Ma Shan Zheng","Kaiti SC","STKaiti",cursive;
+    --spring:cubic-bezier(.34,1.45,.5,1); --ease:cubic-bezier(.22,.9,.24,1);
+    --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--orange2);outline-offset:2px}
+  .mono{font-family:var(--mono);letter-spacing:.04em}
+  [hidden]{display:none!important}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:14px;
+    padding:10px 18px;background:linear-gradient(180deg,rgba(6,18,31,.92),rgba(6,18,31,.55) 70%,transparent)}
+  .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .brand .name{font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:.14em;color:var(--cream);white-space:nowrap}
+  .brand .en{font-family:var(--mono);font-size:10px;letter-spacing:.32em;color:var(--faint);white-space:nowrap}
+  .topbar .spacer{flex:1}
+  .proto-badge{font-size:11px;color:var(--orange2);border:1px solid rgba(242,118,46,.55);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .btn-list{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;
+    background:var(--cream);color:var(--ink);border:0;font-weight:700;font-size:14px}
+  .btn-list:hover{background:#fff6e3}
+  .btn-ghost{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;white-space:nowrap;flex:none;
+    background:rgba(12,33,56,.8);color:var(--text);border:1px solid var(--line);font-size:14px}
+  .btn-ghost:hover{border-color:var(--orange2);color:var(--orange2)}
+
+  .view{min-height:100dvh}
+  .view-pad{padding:76px 20px calc(28px + var(--bottom-pad));max-width:1240px;margin:0 auto}
+
+  /* ---------- globe / chart ---------- */
+  #view-globe{position:relative;height:100dvh;min-height:560px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#0d2745 0%,var(--bg2) 45%,var(--bg) 100%)}
+  .stars{position:absolute;inset:0;pointer-events:none}
+  .chart-wrap{position:absolute;inset:64px 0 92px 0;overflow:hidden;touch-action:none;cursor:grab}
+  .chart-wrap.dragging{cursor:grabbing}
+  #globe-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #signs{position:absolute;inset:0;z-index:3}
+  .chart-frame{position:absolute;inset:0;border:1px solid var(--line-soft);pointer-events:none}
+  .coord-tag{position:absolute;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.18em;pointer-events:none}
+
+  .sign{position:absolute;left:0;top:0;transform:translate(-50%,-50%);background:none;border:0;padding:8px;margin:-8px;z-index:3;will-change:transform,opacity}
+  .sign .dot{display:block;width:9px;height:9px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 0 3px rgba(242,118,46,.28),0 0 14px rgba(242,118,46,.8);margin:0 auto}
+  .sign .pill{width:max-content;min-width:max-content;position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px));
+    display:flex;align-items:center;gap:6px;white-space:nowrap;background:var(--cream);color:var(--ink);
+    font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.02em;
+    padding:5px 13px 6px 12px;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.45);
+    transition:background .15s,transform .15s}
+  .sign .pill small{font-family:var(--mono);font-weight:400;font-size:10px;color:#8a6a3b;letter-spacing:.1em}
+  .sign .pill::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(calc(-50% - var(--dx,0px)));
+    border:6px solid transparent;border-top-color:var(--cream)}
+  .sign:hover .pill,.sign:focus-visible .pill{background:#fff6e3}
+  .sign.is-active .pill{background:var(--orange);color:#fff}
+  .sign.is-active .pill small{color:#ffe1c9}
+  .sign.is-active .pill::after{border-top-color:var(--orange)}
+  .sign.cluster .pill{background:var(--panel2);color:var(--cream);border:1px dashed rgba(244,234,214,.6)}
+  .sign.cluster .pill small{color:var(--orange2)}
+  .sign.cluster .pill::after{border-top-color:var(--panel2)}
+  .sign.cluster .dot{background:var(--cream);box-shadow:0 0 0 3px rgba(244,234,214,.25),0 0 14px rgba(244,234,214,.6)}
+
+  .globe-head{position:absolute;left:12px;top:72px;z-index:5;pointer-events:none;max-width:356px;padding:16px 20px 18px;border-radius:20px;background:radial-gradient(120% 130% at 18% 30%,rgba(6,18,31,.88),rgba(6,18,31,.55) 62%,transparent 82%)}
+  .globe-head h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.4vw,58px);white-space:nowrap;line-height:1.08;margin:0;color:var(--cream);letter-spacing:.04em}
+  .globe-head h1 .dot-end{color:var(--orange)}
+  .globe-head p{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+  .globe-head .vol{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--orange2);margin-bottom:10px}
+
+  .zoom-ctl{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:8px}
+  .zoom-ctl button{width:44px;height:44px;font-weight:700;border-radius:12px;border:1px solid var(--line);
+    background:rgba(12,33,56,.88);color:var(--cream);font-size:20px;line-height:1}
+  .zoom-ctl button:hover{border-color:var(--orange2);color:var(--orange2)}
+  .zoom-ctl button.reset{font-size:11px;letter-spacing:.08em}
+  .zoom-ctl button:disabled{opacity:.55;cursor:default;color:var(--muted)}
+
+  .model-bar{position:absolute;left:50%;bottom:calc(18px + var(--bottom-pad));transform:translateX(-50%);z-index:6;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+    background:rgba(8,24,42,.88);border:1px solid var(--line);border-radius:999px;padding:9px 18px;
+    font-size:13px;color:var(--muted);max-width:calc(100vw - 24px);text-align:center}
+  .model-bar b{color:var(--cream);font-weight:700}
+  .model-bar .sep{color:var(--orange)}
+  .model-bar .count{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.14em}
+
+  /* ---------- destination list drawer ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(3,10,18,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;z-index:80;top:0;left:0;bottom:0;width:min(380px,92vw);
+    background:var(--panel);border-right:1px solid var(--line);
+    transform:translateX(-102%);transition:transform .3s cubic-bezier(.3,.8,.3,1);
+    display:flex;flex-direction:column;padding-bottom:var(--bottom-pad)}
+  .drawer.on{transform:none}
+  .drawer-head{padding:20px 20px 12px;border-bottom:1px solid var(--line-soft)}
+  .drawer-head h2{font-family:var(--serif);font-size:22px;margin:0 0 4px;color:var(--cream);letter-spacing:.06em}
+  .drawer-head p{margin:0;font-size:12px;color:var(--faint)}
+  .drawer-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--line);background:none;color:var(--text);font-size:17px}
+  .search-box{margin:14px 20px 0;display:flex;align-items:center;gap:8px;background:var(--bg2);
+    border:1px solid var(--line);border-radius:12px;padding:0 12px}
+  .search-box input{flex:1;min-height:44px;background:none;border:0;color:var(--text);font-size:15px;outline:none;font-family:inherit}
+  .search-box input::placeholder{color:var(--faint)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px 4px}
+  .chip{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+    background:none;color:var(--muted);font-size:13px}
+  .chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+  .chips .chip-label{width:100%;font-size:11px;color:var(--faint);letter-spacing:.2em;margin-top:4px}
+  .dest-list{overflow-y:auto;padding:12px 12px 20px;flex:1}
+  .dest-item{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:14px;
+    padding:10px;color:var(--text);align-items:center}
+  .dest-item:hover{background:var(--panel2)}
+  .dest-item img{width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none}
+  .dest-item .di-main{flex:1;min-width:0}
+  .dest-item .di-name{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--cream)}
+  .dest-item .di-name small{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--orange2);margin-right:7px;letter-spacing:.1em}
+  .dest-item .di-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dest-item .di-meta{font-size:11px;color:var(--faint);text-align:right;flex:none;line-height:1.6}
+  .list-empty{padding:28px 20px;color:var(--muted);font-size:14px;text-align:center;line-height:1.8}
+
+  /* ---------- preview card / bottom sheet ---------- */
+  .preview{position:fixed;z-index:90;right:22px;top:50%;width:min(392px,calc(100vw - 32px));
+    transform:translate(24px,-50%);opacity:0;pointer-events:none;
+    transition:transform .32s cubic-bezier(.3,.8,.3,1),opacity .25s;
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  .preview.on{transform:translate(0,-50%);opacity:1;pointer-events:auto}
+  .preview .pv-photo{position:relative;height:196px}
+  .preview .pv-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .preview .pv-photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(6,18,31,.25),transparent 35%,transparent 55%,rgba(6,18,31,.82))}
+  .preview .pv-title{position:absolute;left:18px;right:56px;bottom:12px;z-index:2}
+  .preview .pv-region{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--orange2)}
+  .preview .pv-name{font-family:var(--serif);font-weight:900;font-size:32px;color:#fff;line-height:1.15;margin-top:3px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .preview .pv-close{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;
+    border:0;background:rgba(6,18,31,.65);color:#fff;font-size:17px;backdrop-filter:blur(4px)}
+  .preview .pv-body{padding:16px 18px 18px}
+  .preview .pv-coord{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.1em}
+  .preview .pv-post{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:var(--text)}
+  .pv-facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 4px}
+  .pv-facts .fact{background:var(--bg2);border:1px solid var(--line-soft);border-radius:12px;padding:9px 11px}
+  .pv-facts .fact dt{font-size:11px;color:var(--faint);letter-spacing:.16em;margin-bottom:4px}
+  .pv-facts .fact dd{margin:0;font-size:13px;font-weight:500;line-height:1.45;color:var(--cream)}
+  .pv-actions{display:flex;gap:10px;margin-top:16px}
+  .btn-fly{flex:1.25;min-height:50px;border:0;border-radius:14px;background:var(--orange);color:#fff;
+    font-size:16px;font-weight:700;letter-spacing:.04em}
+  .btn-fly:hover{background:#ff8438}
+  .btn-read{flex:1;min-height:50px;border-radius:14px;background:none;border:1px solid var(--line);
+    color:var(--cream);font-size:15px;font-weight:500}
+  .btn-read:hover{border-color:var(--cream-dim)}
+  .pv-note{margin:12px 0 0;font-size:12px;color:var(--faint);text-align:center}
+  .pv-note b{color:var(--orange2);font-weight:500}
+
+  /* cluster popover */
+  .cluster-pop{position:fixed;z-index:90;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);
+    width:min(340px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:18px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  .cluster-pop.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .cluster-pop h3{font-family:var(--serif);margin:0 0 4px;font-size:20px;color:var(--cream)}
+  .cluster-pop p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.7}
+  .cluster-pop .dest-item{border:1px solid var(--line-soft);margin-bottom:8px}
+
+  /* ---------- flight overlay ---------- */
+  .flight{position:fixed;inset:0;z-index:100;background:radial-gradient(110% 90% at 50% 10%,#0e2a4a,var(--bg) 75%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .flight .fl-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--orange2)}
+  .flight h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5.4vw,44px);color:var(--cream);margin:14px 0 6px;line-height:1.3}
+  .flight .fl-dist{font-family:var(--mono);color:var(--muted);font-size:13px;letter-spacing:.14em}
+  .flight svg{width:min(680px,92vw);height:auto;margin:18px 0 6px}
+  .flight .fl-route{stroke:var(--grey-route);stroke-width:1.6;stroke-dasharray:5 6;fill:none}
+  .flight .fl-done{stroke:var(--orange);stroke-width:2.4;fill:none;stroke-linecap:round}
+  .flight .fl-city{fill:var(--cream);font-family:var(--serif);font-size:17px;font-weight:700}
+  .flight .fl-coord{fill:var(--faint);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+  .flight .fl-plane{fill:var(--orange2)}
+  .flight .fl-skip{margin-top:20px;min-height:46px;padding:10px 26px;border-radius:999px;
+    background:none;border:1px solid var(--line);color:var(--cream);font-size:15px}
+  .flight .fl-skip:hover{border-color:var(--orange2);color:var(--orange2)}
+
+  /* ---------- breadcrumb / overview / route / guide ---------- */
+  .crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-bottom:18px}
+  .crumbs button{background:none;border:0;color:var(--muted);font-size:13.5px;padding:6px 2px;min-height:36px}
+  .crumbs button:hover{color:var(--orange2)}
+  .crumbs .here{color:var(--cream);font-weight:700}
+  .crumbs .sep{color:var(--faint)}
+
+  .ov-hero{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end}
+  .ov-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ov-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,31,.18),transparent 40%,rgba(6,18,31,.88) 88%)}
+  .ov-hero .ov-cap{position:relative;z-index:2;padding:26px 28px;width:100%}
+  .ov-hero .ov-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--orange2)}
+  .ov-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(36px,6vw,58px);margin:8px 0 6px;color:#fff;line-height:1.12;text-shadow:0 3px 20px rgba(0,0,0,.55)}
+  .ov-hero .ov-sub{color:#e6edf4;font-size:15.5px;line-height:1.75;max-width:640px;margin:0}
+  .ov-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .ov-stats .stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:16px}
+  .ov-stats .stat dt{font-size:11px;color:var(--faint);letter-spacing:.2em;margin-bottom:6px}
+  .ov-stats .stat dd{margin:0;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--cream);line-height:1.4}
+  .ov-stats .stat dd small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.55}
+  .ov-actions{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 26px}
+  .btn-primary{min-height:52px;padding:12px 28px;border:0;border-radius:14px;background:var(--orange);color:#fff;font-size:16px;font-weight:700}
+  .btn-primary:hover{background:#ff8438}
+  .btn-secondary{min-height:52px;padding:12px 24px;border-radius:14px;background:none;border:1px solid var(--line);color:var(--cream);font-size:15px}
+  .btn-secondary:hover{border-color:var(--cream-dim)}
+
+  .station-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .station-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);
+    background:var(--panel);padding:0;text-align:left;color:var(--text)}
+  .station-card img{width:100%;height:128px;object-fit:cover;display:block}
+  .station-card .sc-body{padding:12px 14px 14px}
+  .station-card .sc-no{font-family:var(--mono);font-size:11px;color:var(--orange2);letter-spacing:.2em}
+  .station-card .sc-name{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--cream);margin:3px 0 4px}
+  .station-card .sc-line{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .station-card:hover{border-color:rgba(242,118,46,.6)}
+  .section-title{font-family:var(--serif);font-size:24px;color:var(--cream);margin:30px 0 6px;letter-spacing:.04em}
+  .section-sub{color:var(--muted);font-size:13.5px;margin:0 0 16px;line-height:1.7}
+
+  .chapter-list{list-style:none;margin:0;padding:0;border:1px solid var(--line-soft);border-radius:16px;overflow:hidden}
+  .chapter-list li+li{border-top:1px solid var(--line-soft)}
+  .chapter-list button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 18px;
+    background:var(--panel);border:0;color:var(--text);text-align:left;font-size:15.5px}
+  .chapter-list button:hover{background:var(--panel2)}
+  .chapter-list .ch-no{font-family:var(--mono);font-size:12px;color:var(--orange2);letter-spacing:.14em}
+  .chapter-list .ch-arrow{margin-left:auto;color:var(--faint)}
+  .chapter-list li.is-current button{background:rgba(242,118,46,.13)}
+  .chapter-list li.is-current .ch-tag{font-size:11px;color:#fff;background:var(--orange);border-radius:999px;padding:2px 9px}
+
+  /* route page */
+  .route-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  .route-map-card{background:linear-gradient(160deg,#0d2440,#081a2e);border:1px solid var(--line-soft);
+    border-radius:20px;padding:16px 16px 10px;display:flex;flex-direction:column}
+  .route-map-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 4px 8px}
+  .route-map-head .rm-title{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:17px;letter-spacing:.05em}
+  .route-map-head .rm-note{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.14em;text-align:right}
+  #route-svg{width:100%;height:auto;flex:1}
+  .route-legend{display:flex;gap:18px;flex-wrap:wrap;padding:8px 4px 6px;font-size:12px;color:var(--muted)}
+  .route-legend .sw{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px}
+  .station-photo{position:relative;border-radius:20px;overflow:hidden;min-height:300px}
+  .station-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .station-photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(6,18,31,.34),transparent 32%,transparent 52%,rgba(6,18,31,.86) 92%)}
+  .station-photo .sp-seq{position:absolute;top:16px;left:18px;z-index:2;font-family:var(--mono);
+    font-size:12px;letter-spacing:.26em;color:#fff;background:rgba(6,18,31,.55);padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+  .station-photo .sp-cap{position:absolute;left:20px;right:20px;bottom:16px;z-index:2}
+  .station-photo .sp-roman{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--orange2)}
+  .station-photo .sp-name{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.6vw,48px);color:#fff;line-height:1.12;text-shadow:0 3px 18px rgba(0,0,0,.65)}
+  .station-photo .sp-credit{font-size:11px;color:rgba(255,255,255,.75);margin-top:5px}
+  .station-body{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:20px 22px;margin-top:18px}
+  .station-body .sb-story{font-size:16px;line-height:1.85;margin:0;color:var(--text)}
+  .station-body .sb-advice{margin:14px 0 0;padding:12px 16px;background:rgba(242,118,46,.1);
+    border:1px solid rgba(242,118,46,.35);border-radius:12px;font-size:13.5px;line-height:1.7;color:#ffd9bd}
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .info-grid .info{background:var(--bg2);border:1px solid var(--line-soft);border-radius:14px;padding:13px 14px}
+  .info-grid .info dt{font-size:11px;color:var(--faint);letter-spacing:.18em;margin-bottom:6px}
+  .info-grid .info dd{margin:0;font-size:14px;line-height:1.6;color:var(--cream);font-weight:500}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .tag{font-size:12.5px;color:var(--cream-dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+  .route-controls{margin-top:20px;background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:18px 20px}
+  .rc-top{display:flex;align-items:center;gap:12px}
+  .rc-btn{min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg2);color:var(--cream);font-size:14.5px;white-space:nowrap}
+  .rc-btn:hover:not(:disabled){border-color:var(--orange2);color:var(--orange2)}
+  .rc-btn:disabled{opacity:.35;cursor:default}
+  .rc-progress{flex:1;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.14em;white-space:nowrap}
+  .rc-progress b{color:var(--orange2);font-size:17px}
+  .slider-wrap{margin:20px 6px 4px;position:relative}
+  input[type=range].route-slider{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+  input[type=range].route-slider::-webkit-slider-runnable-track{height:6px;border-radius:3px;
+    background:linear-gradient(90deg,var(--orange) var(--fill,0%),var(--grey-route) var(--fill,0%))}
+  input[type=range].route-slider::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+    background:var(--cream);border:4px solid var(--orange);margin-top:-12px;box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:grab}
+  input[type=range].route-slider::-moz-range-track{height:6px;border-radius:3px;background:var(--grey-route)}
+  input[type=range].route-slider::-moz-range-progress{height:6px;border-radius:3px;background:var(--orange)}
+  input[type=range].route-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;
+    background:var(--cream);border:4px solid var(--orange);cursor:grab}
+  .slider-stops{display:flex;justify-content:space-between;margin-top:2px}
+  .slider-stops button{background:none;border:0;color:var(--muted);font-size:13px;padding:8px 4px;min-height:40px;text-align:center}
+  .slider-stops button .ss-no{display:block;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.16em;margin-bottom:2px}
+  .slider-stops button[aria-pressed="true"]{color:var(--cream);font-weight:700}
+  .slider-stops button[aria-pressed="true"] .ss-no{color:var(--orange2)}
+  .rc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+
+  .guide-note{background:rgba(242,118,46,.1);border:1px solid rgba(242,118,46,.35);border-radius:14px;
+    padding:14px 18px;font-size:14px;line-height:1.75;color:#ffd9bd;margin-bottom:20px}
+  .footer-note{margin-top:36px;padding-top:18px;border-top:1px solid var(--line-soft);
+    font-size:12px;color:var(--faint);line-height:1.8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:calc(86px + var(--bottom-pad));transform:translate(-50%,16px);z-index:110;
+    background:var(--cream);color:var(--ink);font-size:14px;font-weight:500;border-radius:999px;
+    padding:11px 20px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.5);
+    max-width:calc(100vw - 32px);text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+  /* ================= v2 motion layer =================
+     Learned from Vibe2Vibe (objects-as-navigation, one-space camera)
+     and By a Thread (the stitched line, scroll-sewn chapters). */
+  body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  ::selection{background:var(--orange);color:#fff}
+  .hand{font-family:var(--hand);font-weight:400}
+  .btn-sound{min-height:40px;padding:8px 13px;border-radius:999px;background:rgba(12,33,56,.8);
+    border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;white-space:nowrap;flex:none;
+    transition:border-color .2s,color .2s,transform .2s var(--spring)}
+  .btn-sound:hover{border-color:var(--orange2);color:var(--orange2)}
+  .btn-sound[aria-pressed="true"]{color:#fff;background:var(--orange);border-color:var(--orange)}
+  .btn-list,.btn-ghost,.btn-primary,.btn-secondary,.btn-fly,.btn-read{transition:transform .25s var(--spring),background .2s,border-color .2s,color .2s}
+  .btn-list:hover,.btn-primary:hover{transform:translateY(-2px)}
+  .btn-list:active,.btn-primary:active,.btn-fly:active{transform:translateY(0) scale(.98)}
+
+  /* --- globe: breathing chart, parallax layers, stitched thread --- */
+  #view-globe{background:radial-gradient(120% 90% at 50% 0%,#0e2a4a 0%,var(--bg2) 45%,var(--bg) 100%)}
+  #view-globe::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(90% 75% at 50% 46%,transparent 55%,rgba(2,8,15,.55) 100%)}
+  .stars{transform:translate(var(--starx,0px),var(--stary,0px)) scale(1.04);transition:transform .6s var(--ease)}
+  /* globe arcs are drawn on the canvas (great-circle, limb-faded) */
+  .compass{position:absolute;right:26px;bottom:96px;width:74px;height:74px;z-index:4;opacity:.5;pointer-events:none;
+    animation:compass-turn 90s linear infinite}
+  @keyframes compass-turn{to{transform:rotate(360deg)}}
+  .globe-side{position:absolute;left:20px;bottom:104px;z-index:4;pointer-events:none;
+    writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.42em;color:var(--faint)}
+  .globe-head{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .globe-head h1{font-size:clamp(44px,6.4vw,72px)}
+  .globe-head h1 .line{display:block;overflow:hidden}
+  .globe-head h1 .line>span{display:block;animation:line-rise .9s var(--ease) both}
+  .globe-head h1 .line:nth-child(2)>span{animation-delay:.12s}
+  .globe-head p{animation:fade-rise .9s .3s var(--ease) both}
+  .globe-head .vol{animation:fade-rise .9s .05s var(--ease) both}
+  @keyframes line-rise{from{transform:translateY(112%)}to{transform:none}}
+  @keyframes fade-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .model-bar{animation:bar-rise .9s .45s var(--ease) both;transition:opacity .4s}
+  @keyframes bar-rise{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+  .zoom-ctl{transition:opacity .4s}
+  .zoom-ctl button{transition:transform .25s var(--spring),border-color .2s,color .2s}
+  .zoom-ctl button:hover{transform:scale(1.1)}
+  #view-globe.dollying .model-bar{animation:none}
+  #view-globe.dollying .globe-head,#view-globe.dollying .model-bar,
+  #view-globe.dollying .zoom-ctl,#view-globe.dollying .compass,#view-globe.dollying .globe-side{opacity:0;pointer-events:none}
+
+  /* signs: physical markers that lift toward you */
+  /* sign entrance + sphere placement are driven per-frame in JS */
+  .sign .pill{transition:transform .38s var(--spring),background .18s,color .18s,box-shadow .3s;
+    box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 -2px 0 rgba(22,40,60,.14)}
+  .sign .pill::before{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:13px;
+    transform:translateX(calc(-50% - var(--dx,0px)));background:linear-gradient(180deg,rgba(244,234,214,.85),rgba(242,118,46,.9))}
+  .sign:hover .pill,.sign:focus-visible .pill{transform:translate(calc(-50% + var(--dx,0px)),calc(var(--dy,0px) - 7px)) scale(1.13) rotate(-1.4deg);
+    box-shadow:0 18px 34px rgba(0,0,0,.55),inset 0 -2px 0 rgba(22,40,60,.14)}
+  .sign.is-active .pill{transform:translate(calc(-50% + var(--dx,0px)),calc(var(--dy,0px) - 5px)) scale(1.1)}
+  .sign .dot{position:relative;transition:transform .38s var(--spring)}
+  .sign .dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+    border:1.5px solid rgba(242,118,46,.75);animation:dot-pulse 2.6s ease-out infinite}
+  @keyframes dot-pulse{0%{transform:scale(.45);opacity:.9}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+  .sign:hover .dot{transform:scale(1.45)}
+  .sign.cluster .dot::after{border-color:rgba(244,234,214,.7)}
+  .cursor-hint{position:fixed;left:0;top:0;z-index:95;pointer-events:none;opacity:0;
+    transform:translate(-50%,-160%);transition:opacity .25s;
+    background:var(--cream);color:var(--ink);font-size:11.5px;font-weight:700;letter-spacing:.08em;
+    padding:5px 12px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.45);white-space:nowrap}
+  .cursor-hint.on{opacity:1}
+  .cursor-hint.hot{background:var(--orange);color:#fff}
+
+  /* --- preview: a postcard pinned over the chart --- */
+  .preview{background:linear-gradient(165deg,#f8f0dc,#efe2c6);color:var(--ink);border:0;border-radius:10px;
+    transform:translate(36px,-50%) rotate(2.6deg) scale(.94);
+    transition:transform .55s var(--spring),opacity .3s;
+    box-shadow:0 34px 80px rgba(0,0,0,.65),0 4px 14px rgba(0,0,0,.4)}
+  .preview.on{transform:translate(0,-50%) rotate(-.6deg)}
+  .preview::after{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(138,106,59,.5);
+    border-radius:6px;pointer-events:none;z-index:4}
+  .preview .pv-photo{height:204px}
+  .preview .pv-photo img{transform:scale(1.12);transition:transform 1.1s var(--ease)}
+  .preview.on .pv-photo img{transform:scale(1)}
+  .postmark{position:absolute;top:14px;left:14px;z-index:3;width:74px;height:74px;border-radius:50%;
+    border:2px dashed rgba(255,246,227,.85);color:#fff6e3;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;transform:rotate(-13deg);text-align:center;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;line-height:1.5;
+    text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+  .postmark b{font-size:13px;letter-spacing:.06em}
+  .preview .pv-body{position:relative;padding:16px 20px 20px}
+  .preview .pv-coord{color:#8a6a3b}
+  .preview .pv-post{color:#2c3e52;font-size:15px}
+  .preview .pv-hand{font-family:var(--hand);font-size:19px;color:#b3541e;margin:10px 0 0;transform:rotate(-1deg)}
+  .pv-facts .fact{background:rgba(255,252,244,.65);border:1px dashed rgba(138,106,59,.45)}
+  .pv-facts .fact dt{color:#8a6a3b}
+  .pv-facts .fact dd{color:var(--ink)}
+  .btn-read{border-color:rgba(22,40,60,.4);color:var(--ink)}
+  .btn-read:hover{border-color:var(--ink)}
+  .pv-note{color:#7d6a4a}
+  .pv-note b{color:#b3541e}
+  .btn-fly{position:relative;overflow:hidden;isolation:isolate}
+  .btn-fly .hold-fill{position:absolute;inset:0;z-index:-1;background:rgba(255,246,227,.45);
+    transform-origin:left;transform:scaleX(var(--hold,0))}
+  .btn-fly .hold-ring{position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;
+    background:conic-gradient(#fff6e3 calc(var(--hold,0)*1turn),rgba(255,246,227,.25) 0);
+    -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+
+  /* --- dolly transition: same space, camera pushes in --- */
+  .flight{background:radial-gradient(72% 62% at 50% 46%,transparent 30%,rgba(3,10,18,.72) 88%);
+    justify-content:flex-end;padding-bottom:calc(64px + var(--bottom-pad));pointer-events:none}
+  .flight .fl-skip{pointer-events:auto;background:rgba(8,24,42,.85)}
+  .flight h2{animation:fade-rise .7s .15s var(--ease) both}
+  .flight .fl-kicker,.flight .fl-dist{animation:fade-rise .7s var(--ease) both}
+  .flight svg{width:min(560px,90vw);margin:4px 0 0}
+  .flight .fl-route{stroke:rgba(157,180,204,.55);stroke-dasharray:2 8}
+  .flight .fl-done{stroke-dasharray:9 7;stroke-linecap:round}
+
+  /* --- pages grow out of the marker --- */
+  .view-enter .ov-hero{animation:hero-grow .85s var(--ease) both}
+  .view-enter .ov-hero img{animation:hero-img 1.4s var(--ease) both}
+  @keyframes hero-grow{from{clip-path:inset(38% 30% 38% 30% round 22px);opacity:.4}to{clip-path:inset(0 0 0 0 round 22px);opacity:1}}
+  @keyframes hero-img{from{transform:scale(1.22)}to{transform:scale(1.04)}}
+  .ov-hero img{transform:scale(1.04) translateY(var(--hero-par,0px));will-change:transform}
+  .view-enter .ov-stats .stat,.view-enter .station-card,.view-enter .chapter-list li{
+    animation:fade-rise .7s var(--ease) both;animation-delay:calc(180ms + var(--i,0)*80ms)}
+  .ov-stats .stat{border-top:2px dashed rgba(242,118,46,.55)}
+  .station-card{transition:transform .4s var(--spring),border-color .25s}
+  .station-card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:rgba(242,118,46,.65)}
+  .station-card img{transition:transform .8s var(--ease)}
+  .station-card:hover img{transform:scale(1.07)}
+  .crumbs .sep{color:var(--orange)}
+
+  /* --- route: the line is sewn, station by station --- */
+  .station-photo .sp-ghost{position:absolute;right:10px;top:2px;z-index:1;font-family:var(--mono);
+    font-weight:700;font-size:96px;line-height:1;color:rgba(255,246,227,.16);letter-spacing:-.04em;pointer-events:none}
+  .station-photo img{transform:scale(1.09) translateY(var(--photo-par,0px));will-change:transform,opacity}
+  .station-photo img.next{opacity:0;z-index:1}
+  .station-photo .sp-cap{z-index:3}
+  .station-photo .sp-seq{z-index:3}
+  .sp-swap{animation:sp-swap .55s var(--ease) both}
+  @keyframes sp-swap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .route-stop .stop-halo{transform-box:fill-box;transform-origin:center}
+  .route-stop.is-current .stop-halo{animation:halo-breathe 2.2s ease-in-out infinite}
+  @keyframes halo-breathe{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.18);opacity:1}}
+  .route-stop{transition:opacity .3s}
+  .route-stop:hover .stop-dot{stroke:var(--orange2)}
+  input[type=range].route-slider::-webkit-slider-thumb{transition:transform .3s var(--spring)}
+  input[type=range].route-slider:active::-webkit-slider-thumb{transform:scale(1.28)}
+  .slider-stops button{transition:color .25s,transform .3s var(--spring)}
+  .slider-stops button[aria-pressed="true"]{transform:translateY(-3px)}
+  .tag{border-style:dashed}
+  .station-body{border-top:2px dashed rgba(242,118,46,.5)}
+
+  /* atlas long-scroll: chapters sewn in as you scroll */
+  .atlas{margin-top:44px}
+  .atlas-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .atlas-head h2{font-family:var(--serif);font-size:28px;color:var(--cream);margin:0;letter-spacing:.04em}
+  .atlas-head .hand{font-size:21px;color:var(--orange2)}
+  .atlas-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;width:100%;
+    text-align:left;background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;
+    overflow:hidden;padding:0;margin-top:18px;color:var(--text);
+    transition:transform .45s var(--spring),border-color .3s}
+  .atlas-card:hover{transform:translateY(-4px);border-color:rgba(242,118,46,.6)}
+  .atlas-card .ac-photo{position:relative;min-height:230px;overflow:hidden}
+  .atlas-card .ac-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+  .atlas-card .ac-no{position:absolute;left:16px;top:12px;z-index:2;font-family:var(--mono);font-weight:700;
+    font-size:15px;letter-spacing:.3em;color:#fff;background:rgba(6,18,31,.55);padding:5px 12px;border-radius:999px}
+  .atlas-card .ac-body{padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+  .atlas-card .ac-roman{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--orange2)}
+  .atlas-card .ac-name{font-family:var(--serif);font-weight:900;font-size:32px;color:var(--cream);margin:6px 0 8px}
+  .atlas-card .ac-line{color:var(--muted);font-size:14.5px;line-height:1.8;margin:0}
+  .atlas-card .ac-meta{margin-top:14px;font-size:12.5px;color:var(--faint);display:flex;gap:16px;flex-wrap:wrap}
+  .atlas-card .ac-go{margin-top:16px;color:var(--orange2);font-weight:700;font-size:14px}
+  .atlas-card:nth-child(even of .atlas-card) .ac-photo{order:2}
+  @supports (animation-timeline:view()){
+    .atlas-card{animation:atlas-rise linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+    .atlas-card .ac-photo img{animation:atlas-par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes atlas-rise{from{opacity:0;transform:translateY(54px) rotate(.6deg)}to{opacity:1;transform:none}}
+    @keyframes atlas-par{from{transform:scale(1.14) translateY(-4%)}to{transform:scale(1.14) translateY(4%)}}
+  }
+
+  /* drawer items arrive in sequence */
+  .dest-item{transition:background .2s,transform .3s var(--spring)}
+  .dest-item:hover{transform:translateX(4px)}
+  .dest-item img{transition:transform .5s var(--ease)}
+  .dest-item:hover img{transform:scale(1.06)}
+  .drawer.on .dest-item{animation:fade-rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
+  .chip{transition:transform .25s var(--spring),background .2s,color .2s}
+  .chip:hover{transform:translateY(-2px)}
+  .cluster-pop{transform:translate(-50%,-46%) rotate(1.6deg) scale(.94);transition:.5s var(--spring)}
+  .cluster-pop.on{transform:translate(-50%,-50%) rotate(-.4deg)}
+
+
+  /* ================= v3 globe layer =================
+     Spherical earth (orthographic canvas projection of real Natural
+     Earth coastlines): continent/ocean labels pinned to the sphere,
+     tiered detail as you zoom, markers fade around the limb. */
+  #map-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+  .ml{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity}
+  .ml-continent{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.42em;
+    text-indent:.42em;color:rgba(244,234,214,.52);text-shadow:0 1px 10px rgba(3,10,18,.65)}
+  .ml-ocean{font-family:var(--serif);font-weight:700;font-style:italic;font-size:15px;
+    letter-spacing:.5em;text-indent:.5em;color:rgba(175,208,235,.46);
+    text-shadow:0 1px 10px rgba(3,10,18,.6)}
+  .ml-sea{font-family:var(--serif);font-size:12px;letter-spacing:.34em;text-indent:.34em;
+    color:rgba(140,175,205,.6)}
+  .ml-land{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.4em;
+    text-indent:.4em;color:rgba(244,234,214,.48)}
+  .ml-range{font-size:11px;letter-spacing:.22em;color:rgba(255,178,120,.58)}
+  .ml-coord{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:rgba(255,190,140,.6)}
+  .ml-city{font-size:11px;color:rgba(205,220,235,.82);padding-left:10px}
+  .ml-city::before{content:"";position:absolute;left:-2.5px;top:50%;width:5px;height:5px;
+    margin-top:-2.5px;border-radius:50%;background:rgba(244,234,214,.9);
+    box-shadow:0 0 0 2px rgba(6,18,31,.4)}
+  .ml-city.r{padding:0 10px 0 0}
+  .ml-city.r::before{left:auto;right:-2.5px}
+  .ml-city.home{color:var(--cream);font-weight:700;font-size:12px}
+  .ml-city.home::before{border-radius:1px;background:var(--orange);transform:rotate(45deg);
+    width:7px;height:7px;margin-top:-3.5px;box-shadow:0 0 0 2px rgba(6,18,31,.45),0 0 10px rgba(242,118,46,.8)}
+  .sign .halo{position:absolute;left:50%;top:50%;width:190px;height:190px;border-radius:50%;
+    transform:translate(-50%,-50%) scale(.72);opacity:0;pointer-events:none;
+    background:radial-gradient(circle,rgba(242,118,46,.20),rgba(242,118,46,.07) 45%,transparent 68%);
+    transition:opacity .35s,transform .45s var(--spring)}
+  .sign:hover .halo,.sign:focus-visible .halo,.sign.is-active .halo{opacity:1;
+    transform:translate(-50%,-50%) scale(1)}
+  .sign::after{content:"";position:absolute;left:50%;top:calc(50% + 6px);width:28px;height:9px;
+    transform:translateX(-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+  .sign .dot{z-index:1}
+  .globe-credit{position:absolute;right:14px;bottom:12px;z-index:4;pointer-events:none;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(157,180,204,.6)}
+  #route-svg text{paint-order:stroke;stroke:rgba(6,18,31,.6);stroke-width:3px;stroke-linejoin:round}
+  #route-svg .stop-num{stroke:none}
+  @media (max-width:640px){
+    .ml-continent{font-size:12.5px}
+    .ml-ocean{font-size:12.5px}
+    .sign .halo{width:130px;height:130px}
+    .globe-credit{display:none}
+    .sign[data-id="xinjiang"] .pill{--dx:-46px!important;--dy:-30px!important}
+    .sign[data-id="yili"] .pill{--dx:16px!important;--dy:-28px!important}
+    .sign[data-id="ejina"] .pill{--dx:28px!important;--dy:20px!important}
+    .sign.cluster .pill{--dx:2px!important;--dy:-42px!important}
+    .ml-city.home{font-size:0}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .route-grid{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr 1fr}
+    .ov-stats{grid-template-columns:1fr 1fr}
+    .station-strip{grid-template-columns:1fr 1fr}
+    .globe-head{max-width:260px}
+  }
+  @media (max-width:640px){
+    .brand .en{display:none}
+    .proto-badge{font-size:10px;padding:3px 8px}
+    .brand .name{font-size:17px}
+    .btn-list{padding:8px 11px;font-size:12.5px;white-space:nowrap}
+    .topbar{gap:8px;padding:10px 12px;flex-wrap:nowrap}
+    .topbar:has(#btn-home:not([hidden])) .proto-badge{display:none}
+    .btn-ghost{padding:8px 11px;font-size:13px}
+    .globe-head{left:4px;top:60px;max-width:250px;padding:12px 14px 14px}
+    .globe-head p{font-size:13px}
+    .chart-wrap{inset:252px 0 86px 0}
+    .sign .pill{font-size:12.5px;padding:4px 9px 5px}
+    .sign .pill small{display:none}
+    .sign.minor{display:none}
+    .zoom-ctl{right:12px;top:auto;bottom:calc(78px + var(--bottom-pad));transform:none;flex-direction:row}
+    .model-bar{font-size:11.5px;padding:8px 14px;border-radius:999px;flex-wrap:nowrap;white-space:nowrap;gap:6px}
+    .model-bar .count{display:none}
+    .preview{left:0;right:0;bottom:0;top:auto;width:100%;border-radius:22px 22px 0 0;
+      transform:translateY(105%);padding-bottom:var(--bottom-pad);max-height:88dvh;overflow-y:auto}
+    .preview.on{transform:translateY(0)}
+    .preview .pv-photo{height:168px}
+    .drawer{width:100vw}
+    .view-pad{padding:70px 14px calc(20px + var(--bottom-pad))}
+    .station-photo{min-height:240px}
+    .route-controls{background:none;border:0;padding:0}
+    .rc-sticky{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--bottom-pad));z-index:40;
+      background:rgba(12,33,56,.96);border:1px solid var(--line);border-radius:20px;padding:10px 14px 2px;
+      box-shadow:0 18px 44px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+    #view-route .view-pad{padding-bottom:calc(196px + var(--bottom-pad))}
+    .slider-wrap{margin:8px 4px 0}
+    input[type=range].route-slider{height:38px}
+    .slider-stops button{min-height:36px;padding:4px 2px}
+    .rc-actions{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:16px;margin-top:14px}
+    .route-map-head .rm-title{font-size:15.5px;white-space:nowrap}
+    .route-map-head .rm-note{white-space:nowrap}
+    .rc-progress{font-size:12px}
+    .rc-progress .rc-name{display:none}
+    .rc-btn{font-size:13px;padding:10px 11px}
+    .rc-btn{padding:10px 12px;font-size:13.5px}
+    .slider-stops button{font-size:12px}
+    .ov-hero{min-height:290px}
+    .ov-hero .ov-cap{padding:20px}
+    .btn-sound{padding:8px 9px;font-size:9.5px}
+    .proto-badge{display:none}
+    .compass,.globe-side,.cursor-hint{display:none}
+    .preview{transform:translateY(105%) rotate(0)}
+    .preview.on{transform:translateY(0) rotate(0)}
+    .atlas-card{grid-template-columns:1fr}
+    .atlas-card:nth-child(even of .atlas-card) .ac-photo{order:0}
+    .atlas-card .ac-photo{min-height:190px}
+    .station-photo .sp-ghost{font-size:64px}
+    .flight{padding-bottom:calc(40px + var(--bottom-pad))}
+    .globe-head{max-width:236px}
+    .globe-head h1{font-size:42px}
+    .globe-head .hand{display:none}
+    .chart-wrap{inset:296px 0 122px 0}
+    .model-bar{flex-wrap:wrap;white-space:normal;width:calc(100vw - 20px);
+      border-radius:20px;font-size:12px;line-height:1.5;padding:9px 14px}
+    .zoom-ctl{bottom:calc(104px + var(--bottom-pad))}
+    .brand .name{font-size:15px;letter-spacing:.08em}
+    .btn-sound{padding:8px 7px;font-size:9px;letter-spacing:.1em}
+    .btn-ghost{padding:8px 9px;font-size:12px}
+    .btn-list{padding:8px 9px;font-size:11.5px}
+    .rc-top{gap:8px}
+    .rc-btn{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+    .rc-progress{flex:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
 </head>
-<body class="js-disabled">
-<main id="main">
-<section class="world" id="top" aria-labelledby="title">
-<header class="world-nav">
-  <a class="world-brand" href="#top"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17"/><ellipse cx="21" cy="21" rx="8" ry="17"/><path d="M4 21h34M8 12h26M8 30h26"/></svg><span><strong>地形之外</strong><small>BEYOND TERRAIN</small></span></a>
-  <span class="world-edition">世界航图 <i></i> 旅行图鉴</span>
-  <nav aria-label="地图导航"><a href="#top" data-enter-overview>全球地图</a></nav>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="name">地形之外</span><span class="en">BEYOND TERRAIN · FIELD ATLAS</span></div>
+  <div class="spacer"></div>
+  <button class="btn-ghost" id="btn-home" hidden>← 返回地球</button>
+  <button class="btn-list" id="btn-open-list" aria-haspopup="dialog">☰ 全部目的地 · 13</button>
 </header>
-<div class="world-stage"><span class="field-anchor" id="place-yading" aria-hidden="true"></span><span class="field-anchor" id="place-mohe" aria-hidden="true"></span><span class="field-anchor" id="place-xinjiang" aria-hidden="true"></span><span class="field-anchor" id="place-jiuzhaigou" aria-hidden="true"></span><span class="field-anchor" id="place-meili" aria-hidden="true"></span><span class="field-anchor" id="place-ejina" aria-hidden="true"></span><span class="field-anchor" id="place-ali" aria-hidden="true"></span><span class="field-anchor" id="place-linzhi" aria-hidden="true"></span><span class="field-anchor" id="place-yili" aria-hidden="true"></span><span class="field-anchor" id="place-yuanyang" aria-hidden="true"></span><span class="field-anchor" id="place-switzerland" aria-hidden="true"></span><span class="field-anchor" id="place-norway" aria-hidden="true"></span><span class="field-anchor" id="place-greece" aria-hidden="true"></span>
-  <div class="sky-grid" aria-hidden="true"></div><div class="voyage-reticle" aria-hidden="true"></div><div class="night-arrival-anchor" aria-hidden="true" hidden></div>
-  <div class="world-hero"><span class="world-kicker">FIELD ATLAS <i></i> VOL. 01</span><h1 id="title">世界航图<span>。</span></h1><div class="night-edition"><b>13</b> 站 / 自由探索</div></div>
-  <div class="world-map" aria-label="攻略地球">
-    <div class="orbital-ring" aria-hidden="true"></div>
-    <div class="orbital-ring second" aria-hidden="true"></div>
-    <div class="planet-viewport" id="world-viewport">
-      <img class="planet-poster" src="assets/globe/earth-poster.webp" alt="从欧亚大陆上空俯瞰地球">
-      <svg class="atlas-static-pins" viewBox="0 0 800 800" aria-label="地球上的攻略地点"><a href="daocheng-yading/index.html" data-static-place="yading" aria-label="探索稻城亚丁"><path d="M597.2 410.1L629.2 424.1"/><circle cx="597.2" cy="410.1" r="4"/><text x="629.2" y="429.1" text-anchor="middle">稻城亚丁</text></a><a href="mohe-travel/index.html" data-static-place="mohe" aria-label="探索漠河"><path d="M583.3 242.3L629.3 233.3"/><circle cx="583.3" cy="242.3" r="4"/><text x="629.3" y="238.3" text-anchor="middle">漠河</text></a><a href="xinjiang-travel/index.html" data-static-place="xinjiang" aria-label="探索新疆"><path d="M476.7 384.2L433.7 369.2"/><circle cx="476.7" cy="384.2" r="4"/><text x="433.7" y="374.2" text-anchor="middle">新疆</text></a><a href="jiuzhaigou-guide/index.html" data-static-place="jiuzhaigou" aria-label="探索九寨沟"><path d="M600.7 377.0L692.7 349.0"/><circle cx="600.7" cy="377.0" r="4"/><text x="692.7" y="354.0" text-anchor="middle">九寨沟</text></a><a href="shangri-la-meili-guide/index.html" data-static-place="meili" aria-label="探索梅里雪山"><path d="M590.9 414.1L569.9 461.1"/><circle cx="590.9" cy="414.1" r="4"/><text x="569.9" y="466.1" text-anchor="middle">梅里雪山</text></a><a href="ejina-guide/index.html" data-static-place="ejina" aria-label="探索额济纳"><path d="M569.3 336.4L609.3 345.4"/><circle cx="569.3" cy="336.4" r="4"/><text x="609.3" y="350.4" text-anchor="middle">额济纳</text></a><a href="tibet-ali-guide/index.html" data-static-place="ali" aria-label="探索西藏阿里"><path d="M510.6 427.6L460.6 457.6"/><circle cx="510.6" cy="427.6" r="4"/><text x="460.6" y="462.6" text-anchor="middle">西藏阿里</text></a><a href="linzhi-peach-guide/index.html" data-static-place="linzhi" aria-label="探索林芝"><path d="M571.0 415.8L513.0 432.8"/><circle cx="571.0" cy="415.8" r="4"/><text x="513.0" y="437.8" text-anchor="middle">林芝</text></a><a href="yili-guide/index.html" data-static-place="yili" aria-label="探索伊犁"><path d="M493.0 353.7L505.0 315.7"/><circle cx="493.0" cy="353.7" r="4"/><text x="505.0" y="320.7" text-anchor="middle">伊犁</text></a><a href="yuanyang-terraces-guide/index.html" data-static-place="yuanyang" aria-label="探索元阳梯田"><path d="M616.5 433.9L678.5 507.9"/><circle cx="616.5" cy="433.9" r="4"/><text x="678.5" y="512.9" text-anchor="middle">元阳梯田</text></a><a href="abroad/switzerland/index.html" data-static-place="switzerland" aria-label="探索瑞士"><path d="M218.4 295.2L179.4 305.2"/><circle cx="218.4" cy="295.2" r="4"/><text x="179.4" y="310.2" text-anchor="middle">瑞士</text></a><a href="abroad/norway/index.html" data-static-place="norway" aria-label="探索罗弗敦"><path d="M308.3 206.4L342.3 197.4"/><circle cx="308.3" cy="206.4" r="4"/><text x="342.3" y="202.4" text-anchor="middle">罗弗敦</text></a><a href="abroad/greece/index.html" data-static-place="greece" aria-label="探索希腊"><path d="M245.3 369.8L215.3 393.8"/><circle cx="245.3" cy="369.8" r="4"/><text x="215.3" y="398.8" text-anchor="middle">希腊</text></a></svg>
-      <canvas id="world-canvas" aria-hidden="true" hidden></canvas>
-      <svg id="world-trail" aria-hidden="true"><path class="pin-leaders"></path><g class="landing-rings"><circle r="4"/><circle r="10"/></g><path class="flight-route"></path><path class="flight-drawn"></path><path class="flight-tail"></path><g class="flight-plane"><circle r="17"/><path d="M0 -13Q2 -13 2 -9L2 -3L13 4L13 6L2 3L2 10L6 13L6 14L0 12L-6 14L-6 13L-2 10L-2 3L-13 6L-13 4L-2 -3L-2 -9Q-2 -13 0 -13Z"/></g></svg>
-      <div id="world-pins" aria-label="地图上的攻略地点"></div>
-    </div>
-    <div class="peek-scrim" hidden></div>
-    <section class="atlas-peek" id="atlas-peek" aria-labelledby="atlas-peek-name" hidden>
-      <figure class="atlas-peek-photo">
-        <span class="atlas-peek-image"><img alt="" decoding="async"></span>
-        <figcaption id="atlas-peek-credit"></figcaption>
-      </figure>
-      <div class="atlas-peek-info">
-        <span id="atlas-peek-region" class="atlas-peek-region"></span>
-        <h2 id="atlas-peek-name"></h2>
-        <p id="atlas-peek-story"></p>
-        <div class="atlas-peek-actions">
-          <button type="button" id="atlas-peek-go">飞往此站 <span aria-hidden="true">↗</span></button>
-          <a id="atlas-peek-guide" href="daocheng-yading/index.html">直接读攻略 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <button type="button" id="atlas-peek-close" aria-label="关闭地点预览">×</button>
-    </section>
-    <span class="map-hint" id="map-hint">地球影像 NASA · 点地球上的地点打开攻略</span>
+
+<!-- ============ GLOBE ============ -->
+<main class="view" id="view-globe">
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="globe-head">
+    <div class="vol">VOL. 01 · 世界地球</div>
+    <h1><span class="line"><span>世界</span></span><span class="line"><span>地球<span class="dot-end">。</span></span></span></h1>
+    <p>拖动地球转一转，在球面上挑一站，落地后沿着地图读攻略。点路牌先看一眼，再决定飞不飞。</p>
+    <p class="hand" style="color:var(--orange2);font-size:20px;margin-top:8px">— 沿着橙线，慢慢走</p>
   </div>
-  <section class="field-coast" hidden aria-labelledby="field-map-title">
- <div class="field-map-head"><span>挪威 / 罗弗敦南段</span><strong id="field-map-title">沿海而行<span>。</span></strong><small>E10 / LOFOTEN</small></div>
- <div class="field-coast-sheet"><svg viewBox="195 115 470 490" role="img" aria-label="哈姆诺伊到奥镇的 E10 公路与罗弗敦海岸地形">
-   <defs><filter id="nightTerrain" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".23 .43 .12 0 -.020 .24 .51 .15 0 -.002 .24 .51 .24 0 .064 0 0 0 1 0"/></filter></defs><image href="assets/e10/lofoten-relief.webp" width="960" height="650" opacity=".96" filter="url(#nightTerrain)"/><path d="M589.68,172.29 L578.84,173.04 L573.7,175.62 L570.11,181.08 L565.49,193.89 L564.05,195.57 L562.61,196.2 L559.45,196.28 L555.14,194.67 L550.68,194.31 L545.7,192.76 L536.17,191.9 L531.03,190.28 L527.68,188.33 L526.01,188.21 L523.32,189.67 L520.41,195.14 L514.55,197.7 L509.62,204.42 L504.46,208.35 L499.58,209.23 L495.9,207.46 L492.08,206.9 L487.39,209.64 L485.25,210.09 L482.52,208.81 L479.55,208.39 L475.82,206.09 L473.17,205.48 L471.23,206.23 L467.3,210.17 L463.24,217.79 L462.62,220.96 L463.16,222.55 L466.17,226.13 L467.5,228.73 L466.54,235.17 L468.23,240.42 L467.91,246.22 L468.41,248.68 L469.54,250.99 L471.21,252.83 L482.69,260.45 L487.42,272.17 L492.54,271.43 L495.67,270.08 L499.85,264.31 L500.31,261.29 L498.34,249.7 L501.01,244.49 L502.17,243.94 L501.01,244.49 L498.34,249.7 L500.31,261.29 L499.85,264.31 L495.67,270.08 L492.54,271.43 L487.42,272.17 L487.67,275.51 L485.91,287.61 L476.94,298.27 L475.53,301.37 L475.41,304.79 L476.64,309.56 L476.43,315.77 L479.87,323.49 L482.92,328.75 L483.91,332.66 L483.52,336.31 L481.62,342.88 L480.96,348.57 L479.9,351.16 L467.28,365.13 L460.74,373.6 L458.97,375.09 L455.09,375.65 L448.52,372.98 L444.29,372.93 L416.07,386.2 L414.08,388.05 L412.64,390.35 L410.95,398.02 L409.67,401.09 L400.99,415.22 L395.67,422.6 L393.51,424.11 L390.98,424.87 L382.71,424.27 L378.82,424.89 L374.64,426.9 L371.46,429.88 L366.63,436.46 L366.25,438.44 L368.6,443.18 L371.78,446.79 L372.42,451.24 L373.5,451.85 L375.9,452.01 L376.6,452.77 L377.31,458.36 L375.88,464.54 L370.09,473.68 L367.03,480.82 L364.15,483.41 L363.13,486.33 L361.73,488.4 L354.95,493.79 L352.88,494.84 L350.19,495.35 L335.85,495.89 L330.23,498.79 L324.03,502.97 L322.77,502.75 L320.48,500.02 L318.4,499.44 L316.68,500.0 L314.35,503.25 L310.66,502.17 L309.9,503.25 L309.69,508.21 L309.0,509.67 L306.97,511.26 L303.36,512.11 L300.99,515.82 L300.79,522.89 L297.55,528.55 L294.9,529.7 L290.47,530.55 L289.28,530.15 L287.23,528.2 L284.28,527.24 L280.97,526.89 L273.52,527.41 L272.02,528.4 L268.19,534.83 L262.94,537.46 L261.59,540.96 L266.53,544.99 L267.44,547.88" class="sea-road-base"/><path d="M589.68,172.29 L578.84,173.04 L573.7,175.62 L570.11,181.08 L565.49,193.89 L564.05,195.57 L562.61,196.2 L559.45,196.28 L555.14,194.67 L550.68,194.31 L545.7,192.76 L536.17,191.9 L531.03,190.28 L527.68,188.33 L526.01,188.21 L523.32,189.67 L520.41,195.14 L514.55,197.7 L509.62,204.42 L504.46,208.35 L499.58,209.23 L495.9,207.46 L492.08,206.9 L487.39,209.64 L485.25,210.09 L482.52,208.81 L479.55,208.39 L475.82,206.09 L473.17,205.48 L471.23,206.23 L467.3,210.17 L463.24,217.79 L462.62,220.96 L463.16,222.55 L466.17,226.13 L467.5,228.73 L466.54,235.17 L468.23,240.42 L467.91,246.22 L468.41,248.68 L469.54,250.99 L471.21,252.83 L482.69,260.45 L487.42,272.17 L492.54,271.43 L495.67,270.08 L499.85,264.31 L500.31,261.29 L498.34,249.7 L501.01,244.49 L502.17,243.94 L501.01,244.49 L498.34,249.7 L500.31,261.29 L499.85,264.31 L495.67,270.08 L492.54,271.43 L487.42,272.17 L487.67,275.51 L485.91,287.61 L476.94,298.27 L475.53,301.37 L475.41,304.79 L476.64,309.56 L476.43,315.77 L479.87,323.49 L482.92,328.75 L483.91,332.66 L483.52,336.31 L481.62,342.88 L480.96,348.57 L479.9,351.16 L467.28,365.13 L460.74,373.6 L458.97,375.09 L455.09,375.65 L448.52,372.98 L444.29,372.93 L416.07,386.2 L414.08,388.05 L412.64,390.35 L410.95,398.02 L409.67,401.09 L400.99,415.22 L395.67,422.6 L393.51,424.11 L390.98,424.87 L382.71,424.27 L378.82,424.89 L374.64,426.9 L371.46,429.88 L366.63,436.46 L366.25,438.44 L368.6,443.18 L371.78,446.79 L372.42,451.24 L373.5,451.85 L375.9,452.01 L376.6,452.77 L377.31,458.36 L375.88,464.54 L370.09,473.68 L367.03,480.82 L364.15,483.41 L363.13,486.33 L361.73,488.4 L354.95,493.79 L352.88,494.84 L350.19,495.35 L335.85,495.89 L330.23,498.79 L324.03,502.97 L322.77,502.75 L320.48,500.02 L318.4,499.44 L316.68,500.0 L314.35,503.25 L310.66,502.17 L309.9,503.25 L309.69,508.21 L309.0,509.67 L306.97,511.26 L303.36,512.11 L300.99,515.82 L300.79,522.89 L297.55,528.55 L294.9,529.7 L290.47,530.55 L289.28,530.15 L287.23,528.2 L284.28,527.24 L280.97,526.89 L273.52,527.41 L272.02,528.4 L268.19,534.83 L262.94,537.46 L261.59,540.96 L266.53,544.99 L267.44,547.88" class="field-track"/><circle cx="589.68" cy="172.29" r="9" class="field-station" data-coast-dot="0"/><circle cx="537.2" cy="192.1" r="9" class="field-station" data-coast-dot="1"/><circle cx="500.96" cy="244.72" r="9" class="field-station" data-coast-dot="2"/><circle cx="267.44" cy="547.88" r="9" class="field-station" data-coast-dot="3"/><circle class="field-vehicle" cx="589.68" cy="172.29" r="12"/>
-  </svg></div>
- <span class="field-map-caption">↑ 北 · 地形 Kartverket / 道路 OpenStreetMap · 非导航</span>
+  <div class="chart-wrap" id="chart-wrap" aria-label="球形地球，可拖动旋转">
+    <canvas id="globe-canvas" aria-hidden="true"></canvas>
+    <div id="map-labels" aria-hidden="true"></div>
+    <div id="signs"></div>
+    <span class="globe-credit">海岸线 Natural Earth · 示意 · 非导航</span>
+  </div>
+  <svg class="compass" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(157,180,204,.5)" stroke-dasharray="3 6"/><path d="M50 8 L57 50 L50 92 L43 50 Z" fill="rgba(242,118,46,.75)"/><path d="M8 50 L50 43 L92 50 L50 57 Z" fill="rgba(244,234,214,.5)"/><text x="50" y="20" text-anchor="middle" fill="#f4ead6" font-size="11" font-family="var(--mono)">N</text></svg>
+  <div class="globe-side" aria-hidden="true">BEYOND TERRAIN · FIELD ATLAS · VOL.01</div>
+  <div class="zoom-ctl" role="group" aria-label="地球缩放">
+    <button id="zoom-in" aria-label="放大地球">+</button>
+    <button id="zoom-out" aria-label="缩小地球">−</button>
+    <button id="zoom-reset" class="reset" aria-label="复位地球">复位</button>
+  </div>
+  <div class="cursor-hint" id="cursor-hint" aria-hidden="true">拖动旋转地球</div>
+  <div class="model-bar" role="note">
+    <span><b>点路牌</b> 先预览</span><span class="sep">→</span>
+    <span><b>点飞往</b> 才起飞</span><span class="sep">→</span>
+    <span><b>直接读</b> 跳过转场</span>
+    <span class="count">13 站 · 拖动地球探索</span>
+  </div>
+</main>
+
+<!-- ============ OVERVIEW ============ -->
+<main class="view" id="view-overview" hidden>
+  <div class="view-pad">
+    <nav class="crumbs" id="ov-crumbs" aria-label="面包屑"></nav>
+    <section class="ov-hero">
+      <img id="ov-photo" src="assets/atlas/stills/12.webp" alt="">
+      <div class="ov-cap">
+        <div class="ov-kicker" id="ov-kicker"></div>
+        <h1 id="ov-title"></h1>
+        <p class="ov-sub" id="ov-sub"></p>
+      </div>
+    </section>
+    <dl class="ov-stats" id="ov-stats"></dl>
+    <div class="ov-actions" id="ov-actions"></div>
+    <div id="ov-extra"></div>
+    <div class="footer-note">
+      <span>地形之外 · 世界航图</span>
+      <span>季节 / 交通 / 天数为概览参考，具体以各目的地攻略为准</span>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ROUTE (Lofoten) ============ -->
+<main class="view" id="view-route" hidden>
+  <div class="view-pad">
+    <nav class="crumbs" aria-label="面包屑">
+      <button data-nav="globe">地球</button><span class="sep">/</span>
+      <button data-nav="overview">挪威</button><span class="sep">/</span>
+      <button data-nav="overview">罗弗敦</button><span class="sep">/</span>
+      <span class="here" id="route-crumb-here">哈姆诺伊</span>
+    </nav>
+    <div class="route-grid">
+      <section class="route-map-card" aria-label="罗弗敦 E10 路线地图">
+        <div class="route-map-head">
+          <span class="rm-title">E10 海岸公路 · 罗弗敦南段</span>
+          <span class="rm-note">海岸线 Natural Earth<br>示意 · 非导航</span>
+        </div>
+        <svg id="route-svg" viewBox="0 0 640 460" role="img" aria-label="E10 路线示意图：哈姆诺伊、萨克里索伊、雷讷、奥镇四站"></svg>
+        <div class="route-legend">
+          <span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--orange) 0 6px,#ffd9bd 6px 9px)"></span>已缝好的路</span>
+          <span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--grey-route) 0 3px,transparent 3px 8px)"></span>还没缝的路</span>
+          <span>点地图上的号码也能跳站</span>
+        </div>
+      </section>
+      <section aria-label="当前停靠站">
+        <div class="station-photo" id="station-photo">
+          <img id="st-photo" src="assets/e10/hamnoy-hd.webp" alt="">
+          <img id="st-photo-next" class="next" src="abroad/norway/assets/no-atlantic.jpg" alt="" aria-hidden="true">
+          <span class="sp-ghost" id="st-ghost" aria-hidden="true">001</span>
+          <span class="sp-seq" id="st-seq"></span>
+          <div class="sp-cap">
+            <div class="sp-roman" id="st-roman"></div>
+            <div class="sp-name" id="st-name"></div>
+            <div class="sp-credit" id="st-credit"></div>
+          </div>
+        </div>
+        <div class="station-body">
+          <p class="sb-story" id="st-story"></p>
+          <dl class="info-grid" id="st-info"></dl>
+          <div class="tag-row" id="st-tags"></div>
+          <p class="sb-advice" id="st-advice"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="route-controls" aria-label="路线进度控制">
+     <div class="rc-sticky">
+      <div class="rc-top">
+        <button class="rc-btn" id="btn-prev-station"></button>
+        <div class="rc-progress" id="rc-progress"></div>
+        <button class="rc-btn" id="btn-next-station"></button>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" class="route-slider" id="route-slider" min="0" max="300" step="1" value="0"
+               aria-label="拖动路线进度，照片、站名与地图同步切换">
+        <div class="slider-stops" id="slider-stops"></div>
+      </div>
+     </div>
+      <div class="rc-actions">
+        <button class="btn-primary" id="btn-full-guide">读完整攻略（定位到本站）→</button>
+        <button class="btn-secondary" data-nav="overview">返回罗弗敦总览</button>
+        <button class="btn-secondary" data-nav="globe">返回地球</button>
+      </div>
+    </section>
+
+    <section class="atlas" aria-label="沿线图鉴">
+      <div class="atlas-head">
+        <h2>沿线图鉴</h2>
+        <span class="hand">往下滚，把四站一针一线缝完 ↓</span>
+      </div>
+      <p class="section-sub">不想拖滑杆，就顺着页面往下走：001 → 004，照片和编号逐张浮现。点任意一卡，回到上方那一站。</p>
+      <div id="atlas-cards"></div>
+    </section>
+    <div class="footer-note">
+      <span>地形之外 · 世界航图</span>
+      <span>海岸线取自 Natural Earth（简化）；路线为示意，不能代替导航；停留时长为参考，以攻略为准</span>
+    </div>
+  </div>
+</main>
+
+<!-- ============ LIST DRAWER ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="全部目的地" hidden>
+  <div class="drawer-head">
+    <h2>全部目的地</h2>
+    <p>地球负责探索，列表负责效率。点任意一站先预览，不会直接起飞。</p>
+    <button class="drawer-close" id="drawer-close" aria-label="关闭列表">✕</button>
+  </div>
+  <label class="search-box">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="dest-search" placeholder="搜索目的地，如：罗弗敦 / 胡杨 / 梯田" aria-label="搜索目的地">
+  </label>
+  <div class="chips" id="region-chips" role="group" aria-label="按地区筛选">
+    <span class="chip-label">地区</span>
+  </div>
+  <div class="chips" id="season-chips" role="group" aria-label="按季节筛选">
+    <span class="chip-label">最佳季节</span>
+  </div>
+  <div class="dest-list" id="dest-list"></div>
+</aside>
+
+<!-- ============ PREVIEW ============ -->
+<section class="preview" id="preview" role="dialog" aria-modal="false" aria-label="目的地预览" hidden>
+  <div class="pv-photo">
+    <img id="pv-photo" src="assets/atlas/stills/12.webp" alt="">
+    <div class="postmark" aria-hidden="true"><span>AIR MAIL</span><b id="pv-stamp-no">12</b><span>FIELD ATLAS</span></div>
+    <button class="pv-close" id="pv-close" aria-label="关闭预览">✕</button>
+    <div class="pv-title">
+      <div class="pv-region" id="pv-region"></div>
+      <div class="pv-name" id="pv-name"></div>
+    </div>
+  </div>
+  <div class="pv-body">
+    <div class="pv-coord" id="pv-coord"></div>
+    <p class="pv-post" id="pv-post"></p>
+    <p class="pv-hand" id="pv-hand"></p>
+    <dl class="pv-facts">
+      <div class="fact"><dt>最佳季节</dt><dd id="pv-season"></dd></div>
+      <div class="fact"><dt>怎么去</dt><dd id="pv-transport"></dd></div>
+      <div class="fact"><dt>建议天数</dt><dd id="pv-days"></dd></div>
+    </dl>
+    <div class="pv-actions">
+      <button class="btn-fly" id="pv-fly"><span class="hold-fill" aria-hidden="true"></span><span id="pv-fly-label">✈ 飞往此站</span><span class="hold-ring" aria-hidden="true"></span></button>
+      <button class="btn-read" id="pv-read">直接读攻略</button>
+    </div>
+    <p class="pv-note">预览不会起飞——<b>点按或长按蓄力</b>飞往，镜头会推近这一站；<b>直读</b>直接落地。</p>
+  </div>
 </section>
-<div class="night-flight-readout" aria-hidden="true" hidden>
-  <span>示意航线 / FLIGHT</span><strong id="night-flight-dest"></strong><small id="night-flight-leg"></small><i></i>
+
+<!-- ============ CLUSTER ============ -->
+<section class="cluster-pop" id="cluster-pop" role="dialog" aria-label="横断山脉聚合点" hidden>
+  <h3>横断山脉 · 3 站</h3>
+  <p>这一带站点太密，航图上先聚合。展开后逐个预览，不会漏站。</p>
+  <div id="cluster-items"></div>
+  <button class="btn-secondary" id="cluster-close" style="width:100%">收起</button>
+</section>
+
+<!-- ============ FLIGHT ============ -->
+<div class="flight" id="flight" hidden role="dialog" aria-label="飞行转场">
+  <div class="fl-kicker">镜头推近中 · 示意航线 / DOLLY-IN</div>
+  <h2 id="fl-title"></h2>
+  <div class="fl-dist" id="fl-dist"></div>
+  <svg viewBox="0 0 680 240" aria-hidden="true">
+    <path class="fl-route" id="fl-route" d="M70 190 Q 340 10 610 190"></path>
+    <path class="fl-done" id="fl-done" d="M70 190 Q 340 10 610 190"></path>
+    <circle cx="70" cy="190" r="5" fill="#f4ead6"></circle>
+    <circle cx="610" cy="190" r="5" fill="#f2762e"></circle>
+    <text class="fl-city" x="70" y="222" text-anchor="middle" id="fl-from"></text>
+    <text class="fl-city" x="610" y="222" text-anchor="middle" id="fl-to"></text>
+    <text class="fl-coord" x="340" y="52" text-anchor="middle" id="fl-coord"></text>
+    <g id="fl-plane"><path class="fl-plane" d="M0 -11 L4 6 L0 3 L-4 6 Z"></path></g>
+  </svg>
+  <button class="fl-skip" id="fl-skip">跳过推近，直接落地 →</button>
 </div>
-<article class="world-pass" aria-labelledby="world-name">
-    <div class="pass-head"><span><i></i> <b id="world-status">当前地点</b></span><span class="pass-head-right"><button id="field-overview" type="button" hidden>返回地球</button><button id="world-skip-flight" type="button" hidden>跳过动画</button><span id="world-seq">01 / 13</span></span></div>
-    <div class="pass-main"><figure class="pass-photo"><img id="world-photo" src="assets/expedition/yading-compact.webp" alt="稻城亚丁 · 央迈勇"><figcaption id="field-credit">央迈勇 · Darren Peets</figcaption></figure>
-    <div class="pass-body"><span id="world-region">四川 · 稻城</span><h2 id="world-name">稻城亚丁</h2><p id="world-summary">雪山、海子与秋色</p><a id="world-coordinate" href="https://www.openstreetmap.org/node/6440420885" target="_blank" rel="noopener">标注：稻城亚丁游客中心 <span aria-hidden="true">↗</span></a></div>
-    <div class="field-feature"><span>推荐飞行 / 01</span><strong>从横断雪山，飞往北大西洋。</strong><p>落地雷讷后，沿海岸公路走到尽头。也可以直接在地图上选别处。</p></div>
-<div class="field-reading" hidden>
- <span class="field-chapter-kicker">到站 / 读攻略</span>
- <h3 id="field-heading" tabindex="-1"></h3><p id="field-story"></p><p class="field-tip" id="field-tip" hidden></p>
- <nav class="field-stops" id="field-stops" aria-label="E10 停靠点" hidden></nav>
- <div class="field-steps" hidden><button type="button" id="field-prev"></button><button type="button" id="field-next"></button></div>
- <div class="field-instrument" id="field-instrument" hidden></div>
- <ul class="field-chapters" id="field-chapters"></ul>
-</div></div>
-<div class="pass-foot"><a id="world-guide" href="daocheng-yading/index.html">完整攻略 <span>↗</span></a><a id="world-next" href="abroad/norway/index.html" aria-label="飞往下一站：罗弗敦">飞往罗弗敦 <span>→</span></a></div>
-  </article>
-</div>
-<ul hidden class="world-list" aria-label="全部目的地"><li><a class="world-option" href="daocheng-yading/index.html" data-place="yading" data-postcard="顺着草甸走向央迈勇，在山脚下看雪峰和海子。" data-lat="28.53960" data-lon="100.31543" data-region="四川 · 稻城" data-anchor="稻城亚丁游客中心" data-source="https://www.openstreetmap.org/node/6440420885" data-photo="assets/expedition/yading-compact.webp" data-credit="央迈勇 · Darren Peets" data-summary="雪山、海子与秋色"><small>01</small><span>稻城亚丁</span></a></li>
-<li><a class="world-option" href="mohe-travel/index.html" data-place="mohe" data-postcard="木屋、白桦林和雪夜，一路往北看冬天的颜色。" data-lat="52.97097" data-lon="122.53052" data-region="黑龙江 · 大兴安岭" data-anchor="漠河城区" data-source="https://www.geonames.org/2035730/mohe.html" data-photo="assets/atlas/stills/02.webp" data-credit="攻略配图" data-summary="大兴安岭的森林与雪夜"><small>02</small><span>漠河</span></a></li>
-<li><a class="world-option" href="xinjiang-travel/index.html" data-place="xinjiang" data-postcard="从湖畔草原到老城街巷，一篇攻略看懂南北疆怎么选。" data-lat="39.46718" data-lon="75.98675" data-region="新疆" data-anchor="喀什城区" data-source="https://www.geonames.org/1280849/kashgar.html" data-photo="assets/atlas/stills/03.webp" data-credit="攻略配图" data-summary="从赛里木湖到南疆古城"><small>03</small><span>新疆</span></a></li>
-<li><a class="world-option" href="jiuzhaigou-guide/index.html" data-place="jiuzhaigou" data-postcard="沿三条沟走，看看彩林怎样倒映进一片片海子。" data-lat="33.26895" data-lon="103.91677" data-region="四川 · 阿坝" data-anchor="九寨沟沟口游客中心" data-source="https://www.openstreetmap.org/node/11395695123" data-photo="assets/atlas/stills/04.webp" data-credit="攻略配图" data-summary="彩林倒映在高山海子之间"><small>04</small><span>九寨沟</span></a></li>
-<li><a class="world-option" href="shangri-la-meili-guide/index.html" data-place="meili" data-postcard="天亮前看梅里雪峰，再决定要不要进雨崩走一段。" data-lat="28.43940" data-lon="98.68438" data-region="云南 · 德钦" data-anchor="卡瓦格博峰" data-source="https://www.openstreetmap.org/node/3213727594" data-photo="assets/atlas/stills/05.webp" data-credit="攻略配图" data-summary="香格里拉、梅里与雨崩"><small>05</small><span>梅里雪山</span></a></li>
-<li><a class="world-option" href="ejina-guide/index.html" data-place="ejina" data-postcard="去戈壁边缘看胡杨，计划一个金色的秋日。" data-lat="41.96981" data-lon="101.05969" data-region="内蒙古 · 阿拉善" data-anchor="达来呼布镇" data-source="https://www.openstreetmap.org/node/1957359433" data-photo="assets/atlas/stills/06.webp" data-credit="攻略配图" data-summary="金色胡杨与戈壁大漠"><small>06</small><span>额济纳</span></a></li>
-<li><a class="world-option" href="tibet-ali-guide/index.html" data-place="ali" data-postcard="沿高原公路看雪山与圣湖，先决定走哪条进藏路线。" data-lat="31.06784" data-lon="81.31193" data-region="西藏 · 阿里" data-anchor="冈仁波齐峰" data-source="https://www.openstreetmap.org/node/250954728" data-photo="assets/atlas/stills/07.webp" data-credit="攻略配图" data-summary="从珠峰公路到冈仁波齐"><small>07</small><span>西藏阿里</span></a></li>
-<li><a class="world-option" href="linzhi-peach-guide/index.html" data-place="linzhi" data-postcard="在雪山下追春天，沿着花期从河谷往高处走。" data-lat="29.64890" data-lon="94.35510" data-region="西藏 · 林芝" data-anchor="林芝城区" data-source="https://mapcarta.com/39371094" data-photo="assets/atlas/stills/08.webp" data-credit="攻略配图" data-summary="雪峰之下的桃花谷"><small>08</small><span>林芝</span></a></li>
-<li><a class="world-option" href="yili-guide/index.html" data-place="yili" data-postcard="把湖面、雪山和草原连成一段天山脚下的公路。" data-lat="43.91515" data-lon="81.32151" data-region="新疆 · 伊犁" data-anchor="伊宁市" data-source="https://www.geonames.org/1529435/ghulja.html" data-photo="assets/atlas/stills/09.webp" data-credit="攻略配图" data-summary="草原、花海与山间公路"><small>09</small><span>伊犁</span></a></li>
-<li><a class="world-option" href="yuanyang-terraces-guide/index.html" data-place="yuanyang" data-postcard="在日出和日落之间，看梯田一层一层接住天光。" data-lat="23.09192" data-lon="102.79474" data-region="云南 · 红河" data-anchor="多依树观景台" data-source="https://www.openstreetmap.org/node/2268893319" data-photo="assets/atlas/stills/10.webp" data-credit="攻略配图" data-summary="云海与层叠的田埂"><small>10</small><span>元阳梯田</span></a></li>
-<li><a class="world-option" href="abroad/switzerland/index.html" data-place="switzerland" data-postcard="从湖边上火车，在雪峰和山谷小镇之间换站。" data-lat="46.68387" data-lon="7.86638" data-region="瑞士" data-anchor="因特拉肯" data-source="https://www.geonames.org/2660253/interlaken.html" data-photo="assets/atlas/stills/11.webp" data-credit="攻略配图" data-summary="雪山、湖泊与红色列车"><small>11</small><span>瑞士</span></a></li>
-<li><a class="world-option" href="abroad/norway/index.html" data-place="norway" data-postcard="沿着峡湾开到公路尽头。下一站，是海边渔村。" data-lat="67.93241" data-lon="13.08874" data-region="挪威 · 罗弗敦" data-anchor="雷讷村" data-source="https://lokalhistoriewiki.no/wiki/Reine" data-photo="assets/e10/reine-panorama-compact.webp" data-credit="雷讷湾 · Siegfried Rabanser" data-summary="罗弗敦、海上渔村与峡湾"><small>12</small><span>罗弗敦</span></a></li>
-<li><a class="world-option" href="abroad/greece/index.html" data-place="greece" data-postcard="从雅典出发，在白色岛屿之间挑一站看日落。" data-lat="37.98376" data-lon="23.72784" data-region="希腊" data-anchor="雅典" data-source="https://www.geonames.org/264371/athens.html" data-photo="assets/atlas/stills/13.webp" data-credit="攻略配图" data-summary="爱琴海、白色岛屿与古城"><small>13</small><span>希腊</span></a></li></ul>
-<span class="screen-reader" id="world-leg"></span><p class="screen-reader" id="world-announcement" role="status"></p>
-<span id="index" class="field-anchor" aria-hidden="true"></span><span id="destinations" class="field-anchor" aria-hidden="true"></span>
-</section></main>
-<script type="application/json" id="field-data">{"places":{"yading":["挑一条进山线","短线看珍珠海；长线先核对景区开放公告，再决定是否进入高海拔路段。",[["比较短线和长线","chapter-desk"],["按天看完整行程","route"],["行前准备","tips"]]],"mohe":["从哪里开始找北","先选以漠河城区接驳还是住进村里。把北极村、北红村和交通分开查，极光不作到场承诺。",[["怎么到漠河","how"],["3 天寻北线","play"],["看四季差异","seasons"]]],"xinjiang":["先选北疆还是南疆","这里只以喀什作地图标注。想看湖泊草原先比较北疆；想逛古城和大漠再看南疆。",[["北疆与南疆","region"],["比较三条经典环线","route"],["按月份挑旅程","calendar"]]],"jiuzhaigou":["沿 Y 字三条沟安排","从沟口乘观光车进沟。先看日则沟与则查洼沟两条支线的安排，再回到树正沟。",[["三条沟怎么走","route"],["沿线看什么","gallery"],["预约与行前准备","tips"]]],"meili":["观山还是进雨崩","只想看雪山，和想进雨崩走一段，是两种不同的行程。先比较徒步线路，再看当天开放与天气。",[["雨崩徒步比较","sl-trek"],["香格里拉到梅里","sl-route"],["行前条件","sl-tips"]]],"ejina":["按光线来读胡杨","从达来呼布镇出发，把胡杨林、居延海和黑城怪树林按想看的光线组合。",[["三天胡杨环线","ej-route"],["看各处景观","ej-places"],["按季节选时间","ej-seasons"]]],"ali":["先判断路线和海拔","地图标在冈仁波齐，但攻略不止转山。先看适应日，再按天数和路况比较阿里南北线。",[["阿里环线行程","ali-route"],["冈仁波齐转山","ali-trek"],["证件与行前条件","ali-tips"]]],"linzhi":["花期不只看一个日期","各地海拔不一样：波密河谷和高处村落不同时开。先看区域花期，再对照当地当年通知。",[["花期与六天行程","ly-route"],["哪里看花","ly-gallery"],["顺路接哪一段","ly-extend"]]],"yili":["按草原和公路选环线","伊宁是地图上的代表起点。把草原、湖泊和山间公路拆成几段，再按花期和路况组合。",[["花期与环线","yl-route"],["看沿线风景","yl-places"],["行前查路况","yl-tips"]]],"yuanyang":["先选日出还是日落","地图落在多依树观景台。梯田的好看不只看月份，也和一天里的光线、天气与观景方向有关。",[["看八处观景点","yy-places"],["按天光排行程","yy-route"],["四季水镜和田色","yy-seasons"]]],"switzerland":["按车站串起你的瑞士","地图以因特拉肯为代表。先看铁路环线的站序，再考虑通票和每段住宿。",[["看铁路环线","ch-route"],["挑景观区域","ch-places"],["费用、通票与住宿","ch-plan"]]],"norway":["沿着挪威的海岸向西","罗弗敦只是挪威攻略的一段。可以沿 E10 逐站看，也可以直达全国行程。",[["挪威全国行程","no-route"],["交通与住宿","no-plan"],["E10 四站专题","chapter-desk"]]],"greece":["从雅典选不同的岛线","雅典是地图标注，不是每条线路的终点。先比较双岛和深度线，再决定坐船或飞机。",[["比较希腊行程","gr-route"],["选岛与景点","gr-places"],["费用和住宿","gr-plan"]]]},"coast":[["哈姆诺伊","HAMNØY","assets/e10/hamnoy-hd.webp","哈姆诺伊渔村与海峡","Henrique Pinto","公路过桥，红色渔屋沿岸排开。这一站先找到海与山之间那条窄窄的通道。","拍桥和渔村时使用合法停车处，不在桥面或窄路停车。"],["萨克里索伊","SAKRISØY","assets/expedition/sakrisoy.webp","萨克里索伊岸边的黄色渔屋","Svein-Magne Tunli","下一段还是渔村，但房子的颜色变了。沿岸公共通道可以把金色渔屋和峭壁放在同一眼里。","在公共通道看风景，不进入私人码头或住宅。"],["雷讷","REINE","assets/e10/reine-panorama-compact.webp","从高处望向雷讷湾","Siegfried Rabanser","山挡住了外海，渔港藏在湾里。先认清海岸和车道，再考虑是不是要安排徒步。","冬季不走雷讷布林根；可按当天路况考虑公路旁的 Reinehalsen 观景点。"],["奥镇 Å","Å I LOFOTEN","assets/expedition/a.webp","奥镇 Å 的沿岸建筑和山海","Robert Anders","在 E10 西端，让这段公路停下来。渔村建筑与岸线，就是最后一站。","核对开放、停车和返程条件，再安排村里的步行。"]]}</script>
-<script defer src="assets/motion/gsap.min.js"></script><script defer src="assets/globe/globe.js?v=folio-2"></script><script defer src="assets/globe/field-atlas.js?v=globe-only"></script>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="sr-only" aria-live="polite" id="announcer"></div>
+<script>
+(function(){
+'use strict';
+var $ = function(s){ return document.querySelector(s); };
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- data: names / coords / copy from the original project;
+   season / transport / days are demo data for the prototype ---------- */
+var DESTS = [
+ {id:'yading',url:'daocheng-yading/index.html',no:'01',name:'稻城亚丁',region:'四川 · 稻城',area:'china',lat:28.53960,lon:100.31543,anchor:'稻城亚丁游客中心',
+  photo:'assets/atlas/stills/01.webp',credit:'央迈勇 · Darren Peets',summary:'雪山、海子与秋色',
+  postcard:'顺着草甸走向央迈勇，在山脚下看雪峰和海子。',
+  season:'9–10 月秋色',seasons:['autumn'],transport:'飞稻城亚丁机场 + 景区车',days:'2–3 天',
+  chapters:['比较短线和长线','按天看完整行程','行前准备'],cluster:true},
+ {id:'mohe',url:'mohe-travel/index.html',no:'02',name:'漠河',region:'黑龙江 · 大兴安岭',area:'china',lat:52.97097,lon:122.53052,anchor:'漠河城区',
+  photo:'assets/atlas/stills/02.webp',credit:'攻略配图',summary:'大兴安岭的森林与雪夜',
+  postcard:'木屋、白桦林和雪夜，一路往北看冬天的颜色。',
+  season:'12–2 月雪夜',seasons:['winter'],transport:'哈尔滨飞漠河 / 火车 + 包车',days:'3 天',
+  chapters:['怎么到漠河','3 天寻北线','看四季差异'],sign:true,dx:0,dy:-6},
+ {id:'xinjiang',url:'xinjiang-travel/index.html',no:'03',name:'新疆',region:'新疆 · 喀什标注',area:'china',lat:39.46718,lon:75.98675,anchor:'喀什城区',
+  photo:'assets/atlas/stills/03.webp',credit:'攻略配图',summary:'从赛里木湖到南疆古城',
+  postcard:'从湖畔草原到老城街巷，一篇攻略看懂南北疆怎么选。',
+  season:'6–9 月北疆 / 9–10 月南疆',seasons:['summer','autumn'],transport:'飞乌鲁木齐或喀什 + 自驾',days:'7–10 天',
+  chapters:['北疆与南疆','比较三条经典环线','按月份挑旅程'],sign:true,dx:-80,dy:2},
+ {id:'jiuzhaigou',url:'jiuzhaigou-guide/index.html',no:'04',name:'九寨沟',region:'四川 · 阿坝',area:'china',lat:33.26895,lon:103.91677,anchor:'九寨沟沟口游客中心',
+  photo:'assets/atlas/stills/04.webp',credit:'攻略配图',summary:'彩林倒映在高山海子之间',
+  postcard:'沿三条沟走，看看彩林怎样倒映进一片片海子。',
+  season:'10 月中–11 月彩林',seasons:['autumn'],transport:'飞九黄机场 / 高铁 + 大巴',days:'2 天',
+  chapters:['三条沟怎么走','沿线看什么','预约与行前准备'],cluster:true},
+ {id:'meili',url:'shangri-la-meili-guide/index.html',no:'05',name:'梅里雪山',region:'云南 · 德钦',area:'china',lat:28.43940,lon:98.68438,anchor:'卡瓦格博峰',
+  photo:'assets/atlas/stills/05.webp',credit:'攻略配图',summary:'香格里拉、梅里与雨崩',
+  postcard:'天亮前看梅里雪峰，再决定要不要进雨崩走一段。',
+  season:'10–12 月看雪峰',seasons:['autumn','winter'],transport:'飞香格里拉 + 包车北上',days:'3–5 天',
+  chapters:['雨崩徒步比较','香格里拉到梅里','行前条件'],cluster:true},
+ {id:'ejina',url:'ejina-guide/index.html',no:'06',name:'额济纳',region:'内蒙古 · 阿拉善',area:'china',lat:41.96981,lon:101.05969,anchor:'达来呼布镇',
+  photo:'assets/atlas/stills/06.webp',credit:'攻略配图',summary:'金色胡杨与戈壁大漠',
+  postcard:'去戈壁边缘看胡杨，计划一个金色的秋日。',
+  season:'9 月底–10 月中胡杨',seasons:['autumn'],transport:'飞嘉峪关 / 酒泉 + 包车',days:'3 天',
+  chapters:['三天胡杨环线','看各处景观','按季节选时间'],sign:true,dx:38,dy:-6},
+ {id:'ali',url:'tibet-ali-guide/index.html',no:'07',name:'西藏阿里',region:'西藏 · 阿里',area:'china',lat:31.06784,lon:81.31193,anchor:'冈仁波齐峰',
+  photo:'assets/atlas/stills/07.webp',credit:'攻略配图',summary:'从珠峰公路到冈仁波齐',
+  postcard:'沿高原公路看雪山与圣湖，先决定走哪条进藏路线。',
+  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'拉萨出发自驾环线',days:'10–13 天',
+  chapters:['阿里环线行程','冈仁波齐转山','证件与行前条件'],sign:true,minor:true,dx:-8,dy:-32},
+ {id:'linzhi',url:'linzhi-peach-guide/index.html',no:'08',name:'林芝',region:'西藏 · 林芝',area:'china',lat:29.64890,lon:94.35510,anchor:'林芝城区',
+  photo:'assets/atlas/stills/08.webp',credit:'攻略配图',summary:'雪峰之下的桃花谷',
+  postcard:'在雪山下追春天，沿着花期从河谷往高处走。',
+  season:'3 月底–4 月桃花',seasons:['spring'],transport:'飞林芝米林机场 + 包车',days:'4–6 天',
+  chapters:['花期与六天行程','哪里看花','顺路接哪一段'],sign:true,minor:true,dx:-74,dy:28},
+ {id:'yili',url:'yili-guide/index.html',no:'09',name:'伊犁',region:'新疆 · 伊犁',area:'china',lat:43.91515,lon:81.32151,anchor:'伊宁市',
+  photo:'assets/atlas/stills/09.webp',credit:'攻略配图',summary:'草原、花海与山间公路',
+  postcard:'把湖面、雪山和草原连成一段天山脚下的公路。',
+  season:'5–6 月花海 / 7–8 月草原',seasons:['spring','summer'],transport:'飞伊宁 + 自驾环线',days:'5–7 天',
+  chapters:['花期与环线','看沿线风景','行前查路况'],sign:true,dx:-20,dy:-12},
+ {id:'yuanyang',url:'yuanyang-terraces-guide/index.html',no:'10',name:'元阳梯田',region:'云南 · 红河',area:'china',lat:23.09192,lon:102.79474,anchor:'多依树观景台',
+  photo:'assets/atlas/stills/10.webp',credit:'攻略配图',summary:'云海与层叠的田埂',
+  postcard:'在日出和日落之间，看梯田一层一层接住天光。',
+  season:'11–3 月水镜梯田',seasons:['winter','spring'],transport:'昆明高铁建水 + 包车',days:'2–3 天',
+  chapters:['看八处观景点','按天光排行程','四季水镜和田色'],sign:true,minor:true,dx:44,dy:22},
+ {id:'switzerland',url:'abroad/switzerland/index.html',no:'11',name:'瑞士',region:'瑞士 · 因特拉肯标注',area:'europe',lat:46.68387,lon:7.86638,anchor:'因特拉肯',
+  photo:'assets/atlas/stills/11.webp',credit:'攻略配图',summary:'雪山、湖泊与红色列车',
+  postcard:'从湖边上火车，在雪峰和山谷小镇之间换站。',
+  season:'6–9 月徒步 / 12–2 月滑雪',seasons:['summer','winter'],transport:'飞苏黎世 + 铁路通票',days:'6–9 天',
+  chapters:['看铁路环线','挑景观区域','费用、通票与住宿'],sign:true,dx:30,dy:10},
+ {id:'norway',url:'abroad/norway/index.html',no:'12',name:'罗弗敦',region:'挪威 · 罗弗敦',area:'europe',lat:67.93241,lon:13.08874,anchor:'雷讷村',
+  photo:'assets/atlas/stills/12.webp',credit:'雷讷湾 · Siegfried Rabanser',summary:'罗弗敦、海上渔村与峡湾',
+  postcard:'沿着峡湾开到公路尽头。下一站，是海边渔村。',
+  season:'9–3 月极光 / 6–8 月午夜太阳',seasons:['winter','summer'],transport:'奥斯陆转机博德 + 渡轮 / E10 自驾',days:'E10 南段 2–3 天',
+  chapters:['挪威全国行程','交通与住宿','E10 四站专题'],sign:true,dx:34,dy:-6},
+ {id:'greece',url:'abroad/greece/index.html',no:'13',name:'希腊',region:'希腊 · 雅典标注',area:'europe',lat:37.98376,lon:23.72784,anchor:'雅典',
+  photo:'assets/atlas/stills/13.webp',credit:'攻略配图',summary:'爱琴海、白色岛屿与古城',
+  postcard:'从雅典出发，在白色岛屿之间挑一站看日落。',
+  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'飞雅典 + 渡轮跳岛',days:'7–10 天',
+  chapters:['比较希腊行程','选岛与景点','费用和住宿'],sign:true,dx:30,dy:4}
+];
+var byId = {};
+DESTS.forEach(function(d){ byId[d.id]=d; });
+
+/* Lofoten E10 stations: names / story / advice / credits from the original project;
+   stay / photo-time / transfer are planning references */
+var STATIONS = [
+ {id:'hamnoy',name:'哈姆诺伊',roman:'HAMNØY',photo:'assets/e10/hamnoy-hd.webp',credit:'实拍 · Henrique Pinto',
+  alt:'哈姆诺伊渔村与海峡',
+  story:'公路过桥，红色渔屋沿岸排开。这一站先找到海与山之间那条窄窄的通道——先看海峡、桥和渔村的关系，再沿 E10 向雷讷方向走。',
+  advice:'拍桥和渔村时使用合法停车处，不在桥面或窄路停车。冬季先核对道路和停车条件，尽量在有日光时到达。',
+  stay:'1–2 小时',photoTime:'日出前后 · 蓝调时刻',transfer:'E10 自驾 / 300 路公交',leg:'起点',
+  tags:['红渔屋','跨海桥','海峡','经典机位']},
+ {id:'sakrisoy',name:'萨克里索伊',roman:'SAKRISØY',photo:'abroad/norway/assets/no-atlantic.jpg',credit:'实拍 · Svein-Magne Tunli',
+  alt:'萨克里索伊岸边的黄色渔屋',
+  story:'下一段还是渔村，但房子的颜色变了。沿岸公共通道可以把金色渔屋和峭壁放在同一眼里。',
+  advice:'在公共通道看风景，不进入私人码头或住宅。',
+  stay:'45 分钟–1 小时',photoTime:'上午顺光',transfer:'距哈姆诺伊约 5 分钟车程',leg:'约 3 km',
+  tags:['黄渔屋','峭壁','鳕鱼干架']},
+ {id:'reine',name:'雷讷',roman:'REINE',photo:'abroad/norway/assets/no-reine.jpg',credit:'实拍 · Siegfried Rabanser',
+  alt:'从高处望向雷讷湾',
+  story:'山挡住了外海，渔港藏在湾里。先认清海岸和车道，再考虑是不是要安排徒步——这里是南段的补给和住宿中心。',
+  advice:'冬季不走雷讷布林根；可按当天路况考虑公路旁的 Reinehalsen 观景点。',
+  stay:'半天（可住宿）',photoTime:'清晨 / 极光夜',transfer:'距萨克里索伊约 5 分钟车程',leg:'约 2 km',
+  tags:['渔港','雷讷湾','补给中心','极光']},
+ {id:'a',name:'奥镇 Å',roman:'Å I LOFOTEN',photo:'abroad/norway/assets/no-aurora.jpg',credit:'实拍 · Robert Anders',
+  alt:'奥镇 Å 的沿岸建筑和山海',
+  story:'在 E10 西端，让这段公路停下来。渔村建筑与岸线，就是最后一站——名字只有一个字母的村子。',
+  advice:'核对开放、停车和返程条件，再安排村里的步行。',
+  stay:'1–2 小时',photoTime:'日落方向',transfer:'距雷讷约 10 分钟车程 · 公路尽头',leg:'约 5 km',
+  tags:['公路尽头','渔业博物馆','单字母地名']}
+];
+
+/* chart window: lon -22..152, lat 11..79 (signs project into %) */
+function coordText(d){
+  return Math.abs(d.lat).toFixed(4)+'° '+(d.lat>=0?'N':'S')+', '+Math.abs(d.lon).toFixed(4)+'° '+(d.lon>=0?'E':'W')+' · 标注：'+d.anchor;
+}
+function haversineKm(aLat,aLon,bLat,bLon){
+  var R=6371, t=Math.PI/180;
+  var dLat=(bLat-aLat)*t, dLon=(bLon-aLon)*t;
+  var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(aLat*t)*Math.cos(bLat*t)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return Math.round(2*R*Math.asin(Math.sqrt(h)));
+}
+
+/* ---------- state ---------- */
+var state = { view:'globe', dest:null, station:0, zoom:1,
+              region:'all', season:'all', query:'', sound:false, flights:0 };
+var HOME = { name:'上海', lat:31.2304, lon:121.4737 };
+
+function announce(msg){ $('#announcer').textContent = msg; }
+var toastTimer = 0;
+function toast(msg){
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+
+/* ---------- chart drawing ---------- */
+function drawStars(){
+  var c = $('#stars'), wrap = $('#view-globe');
+  var w = wrap.clientWidth, h = wrap.clientHeight, dpr = Math.min(2, window.devicePixelRatio||1);
+  c.width = w*dpr; c.height = h*dpr;
+  var g = c.getContext('2d'); g.scale(dpr,dpr);
+  var seed = 42;
+  function rnd(){ seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648; }
+  for (var i=0;i<220;i++){
+    var x=rnd()*w, y=rnd()*h, r=rnd()*1.3+0.3, a=0.25+rnd()*0.65;
+    g.beginPath(); g.arc(x,y,r,0,6.283);
+    g.fillStyle = 'rgba(220,232,245,'+a.toFixed(2)+')'; g.fill();
+  }
+}
+/* ---------- spherical globe ----------
+   Orthographic projection of real Natural Earth coastlines (land-50m,
+   simplified + delta-encoded). Seven continents / eight ocean regions
+   labelled at their true centres; markers and labels are HTML pinned
+   to lon/lat and fade around the limb; routes are great-circle arcs. */
+var GLOBE_CODE = 'OgqmCutO3C9CqCYArBxEGhD1BpBmB0L8j_B4nPyD9OwEYkFtEclJgDjDsBxET9DmCtEwGvCsI1FYlBnBTqDrDkDnI2BVUuC8CvCaciBvGmGjEsIvLJ1HkDnJlEnR_CpGrHjHhD9I3DjF1BzK5CvB_JfrGxE_DNyBVN9BnG6DQ8BnDzBvBgBwCyBtBmBtI3F3G2CtGGvG8C5DiEJwF3E-EgCFBuB5GtBgC2DzCqFvChGhFTcgCqCCU2E4C0DdoGrDxGhFvCrD9DQ_B_BIpDmCiCCtB8DjDsEzCSnB0CaoBpTyG1NnBlKvD3IHvKtExE1F7WJvCvC9JnErIMtJyED2EqCZgC6CEqJ7DkHrB8IpE0GbyEpFqHkBUsB_CyBMrC0F2BpDkDfB4C9E6IkCsGP8EkC4EY3DyDkEwMqHsEN0KyE6LuCuIqJpBoEmBqCgE8D2D3GGiDwBRKoBtC2CY2BoHjBpCUyB2C1BWM2ByBsBqChBrB4BoDIjBwC6C8CG1BoCGGoDoDjBiC0CwD5BwEnEV7DmDwDgDVe3BM6BqC1BA6BqBE9C4C8CkF0C2BRkC6CqDyBZ0CiDepB-HgBH-C3DkBxBiBcYmTpGyFoCpBrCuBMc1B8C8CyCtChDvFpDNE9DjDlGwRnL4EjBwB1C-EpC-COgCsB0DsIsBqGf8HcsF-BctB6C2B8BqB8G4CoB0B1GKo_lC-lOuCtEtEjB_DkBmBsDQonjC-zNmGnD-KnIGtBjDMzJiG3EiFZ-Beqj8B63RiDuDiDaBzC3CrCgElD3FyBRhBsDtHzEiEzB0IoBsEyCoCFtFnC_Bcs1wBy_HyCclBpBcN8EmBwBbhBtB9DAiDTZhBhGiB3BjBHsFuBmBKixvB8qhBpFYmLmCsFF2BpBIovuBonhB9DIxBiCyNdLime4tfG1BjFnBrLI0C0CKuriCy4P4Dd-C3ChGOtB0BOmi6BonTI2B2LiLiCmFchF1FzDjCjEO0i7Bi7TkENHxBlC9CjFrCewHjBqBQym7BkrTxE4E8C2BYgF4BU-BpBxC3FgB1DSyv7Bs5T8CZwBzF3BMIjCxBcHuE7BIZyDO4z7B6gU8BjCoBjHlDUtB8DlE-DHiBMs36B4mUkDJgC7BEhD7BzCzFuHK4zhC2oQvBhBrCczD-EFgDKihhC40QpEsHxJoFQiB2NzJK6m-B6-PvFX2CkFqEkBsB9BU-v8BygRkFzBwBxEhGqDpCX5DqBjCpBtC6BtBjC8B-DK897Bm_QuCrC9B5BvFkCG-BSsk7B28P7K_B1HuBO4ByEkB2KtCqDiCAqBevBKiz6B83P-ExEnCjB3I8Dc6BSgo6Bw-PqEEe1CpO3BIgDiCgBiFnC0Bc9C4CKg-5B28PJ3BxEUsD2DgCbIy25Bw_PyBxBtD3CnEoEQ473BioRgC9E8CVdjDlEwBpBiEjEciC-CKsynB8gdsEhBnInDmBuBhCkCYisnB49gB2CD0BlCmHPhCfkLtBjN_CpCI0BuB_KRwE8C7IwDKypvB2rhBRpBtGnB_Ke2C2BKwtsB6rhB6HrBjGa5J9B1HgBSo_sBqshB8IvBhSjCiBlB3HPegB5HMqPsBe8BKm_sB-ifvI5C9D8Bc-BsDgBK6-uB0nfBpB_EBpHuD0DmBM2-wBs7f1EDQ4BmCYmEE6D1BGoo1BwkhBhK8BiRNI2p5BwjgB5D9B_H0B2DoBIq2-BghgB3DP9B0BoFSQi6nBywY4LjBMtBqDmBd5BxIRxHiCD2BIs3nBgmZuE9B6C9DzKmFMs8pB-wYnD7BW7BvGzCpEsC8D4CKm8mBg8cxBZS9B3E_CBgEUyzlBmvclC_BmBjBtDnDvF-FiEwBmBzBK2BmCeoCLKwnlBiuckB5BlB1B5E-BAgBM04jBmrZgCRtCvCrE2BqDkC8BKRwzLwlD6BtBxEjChINhEU-BiCvEakCiBTuvKuoD0GrCpDZ8HMkDboBlChVmDrB2BgBeJunWg-BnKqDmLNoDhCRu7XmiFqCS0BzBlGdmBazCagBmB6CYLk6Wy_EkCTzFzBpDa-E4CNq4Ug5D9EhCxMD4JwCoCnBmBqBJqwU2-DqDlBpBpBhHSf-_PixDPpB2DwBuB9BgDkC0EJpF_ByIeGjC9ChB3OGrY-CiNyB4CpBqH4BTq0U0pD_BjB8BjBnBdxJ8CmFU7CiBmCMwGTRi8V6sElF3B_BuBmI0FeR5B_B4BXtDrBQA0xf4JA2F3B5LjC0lmCM5GfV6BwHyCOm1XiyH0D7BmCiBQ9BxKpDHgCmDuBMk9bygH6EjBqDlD3BVhFqDhHiCQ-3UyjJ7DYmC-ImDTW5BJ3B_BXmClCQmsX8wHsGG3H3E5CawE6BjCMkCOhC4BYwzUq_HVrF5B4BgB-B9BzCnDKwB8BfasCSXY-B0CmCHI68U06IxCCc0CgDfK4iXqlb3HchJkEmKjBwG1CYinX0xayBInB3BgCK4CwD-ClCnFpC7EaI6C4FoFgB1Bf9COs1BogeuGM2KtC_FlCpHgD7ERXmCK02C8rdyCNcvCvDdhI6CKonDkqcwC9BtJ1B_Bc2CqCMkiU8lVyGtD_DMlCzBxDiBtD-CK2nW6lVkDNjCvC1HCImDcspF87c-CCsBxBxEP0BfxG5BvB3BkBsB7CeRrBpC0C2D-B2ClCdwDMssFo_c6CJbd9HN6DmBNcOsyJqtcpB3BzBoB9BvBPmBqB-CoCaWmiJ0ycqCDuGnF7CBiEzBH_C7G4DS0BhEoB4CajDIOujJ42cqCNIxBpCekB7BhCPjDwDWu5I-4ckC1DJrD7B8BWe7CeaqBxBsBnCvBB2BqCyBOo7Ig-c4CD0ClDhDyCwClEnD9BjD-HW20Iw-cYxBiEGBnBpCJoCJKvB9DmBlCrBjEoDyByBKyhKs9bZhEN-C3CuBgB6BS8nJ6kciDhBnC9BsFiDjCvFzEKgCGzCiBxBkDOytJg_bY3BjCHoDjBbXqC1CpImGUm2W-0amLJlDrBArBhDSIyBjER1EyCwC0CT3BM6_U2yZ6DOhIxCnFB8C4BkIuBgBw6gC03QiDHL_CpCxBUtCvDRxGtEjFFlI8DSoB4IJ0BmDSlDwDC6F-DPoEM0g8B89P5LrFjGtFjFXUiEmJiGgBwv_ByzJgIpC8L-BYxIXyBnB5BHzFnEqC1CjFlFMiBuBvEuC5BsEgCX1EgGJwEYqg2BothBsI_B3Ed-B5BxBP_VtBnNmCkI0B2CiBhEE2EsBoLwBaun2BwnhBmCbpCzB-F6BkJ1BrC7C_DFsF3B7CjBzbsB_EmClHUgM4DUgo3B6hhB9CxC2I-BsIhCiB_BzlB7CiHuEqDIUiCsDuBmBqw-BusgB6EnBiBiCkDkBmY5DrIhDvHuBXkBwB0B9DDrBFW1B6FzCxVBzD7BjN0D6BWDwC2J6CM29-BsggBmHhCWjCvXmBqEMsEuCMw6_BypgBkZpBjGpCzJCtNwC6BoCwC-_kCm4KyG_B0BrDlBByClDPpDkFnCPwEiEnHoHlC0E4CoDb7D1JtCiB3CdvB7FrFxGlEvC3CuCtBNoDmEK0ChJwFiFgDoCwGjCsEkCC7Ce3B6CqBVBoC9CiCkB_CpEqFsBsBxBjBzB6BOmB_CwDiCGwCg_kCwwJmFoCdlCoB4B8BFzBrBiCc7BhCqB9BzG3H3D5BRnBsDpBAnBtGkBcnB7FnC7ChK5GnE1DPvEEnF8CtEPS2B1CAmDyB1BiBcuB6BTZ6BwF6C8C2DiFiBmLuHOb6C0G8C0BgC8EmEwBvBdgCy47B4sT8BpChBlCgCvCY9FtCvCArDpCsGZN9BxD6BtE_BrCX-C7BlBpFoDR2DsByCrD0C3BxC5EmC_ChFvBYkCuFmEsBqDsDyC1BJrC4DuDiCHcyC-DIF2EmC856B8mV2EhC0CiBX_EqCrDrC5FrDzBpB5DsClH4CvBBsB2CiB-BZgB3CsB-BiDrBzBlBwBrDmCNP9CVmC_DYvEuFCvEjF2E3C5BrEgB8BoFlCuBd1CnCwC9B4I4DbByJwBuFiFmn9B-tRgEXQjJ2BnDiB6B8ChFwCC0F2GoEgBK2B-EoC4LtFmFTkYzIiIlGDzDuKxDsCjCCtCrFjB-BzDuF_D6C9F8DEM9C2ElBxBXWnBkGtBvCNoBpBhCZxD8BrM4B7KuMvJmDpClBhD8B6BhDzCJSnB3IAqHvDxExDvJWhHsGY4BzE1BZqB_B3BgBmEjCkC2CMzDyB2BQ1CoDvBqDcaxBFFwB7EoDhNkDlDqCqBc3FY5BkCgB2C3CpF1ClBrBgFzE2CsBkBiDV-CmCmDjBsBoDhKbrCoE5Fc0BwD6HmD-Cyx7B44R7CpDnEf5TsBtCzBZjF6DjFgDG2CmDuCTwHoC0BpBJrB_CUhEhExFhC6FtGHtE4D5CE_B1EdP5B5COGmExEyDgB6EvCQtC3BiBvQtFDnB6B0BiIdoDtDGb4EsD-EmBsGoBuBajBX6EuD0GiCXgDgDgL_CqGBkHsFwBnBmBik4B-sQgG3BmCjD-KfyCqDkC1BwIvB-CxE4IZiBjGpIgD7KB9N2DzGNhLyCOgC5HgCqBJ2DuFwCig2BmzS0GD4E_G8I1FgFlGoCvBL6BsBEsI7IwDjBMvB7CnB-E6BiCrBYvBnCvBCtC8FhDa1EkC1BnBjD2EqBgExE5B9QvC2B1BnB3CuBHtC7SkRpE4FzD8I_DwFlD8BvDwJzFiDViD7DyEpDwBpGwGdyEwDi_5Bq8S0CyB8C1DlB9CkDiBFjCsCU2F3CZ1BtFV6B5DpFHnBpB4B3CvENoGjI1B5BwHxG7ChB7D6BtCrFIpGhE5ChBkBC5B9C7C2B7D1DrH7HzDnC6F9DrBlEqD3BtCzFtBfkE_IP3ByKpE2CQqBvBmBagDlC4EiBuEuDqDuB1BwInCjBuB-C-GoJ0CsG6IkG6C4CJesBfsB8CoBuFyI2ByswBgvgBhoB3FxKtEjHVS1BpFrBBvB5COuBjB1FlCxOIrD0CwFmBsE8CgFQvDa4FiCzDqBiEN2ByB6EB6CgCgSyC0BqBsUU-T-DiI7BwB4-tB28f-GV9BtCvEzBYhCrB3BmHlFqHrC1HAKhB_QyBjCMqBkByDO1EsBAmB_JHpC6Bc6BwGuB8BqCpCUkFeX0ByBoh_BumcyD9IbpGwJ1UjE6D9FJrDjJkE9F0BHUtCdhCdqDrEcjD7ExBqDmC4J_B0E4BkFOqKhDoDLqDiB2GsEWkB4CpCuCsB8n_Boma0FlBiEwCtBlEoBnCiDSzLlDxEvF1I0DrFvBlDsBd1BkF_ChDC7DlCjB-GyDqCHmCmGDsCwHR4F2BW8D23-Bi1ZsBGDnEqC1CkBrFlDtGlDxBIvG1CvF8BlDxCpBThCvDrB8B-D1BOdlD1CalChEjBiDpDnDhHDqBmBnCLVkC1BpCgCnCnDb_DpEvDoD6B6DnEe_J9ClFEhB_CvCqBjFNQyCmCE6J8GkOwBerByDQiBmD-D8DcgEgDczCvCmCpC2G-C4G4FwC0E0B0E_B8B2BkCHyC0CwDwBFYpCqCKaiC5CIcyBY4s9B0oY4BFUxCvDxDtD0BlF3E9BiBPmDrCR2F4EyBhB4E0CoB848BwkYmDAdhCoCDWhClEvJ1BIrC1CSsErBdGrC3CuBwC8I9BmCU_CxDZRiD-BpBxCuCkHqEQq56B8_V1BjEjEiHKwD2F0IuDyBkC9BpDnLQi64BuvVYhClG3HjDnBjFgCF4E2D0D2I0BU84yB6vTyE3CoH_MtBrF1F5C9DiBvBoEduIqC4ImCTmC06sB6kPwC_D-C_PrBhC7BkDtBLkBhGtC1ER7GzNpoB5CnCjKtC3GsDnCsEGwF3CwGwBsG8BkB4D8HzC6PkDqHwKgDwBlBO0C-C6BgBpByBkEavBiDkCnB8BiBuEgCLsD6CBgF0CuCP-iE2_BzRWhP6CgB0BsF2BuFH-Q_DJstVwgCtIWuB4Cyd2EnBsqa-lCwKR4DnEZ9BlEVqBlB_mB1DzcEAmBgG8C6GFoMkEtCoBmCkDkIyEiO2B-NxB-EzBHvBd2vXs8BTtC1ErBhNY9CuBhHdzP8CkgBJ2CQ_CwB8G4BwFZRtB-CTrCmvViiE-DtC-GpIO1FhGtEpWJ9BiBmCa6PKhJDvBa4GqB_I2BlE3BpFOwBhB7CdzIkC4B2BuEPQwBmFjBC0B8HD9Ee6BYyOYmDjBAyBnIsBsF8BuEHlNmCB-DvCwB2BwBiJe4B20VqpHsDEuC1CxBjBwH9EyG_C0Gd5BtBvGX1hB2C8G2BiDnBtD0CiCgDenCxBBuClCkDI2CzB0Bc7GsD4EoDjFHxBoBiC2BxBmB4CN4CiC4BwlTojW0M1BuD_CiLrD-DrDmHrBAvCoFLwE_C_F1BnQH8DuDZuBxFY5DmF9DBtLqERfxDUtBkBqCWZiBzFEhI1EhFVmDwBF-BgC6BuB0nnBiohB2InBgBmCwDO-BJpBtBiIiBsPnBkCxB3JlDhRhBpBUiBQxSYwFsBpPWqDkB7FU8IDoBInCiByDTbuB6C-tmB-lhBwGVfxCyEsB0CjBbhBiMdVZyFvB_NnCd7BvDJpBlD3G9CRtCnCP7Q6FmSuCzRZxC0B4UkCtDaiCgBvIlBH8BpEJzBtBqBPpJhBjLuEuGAzCQA0B5EfpD-D6SUuBHbVzHb4ItBQyBuDqB-KjFlDyE0CkCWmhlBgyZiBrCvBpIjDOR3B_BFtB4Ba-DlCuGkDGqDoCOoglBi-ZQhEpC5ErCoBvB6E2EmCI-BOsmmBshZ_C3EmBvCjBpC1QiH8BoCyGnBVu7Y0nfmFjCvKjC3DcmCc5GiBawB-CBlDmB8CmBoBgqKgvb4K_BiE9EkGxCsDtE3JwB1BeiCyCnE3B3C-C7DE0CyBlGqBZ0B5DBJgC0CHGiB3DPvB6BuBojV4tVqGmBmGvBsBpCmDFtCd8FrBgCnChChCzDuB_KhBxC_D7D4DhJErCpBxDmCOuBgKjB4CkB7C6CWqCrEqCoDYO6uZixR4HN3C5GhGvCtEA3BwFcgEsEyxiBogdvFvDab1BvB6MY8BtBhF1FvEnBgEV_GfuHL-F7C0CtFmHzDoBlD7EW6FrCQjB7BxBiKfN9DpHhEoGVDjBvHzCjKc7D7B_FYvCR3BtCnDe7IjC-IkHyGEuEqDrFlC3LmCBqBwH2DXsCzDVyCiCwJiB_BoBsB-DvEiCU8B2CkBtMlBbuBiDmDlBqC6BOrBsB1C1Bc-B_DtFsD-I7CtB_CkBwCciBsCzBqBwBWfYaqB6CAxBmBwCmBB-BkCk4hB0qcyGgByCvCfjByCbvFlDgCzG1C1DcRhNnCAjBxFpBrDDgCoB3DPoD2BzEN2CgC5CS8J-CjHVmGgEnHoBmDuChCMdwCwJDyCwC9DIiD-C4DWC5BmCwCmCZypDA0hfiHtBiF_C0BO5CoBkSrFD_BoDBNxEqD3B8BaGvB4BoB5CoBc-B7CeuFKoDNTtB0EWhDWyHZwHnEkFVxFnD1EmBgC7BvKiBuDtB1CnB6CnBrFnBqEzCnDUzBxBhB0BvCjB1K8CxCmBvB8CvOEpDsDyCqClHrBV3B4CrChE5C-omCHlI1CnKgDrDFsEJkBbdNpGiBtJ3BuJsB6BnBpBV6HkB8B9CsDM8CnDrB1BsFrCNjB-BvB5C5CjN8CcrB7a5GKfnDxBjL9DzB7C_G-D5EB1HjB_FtDZYqBkD7HrCZzBnDuB9FjBrB1DlIzH2CnC2BuByDf9CtDI1C8CXQ7CjDhBpBiByC6BpCFzDvCpC1DsC1E9CtBrFErElCtBxCkBhE1JTEhEtCxDtInFtHua0CsJuF2DEmD4IqB4XsPoK6CdW6C-BpBYyCmFyHgBnG0B5GfvBjGrES7NrGqBsC1DLoD6FjUpBvRxLb7BkFPmBzBnLErD3BpJJpBoByGoB5PiDzDbebxCILfsBAtBV1NoBhD5BjDwBxShBlL7FjChDlLnFhGlFlPvHApB2Dd-FIPjF4CEDoCqDUhCjBkDd1DvCsEK0DoC3B3CoBEyB8E6GL-JhGnB3BjCQ0CxBZxCoCxBhGzIUvElDrK9c1cvOhHrFkBC2CnCpBMkBpBF_D7D5CGEhChG7DJpFrN3GhBxD6FpD6GjKc9GlC5ErEPNtBxESCvB_BUPnCN8BvE5CzBoCgCe7BiC8CwEzBkFhCQiCwBiDNlCoFlDHlCyBxC1BpCqBsBenDKsC2CgDarCYmBwEzDuBbd5BwCtJxCvKtFJmByDmBc4BrDABgBmG-F1C-ChENrElE5G_CxCxDvHJZtEiIrCiBnFiEJkDqDiDeyFpCuGLhCxDxCa_GhChBjD7COWrB_GhH8GzD2DhKoGnFrI6BhDhBoEI-FjEsBvCvKnE0GMkF1CxDtC8CCJnC9CAuBjBpB9BclC7CIvC_BjErIjDY6B7CzC3B_BOgDXA5D3CMWrB9BD_B1DjFdsBrBpEjE7CM3CrEjKhCnBaTrB3BCAvBpCUWWhD2DlBlBsBpE7CBjD1CtBoBLvBnCWjC5BtHrBxBvCmCzCftBxCA3B-D2BwDxCqB3CxBhD8CR1BpEZhEtD_CKOzB5E_EnChGwFrGdjBuP9O-DrRtBKIrE1B5D5K7FxB0BLzBjCOehB5BAgCjBlBzB7CoC2CzDlBPtD4CkC3DxG5ElCF0BmJ5E-ClECakClB0BrCvBFuDnD0EvFiDjFHM8EnCczDrBFrHlFxLSxG0DE6CrG0BvGrBiDfX0BxC4GhC0K_JyB1DB7KqDlEqBxFnByBCflDZzN4JAoCzDwE3DuPnD4FvBCjEyFvCFLsD8C8IjBPJyDyCwGvBEN8IhC6EZrB7BmHtBoHcuDjCJpDwFPpEjCpBvB2BahC5FvEHsChB1BvBBJoCtB3BI6D9ChDoC2JrD4KXtC3C-CkCZiBoBtCkCUa7CgBXpBLoDvBnBRsCDzBxCiD5C4JrCqDpD3BlCmGhCZgClBfnDkBtCrCpDfMc2B5BHMmCxCrERmDZvD7BqCA3C7BNVsDL7C7CDQkDzBuBsBxBpB5B5G1DYrDtBtCpDxChGbNhB0BIpIrI9KtHTrDhGrB9BzDhCcnClBvB_D0B7JxBY4BxBhE5MelGpDLpCpE-CrClGRnCvErD7BhGkFnBsG5IwQvDiMvGqM9C0NcsCpBMmBoB_BuDuBoF5B-EkD6BxDJgB2BdmB0BO9DIb5CqB5BtBpCnGzCrDUtJiJyH4B-BoDjFhCpF6BvCoDoC4BtDxBN0B3DEtCwF9CU1BwEhLvC3DsBxQ7BzFkC9QqB7Cc5DsI5DCnJ9D5FsB1HyFxFwBvJ0OlDhBvDgDhB9CpFFiB3C1CjBiCH2ElKuIzGXtDsE3H2B-G0BiB4BxBOpF7BtEiFpC2MoBkO0NHpI2BtD0DtD2JvCyGzHtI5L7BkB9BlCJzHlG1B3C3EzFdzC_ElGHpJpDjC7BDlD9RrGnE1DnEAvHzDhHZ7DnD9GnB3CQzByD5BuK3B6Ba0HhDmG_DyDzF8KtGgE7C0D3B2FOuE3DgH3F0DtCoGpMmRvDEmCqJ1ElLhGiF7EwIV7B8BrEyFtGyC5H4HzN0DpD1BfmBlFiHpF2ClGNlG4BjI8G1E6F7P6BxCOmCkC7CkGtCyNhOBjC_EnD8DMgH7GkEFwFwC0ERoF0C-QoCoE6C-CdtB1IoCJ7CJV1F3R5ehM1MxOhKxOhRjDdPpC1D7BTvDxF7I1C3I0E9FxBjDC3F0C3JyFjEpBlEkBlId7BwCxLlGpKxOhH7GvHjJvG7BWkE7Qc4BSjBT1L5C_C3NlGnBnC0B1BWmBN1ElDtKvGvFxIjMlN5K5HjE_EFvB7B7SG3EnC7HRlDhCtH2CP4B5B1BVgBQ-CzDyFgDiCX4ElJiR3IkKpC2G9CoNH-K3Q6bFyNgF-OkHoIgB2GpFwMsCoE7GiO-EyB7DZpBmB7C4HzM6M8BF3CkBzD0G4B_BkBQ3CyBnCuEyBTmCkCKqE6C7BoBgBlEmC6BGD-CpBS0C-EcmHtCwEa0BpEGP8ClCD_BuCInCxHgBQpBvBXdiCSlC7EP1DuDXkDkBalCM0BQlCGnEuEjGQ2BiBhP5CnCjCpEJjOnG5HmCuBEZsBnBrBpGiB3FRsBPvP7E9JsElHuG5NmICoCpCOzC6DsCoB5BJY8B9DkEAuCzEgCfoD7BoBXhBHkCjCQH4BoCU1CkB0CmBrFjBtC0BQmBrDuBmCchCEEgFkCfkGoBpGXhCuDec1FuEsCiB0DiFsDwNjB-G9BoC-BuFlEsFrBtBiBwGyDqE8C6HmGwFkDyJmFiD-DqH4IwCuI2GqDyEbmIwDmH0EoEiKwEkGsLgEWG5B8DvCsKoBa3B6FH6T-I4PsCkGAqDxBwH4C8ItBkLgDcnBqCOqB_CsDiCkBlB_D5D-DrGzGtGyB_CiETwBrC4GtCoGM8LpDqD_FoNjD-G_DiEY0CuCc4BrB0EmBwCgKwEyI_BoBxC-JtBmC5C0JLsO_DyM6EiFLyBnBxBcXlBiCnBeqBmCtB2GMiF8CqH0QiC8BhBgLqCkD9EvBpEyBpG_DzFb1J8E1DKnB3D3EV9CgBxBwC9IHsEmCjGJ2BkB7CkDgBgC7F8BeoCuB7B-CWrC0ByBkBhCwCsB0B9EPOoDwDyCmOBrBciBUyFWxEoBG4BkNV2MyF4KM8BhC2EJoCxCqCSgK1CyGkBmFdmH8CmCuDjC6E7Q2JhNsFwB4B8EJ4B8DwDSvEuDyEELemFuBNuBhVhE5EnDiBkCrCxBiBhD4CrC-GOjB_B3FG3JtE7CgBUuDvG8BoHuDPe_KkBkBe5CasGMpDE5ByDWvD9Ba3EtBzDnE1DdNvFlDPXqBpClJ1CTvBhExC3BwE1FsFhCTrBjJHjIzF2DwDnEDpGsCrIvBWhC-C1B5DkBsBnCnD6ByB7B5BG9C4D5BRH7C0ErFxCae1BjDhB4I3DSjDnD0BhDZ4C3ChCZ1CqB2C5G3CkCtBjCxC0DlB5BdYLqDvDkDuE4CsGnCiCgB3E-BlIJjCgDmCgBjF8BjG4G0B0I5FiEhK0DoEhBjFsD1Fa_EiE4BU3FuGvBI5CjDjCgE0BexDc7F_ByB_C1BxBejDoHhE6CvFqD5C-D9BoGF1BtC8MrFkD1CXvC9C8C7FkBxCtE2DpCMrCtDnBPtC_C9CxCSwD2FnDyGzEyBjB2C1CNYaxCQ_B2CpEG3IsGjDU9D0D_BkG9I-CxQtI7MoD9EvCrBlCqBzF7P_GkBTzHvHa7CwC7BvE3CnBpE3FvB9C5DjOL7HpE1E6DgB2BjBP7C6CjG1BnHEY8IqBFrDGHqB8C0ClCjCjCM-EmMnBsGoBkDhD0FoJ4DgErB2fnBkDqByCiHfDgBsFqDpDhEuEiBGXyD7FwDDuCqCH3ESOgBnCgBvJmBpCsBmCaxBYkCC_CMAkBqJ8BsD7BmIW_CuG4DAY5B4JM5BMMmB0HuCoCoFsK8C-EA5EemFN1BaiBCdgC0EqG4EiCiIiBsCfCsC0CIsF9BaiDoHhChH0E-ByB3ByBFsDnD2BGqGmDVqDoBRkCjC_BjDGmCoCiFMsHyDhC_GiEjBvDlB7E3EZ5CwDpCdnBkHRdpCsDLsHoD6CL2J5EDkB9DMTyBuDpBkX4FoEf_BOwCrCyDEwDqDuEkB4CoDpD_D4DJf2KsE6FmFe6G1EyE4Be8G3ECzB8BiBaxBaO2ByM6C8OtBiBqC6GsBqGTvJgDZ8BrM1BIsBhFnCjR5CkBoB5BmB5CjBYmCjHsBiBmGjDuGsD0CViB8EUqBkC2GuCgG4EiFqBD-CvEsC9NAdzBnF3BgBlB1C_BsClC3E1DtNpE7BjBeTzDFgB1B9DRsB3BftDjCVYtFuEVqGlFnGvC2DG1B3BlI7C5EBwEd3BLXvIpDpFzHLxDhCa7BfZrFJ1CMQkCjDsDiCFbkBsBkBlK-KT8DwBQvDWtB0DzC1E7DUUbpJlF_INjHuDEuC2EB9CUqD6C5HtCOwCkG0BhDIyCqCsCkBCzB-CoCpFfnGtEM6CgDGtDgCmDyBpDJVwCiLU0BlByD0BzBSSa1BzB7MEVwBkCKxCwCoLBjJOZsBgJyB3CAqBoB8KYvIBoFsCyGxB7C-B-CkB1BgB-BYiNfmEwDxIlD5C6BgM8FtBEmBsB6HuBkBajDf7BkB2F4DvBc4HoB1FNSyC2EgB9BW8CqBmIQjGOoD8B-DrBUiB3CQMiBlDIyH0C8BlCT4CsIWtGU8J-DgB-B4DfxBkB4GgCJtCoEqDpB5D-DkBXuCwIP7DwCqIcmEtCE2B2I4EqGlBlD1BtB3CmJgFuBLf3CiGuCrBoBiFIwBhB_ClBqCBPzCgE6DkN7ClE3BnJGkFhBSvBgLJqD0BuGtBlFJoBlB2GJ9BnCsDwB0NX-fnJuCjDhBrC5GpD_ItBjagDpI6BrByBvGOgLvE5BVqIrCSjBpCpC8D_FiP9D8D4BVuB5ES3DsC8BsCgS1DoEoB_DyDEyB-O4FsGVwFvCgC6FhEgC0CmGtF0CgQlBgF9DnHR9DlC-J5DqHkBsB4D-FUPsBoUgEyClBgCarCakJuCqEBpEPa9ClEhBgKNwDqC2KDiM8C-B1B1B7B-DRiBoCuG4B3E4D0E0BwU_B-arHgE4D3DE3F6DvEFG8C-BUK-D1DQewBpBEmK4DgHgImNJmIrBvBnErEtDmFjDAjDtBjBWlIqGhD5C7BNxCzH3E_CJiB3BjFfjCQ-BcvKKiGtCiNd4K0E6B0CqEoCrCiEmBiCsDWsIY8ElDLpE8KlBpIgBQ4CiCOlCgEpKkC7NHWsB9BsC4E8E5HsF0DyCoI8BW2B9BuCiFtBc3B9CjCuB9BrBrB6CfyU_BlQ4DvCoCwNA1EyBwGwB8FDgOjEiJAZ1BjElBfjEMnBqCiD0CCE_BlCnCwCZBmBmE2B1DuDsC0D7QiFhBsBkBwBzC4BgBkCunBgC7G5CyFhCzEmCmKmC5JmD2HI_I6B6Ha2CuB7CgBksB0ErHAqCmBwOIkDL1ClBqFAwNmC-GpBtBtB-BaFqB9FqCiRNlEYM2C8S0E6MjCzL5BmUhBpGzCqdqBmFhBeNdToEAIhC6DoB6BnC8BG5BlC_G0BgIrChF1CnTrEnK9D5FNpNnFmjB2FzGKuD4BiIC_BLiBb2EXwFoBuCzBzBlBiCVhCzDmDZ5CiBmEsDrCeuDQubCiDV_CDFpBoI1BuRT4G-B7BwBSqBiHWyMzCgDsBuENwIpCjDpBiEnBlFhBsFRAlC1JgCsHjE8BiByBjB7DP4FrD8HpCsGiD6DqEwGjDgPmByLhDsCoBvCK-BsBgLV1BwCnCMmFwBpGFHiBkM0B1B8BgiB5CnMxB8PUvEjCYmB9CSA5BpEBYtBwFWuHoDgOhBoDzBxGpBmKhBjD5BoJMmD1BhCH2EdkV2ByRfyH1CPxE4GhBalD8BnB_CnCsEoCDgDsKkCiXrBiGuB4C7CqGlB8B5B6FI8C-BzC4CzCKkCuBByBuR5BwQQ2YxFoD4htB83apIzCjE1CIlB9HrBzE1H2DlCerDmBiClBrF2BlC6K3L2FnDjFRlBnFnB_BnBKY5I4QzG6NqBTqNhB0BrDMQkCoCLVoCjDQIrB5B-DoBgE6FtCmDIgCsC3D6ClC6D7EdX7ErCqEauFjIyC9CsGzDsBgBqBiHRpDuCyC4CkLF1CwBwC8GxB4B7EX_F4BsD8jgBuwe8FelD3ByCPZzB4CGPrBqFJjBhBoB9BpIvEnX1F1Je9FsCrJVJyBgEB4D-B1DN8CgClPuBqNmBWcxECmEyBtQO6DEtBwBgFFrDU-BGzBciCgBqG1BlD8B-CM_DOuBUoJxCG5B3BDqD5CiCqCmCNwBqDwEhCW-BsDUsE5Cf2C2EnB0GwBJyB6BOH8ljC6-CvBY-CUH48jCkqCvIhB1BqBNo5jCovCmOnBrQhClDiCyCcXmBHwqkCwmDnCM8BsBJk82Bg4EtEQ6DsBsCdHs9zBiwEjDiBiDCH6g2B41EyCX9DLHgnxBi5DlC6BeQH6xJsgD5GesHEL65LqjDlCGwBSbkB4FNJsrMgjDjEIsGyBuBHH-oKkgD3E6B0FTJywDgrBpL4B2IL6EZHi6Dy0B3VoBqJQHqgGwwC3Jc4FWHg4jBo5D7CO6DcJktjBs7DbXpB6B8CKLm1iBm4D4CJpElCtBgCvDeHqhkBg6D7CmB0CIHsqmB-8DjEeqGcH8soB06D1FYkEkBPwid4_BkCeoHzB_ET3IgBjBYgCSH8wc4iCzQI2GmBJwwiB25DrBIiCkBiDNLmkf2kDY3DnEoCrFEsIgDHonao4FsDpB3EWJ0gW-hChICoFuBgELHmsY8zFrBewEJH-pY2nFqCjBrIBHo_X--EpBWwDaH06XyvFkCVvIlBHwhX4-DxDsD4EnBJu_W8_E5CLiC-CuCZJiqXwrF8ELpCZnFOHspXy4DnBkBiDBH-pXqjF_BEyBkBNorRkpDlCDe6B9B6BsFCGrCHizQqsD8CoBcbH8kVq7DoCJlCXHkjV8-DjGiBkDQHo3UgoDxBQ2DgBHupWg3E7BOmDsBHigW-qEtCWiDMGyshC2mbnBOqB2BGkjvBushB3GI4IWIwztB0nhBlIQkGekEbI4puB2ohBR3B9HI-BuBIi6uBomhB5EG8DaqCZIitU4hIbiB0ByDuB3DSsxVo7G4HHdnBwD_CjH-ChBZkBjB3BMnD2BGyvUohIpDnCMkCIg1tBwhU2ER9EtBxCqBGmkuB46WzF3B-C-BG8gkCssOpCWuBeG6hkC8kOOzBnCSOk3jC61OOhC2BsBC_DhCJZsBTiEKq7jC8tO2ClCtCV7BgDUoBGosiCm9P7ImGiGhDGq9hC2kQtCChEoEIo66Bu4SuBNTZxCQI-yU6iIlCH3BkEqCYGyxWw8GyEBjFhBOo9UokHwEhC_D9BQ0B5CZT0BrDkBI4hW65GlGNtBwByGAIqpVy7GyDHYnB7GkBGgzUgyHxEjCckCI8vUk4HtCHYiC6CTIsxU6vH4BhCf_BxCiDM6mV6gHqCPXzBhFOzByBqBiBMm4Ui9I1BnByBnElCJnDmE-DmDGy0U-0IrCGsCiDGo5U2uavCFiD0BIys5BkmQ_GG6HoBUXG-vBq-OWhCvD4BG0t_BslURiB0BiBGqnkCk8NjCOGuBIo7jCouNhCgBD4ByBBI2xiCy-P8DjI3DiEjB2DK43iCyxPsCL2BpClFyBtBqCKg_hCg_PMpCzBkCjCC2B6BGq4hCghQZmCyBdM8XkhJ_BFgB3BjBNF2B7BGG8zjCo1HhCJqB2BI-_jC0tISpBvElB2BwDI-s-B-qOnCbcwB-BOKu79Bo8OkBCAjDtDQSmCIs08BwpPebxDGyB6CMs18BsrPiEmB2BxB1DhD3C-BbwCGyo_B43JOsDcpCGikgCy2JOjBtCWIgigCg6J-BxCnBRjCuCKgh-BkzKoDVlEtB1FmB-E8BI0z6By-TsBf9BAX6BIio7BytTEoDiEkIFtFI4v7B2vT_ClB7BsBoDkCGig7B26SzBuB8CDGy27BuwTlBqBiBgCG--6BknUqBPXzBIig7B2_TPvBRsBsBgCKoq7Bq_TgCrDxD-C9B5BOiEGmu7B2nU9BGkB0CG2_6BowUTjCV8BKm8_BomRqCJtBhBlEFYwBGoxgC8hR_CmB2BSKo1gC8zPsBMNtB1BUlBsCG6xgCi4PoC_B5CKGkz9BuuRmG3C7CRG2z9ByoR8IpBjERGip-Bi-PhCQwBcG2z8B-nRTnClDkBG438BoqRhCoCoCIMy28BwyR-CdDrBzD6BsBjCjEqBG6n8Bq_RtByBsC8BIqi8BwwR2BpDrCIf-BG-l8BkoR3EC0BgCOmv9B6uQF1D3BF5B2BmBuBbYqC4BI8t9BoqQrBxCtBEEgEM8m7Bi2QpB1DsBlBtDhCqBwGuBuBIwj7ByxQnCJSuDiCeG4_6BwwQtBkBUmBIiy7B6nRmChBlGESoBMin7BmrR8B3BjChBDgCzB5BEyCK458BwgQnBAEgCkDyDKhCIw97ByiQhC3BlEFiBgCIul7BquPTeoD6BKjBGyv7B0_PwDlBpEXGyr7B6-PrEzBgByBI875Bq6QpBjBNmCyB6CG2y4BkrRxBTE6BGgq4BypS_B6ByBwBI2g3Bw_RC5BrBLR6BG-o3Bm3RrDWEuBG2y3Bk6RBtChCkBI8z3BsxRab7CaSqBI-x3BuwRYbtBlBToBKqp4B4_QdtB5CEMgEuDZIom2B27R6CjDVxCzEuFI4w2BsnRhCiBdgEyBEGss2BmvRbqDuBzBIo0nBmidrCb_CyB2DeG69sB-mhBhDSqEMIquuBmwhB2EZ9G3BrMiBIg7tBwthByShC7SJ7DaIszuBgthB-BpB5BL9IyBIqrlB69gBuFrCnGuBvD4CGkxtB4vfX1B7EmCG03xB-5fvDesFIImqyBq2f3EGwF-B6DdI81yBg5ftFaqDyBsCjBGyi0BkngB-CHxERGymzB8pgBlBhB_CYG4-1B-zgBpGB8HmBGgk5BsxgBKhBvDkBI229B6pgBjDDyB6C-CtBIwmkCslf5I0ByDkBsGbK2jjC4gdnBDiC2CiFqBKhCGy2jCopczF6CqDEIwzhC8sbnDzBnBsB0FmDIysgC4vavBJsByBwFqCM4lgC4tazK3FsGkGwCT6CyBOhBKkj-B6qc2BLhDpChDamCyCG62_B0oa-BZ3G9DI0m8Bi5W5DvD0B4DmCmBGiu8B6iX5BIqD2BG0l-B8-YR0ByBwBGqw9B6oYzBAiCyBIy67BkiYfSiBe2DDGsv3BuzTHnChBkCG6v1Bm9StBmBgBsBGwo1B06TlBiCqDuKKs80By8V1BDiB0BjBmDqClCK04EqpV7BMhBoEsBqDuG3EI-yEq1VkDhBzCd3B6BK4qE04VWjBzCIf2B-BWG-gEy7VzCW4CkBIi9kC69b-DfjDT5CmBImrC8_b_GlDgFmE8CCO0zCsjcuCG_BnBwBFrJrCoGiCtB6BGohB43b5DD-H-BIqV22bcZlDb0BuCG6R41bnDDsDuBGoNq1b9BuBsDJGgzoBizYZwBoD0BIiooBshZnBEHiC-BFGiqoBqoZMnC9DuBGy5f-_XkDVhCTI8-f8jX_BpCvBiC8EwBIosgByiX5BN-DgENhDG22gBghTzCaiCOI4kgBuiXHjCpCQa0BGy1fykXTmCqBXGuyeqwUxBJJqCGg7rBgnPG3B5BmBG20rBkoPvBeOsCI87qB-rQD3B7B4Ba6CGqtuBwyNhCKkC4CI4huBktN3COJqCmCBGk-qB6zQVpDPmDI07kBgqSqBZxBxCrBIGupiBklcrCVoCkCK8giB0ycpDJiBoBjBQsBQG2-hBiwcI1BvCIK68iB8sd0BTxBvDC2BrCaG4qiB4_bhBlBnB0BIy7hBu3dpBVWhB3CiCKo-hBo_crBjCjEpBsBWhB8BM0-hB-5cAnB-CL3BnBhFuCwCuBI-hnB2rdoBf5CRJiBGqsmBqycX4BuE2EI26lBsmcjCZlB6BwBgBGgslBypcyCpBxESG-4kB-ocS2BuBhBIiujB4lZtBDakB0BCGyhmB0rapCYaaG6lnBsiZe9BxCWGwinB-oZ1CkC2BAHmmZmlfjC8BmEAHu2Ywuf1CSsCiBHktYu5ftDtBhEgBG6jasudnDA2DgBG0_TiqWQlDzCgDMqiUs0WhBagBqDrEkCyCA8CpCIy8U-2VbpBlDAgBqBK-lU6xWoDlCHhDdiBgB8BGoxU0hWrC2BRkDGquU4pWlBLrBuDKk_T-sW7BzCvCkCoBEQuDIghTq5V7DEqBADmCIu6Ty5WyDHlFlBvBmBG6oXitUtBDdsCM2nX6xTxFLwCoBd6CyDWgBCG-1Wi4TNvB_CSGo3D0gdpBS0CaG0pGqodwDuDsBNMy_I41cyBlBpBnDvBJUsC3BsCG8jJ0tclC1BRuBIkwJ4qcWjBrBCZkCIqnJ4zcnBKWsB2BpBIqrJmxczBhBhC0BgC8BGknJiyczBYuCMGu5J6-blEqCyDTG2iKg6bN8BmBQGmwT-_QTsBgCGIihZypR4B8E6BWD_CIkuZm0RjB5BzCMOmBGgwZ6xRtCEiCiBG6pZszRjBOwBsCGuwR2tRnBmB0BSMyqR0yR-C5EhC1BpCgBsC8B_CwDI4nN6nXPvBtBQSmCG0oN-rWvBwBckDG06wBkyetDsB6DDGm2iCkhftCmD2CuBgN6nSqufiLEY4DxHoC2DwBwGlBxIoEuCuBoGdvH-B6MoDqLOoI5F9F7C8DchCvByBVzBjB2G0BtBe4BYmFjBBtB2Cf3BsBgByBsHhBzFuCqHiB-M9BanBtFlD6EkCwFDJnBxFZmDF7B7CmD2C8DYhCpCiDmBqD9BT0BsCc8Hf0C3B5IxCoMsBRzBhHnC6DOdpCuF6D2IEiF3BzK3CgIgBtBrB2BHoEsCyFnD_M5BgQrB1OlByHFJ5B_IQkQvC5BZWzBuEqBtB5CkDwB2CTW5BBoBiDeTvBqHrBfrBpEAsKXjExC8JuBkFvCjFBsDtB3BTpEUwDrC3DAqBnB3BlB_EqBlBlB-BHDtCxB7BzEwBQuB3B3BpFgE-FwDxI_BgBoBvCN5FkD_BLQzBhEgBsE3ChBT3I2BqDXmC9BNpBkFXrBRgEpDOkB0C3B2BiBmDfgBTzBX6CNjDd0FzBXVuCpBzB9CnDoDcpDsC9BhDCK7B1J-DLjBpHiEa9B7GiCwEzDwN_FP7B1BHrfwH_DmC6DgB_GwB9F0DkBkB_Ed5DwCvBLsB1BvNzBtH0BJ4C0E0BGyBsJrBsCtCSiB3C6BiOkBtFqE4N6GzG8GrDAAiC5Cd7D2BiBuB1LjCG-ByFepFoC6BcrFDuBcxEOjBuCjIoChCnB-CVW3BjRUgErC_DqBraUrDWPgC_IrBpG2B5DsDwOJ7QgDjB8CoCsBnBwB-DsEuJ6D-QMrKrGmC7BUvDwHtDiI2yVs5hBmTR5M3BmegBuDxBfV2JI2CpBruBlGkYevdzGnHgB6C9BnLVqJFjFhC3SW4FV2BffTjWCkP3BJjBpZG-ZnCtMpB2HjB7EjC3MHN1CxCd_MJ5GqBsCfvDf0OB4BzB0HR3B3BhPtC9BGG0B3JyB8BxBrKDhCsBL9BrFLlI4BtBnBhFqBBnBzFERoCJlCtGOOkC6QoChG8B9BuBiCY0IFoK5CiHQ8F6C9GnC3GF1CMzBqCqIyBpEMa6BhFzC9DF8B0BlKf0E2D0fqBzQEmFK3R-EP0CsRFoU7DoCMxFErM-DqmBuDzLQwLgD5Z5E3LPuCkBxQvBhIqB2T0CxPVhMrCjJ4BuamCndzBhCc0EQ9CQgNoB9QZvBMyEiBzLC0W8C6SX5JwB4KuBmiB3D7SsD6Ea3CWmIHnBmBkOTjH0BiPLmJjCqCUpJqCgRA-K5B7EmB-DiBm1Cy3QizfkDA8E1CKhD6IlE1EMlBbqDL1FpCuPpBjFhB4ExCTvCiCpBiGmG4H5CuB7CrDLIjC-F5EgF8BuFuHkFUvBOyBuBpDgBX8D0TpBtCd0I7BzD9BuEbjI5B8H9FjB1CjMrEhH4DxDLyFtBmC9C3EAhGoC9GJ2EvCpJ7ErO4DrKEqJjB-F1CkMd3GrG5GNOb1FiBkBjB9BEE5BjEVhSyDc5BwId1Bd-DciHvCNhC7Jd0CtB5DHrBnBwBjBnEmB-BbnE3B2BhB3D5BpFjGnB9ImElCHzCqB4C8FB2E5IpCvC6N8BgLxCuI9EoLzC8CxBd1B-BqBmHEwJvBiBzBnBxD4BzCd9EqE3DtBpBqH7CsBpCxC1B2EgB2EnDjC2DuC2BwCzCiB8BxB4BqDgDhE4ISoCrEiEiM8D2H2GDkF_B0DjK4F2EsEG8BsCTM4C7BORkCkBW5BUmBkBzDAmE0ElD2BV6C4E6BkR7C4FoCsGjCP5BsDBmBdhBRyDGpBjB2C3B-I7BoDe3BnDQxClGJ6FVKzDiCHjB1C9DVkJcgCfEzDnEzB-DeuC2CajBhBf-B0BOxCoIgFoCnCHuCkEwB_Be6BUNgB4CPpCeDwBwCBbcmC0CgCL1BzBiDKK_BgDtBnBZqDlBtDbwEEFnByCnBlEjC6FiBhEhD6EcqDvBB7BnDXyDNLhBiEvBHhChHY2G3C3BZmCBRrB-GpBe9B1CzCsFyBgCZvCpC0DuCgDnCkFIwD5B3S7F8BftBrB-OkFpCWyFH6BpCtCjBmBbgF8ByD7BgBlFnDT0DN1BPkCnBlIxExJhB5JvGhoBH5CrB1C_D1Fd1InGtI0BoH5BZ1C_H7F_S9HiCjBxElCmH0CwC2DwQsGyG8F2HkEgRgE8HlCxBP2BdV1B1FvClEiB5EhBqFVwBvB2FM7D9DiDH6BjFmL1DgFsB4D7BVnB2CPhQ5DBnBnEOCrBvHhFhE6BLiCgC2CrBNoKoF-B_BKoBwEcrJAuDgD9BWd9B9GzCboBxC_BnEOajC1G3CtCYPxB3BQKuB9CzD9FrBhE7FsBpB1C5B6DxD2COVyBgBvCtEdHmB9CtBE0BvBIZxC3IT1GpDEkDIjChCrC6BZV5DnFpFEqB7DkC6CiDvCnBT7BqDxGxF_H2BgFlBEBuCvCQwBkB_BSUgDqCgCrEvBkBzF3BiBiC5CxFgCoBgD3BhDyGlDtBpB7DgDiF1Dd7B9BwBgD7ChG4B4E1CiDC-C5GzCoFatDhCiBxCzBhBqBA1BkECB3BgCexChDtFkBqDzB1B3B5BgBUZqDjBhGVnD9EDuBLzBlFlB7GxGrEfMrBrBgBWtB1ErGmB5IyEjIM1Dd8DPjBd0CSrCsE5JPjGlC3D9DRFiBoBJtFyFDsDpBbGyC3BR1C-DgCkC3CCmBwG1IyH_HzC3B6DlBXjEuBmBS7FdoBuBnGjCqBMrBwCX_B3NRexB8EEKtBpCnBsEzCbjBnGoDEvCnCgBxBhBjHuEpC3B5JgBB0BJ5BtF9BuBiBhDeahC_FxErCdsBc9DQsBxBzE_BSdnCdBlDhCa6BrBI1E8B7CpDnKlBhLUlD6CtDT5BjC4EW1C4KrR0EXwEpD0MkD2FpB0BgBhB2BsE8CuCsK4LwD-IEsB1DtFvI0BLtBtBgBLlCrGjByD_B_C2BZtB_JzDzE4ElB2CqB-Ed4F0BsGFuEhBkD3DuCEqBxBxBfsBhD7B3DDpIP8BfpBUrFrBjCoDjG-H1I8BGXkBmC9BiDDoJ-E-CLgI9CwGjHZgEyFgFuCQU2EhBL0B-C6DkDmDVNtB0BuDmFD2KiH8CrCjF_CoC1FlDnFiD5EsCWmBuD3CkFE2CsKmD_C0C6B6BqCrEgFJ2C1B0BlE6LcwCpCwElB4I2CxDckPUtGpBiB9CmBcuBzCwBoBkClCe0BgFpD7C3EpCAgClBiHqBwIvFiCxClB7FyB8C4CL2E5DKhEqB8C2G5BO0BmJJ-BTV5C-B0C-FlCoFtEMpCiB6BkBzDUyBiCrBkDnM4E9CMjDzI3HrEhInEjBuEHyGiEqBjF6BxB4G4B_B5F2C0EkD2CoCCTiCiCyCwEWkMxEanCyByB2C3BW7BrBpBgCSMnBjClFiDyEIjCiF2C8LrDuJMqJrFkItH0KzBiExLB9FjD7HzMzMvF9JzBXlBkCfhBvB_EqBlO3BvLhDtDZnIrHtKH3ErE9BjC_D3FDnBwBLzB7INOpBxFpDlDCzF5CpIrHpDKiCtBlClEmB5FvBzI9F7EpH7L_GrFD6B-EmCqEwGEmB9CX1BiCEtEpE9DnE_KvJxJxEzBhIEjG8CjEF5D4EQsD2BqBVkD_BtLwBrC-GnEpBrDkEhDBxDjFhH9DlCpStD1HmBI3CyBZlClFCpE1H1B5H0CzBbczHyDhC-DgCiB1DzCjB5CqC_CfiE7B5F3DH9EnC7BClCjIxBjE9EStCyExD6FdQxC5CzByCVrKpG3CtGlCXxCmC9BxBwDfnDrBzChEgBIcvDvCFkDTwD9DnFU3JvDlBpG9BTvFyBtB4B-CYexBwDmExG_B1BhCjDsBgCgD0HevHOxCpDnDuBoDmCxFdxBqD2CXwG4BsBxBdfoBWDsD9D0ByDlC3FvBlEoC0BMBmCtFqB3BsCyCEI8BmFzDgB6ChCjCrBsByBUnEgCmEoBhCuC8CBzBkBeyC3B_CdUGgFiCY9CET8CuHdhCiDlD9B1C2BqDWlCgBgCyBduCpEKEuBvDlBWtB3BuB8EsDb4B2FWoBqCLjEpCf0COwBkCX3E0BmEb0CgFG_CmCyEmD1D0CmBqFgC4BB8EoCZRyC_BOkDyCvH7B3CoEyE8L1C4L4CiB2D8JyCiD6EoPzB8LwC-GpBwEuFoQ0BoRnBgCkDgL1BqTpH8GrW6LjF8E5C6EeiD3IgNhH2Q1HyLlHuE0B2C7CgGW4C-H2GuB0DVmDR_CPoB3BnClEoDmBWZoG8D8CnByB2CqDH-DuH0CZyC6CeB2D8EoCyEuH3C8BuBmDxBkF6BwBrBwCUuCxGqJ4BiCsCzBjCqC9BbrDyDhDQrG_E6CtElF3BrBoEpB1B7CmD9FkBnBxBxC4DjBIkB7B_BOZmEnF0CnEqEqC3ClBrBtD8BrBuCkB6CvBgBiBmBhMqLiCKdwCrGhBpMwEzFS1SqOqCzBzFwCXbsBN1KvDjb2J1G4EvJqC9CkDtGgDrDmElBwCyCoBxBuB8BoE3CkDbgErMwL0BE3CahC8CuBBjGyCeyB1CTVwC8BsBf4BvH-EJsD1DWvDkDzGuJpCiFMuCtEsCtCJ7EuC8B7KgL7Kc1DuFlHgBTR8BsBhBwFvLGpD6BvBWwBoFrFP_BjD1BnCwE1K2HAyE9BgE_DqCZqC5CtB1IsGqEauBlBnByBsBkDxF4FxEyCnLkW7F4CT4BrNwDEkD5H6HOoD1DoCTiCK0BsC_BvBqD-EKtFQZ9B_CgBSqB9EuEZuFpD2D6B6G9CuIuCwFgB6P6ENpFakBsCrBoB2BU7BBxD-IiMvBYzB_CnD6DwDJ9D5CdwCA4BuBWgEzC4CY-BjEuCgCyBvCLSkCjC3BzCaHqByCL7BMA2CzBrCvDiBnC8CoB6CnBnCtGBnCSsDW3DDBsCrDlBhE4B6B8CyEShEC7BtBpBmBKoDoCiByE7B_CwCkBsC5GxGzBqC0CuChClBsBuD9BPhFsEgCiBJbiG3BzE2BRoBuBW1CD3D1D5E-C6ByC0CU9CJjCwBuFwGtBUzBjDGmFD1DjDtDlDyC8BgB3B6E5GnDRkBkE8C9DqBhEgE_DWjB-CqDNxC0BiCKnDH9BuBe6ChC5B5CerEwGbrByC9FhFeb0CqBQ_BeP3B5EyBLdoGzCtDpB3TiI0B0CsBjC8BuB3CiBlG7BlGmBAsBjRT1EgCqBiCvD5BhEUuBiBzFQkBQpBwB-BM_JrBciChFtC8BdrClBoEB9ChDhGYnBjCVezHlEhFLboBoFsChFC6CiDI6C4F8BwIbhG6BwEiC7BBnMlD9FtE_CGoC7BlGlCpDjD4ElBDnBhF3DzN_EnBlCjLxDbZ2BVnBX7QpE3BB0BgB_BQvD_CtDWHxB5CMrBrBM4B8J-E6IVxBqBwB8B0IyDyBPmCkDsFqBvBiBSqC0CchCuBuDgCgBuCzIlD9BuB0CaxEBbxDvEmDpEcjLxC0CeQgCjCIe4C1DqE-CwCxExCW3BrIjBhJyEwDmCgDXJjBqCkB2BjB-BiBhDSgCKvJGwBkBvCgB7BhB3DuDoCK1BU-COTuBoDqC2CGiBqBnBRB8B0CWFmBgHhBqGgDuIaegBpB2CjDkBwDeIsBtFE9F3ChD2BMtB3SgB9E0D6EahMqCyKgD6EBdmBoI2BkFDxBCbnCiCb0QWvFsB7DwCkBc6EhDwIHZmBrJScgCpLQ1DmD1Q2EyCOiB8C0OeuMiInBhB4GewF4B0B9BKsB0CEpEYwCeiLOgJuDyF5BxDlBkBRgF0BkG7B6LKhBnBsERhBV2QKidnD4Ic4xB_IhE2C6EoCoECKoBqDhB7BzB-VwFiHD1TpFxEzC4BRnBQ4EEbuB6FmCyEESvBqFmD0HyBzBhB-BJqHmDhDgBkBe8KtGyElBmCQlBoB2DoCrBI2CYerC6BPnCzBcNiFGkD0CgGCoe1FgOLuG5CpH1B7BtB8BP8Qb4O-BgNxEAflDB4HpEhDwD2DP_E8FgBsByIgBoEuC1P3C7CeyC-BuN-BuKrFsGKmHpCoVBmDQrB0BsH5CwBwBjGM7C4CsFGHc4IrB5B1B2EqBvCzE-FjDnGG-DzCxBgCgECc-BtCgDmB4BwEKiIuDvCsCpBrBrDEmDgCfmBkFMrQ8ChDkDiEoC9CBhB6C-C4BkDNee7CQmEiC2DSGusTm8blI8B0FgBK84Uk6erFG1BqB8HDQpBIo-Tm_dmCvBxCX3D-BMwkTg8dX9BzF3CnEJpB2BqD-CK8zTy4d2BrBvCtD1DkBQuCKw3O00gBjEIpFsD8EP-EhCKmwQ24gB4OZzClBnPCnBsBGy7PsmhBfzBrH4BKyzRu1gBnHMlBuBqGG6CdOs8QungBFnChGF7M0CiEsC2GmBiGpBK02Ni-gB8CfZhB3XCiPyCGuhM8qgBzGIgLkDK-yOo6frK2DgJ0BsFfG7BgCg0P2ggBoFrB6MMWX9DhBoCVnH1CgFOkDvC2DOO1BhCVqBXjBdgBrBhGnBzEsBbP0BhChGN7I8E9MyD8CoC6FnCkHmBxC6BwECzK4BoGH3CkCiGAvBUoBoySsqe0CoBqPjFqC1CpBlB0GOyD5B9EjCpIyBRsBlFqBpIlF3ElBrC0DzIVsB-BoEwBX2CwD8HyDFOisUw9e6DjBN3D1BhB1JXnC4C8DyDO8zT6-fyOdgH7DpXJnCwC3DUNuC8BsiQuwgBiBnCnClCgDROxBrDAsB1BxCKQdrODlBgBkCMxDgBwJ6BxWTiE2BsHNpFwB0BoBzDImCiBgMpDvBoByDGtFS2COpFqBkMJZc-BQyBy-OoihBmDRkClCwFoBkEbRbgHN2ChB1BXUb2E7B_FpB9GwChXgBdoBsIB5CSiEWhFI8BY1BS1EjBesBjFGawB-C2mRythB6HrD4IPIxBkCRkELxCeSgBqFJIjB5BR8FpB_B9BqKG6DhCjQ3D7BOS8BpBJpBhC2BZ3EIalBpBnBzH0CoD5C3TuBiFe3IOlCgB8CCnGqB8RsC3XPvDwB8HqBjJN1F-C2PMpNYoFK3DkBsBiBwMf7J4B8N0BxFwB8C23QmzgB0Gb7B_B8NuB6EjBtFHoNfnNPqN1CpCrByEX2BqB8QzB0M0CkLCyPrCelBtFtBkGV9FDoBTZrBrKVlGU1DiCkBZlBjBzFP9YDbQsBqBlBKtG1BnI0BlEfnF4DgCwCVmB1FkDzNR5EuBuCS1HgBgDMnCiB2FUS2rQq9gBiIbxChBwCb7M1BlE4BwEM9GkB5B0CQ0yN06gBoFH3HtB0EVvD1BxKR_EiBV4BwB6yMg2gB7ErBoDnB3CH-BlBzGjBtBxB3EaWuC1F5BiBbpCrB1DkBfpBoBbpCXjDF3CmC1JvBjDmB6XqHiOInBYqDS0CmgO8tgByDL7BnBiFS8BpBuBkCyGNexBhDxD5GnBhLchXhElHG_D0BkUuDrQlBbmBsCgBrDClDdOlB_HX1L8BsPyCzMFyNyBtKM6CuB-IDvGUkFuBsO7BqKhEoMHcmB3FuB4CkBvF6BoJ0CoCPfdmDnCa2-QgigBuRjC7K1GhNCoEzBlD9ClHAL-ClCsCFkF6FH5CyBkBaUgkQ4lfyNhFpIpC3R8CDqBoGoBRwBmDVxBiBSiByDo5Mm4fiLwCoJ3B7DlCsBLkJoC5CmCiEF6H1CyDlFsCRmD2BvCyBrDoG-BOTa2Jd2GxCuGxHZnD4F1C0PhDkBhCpIGrC5BhFYsCnBN1BiG6BoC9B7GnC5NUQgB_GQnD4B7E3C1M_B7WlBhDmCNmCzRwBnE8D4iB0BpNsC9XLnEwCyS8CvQT5BQiDmB5HUKuByE2Bf2BoLqDmO2ByBpCkB04L2hgB-NYoNxEhXrF1CjClER3CrEtPzC3F2DtL8BqF6DEyBuCSrBoBoGgEzF0DgUmBkM9BIm2Q-rgBpCkBwCMoBnBU03TmyctBtCBiC9BjC1BLsBgC9CrBuD-DPnC2B0CGkoQs6f5BmB-CLG6-PmggBlHGkKqBGgxU29enDwB0CMG4lU2-dnEoBuBSG8vWw5dwCNzCPGy6VgrdSgCgCVG6vWiyd3D4BgECGy0T2mftD3BhFkBI-1T6gfjBS0EyC0CHI4jU0if_BKDqBkEDI6lS2ofmCFhBT1DUI45S4teuChB9EclCgCI4nS85enCoC0BqB4BZI6zSqse1CmBJ0BuCfKimP0tgB5GxB4BexImBwKoBI86OkxgBmGdpITtB4BGupPk4gB7EiBgIHIm0R2wgBlFwB6DSyBTGwsQuqgB7FHiEkBIy9Mu4gBvHsBsEWuExBIo6OwngB5EWiF2B4CzBwDsqY00bxDpBuB7BzFhGX5CgEmDEjBkEI_DnC2BKrBrBsFMX1CqF6CKnBmFBKjB1DlC6CZvC1B4GwBnF5DuBArBrBmBdiF8C9B3DuC0BarBzCtFnDHBmDzD1BiCwDjC0C7B7CjIpDZekHgE_EnBtDI2BgC1FxBxPMP8BqG2DnFIiCmBad8BgD0CRrBwC0CUbqByFmIqGwDG0yPygfrCHBsBKiwQqlfCrBzBqBtBhBYsBGuoPm_e7CSgDYGw3nBktf5D3BnFYI-koBkvfwDTxDP1BSGy4nBurfjCxBlCSIsymBwlfmDTL7BjHZMq9mBuofkCThFtCvEE8DkB6C8CUwnmBg_ewEwBIhBrDtB3KpBmH2CO0CgD0BgBP9BnBIikmBshfmBfjBfpFSI82TitgB_DJqE2BgBHJysawzhBvPoDmPXiBPI-2fulhBxJEoHoBmDDGouf65gB_BqCuCQI8wf4tgBlDuCG2BiCLIw0f6pgB6DpCrJGGyBG40f43gBpBOiDe3T6pd48hB-Z7B9mB3BmrBkBiE3BsRnB9IlCpqB3B0dJsF7BuH-BgLMqBbThC5LjF6VsF0NvBqIsC4LGyRlC7S9CsBX1BVjOlBkFbtDjBrSCvExBQvBwEHLrC0ChBrNnDkBV7EnFuFoByIlBmBThBJxHKsBhB0MlBUjC1avByEVuC7BmKd8C9DX9BhGanH5BzDU4HJqBjBzBvBkBB4CkC2CAwE_DzLtBjFamBwBrBSnClDqMpB1BtC1KlBpLkDnDhBnFyByEjC9HzBxHmByElBrGVuV2BiNhDxB_EjLsCvDsD1M_ByLkBgB_B9CtBuDOqQnEnDnCyEUuB9FrFNLwCxBzC_DC_DoB1DyD5PyC6HdU7BjGtBvKIyCRPnBnGzBqPE7FjCkBZyLoCoU_B7J5BadvDBzNzFva1CWZpCLtIsCiB5CnGnClJvHvDjBnEmBwB7BpNtDvBYwE2DtFSwCZtCnCrCWgC7BpMdoD1B_IzB2FtD3DzB_EQgGhBOvCnFlE9EesDvB1BtBtGD-EdhBzCqB5B_CbwBTpE7GvFQuEpBShClFH6BfxBJjDWmBmCtCxB5EkB8D-C7DtBlEiBkB6DnGvClIJyCuB7DCzF0DR8BuDmB9EPOuB5EwBEyBmDiC3DtB3GkFPqCiIoBhJBuGgDmEtBVyBnFkDwBvCrDHjErDjC6F3BkBiJ6CjJ_BhEaSuC3BOwNmF7OxEmBkDuGuBjIWlBeQ4BiIkC8LtBvDgBoBYzIG1I5B2DkE2Jd2CiC5NRkC-B-LBiCmB5CJgBuC-EI7EI4EkFjMGlOgE6KKoNlC5G6D2EBtMkBVauBe-GsBrKT6BuBrDmCIoB3BH6C9CrDlBMnBlKS2BwDgD2BzEnB6BiB9BUoEYkB8B5FcsCgChFuB0BoBtCqCnGBiGyCtOkFgCgB1BkB5dkEjXbgBvBpJYnH-ByIyB3JSrBSoBgB3FhBtDyB8S-B-KTQ6B_STrHuByCclHF1JsCmC6BkFcukBuDuGmF6DUzQDnCcqBmBwP2DoJVpBmByBa2JPkC2BTmC6EiB6XvDvQiEudkCwFlBWlDoDsBE6CoN1CwIG3I8C0FSmhBpEwCqE1H4BmaA5dWjCS-BW4ToB2Kf8FuB6NhCqBgBhFqBuGalhBAqjBkzEnFlG4BmFOn1B2C0IS5FiB6DoBnXgBnoBoGskB3CwREsHzBqIc-WpB4lB-FuCc1KmD4EwBlTsC23B0CrPuDoCoB8LQVcmCOrZ0E7OO9J-BnCU0BQgM8BnWmBhE6B6B8DoVG6flE6JkCrEkB4BiBiSrCZsB6BO5CakCYXoB9J-BvOOsI2BgS9B7F-BuCqB8WwCkJzBlCoByJkCgTK0CgCuFeogBnBk2BcgSoCwVT4D2D-GlBvB3B0CPxDlBpBjCiPmBVoD-DQ-FlChHnE0dX8VwB6IFmE5BwPuB9LgC8CqBVchHG9C-CvGcHuBuYIjZiC7C8C0BU2EHJtBoaFsL3BmiBDsNgE0DVnChCcVmKZmGiBkF9BwRnCuFYaiDoFf1BiCiBc4Fd0EzCiMKnBrCuzByEmH2BoF2E9DwDtBoFrG8HsIEwCyBzC8B4D8DnCsB-C8CtFEM2C8CiBa_BwCFB4D0EMAkC4DiBTa4EGbqBmFsBxByB-ByBsEVLoBqJkC6EqD2VoF-BFwBpC5CchG1B9E9C0B5BpHSnNnFgC7BpDlC6CnB0HmBxCxCvCoBhC5B3FmBK9C9D6ChDDhCpCiCrB7FMjCvCqBTnENb1EiFA7DpB6CNfpB4GdRmByBQmGMjF1ByCTXtBuF3C-D_DzCvBwFZ7CxCiEGmCpCnGzC2EUiBzBzHnB0JJBnCvDhB4ENcjC2CDfxB7EH9GiBqClCqFpBxG_BgFR_EhB0GKtBvB1HIuCjCnDhBhF2BDtBvETqEbxGb4FfllBzFzF_BzrBIEnB8IxDgS5BjMhDpqBiC-Z1D3C9BjPN5VoFuDzC_CAYpB8QxF0EuByYXmBvBpD1BrTTqUTqI3E6ML0O6B4FhCoajDkUXtUdoJbtMP0ChC-ERubiB5NhCkF5CsEBpClCgBL-LLoXkGmgBkDubGqBpB9C5BmJC0IiB8P0G4OiC4JjB4LyCokB-ColBsBxEmBpjBiBpC4ChCIlWC3MkCM8BkNwGkgB0Gmd4DqlBkC5CmBmIsFiLF8G-CpKG4BezDYQqBoFiCgJAgBU7B2B6GJ2KqCiDiEjHenBsBwJf-E0CtBmBwGtB0DjD8FYHuEsLakCdpD9C2ZT8FgBqD3CqPuEikBgEoFV8D6BgQ1D2HwD7Bc4CE2E5BgQoBiCzB6IbyFiCmBPhBrCsCxBsKQgE0DkErBRrBsEVwGwC0E_C8KZomBsGqCsCzCuDOoBkFoByEFrCvC8EC6E1DmPJ8G3CoIyImRsEwVgDPsBwBa-ERtBpBqCfwEGiB5ByB-C2D6B1EmB8EUkIxBrB2E4J0CkLgBkKR2KnDkBblBRpFOkCtBnEjCoCLmJyBkK9C6bF-crC2Ha0CrE5C3BUhDvEb4B3BVrBzFG1F1CsMfrC3DlFnClH3JtCjBkFhBiEqBAkC6CuBiHc6K4EiDkFmGwCM8BkDyBuOAgDoC2K0CyHyF2a0DsHgDuvB6D0MjBiasB-GjBwJ6BiDuCiIUuqBvGoHuC6B4C2N4B6PhGnCzB_HjBItB4QuCwMXoJoBzGvCoe4EqFPyGgCgFZuFtDgJJkHiF4UqBqFvC0GmCwH9B-ESuhBjEwGakBpBuEJ_DvEwMwBqFjCF9B6BTiYCmC7C6MAqCSoByCiKrE0ajD2C5CmFlCsClD6EpBhB4DiEcoE_ByGW6T7B4DpCuM5C2BqB2C5ClFvBP5B-BGJnBjLmB4IlC3B_B9OTtEqB8H5CxLnByBb3EdrBkD_BDiBpDnBT-DpDtKAjCkB_E3ClBzCrJRgIb-DrCrC7BsC9BpCjDgENoElEiEjB3CjCiET-E4BwB1B4IpBBhBhPSvM7BhGoChBb6ClC3GDtCdiBtBlEfqCT5ChBkEdtMxC-MFXZ-BdxDL8CXxB1CyT7EvOpC2Vc6RrEqGD7Ff4CZ-nC1F';
+var GLOBE_LABELS = [[82, 51, "亚洲", 0, "continent"], [20, 6, "非洲", 0, "continent"], [23, 52, "欧洲", 0, "continent"], [-102, 46, "北美洲", 0, "continent"], [-60, -18, "南美洲", 0, "continent"], [134, -25, "大洋洲", 0, "continent"], [45, -80, "南极洲", 0, "continent"], [168, 22, "北太平洋", 0, "ocean"], [-140, -30, "南太平洋", 0, "ocean"], [-38, 28, "北大西洋", 0, "ocean"], [-14, -18, "南大西洋", 0, "ocean"], [80, -20, "印度洋", 0, "ocean"], [60, 83, "北冰洋", 0, "ocean"], [30, -57, "南大洋", 0, "ocean"], [18, 34, "地中海", 0, "sea"], [108, 66, "西伯利亚", 1, "land"], [63, 45.5, "中亚", 1, "land"], [45, 24, "阿拉伯半岛", 1, "land"], [84, 33.5, "青藏高原", 1, "land"], [1, 65, "挪威海", 1, "sea"], [3.2, 56.8, "北海", 1, "sea"], [20.5, 58.8, "波罗的海", 1, "sea"], [34.5, 43.2, "黑海", 1, "sea"], [50.8, 42.5, "里海", 1, "sea", "c", 72], [38.8, 20.5, "红海", 1, "sea", "c", -52], [51.5, 26.5, "波斯湾", 1, "sea"], [62, 16.5, "阿拉伯海", 1, "sea"], [88.5, 15.5, "孟加拉湾", 1, "sea"], [113.5, 14.5, "南海", 1, "sea"], [125.5, 27.5, "东海", 1, "sea"], [123, 35.8, "黄海", 1, "sea"], [134.5, 39.5, "日本海", 1, "sea"], [145.5, 56, "鄂霍次克海", 1, "sea"], [42, 71.5, "巴伦支海", 1, "sea"], [12.5, 46.2, "阿尔卑斯山", 1, "range"], [58.5, 61, "乌拉尔山", 1, "range", "c", 76], [43.5, 42.7, "高加索山脉", 1, "range"], [77.5, 41.6, "天山", 1, "range"], [83, 35.8, "昆仑山", 1, "range"], [84.5, 28.2, "喜马拉雅山", 1, "range"], [121.5, 48.5, "大兴安岭", 1, "range", "c", -38], [88.5, 47.8, "阿尔泰山", 1, "range"], [56, 66.56, "北极圈 66.5°N", 1, "coord", "l"], [58, 23.44, "北回归线 23.5°N", 1, "coord", "l"], [105, 46.5, "蒙古高原", 2, "land"], [-3.5, 40.3, "伊比利亚半岛", 2, "land"], [32.5, 39, "小亚细亚", 2, "land"], [101.5, 17.5, "中南半岛", 2, "land"], [141.3, 43.3, "北海道", 2, "land"], [121, 23.7, "台湾", 2, "land"], [109.7, 19.2, "海南", 2, "land"], [119.8, 38.8, "渤海", 2, "sea"], [128, 42, "长白山", 2, "range"], [99, 38.8, "祁连山", 2, "range"], [108.5, 33.8, "秦岭", 2, "range"], [76.5, 35.8, "喀喇昆仑", 2, "range"], [70.5, 36.3, "兴都库什", 2, "range"], [25.5, 47.5, "喀尔巴阡", 2, "range"], [13.5, 64, "斯堪的纳维亚山脉", 2, "range", "c", -42], [-0.13, 51.5, "伦敦", 2, "city", "r"], [2.35, 48.86, "巴黎", 2, "city"], [13.4, 52.52, "柏林", 2, "city"], [12.5, 41.9, "罗马", 2, "city"], [10.75, 59.91, "奥斯陆", 2, "city"], [18.07, 59.33, "斯德哥尔摩", 2, "city"], [24.94, 60.17, "赫尔辛基", 2, "city"], [37.62, 55.76, "莫斯科", 2, "city"], [28.98, 41.01, "伊斯坦布尔", 2, "city"], [-21.9, 64.15, "雷克雅未克", 2, "city"], [31.24, 30.04, "开罗", 2, "city"], [51.39, 35.69, "德黑兰", 2, "city"], [77.21, 28.61, "新德里", 2, "city"], [100.5, 13.76, "曼谷", 2, "city"], [105.85, 21.03, "河内", 2, "city"], [139.69, 35.69, "东京", 2, "city", "r"], [126.98, 37.57, "首尔", 2, "city", "r"], [131.89, 43.12, "海参崴", 2, "city", "r"], [129.73, 62.03, "雅库茨克", 2, "city", "r"], [82.95, 55.03, "新西伯利亚", 2, "city"], [60.65, 56.84, "叶卡捷琳堡", 2, "city"], [87.62, 43.83, "乌鲁木齐", 2, "city"], [91.1, 29.65, "拉萨", 2, "city", "r"], [104.07, 30.57, "成都", 2, "city"], [102.71, 25.04, "昆明", 2, "city"], [113.26, 23.13, "广州", 2, "city"], [108.94, 34.34, "西安", 2, "city"], [103.83, 36.06, "兰州", 2, "city"], [116.4, 39.9, "北京", 2, "city"], [126.63, 45.75, "哈尔滨", 2, "city"], [14.4, 67.28, "博德", 2, "city"], [18.96, 69.65, "特罗姆瑟", 2, "city"]];
+var GLOBE_HOME = { rotLon:68, rotLat:34, zoom:1 };
+var globe = { rotLon:68, rotLat:34, zoom:1, velLon:0, velLat:0, raf:0, dragging:false,
+              lastInteract:0, entrance:0, W:0, H:0, cx:0, cy:0, R:0, Rbase:0, camAnim:null };
+var landRings = null, signEls = [], labelEls = [], arcPairs = [];
+
+function decodeGlobe(){
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  var map = {}; for (var i = 0; i < 64; i++) map[B64[i]] = i;
+  var pos = 0;
+  function readVar(){ var n = 0, shift = 0;
+    while (true){ var b = map[GLOBE_CODE[pos++]]; n |= (b & 31) << shift;
+      if (!(b & 32)) return n; shift += 5; } }
+  function unzz(n){ return (n & 1) ? -((n + 1) / 2) : n / 2; }
+  landRings = [];
+  while (pos < GLOBE_CODE.length){
+    var head = readVar(), count = Math.floor(head / 2), ice = head % 2;
+    var vec = new Float32Array(count * 3), x = 0, y = 0;
+    for (var k = 0; k < count; k++){
+      x += unzz(readVar()); y += unzz(readVar());
+      var lon = (x / 100 - 180) * Math.PI / 180, lat = (y / 100 - 90) * Math.PI / 180;
+      var c = Math.cos(lat);
+      vec[k*3] = c * Math.sin(lon); vec[k*3+1] = Math.sin(lat); vec[k*3+2] = c * Math.cos(lon);
+    }
+    landRings.push({ ice:ice, vec:vec, count:count });
+  }
+}
+function unitVec(lon, lat){
+  var lam = lon * Math.PI / 180, phi = lat * Math.PI / 180, c = Math.cos(phi);
+  return [c * Math.sin(lam), Math.sin(phi), c * Math.cos(lam)];
+}
+function rotMatrix(){
+  var R = globe.rotLon * Math.PI / 180, T = globe.rotLat * Math.PI / 180;
+  return { cosR:Math.cos(R), sinR:Math.sin(R), cosT:Math.cos(T), sinT:Math.sin(T) };
+}
+function viewVec(vx, vy, vz, m){
+  var x1 = vx * m.cosR - vz * m.sinR, z1 = vx * m.sinR + vz * m.cosR;
+  return [x1, vy * m.cosT - z1 * m.sinT, vy * m.sinT + z1 * m.cosT];
+}
+function projectLonLat(lon, lat, m){
+  var v = unitVec(lon, lat), w = viewVec(v[0], v[1], v[2], m);
+  return { x:globe.cx + globe.R * w[0], y:globe.cy - globe.R * w[1], z:w[2] };
+}
+function resizeGlobe(){
+  var wrap = $('#chart-wrap'), cvs = $('#globe-canvas');
+  globe.W = wrap.clientWidth; globe.H = wrap.clientHeight;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  cvs.width = globe.W * dpr; cvs.height = globe.H * dpr;
+  globe.dpr = dpr;
+  globe.cx = globe.W * (globe.W > 900 ? 0.565 : 0.5);
+  globe.cy = globe.H * 0.52;
+  globe.Rbase = Math.min(globe.W, globe.H) * (globe.W > 900 ? 0.475 : 0.49);
+}
+function buildLandPaths(m){
+  var land = new Path2D(), ice = new Path2D(), coast = new Path2D();
+  var scratch = buildLandPaths.scratch || (buildLandPaths.scratch = new Float32Array(300000));
+  var cx = globe.cx, cy = globe.cy, R = globe.R;
+  landRings.forEach(function(ring){
+    var n = ring.count, vec = ring.vec, view = scratch, k, a, b;
+    for (k = 0; k < n; k++){
+      var vx = vec[k*3], vy = vec[k*3+1], vz = vec[k*3+2];
+      var x1 = vx * m.cosR - vz * m.sinR, z1 = vx * m.sinR + vz * m.cosR;
+      view[k*3] = x1; view[k*3+1] = vy * m.cosT - z1 * m.sinT; view[k*3+2] = vy * m.sinT + z1 * m.cosT;
+    }
+    for (k = 0; k < n; k++){
+      a = k; b = (k + 1) % n;
+      if (view[a*3+2] > 0.03 && view[b*3+2] > 0.03){
+        coast.moveTo(cx + R * view[a*3], cy - R * view[a*3+1]);
+        coast.lineTo(cx + R * view[b*3], cy - R * view[b*3+1]);
+      }
+    }
+    /* clip ring to the visible hemisphere; where the boundary leaves
+       the disc, follow the limb arc instead of cutting a chord */
+    var pts = [], backX = 0, backY = 0, backN = 0;
+    for (k = 0; k < n; k++)
+      if (view[k*3+2] < 0.002){ backX += view[k*3]; backY += view[k*3+1]; backN++; }
+    for (k = 0; k < n; k++){
+      a = (k + n - 1) % n; b = k;
+      var za = view[a*3+2], zb = view[b*3+2], ain = za >= 0.002, bin = zb >= 0.002, t;
+      if (bin && !ain){ t = (0.002 - za) / (zb - za);
+        pts.push([view[a*3] + (view[b*3] - view[a*3]) * t, view[a*3+1] + (view[b*3+1] - view[a*3+1]) * t, 1]); }
+      if (bin) pts.push([view[b*3], view[b*3+1], 0]);
+      else if (ain){ t = (0.002 - za) / (zb - za);
+        pts.push([view[a*3] + (view[b*3] - view[a*3]) * t, view[a*3+1] + (view[b*3+1] - view[a*3+1]) * t, 1]); }
+    }
+    if (pts.length < 3) return;
+    var path = ring.ice ? ice : land;
+    var backAng = backN ? Math.atan2(backY / backN, backX / backN) : null;
+    for (k = 0; k < pts.length; k++){
+      var p0 = pts[k], p1 = pts[(k + 1) % pts.length];
+      if (k === 0) path.moveTo(cx + R * p0[0], cy - R * p0[1]);
+      else path.lineTo(cx + R * p0[0], cy - R * p0[1]);
+      var r0 = Math.hypot(p0[0], p0[1]), r1 = Math.hypot(p1[0], p1[1]);
+      var dist = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+      if ((p0[2] || p1[2]) && r0 > 0.96 && r1 > 0.96 && dist > 0.28){
+        var a0 = Math.atan2(p0[1], p0[0]), a1 = Math.atan2(p1[1], p1[0]);
+        var ccw = ((a1 - a0) % 6.283 + 6.283) % 6.283, cw = ccw - 6.283;
+        var delta = Math.abs(ccw) < Math.abs(cw) ? ccw : cw;
+        if (backAng !== null){
+          var midCcw = a0 + ccw / 2, midCw = a0 + cw / 2;
+          var dotCcw = Math.cos(midCcw - backAng), dotCw = Math.cos(midCw - backAng);
+          delta = dotCcw > dotCw ? ccw : cw;
+        }
+        var steps = Math.max(2, Math.round(Math.abs(delta) / 0.12));
+        for (var s2 = 1; s2 < steps; s2++){
+          var ang = a0 + delta * s2 / steps;
+          path.lineTo(cx + R * 0.999 * Math.cos(ang), cy - R * 0.999 * Math.sin(ang));
+        }
+      }
+    }
+    path.closePath();
+  });
+  return { land:land, ice:ice, coast:coast };
+}
+function gratPath(m, fixed, isLat){
+  var path = new Path2D(), pen = false;
+  for (var s = -180; s <= 180; s += 3){
+    var lon = isLat ? s : fixed, lat = isLat ? fixed : Math.max(-86, Math.min(86, s * 0.478));
+    if (!isLat && (s < -180 || s > 180)) continue;
+    var v = unitVec(lon, lat), w = viewVec(v[0], v[1], v[2], m);
+    if (w[2] > 0.005){
+      var x = globe.cx + globe.R * w[0], y = globe.cy - globe.R * w[1];
+      if (!pen){ path.moveTo(x, y); pen = true; } else path.lineTo(x, y);
+    } else pen = false;
+  }
+  return path;
+}
+function renderGlobe(now){
+  var cvs = $('#globe-canvas'); if (!cvs || !landRings) return;
+  var ctx = cvs.getContext('2d');
+  var e = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - globe.entrance) / 950));
+  var ease = 1 - Math.pow(1 - e, 3);
+  globe.R = globe.Rbase * globe.zoom * (0.93 + 0.07 * ease);
+  var cx = globe.cx, cy = globe.cy, R = globe.R, m = rotMatrix();
+  ctx.setTransform(globe.dpr, 0, 0, globe.dpr, 0, 0);
+  ctx.clearRect(0, 0, globe.W, globe.H);
+  ctx.globalAlpha = ease;
+  /* atmosphere */
+  var atm = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.22);
+  atm.addColorStop(0, 'rgba(110,180,240,0)');
+  atm.addColorStop(0.42, 'rgba(110,180,240,0.30)');
+  atm.addColorStop(0.62, 'rgba(80,140,210,0.12)');
+  atm.addColorStop(1, 'rgba(80,140,210,0)');
+  ctx.fillStyle = atm;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 6.283); ctx.fill();
+  /* ocean */
+  var oc = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.1, cx, cy, R * 1.08);
+  oc.addColorStop(0, '#17426c'); oc.addColorStop(0.55, '#0c2745'); oc.addColorStop(1, '#071a2e');
+  ctx.fillStyle = oc;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+  /* graticule */
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(130,175,215,0.13)';
+  var lat, lon;
+  for (lat = -60; lat <= 80; lat += 20) if (lat !== 0) ctx.stroke(gratPath(m, lat, true));
+  for (lon = -180; lon < 180; lon += 20) ctx.stroke(gratPath(m, lon, false));
+  ctx.strokeStyle = 'rgba(130,175,215,0.22)';
+  ctx.stroke(gratPath(m, 0, true));
+  ctx.setLineDash([6, 6]);
+  ctx.strokeStyle = 'rgba(255,162,94,0.38)';
+  ctx.stroke(gratPath(m, 66.56, true));
+  ctx.strokeStyle = 'rgba(255,162,94,0.20)';
+  ctx.stroke(gratPath(m, 23.44, true));
+  ctx.setLineDash([]);
+  /* land + ice */
+  var paths = buildLandPaths(m);
+  var lg = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  lg.addColorStop(0, '#386d60'); lg.addColorStop(0.5, '#28544c'); lg.addColorStop(1, '#1d423f');
+  ctx.fillStyle = lg; ctx.fill(paths.land, 'evenodd');
+  ctx.fillStyle = 'rgba(190,214,218,0.94)'; ctx.fill(paths.ice, 'evenodd');
+  var warm = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.36, 0, cx - R * 0.32, cy - R * 0.36, R * 1.15);
+  warm.addColorStop(0, 'rgba(242,224,186,0.13)'); warm.addColorStop(1, 'rgba(242,224,186,0)');
+  ctx.fillStyle = warm; ctx.fill(paths.land, 'evenodd');
+  ctx.strokeStyle = 'rgba(140,190,228,0.20)'; ctx.lineWidth = 3.2; ctx.stroke(paths.coast);
+  ctx.strokeStyle = 'rgba(244,234,214,0.5)'; ctx.lineWidth = 1.1; ctx.stroke(paths.coast);
+  /* great-circle thread between markers */
+  ctx.setLineDash([5, 6]);
+  ctx.lineDashOffset = reduced.matches ? 0 : -(now / 46) % 22;
+  [3.6, 1.6].forEach(function(w, pass){
+    ctx.lineWidth = w;
+    ctx.strokeStyle = pass ? 'rgba(242,118,46,0.62)' : 'rgba(242,118,46,0.16)';
+    arcPairs.forEach(function(pair){
+      var v0 = pair[0], v1 = pair[1];
+      var dot = Math.max(-1, Math.min(1, v0[0]*v1[0] + v0[1]*v1[1] + v0[2]*v1[2]));
+      var omega = Math.acos(dot), so = Math.sin(omega) || 1e-6, pen = false;
+      ctx.beginPath();
+      for (var s = 0; s <= 42; s++){
+        var t = s / 42;
+        var a = Math.sin((1 - t) * omega) / so, b = Math.sin(t * omega) / so;
+        var wv = viewVec(v0[0]*a + v1[0]*b, v0[1]*a + v1[1]*b, v0[2]*a + v1[2]*b, m);
+        if (wv[2] > -0.04){
+          var lift = 1 + 0.05 * Math.sin(Math.PI * t) * Math.min(1, omega / 1.1);
+          var x = cx + R * lift * wv[0], y = cy - R * lift * wv[1];
+          if (!pen){ ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
+        } else pen = false;
+      }
+      ctx.stroke();
+    });
+  });
+  ctx.setLineDash([]);
+  /* home port diamond */
+  var hp = projectLonLat(HOME.lon, HOME.lat, m);
+  if (hp.z > 0.03){
+    ctx.save(); ctx.translate(hp.x, hp.y); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#f2762e'; ctx.strokeStyle = 'rgba(244,234,214,0.9)'; ctx.lineWidth = 1.2;
+    ctx.fillRect(-4, -4, 8, 8); ctx.strokeRect(-4, -4, 8, 8); ctx.restore();
+  }
+  /* limb shading + specular + rim */
+  var limb = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
+  limb.addColorStop(0, 'rgba(3,10,18,0)');
+  limb.addColorStop(0.82, 'rgba(3,10,18,0.16)');
+  limb.addColorStop(1, 'rgba(3,10,18,0.58)');
+  ctx.fillStyle = limb;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+  var spec = ctx.createRadialGradient(cx - R * 0.42, cy - R * 0.48, 0, cx - R * 0.42, cy - R * 0.48, R * 0.8);
+  spec.addColorStop(0, 'rgba(205,232,250,0.14)'); spec.addColorStop(1, 'rgba(205,232,250,0)');
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip();
+  ctx.fillStyle = spec; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(165,208,245,0.55)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+  ctx.globalAlpha = 1;
+  placeSignsLabels(now, m, ease);
+}
+function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+function placeSignsLabels(now, m, ease){
+  signEls.forEach(function(s){
+    var p = projectLonLat(s.lon, s.lat, m);
+    var fade = clamp01((p.z - 0.02) / 0.2);
+    var ei = reduced.matches ? 1 : clamp01((now - globe.entrance - 260 - s.idx * 55) / 560);
+    var back = 1 + 2.70158 * Math.pow(ei - 1, 3) + 1.70158 * Math.pow(ei - 1, 2);
+    var scale = (0.82 + 0.28 * Math.max(0, p.z)) * Math.max(0.01, back);
+    s.el.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) +
+      'px) translate(-50%,-50%) scale(' + scale.toFixed(3) + ')';
+    s.el.style.opacity = (fade * clamp01(ei * 1.6) * ease).toFixed(3);
+    s.el.style.visibility = fade <= 0 ? 'hidden' : 'visible';
+    s.el.style.pointerEvents = fade > 0.35 ? 'auto' : 'none';
+    s.el.tabIndex = fade > 0.35 ? 0 : -1;
+    s.el.style.zIndex = 3 + Math.round(p.z * 10);
+  });
+  var tierNow = globe.zoom < 1.35 ? 0 : (globe.zoom < 1.9 ? 1 : 2);
+  labelEls.forEach(function(L){
+    var p = projectLonLat(L.lon, L.lat, m);
+    var op = L.tier <= tierNow ? clamp01((p.z - 0.10) / 0.28) : 0;
+    if (tierNow === 2 && (L.kind === 'ocean' || L.kind === 'continent')) op *= 0.72;
+    op *= ease;
+    if (op <= 0.01){ L.el.style.visibility = 'hidden'; return; }
+    L.el.style.visibility = 'visible';
+    L.el.style.opacity = op.toFixed(3);
+    var scale = (0.88 + 0.2 * Math.max(0, p.z)).toFixed(3);
+    var base = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px) ';
+    if (L.kind === 'city')
+      L.el.style.transform = base + (L.align === 'r' ? 'translate(-100%,-50%)' : 'translate(0,-50%)') + ' scale(' + scale + ')';
+    else if (L.align === 'l')
+      L.el.style.transform = base + 'translate(0,-50%) scale(' + scale + ')';
+    else
+      L.el.style.transform = base + 'translate(-50%,-50%) rotate(' + L.rot + 'deg) scale(' + scale + ')';
+  });
+}
+function requestGlobe(){
+  if (!globe.raf) globe.raf = requestAnimationFrame(globeFrame);
+}
+function globeFrame(now){
+  globe.raf = 0;
+  if (state.view !== 'globe') return;
+  var animating = false;
+  if (globe.camAnim){
+    var ca = globe.camAnim, t = Math.min(1, (now - ca.t0) / ca.dur);
+    var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    globe.rotLon = ca.from.rotLon + ca.dLon * e;
+    globe.rotLat = ca.from.rotLat + (ca.to.rotLat - ca.from.rotLat) * e;
+    globe.zoom = ca.from.zoom + (ca.to.zoom - ca.from.zoom) * e;
+    state.zoom = globe.zoom;
+    animating = t < 1;
+    if (!animating){ globe.camAnim = null; if (ca.done) ca.done(); }
+  } else if (!globe.dragging){
+    if (Math.abs(globe.velLon) > 0.004 || Math.abs(globe.velLat) > 0.004){
+      globe.rotLon += globe.velLon;
+      globe.rotLat = Math.max(-64, Math.min(74, globe.rotLat + globe.velLat));
+      globe.velLon *= 0.94; globe.velLat *= 0.94;
+      animating = true;
+      if (Math.abs(globe.velLon) <= 0.004 && Math.abs(globe.velLat) <= 0.004) snapToNearestSign();
+    } else if (!reduced.matches && previewId === null &&
+               !$('#preview').classList.contains('on') &&
+               now - globe.lastInteract > 5200 && now - globe.entrance > 1600){
+      globe.rotLon += 0.008; /* slow idle drift */
+      animating = true;
+    }
+  }
+  if (now - globe.entrance < 1700) animating = true;
+  renderGlobe(now);
+  if (animating || globe.dragging) requestGlobe();
+}
+function animateGlobe(to, dur, done){
+  var target = { rotLon:(to.rotLon !== undefined ? to.rotLon : globe.rotLon),
+                 rotLat:(to.rotLat !== undefined ? to.rotLat : globe.rotLat),
+                 zoom:(to.zoom !== undefined ? to.zoom : globe.zoom) };
+  target.rotLat = Math.max(-64, Math.min(74, target.rotLat));
+  target.zoom = Math.max(1, Math.min(2.6, target.zoom));
+  globe.velLon = 0; globe.velLat = 0;
+  if (reduced.matches || !dur){
+    globe.rotLon = target.rotLon; globe.rotLat = target.rotLat; globe.zoom = target.zoom;
+    state.zoom = globe.zoom; globe.camAnim = null; requestGlobe();
+    if (done) done();
+    return;
+  }
+  var dLon = ((target.rotLon - globe.rotLon + 540) % 360) - 180;
+  globe.camAnim = { from:{ rotLon:globe.rotLon, rotLat:globe.rotLat, zoom:globe.zoom },
+                    to:target, dLon:dLon, t0:performance.now(), dur:dur, done:done };
+  requestGlobe();
+}
+function snapToNearestSign(){
+  if (reduced.matches || globe.zoom < 1.15) return;
+  var center = unitVec(globe.rotLon, globe.rotLat), best = null, bestSep = 0.28;
+  signEls.forEach(function(s){
+    var v = unitVec(s.lon, s.lat);
+    var sep = Math.acos(Math.max(-1, Math.min(1, center[0]*v[0] + center[1]*v[1] + center[2]*v[2])));
+    if (sep < bestSep && sep > 0.03){ bestSep = sep; best = s; }
+  });
+  if (best) animateGlobe({ rotLon:best.lon, rotLat:best.lat }, 560);
+}
+function initGlobe(){
+  decodeGlobe();
+  resizeGlobe();
+  globe.entrance = performance.now();
+  globe.lastInteract = globe.entrance;
+  requestGlobe();
+}
+
+/* ---------- signs + labels pinned to the sphere ---------- */
+function buildSigns(){
+  var host = $('#signs'); host.innerHTML = ''; signEls = [];
+  DESTS.filter(function(d){ return d.sign; }).forEach(function(d, idx){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sign' + (d.minor ? ' minor' : '');
+    b.dataset.id = d.id;
+    b.setAttribute('aria-label', '预览' + d.name + '（不会直接起飞）');
+    b.innerHTML = '<span class="halo"></span><span class="pill" style="--dx:' + (d.dx||0) + 'px;--dy:' + (d.dy||0) + 'px"><small>' + d.no + '</small>' + d.name + '</span><span class="dot"></span>';
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); openPreview(d.id); });
+    host.appendChild(b);
+    signEls.push({ el:b, lon:d.lon, lat:d.lat, idx:idx });
+  });
+  var cl = document.createElement('button');
+  cl.type = 'button'; cl.className = 'sign cluster'; cl.id = 'sign-cluster';
+  cl.setAttribute('aria-label', '横断山脉聚合点，含稻城亚丁、九寨沟、梅里雪山，点开逐个预览');
+  cl.innerHTML = '<span class="halo"></span><span class="pill" style="--dx:32px;--dy:16px"><small>3 站</small>横断山脉</span><span class="dot"></span>';
+  cl.addEventListener('click', function(ev){ ev.stopPropagation(); openCluster(); });
+  host.appendChild(cl);
+  signEls.push({ el:cl, lon:100.9, lat:30.6, idx:10 });
+  /* great-circle thread through every marker, west to east */
+  var pts = signEls.slice().sort(function(a, b){ return a.lon - b.lon; });
+  arcPairs = [];
+  for (var i = 1; i < pts.length; i++)
+    arcPairs.push([unitVec(pts[i-1].lon, pts[i-1].lat), unitVec(pts[i].lon, pts[i].lat)]);
+  buildLabels();
+}
+function buildLabels(){
+  var host = $('#map-labels'); host.innerHTML = ''; labelEls = [];
+  GLOBE_LABELS.forEach(function(L){
+    var el = document.createElement('span');
+    el.className = 'ml ml-' + L[4] + (L[5] === 'r' ? ' r' : '');
+    el.textContent = L[2];
+    host.appendChild(el);
+    labelEls.push({ el:el, lon:L[0], lat:L[1], tier:L[3], kind:L[4],
+                    align:L[5] || 'c', rot:(L[6] !== undefined ? L[6] : (L[4] === 'ocean' ? -10 : 0)) });
+  });
+  var home = document.createElement('span');
+  var homeAlign = window.innerWidth <= 640 ? 'r' : 'l';
+  home.className = 'ml ml-city home' + (homeAlign === 'r' ? ' r' : '');
+  home.textContent = '上海 · 出发地';
+  host.appendChild(home);
+  labelEls.push({ el:home, lon:HOME.lon, lat:HOME.lat, tier:0, kind:'city', align:homeAlign, rot:0 });
+}
+function markActiveSign(id){
+  document.querySelectorAll('.sign').forEach(function(s){
+    s.classList.toggle('is-active', s.dataset.id === id);
+  });
+}
+
+/* ---------- globe controls: drag rotate w/ inertia, zoom ---------- */
+$('#zoom-in').addEventListener('click', function(){
+  globe.lastInteract = performance.now();
+  animateGlobe({ zoom:Math.min(2.6, globe.zoom * 1.4) }, 520);
+});
+$('#zoom-out').addEventListener('click', function(){
+  globe.lastInteract = performance.now();
+  animateGlobe({ zoom:Math.max(1, globe.zoom / 1.4) }, 520);
+});
+$('#zoom-reset').addEventListener('click', function(){
+  globe.lastInteract = performance.now();
+  animateGlobe(GLOBE_HOME, 680);
+  toast('地球已复位');
+});
+(function(){
+  var wrap = $('#chart-wrap'), drag = null, moved = false, lastT = 0;
+  wrap.addEventListener('pointerdown', function(e){
+    if (e.target.closest('.sign')) return;
+    globe.camAnim = null;
+    globe.dragging = true; moved = false;
+    drag = { x:e.clientX, y:e.clientY };
+    globe.velLon = 0; globe.velLat = 0;
+    lastT = performance.now();
+    globe.lastInteract = lastT;
+    wrap.setPointerCapture(e.pointerId);
+    requestGlobe();
+  });
+  wrap.addEventListener('pointermove', function(e){
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    if (!moved) return;
+    wrap.classList.add('dragging');
+    var degPerPx = 115 / Math.max(60, globe.R);
+    var now = performance.now(), dt = Math.max(8, now - lastT); lastT = now;
+    var dLon = -dx * degPerPx, dLat = dy * degPerPx;
+    globe.rotLon += dLon;
+    globe.rotLat = Math.max(-64, Math.min(74, globe.rotLat + dLat));
+    globe.velLon = globe.velLon * 0.6 + (dLon / dt * 16) * 0.4;
+    globe.velLat = globe.velLat * 0.6 + (dLat / dt * 16) * 0.4;
+    drag = { x:e.clientX, y:e.clientY };
+    globe.lastInteract = now;
+    requestGlobe();
+  });
+  function end(){
+    if (!drag) return;
+    drag = null; globe.dragging = false;
+    wrap.classList.remove('dragging');
+    globe.lastInteract = performance.now();
+    if (reduced.matches || !moved){ globe.velLon = 0; globe.velLat = 0; }
+    requestGlobe();
+  }
+  wrap.addEventListener('pointerup', end);
+  wrap.addEventListener('pointercancel', end);
+  var wheelTarget = null;
+  wrap.addEventListener('wheel', function(e){
+    e.preventDefault();
+    globe.lastInteract = performance.now();
+    var base = wheelTarget === null ? globe.zoom : wheelTarget;
+    wheelTarget = Math.max(1, Math.min(2.6, base * (e.deltaY < 0 ? 1.16 : 0.87)));
+    animateGlobe({ zoom:wheelTarget }, 420, function(){ wheelTarget = null; });
+  }, { passive:false });
+})();
+
+/* star parallax + cursor hint (fine pointers only) */
+(function(){
+  var globeEl = $('#view-globe'), hint = $('#cursor-hint');
+  if (!window.matchMedia('(pointer:fine)').matches) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, hx = 0, hy = 0, raf = 0;
+  function loop(){
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+    globeEl.style.setProperty('--starx', (cx * 7) + 'px');
+    globeEl.style.setProperty('--stary', (cy * 5) + 'px');
+    hint.style.left = hx + 'px'; hint.style.top = hy + 'px';
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(loop);
+    else raf = 0;
+  }
+  globeEl.addEventListener('pointermove', function(e){
+    if (reduced.matches) return;
+    tx = e.clientX / window.innerWidth - 0.5;
+    ty = e.clientY / window.innerHeight - 0.5;
+    hx = e.clientX; hy = e.clientY;
+    if (!raf) raf = requestAnimationFrame(loop);
+    var sign = e.target.closest && e.target.closest('.sign');
+    var overChart = e.target.closest && e.target.closest('#chart-wrap');
+    if (sign) globe.lastInteract = performance.now();
+    hint.classList.toggle('on', !!overChart && !$('#preview').classList.contains('on'));
+    hint.classList.toggle('hot', !!sign);
+    hint.textContent = sign ? '点开预览' : '拖动旋转地球';
+  });
+  globeEl.addEventListener('pointerleave', function(){ hint.classList.remove('on'); });
+})();
 
 
-</body></html>
+/* ---------- preview (click sign = preview only, never fly) ---------- */
+var previewId = null;
+function openPreview(id){
+  var d = byId[id]; if (!d) return;
+  previewId = id;
+  $('#pv-photo').src = d.photo;
+  $('#pv-photo').alt = d.name+' · '+d.summary;
+  $('#pv-region').textContent = d.no+' / 13 · '+d.region;
+  $('#pv-name').textContent = d.name;
+  $('#pv-coord').textContent = coordText(d);
+  $('#pv-post').textContent = d.postcard;
+  $('#pv-stamp-no').textContent = d.no;
+  $('#pv-hand').textContent = '— 先看一眼，再决定飞不飞';
+  $('#pv-season').textContent = d.season;
+  $('#pv-transport').textContent = d.transport;
+  $('#pv-days').textContent = d.days;
+  var p = $('#preview');
+  p.hidden = false;
+  requestAnimationFrame(function(){ p.classList.add('on'); });
+  markActiveSign(id);
+  announce('已打开'+d.name+'预览。点飞往才起飞，点直接读攻略跳过转场。');
+  globe.lastInteract = performance.now();
+  var mobile = window.innerWidth <= 640;
+  animateGlobe({ rotLon:d.lon + (mobile ? 0 : 17), rotLat:d.lat + (mobile ? -15 : -5),
+                 zoom:Math.max(globe.zoom, 1.18) }, reduced.matches ? 0 : 780);
+}
+function closePreview(){
+  var p = $('#preview');
+  p.classList.remove('on');
+  setTimeout(function(){ if (!p.classList.contains('on')) p.hidden = true; }, reduced.matches ? 0 : 320);
+  previewId = null;
+  markActiveSign(null);
+}
+$('#pv-close').addEventListener('click', closePreview);
+var suppressFlyClick = 0;
+$('#pv-fly').addEventListener('click', function(){
+  if (Date.now() < suppressFlyClick) return;
+  if (previewId) startFlight(previewId);
+});
+(function(){
+  var btn = $('#pv-fly'), raf = 0, t0 = 0, holding = false;
+  var HOLD_MS = 680;
+  function setHold(v){ btn.style.setProperty('--hold', v); }
+  function tick(now){
+    if (!holding) return;
+    var t = Math.min(1, (now-t0)/HOLD_MS);
+    setHold(t);
+    $('#pv-fly-label').textContent = t >= 1 ? '✈ 出发！' : '✈ 蓄力中…';
+    if (t >= 1){
+      holding = false;
+      suppressFlyClick = Date.now() + 600;
+      setHold(0);
+      $('#pv-fly-label').textContent = '✈ 飞往此站';
+      if (previewId) startFlight(previewId);
+      return;
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  btn.addEventListener('pointerdown', function(e){
+    if (e.button && e.button !== 0) return;
+    holding = true; t0 = performance.now();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  });
+  function release(){
+    if (!holding) return;
+    holding = false; cancelAnimationFrame(raf);
+    setHold(0);
+    $('#pv-fly-label').textContent = '✈ 飞往此站';
+  }
+  btn.addEventListener('pointerup', release);
+  btn.addEventListener('pointerleave', release);
+  btn.addEventListener('pointercancel', release);
+})();
+$('#pv-read').addEventListener('click', function(){
+  if (!previewId) return;
+  window.location.href = byId[previewId].url;
+});
+
+/* ---------- cluster ---------- */
+function openCluster(){
+  var host = $('#cluster-items'); host.innerHTML = '';
+  DESTS.filter(function(d){ return d.cluster; }).forEach(function(d){
+    host.appendChild(destItemEl(d, function(){ closeCluster(); openPreview(d.id); }));
+  });
+  var p = $('#cluster-pop'); p.hidden = false;
+  requestAnimationFrame(function(){ p.classList.add('on'); });
+}
+function closeCluster(){
+  var p = $('#cluster-pop'); p.classList.remove('on');
+  setTimeout(function(){ if (!p.classList.contains('on')) p.hidden = true; }, reduced.matches ? 0 : 260);
+}
+$('#cluster-close').addEventListener('click', closeCluster);
+
+/* ---------- list drawer ---------- */
+function destItemEl(d, onClick){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'dest-item';
+  b.innerHTML =
+    '<img src="'+d.photo+'" alt="" loading="lazy">' +
+    '<span class="di-main"><span class="di-name"><small>'+d.no+'</small>'+d.name+'</span>' +
+    '<span class="di-sub" style="display:block">'+d.summary+'</span></span>' +
+    '<span class="di-meta">'+d.region.split(' ·')[0]+'<br>'+d.days+'</span>';
+  b.addEventListener('click', onClick || function(){
+    closeDrawer();
+    if (state.view !== 'globe') showGlobe();
+    openPreview(d.id);
+  });
+  return b;
+}
+var REGION_CHIPS = [['all','全部'],['china','中国'],['europe','欧洲']];
+var SEASON_CHIPS = [['all','全部'],['spring','春'],['summer','夏'],['autumn','秋'],['winter','冬']];
+function buildChips(hostId, defs, key){
+  var host = $(hostId);
+  defs.forEach(function(def){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = def[1];
+    b.setAttribute('aria-pressed', String(state[key] === def[0]));
+    b.addEventListener('click', function(){
+      state[key] = def[0];
+      host.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      renderList();
+    });
+    host.appendChild(b);
+  });
+}
+function renderList(){
+  var host = $('#dest-list'); host.innerHTML = '';
+  var q = state.query.trim();
+  var list = DESTS.filter(function(d){
+    if (state.region !== 'all' && d.area !== state.region) return false;
+    if (state.season !== 'all' && d.seasons.indexOf(state.season) < 0) return false;
+    if (q && (d.name+d.region+d.summary+d.postcard).indexOf(q) < 0) return false;
+    return true;
+  });
+  if (!list.length){
+    host.innerHTML = '<div class="list-empty">没有符合的目的地。<br>换个季节或清空搜索试试。</div>';
+    return;
+  }
+  list.forEach(function(d, i){ var el = destItemEl(d); el.style.setProperty('--i', i); host.appendChild(el); });
+}
+function openDrawer(){
+  renderList();
+  $('#drawer').hidden = false;
+  requestAnimationFrame(function(){
+    $('#drawer').classList.add('on');
+    $('#scrim').classList.add('on');
+  });
+}
+function closeDrawer(){
+  $('#drawer').classList.remove('on');
+  $('#scrim').classList.remove('on');
+  setTimeout(function(){ if (!$('#drawer').classList.contains('on')) $('#drawer').hidden = true; }, reduced.matches ? 0 : 320);
+}
+$('#btn-open-list').addEventListener('click', openDrawer);
+$('#drawer-close').addEventListener('click', closeDrawer);
+$('#scrim').addEventListener('click', function(){ closeDrawer(); closeCluster(); });
+$('#dest-search').addEventListener('input', function(e){ state.query = e.target.value; renderList(); });
+
+/* ---------- view switching ---------- */
+function showView(name){
+  state.view = name;
+  ['globe','overview','route','guide'].forEach(function(v){
+    var el = $('#view-'+v);
+    el.hidden = v !== name;
+    el.classList.toggle('view-enter', v === name);
+  });
+  $('#btn-home').hidden = name === 'globe';
+  window.scrollTo(0,0);
+  if (name === 'globe'){ drawStars(); resizeGlobe(); requestGlobe(); }
+}
+function showGlobe(){
+  closePreview(); showView('globe'); announce('回到世界地球');
+  globe.lastInteract = performance.now();
+  animateGlobe(GLOBE_HOME, reduced.matches ? 0 : 840);
+}
+$('#btn-home').addEventListener('click', showGlobe);
+document.querySelectorAll('[data-nav]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = b.dataset.nav;
+    if (t === 'globe') showGlobe();
+    else if (t === 'overview') showOverview(state.dest || 'norway');
+  });
+});
+
+/* ---------- dolly-in transition (only from the Fly button) ----------
+   Vibe2Vibe lesson: never hard-cut. The camera pushes from the whole
+   chart into the marker, the stitched line draws itself, and the
+   overview grows out of that spot. Skippable; repeats run faster. */
+var flightTimer = 0, flightRaf = 0, flightDest = null;
+function startFlight(id){
+  var d = byId[id]; if (!d) return;
+  closePreview(); closeDrawer(); closeCluster();
+  if (state.view !== 'globe') showView('globe');
+  if (reduced.matches){ landAt(id); return; }
+  flightDest = id;
+  state.flights++;
+  var dur = state.flights > 1 ? 760 : 1120;
+  var km = haversineKm(HOME.lat, HOME.lon, d.lat, d.lon);
+  $('#fl-title').textContent = '飞往'+d.name+'。';
+  $('#fl-dist').textContent = HOME.name+' → '+d.name+' · 直线约 '+km.toLocaleString('zh-CN')+' km · 示意航线';
+  $('#fl-from').textContent = HOME.name;
+  $('#fl-to').textContent = d.name;
+  $('#fl-coord').textContent = coordText(d);
+  var globe = $('#view-globe');
+  globe.classList.add('dollying');
+  markActiveSign(id);
+  animateGlobe({ rotLon:d.lon, rotLat:d.lat, zoom:2.6 }, dur);
+  var f = $('#flight'); f.hidden = false;
+  var route = $('#fl-route'), done = $('#fl-done'), plane = $('#fl-plane');
+  var len = route.getTotalLength();
+  done.style.strokeDasharray = '9 7';
+  var t0 = performance.now();
+  cancelAnimationFrame(flightRaf);
+  function step(now){
+    var t = Math.min(1, (now-t0)/dur);
+    var e = t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+    var p = route.getPointAtLength(len*e);
+    var p2 = route.getPointAtLength(Math.min(len, len*e+2));
+    var ang = Math.atan2(p2.y-p.y, p2.x-p.x)*180/Math.PI + 90;
+    plane.setAttribute('transform', 'translate('+p.x+' '+p.y+') rotate('+ang+')');
+    done.style.strokeDashoffset = -len*e;
+    done.style.clipPath = 'inset(0 '+(100-e*100)+'% 0 0)';
+    if (t < 1) flightRaf = requestAnimationFrame(step);
+  }
+  flightRaf = requestAnimationFrame(step);
+  clearTimeout(flightTimer);
+  flightTimer = setTimeout(finishFlight, dur + 180);
+  $('#fl-skip').focus();
+  announce('镜头正在推近'+d.name+'，可以跳过');
+}
+function finishFlight(){
+  clearTimeout(flightTimer);
+  cancelAnimationFrame(flightRaf);
+  globe.camAnim = null;
+  $('#flight').hidden = true;
+  $('#view-globe').classList.remove('dollying');
+  if (flightDest) landAt(flightDest);
+  flightDest = null;
+}
+$('#fl-skip').addEventListener('click', finishFlight);
+function landAt(id){
+  showOverview(id);
+  toast('已落地「'+byId[id].name+'」——先看总览，再逐站走');
+}
+
+/* ---------- overview (flight always lands here, never mid-route) ---------- */
+function crumbsEl(parts){
+  var nav = $('#ov-crumbs'); nav.innerHTML = '';
+  parts.forEach(function(part, i){
+    if (i > 0){
+      var sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = '/';
+      nav.appendChild(sep);
+    }
+    if (part.action){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = part.label;
+      b.addEventListener('click', part.action);
+      nav.appendChild(b);
+    } else {
+      var s = document.createElement('span'); s.className = 'here'; s.textContent = part.label;
+      nav.appendChild(s);
+    }
+  });
+}
+function statEl(label, value, sub){
+  return '<div class="stat"><dt>'+label+'</dt><dd>'+value+(sub ? '<small>'+sub+'</small>' : '')+'</dd></div>';
+}
+function showOverview(id){
+  var d = byId[id]; if (!d) return;
+  state.dest = id;
+  var isLofoten = id === 'norway';
+  crumbsEl([
+    { label:'地球', action:showGlobe },
+    { label: isLofoten ? '挪威' : d.region.split(' ·')[0], action:function(){ showOverview(id); } },
+    { label: d.name }
+  ]);
+  $('#ov-photo').src = d.photo;
+  $('#ov-photo').alt = d.name+' · '+d.summary;
+  $('#ov-kicker').textContent = (isLofoten ? 'LOFOTEN / NORWAY · E10 海岸公路' : d.no+' / 13 · '+coordText(d));
+  $('#ov-title').textContent = isLofoten ? '罗弗敦 · 沿海而行' : d.name;
+  $('#ov-sub').textContent = isLofoten
+    ? '落地先看全貌：E10 南段 4 个停靠站，从哈姆诺伊一路开到公路尽头的奥镇。看清站序和节奏，再逐站探索。'
+    : d.postcard+' 先看总览，再进完整攻略读路线、季节与行前准备。';
+  $('#ov-stats').innerHTML =
+    statEl('路线规模', isLofoten ? '4 站' : d.chapters.length+' 个章节', isLofoten ? '哈姆诺伊 → 奥镇 Å' : d.chapters.join(' · ')) +
+    statEl('建议天数', d.days, isLofoten ? '南段慢走，别赶夜路' : '以攻略为准') +
+    statEl('最佳季节', d.season, '以攻略为准') +
+    statEl('怎么去', d.transport, '标注：'+d.anchor);
+  var actions = $('#ov-actions'); actions.innerHTML = '';
+  var extra = $('#ov-extra'); extra.innerHTML = '';
+  if (isLofoten){
+    var go = document.createElement('button');
+    go.className = 'btn-primary'; go.textContent = '开始逐站探索 →';
+    go.addEventListener('click', function(){ showRoute(0); });
+    var guide = document.createElement('button');
+    guide.className = 'btn-secondary'; guide.textContent = '读挪威完整攻略';
+    guide.addEventListener('click', function(){ window.location.href = 'abroad/norway/index.html'; });
+    var back = document.createElement('button');
+    back.className = 'btn-secondary'; back.textContent = '返回地球';
+    back.addEventListener('click', showGlobe);
+    actions.append(go, guide, back);
+
+    var h = document.createElement('h2'); h.className = 'section-title'; h.textContent = '四站一览';
+    var sub = document.createElement('p'); sub.className = 'section-sub';
+    sub.textContent = '点任意一站直接跳到那一站；或者从第 01 站开始，拖着滑杆走完全程。';
+    var strip = document.createElement('div'); strip.className = 'station-strip';
+    STATIONS.forEach(function(s, i){
+      var card = document.createElement('button');
+      card.style.setProperty('--i', i);
+      card.type = 'button'; card.className = 'station-card';
+      card.innerHTML = '<img src="'+s.photo+'" alt="'+s.alt+'" loading="lazy">' +
+        '<span class="sc-body" style="display:block"><span class="sc-no">00'+(i+1)+' · '+s.roman+'</span>' +
+        '<span class="sc-name" style="display:block">'+s.name+'</span>' +
+        '<span class="sc-line" style="display:block">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
+      card.addEventListener('click', function(){ showRoute(i); });
+      strip.appendChild(card);
+    });
+    extra.append(h, sub, strip);
+  } else {
+    var readG = document.createElement('a');
+    readG.className = 'btn-primary'; readG.textContent = '进入完整攻略 →'; readG.href = d.url;
+    readG.style.textDecoration = 'none'; readG.style.display = 'inline-flex'; readG.style.alignItems = 'center';
+    var backG = document.createElement('button');
+    backG.className = 'btn-secondary'; backG.textContent = '← 返回地球挑下一站';
+    backG.addEventListener('click', showGlobe);
+    var listBtn = document.createElement('button');
+    listBtn.className = 'btn-secondary'; listBtn.textContent = '打开全部目的地列表';
+    listBtn.addEventListener('click', openDrawer);
+    actions.append(readG, backG, listBtn);
+    var h2 = document.createElement('h2'); h2.className = 'section-title'; h2.textContent = '攻略章节';
+    var sub2 = document.createElement('p'); sub2.className = 'section-sub';
+    sub2.textContent = '总览先交代规模、季节和交通，再进章节——每一站都用同一套层级。';
+    var ul = document.createElement('ul'); ul.className = 'chapter-list';
+    d.chapters.forEach(function(ch, i){
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = '<span class="ch-no">0'+(i+1)+'</span><span>'+ch+'</span><span class="ch-arrow">→</span>';
+      b.addEventListener('click', function(){ window.location.href = d.url; });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    extra.append(h2, sub2, ul);
+  }
+  showView('overview');
+  announce('已到达'+d.name+'总览');
+}
+
+/* ---------- route page ---------- */
+/* Real Lofoten coastline (Natural Earth land-10m, simplified):
+   window lon 12.35..13.85 / lat 67.74..68.14 on a 640x460 canvas.
+   All four stations sit on Moskenesoya; E10 hugs its east coast.
+   Reine peninsula + Mosken islet hand-restored (lost in simplification). */
+var LOFOTEN_PATH = 'M634.1 3.0L635.4 5.1L636.5 7.4L637.4 10.1L638.0 13.2L638.4 16.6L638.5 19.7L638.3 22.7L637.8 25.3L637.0 27.8L636.1 30.1L634.9 32.2L633.6 34.3L632.0 36.3L629.5 38.0L626.1 39.4L621.7 40.6L616.3 41.6L611.9 42.2L608.4 42.4L605.9 42.3L604.4 41.8L603.0 41.1L601.9 40.1L600.9 38.9L600.2 37.5L599.5 35.4L598.9 32.7L598.4 29.5L598.1 25.6L597.6 22.4L597.0 20.0L596.3 18.3L595.6 17.3L594.4 16.8L592.9 16.8L590.9 17.3L588.6 18.3L586.7 19.5L585.2 21.0L584.0 22.7L583.3 24.6L582.5 26.8L581.7 29.2L581.0 31.9L580.2 34.8L579.4 37.6L578.7 40.3L577.9 42.8L577.1 45.2L576.8 48.3L577.0 51.9L577.7 56.2L578.9 61.0L579.9 64.9L580.9 67.8L581.7 69.7L582.5 70.7L582.6 71.9L582.0 73.4L580.8 75.1L578.9 77.0L576.9 78.5L575.0 79.5L573.1 79.9L571.2 79.9L569.3 79.8L567.3 79.6L565.4 79.2L563.5 78.7L561.5 78.5L559.4 78.5L557.2 78.7L554.9 79.2L553.3 79.1L552.5 78.4L552.5 77.0L553.3 75.1L553.7 73.5L553.7 72.3L553.3 71.4L552.5 71.0L551.7 70.2L550.7 69.3L549.7 68.0L548.5 66.6L547.5 65.4L546.5 64.4L545.6 63.7L544.9 63.2L544.3 61.3L543.9 57.9L543.7 53.0L543.7 46.7L542.9 41.0L541.4 35.9L539.1 31.4L536.0 27.5L532.8 24.7L529.3 23.0L525.7 22.4L521.8 22.9L518.5 24.6L515.6 27.5L513.2 31.6L511.3 37.0L509.8 41.3L508.9 44.7L508.4 47.2L508.4 48.6L508.7 50.3L509.3 52.3L510.1 54.5L511.3 56.9L512.3 58.8L513.3 60.3L514.1 61.3L514.9 61.7L515.6 62.3L516.2 63.1L516.6 63.9L517.0 64.9L517.2 66.1L517.2 67.6L517.0 69.3L516.6 71.2L516.1 73.0L515.3 74.7L514.3 76.3L513.2 77.8L512.0 79.9L510.9 82.9L509.7 86.5L508.6 90.9L507.4 95.0L506.3 98.9L505.1 102.5L504.0 105.9L502.7 108.7L501.4 110.9L499.9 112.5L498.4 113.4L495.7 112.0L491.9 108.1L486.9 101.8L480.7 93.1L476.9 83.8L475.4 74.1L476.1 63.9L479.2 53.2L483.2 42.9L488.2 32.9L494.1 23.3L501.0 14.0L505.3 7.0L507.0 2.3L506.2 0.0L502.7 0.0L499.9 0.3L497.8 0.8L496.4 1.6L495.7 2.6L494.3 3.7L492.4 4.7L490.0 5.7L486.9 6.6L484.6 6.9L483.0 6.4L482.3 5.2L482.3 3.2L491.6 1.8L510.4 0.8L538.5 0.2L575.9 0.1L604.3 0.6L623.7 1.5ZM301.0 46.0L301.0 44.0L301.7 42.6L303.0 41.6L305.1 41.1L307.7 41.1L311.8 42.4L317.2 45.1L323.9 49.1L331.9 54.5L338.0 59.1L342.0 63.0L344.0 66.1L344.0 68.5L343.7 70.4L342.9 71.6L341.7 72.2L340.2 72.2L338.9 72.8L337.7 74.0L336.7 75.8L336.0 78.2L335.0 80.6L333.9 82.7L332.5 84.8L331.0 86.7L329.5 88.4L328.2 89.9L326.9 91.1L325.8 92.1L324.5 92.9L323.2 93.7L321.8 94.3L320.2 94.8L319.1 95.6L318.3 96.8L317.9 98.4L317.9 100.3L319.1 101.8L321.4 102.8L324.8 103.2L329.4 103.2L332.4 104.1L333.8 105.8L333.5 108.3L331.6 111.7L329.6 114.4L327.7 116.4L325.8 117.6L323.9 118.1L321.9 118.4L319.7 118.7L317.5 118.8L315.2 118.8L313.0 119.0L310.9 119.5L308.9 120.2L307.0 121.2L305.3 122.5L303.7 124.2L302.4 126.3L301.2 128.7L300.4 131.2L299.8 133.6L299.5 136.0L299.5 138.4L299.7 140.6L300.1 142.6L300.6 144.3L301.4 145.7L302.4 146.9L303.5 147.9L304.9 148.6L306.4 149.1L307.9 149.1L309.5 148.6L311.0 147.7L312.5 146.2L314.0 144.4L315.3 142.2L316.6 139.7L317.7 136.7L318.9 134.3L320.0 132.4L321.2 130.9L322.3 129.9L323.4 130.9L324.4 133.8L325.2 138.7L326.0 145.5L326.9 151.8L327.8 157.6L328.9 163.0L330.0 167.8L331.0 173.2L331.7 179.0L332.3 185.3L332.7 192.1L333.0 198.0L333.2 203.1L333.3 207.4L333.3 210.8L333.1 213.9L332.7 216.8L332.1 219.5L331.4 221.9L330.3 224.0L329.0 225.7L327.3 227.0L325.4 228.0L322.6 228.9L319.0 229.6L314.5 230.2L309.1 230.7L304.7 230.9L301.2 230.9L298.7 230.7L297.2 230.2L294.8 228.1L291.5 224.5L287.4 219.3L282.4 212.5L278.2 207.0L274.7 202.9L272.0 200.1L270.1 198.6L269.0 199.1L268.6 201.6L269.0 205.9L270.1 212.2L270.5 216.8L270.1 219.8L269.0 221.0L267.0 220.5L265.4 220.2L264.1 220.2L263.0 220.5L262.2 221.0L261.7 221.8L261.3 223.0L261.1 224.6L261.1 226.6L261.4 228.5L262.0 230.4L262.8 232.4L264.0 234.3L265.3 236.0L266.9 237.5L268.6 238.7L270.5 239.7L272.8 240.5L275.5 241.2L278.6 241.8L282.0 242.3L285.1 243.1L287.8 244.0L290.1 245.2L292.0 246.7L293.6 248.4L295.0 250.3L296.0 252.5L296.8 255.0L297.2 257.5L297.2 260.2L296.8 263.0L296.0 265.9L295.3 268.7L294.5 271.3L293.7 273.9L293.0 276.3L292.0 278.5L290.9 280.4L289.5 282.1L288.0 283.6L286.7 285.1L285.8 286.5L285.1 288.0L284.7 289.4L284.4 290.9L284.2 292.3L284.1 293.8L284.1 295.2L283.6 296.9L282.4 298.9L280.7 301.1L278.4 303.5L274.1 306.5L267.7 310.2L259.4 314.4L249.0 319.3L240.8 324.0L234.9 328.6L231.1 333.1L229.6 337.5L228.2 341.9L226.8 346.2L225.6 350.6L224.4 355.0L222.8 359.0L220.7 362.6L218.1 365.9L215.0 368.8L211.2 371.3L206.6 373.5L201.2 375.3L195.0 376.8L190.6 377.2L187.9 376.4L187.0 374.6L187.7 371.7L189.4 367.7L191.9 362.6L195.2 356.4L199.5 349.1L203.0 343.2L205.9 338.6L208.1 335.3L209.6 333.4L210.8 331.3L211.6 329.1L211.9 326.8L211.9 324.4L211.8 321.6L211.6 318.4L211.4 314.9L211.0 311.0L210.7 307.7L210.5 305.1L210.4 303.0L210.4 301.6L210.6 299.7L211.0 297.6L211.6 295.0L212.3 292.1L213.1 289.3L213.9 286.6L214.6 284.1L215.4 281.7L216.5 278.5L218.1 274.6L220.0 270.0L222.3 264.7L224.3 259.8L226.0 255.4L227.5 251.6L228.6 248.2L229.6 244.2L230.4 239.5L230.9 234.3L231.3 228.5L231.8 223.5L232.4 219.4L233.1 216.1L233.8 213.7L234.6 211.6L235.4 209.9L236.1 208.6L236.9 207.6L237.9 206.9L239.0 206.4L240.4 206.2L241.9 206.2L243.2 205.9L244.4 205.4L245.3 204.7L246.1 203.7L246.7 201.2L247.1 197.1L247.3 191.4L247.3 184.1L248.6 175.2L251.3 164.8L255.3 152.8L260.7 139.2L265.0 128.4L268.3 120.4L270.5 115.1L271.7 112.7L273.1 110.0L274.8 107.1L276.8 104.0L279.1 100.6L281.8 97.4L284.9 94.5L288.4 91.8L292.2 89.4L295.5 87.2L298.1 85.3L300.3 83.6L301.8 82.1L303.2 79.9L304.6 77.0L305.8 73.4L307.0 69.0L307.7 65.5L308.1 62.8L308.1 61.0L307.7 60.0L307.1 58.7L306.1 57.0L304.9 54.9L303.3 52.5L302.2 50.2L301.4 48.0ZM397.6 7.5L398.5 4.5L402.6 2.2L409.7 0.7L419.9 0.0L433.3 0.0L443.7 0.7L451.1 2.2L455.5 4.5L457.0 7.5L458.4 10.0L459.7 12.0L461.0 13.4L462.1 14.4L462.4 18.3L461.8 25.1L460.4 34.8L458.1 47.4L455.9 58.5L453.8 67.9L451.7 75.8L449.8 82.1L447.9 87.6L446.0 92.2L444.1 96.0L442.1 98.9L440.7 101.4L439.7 103.6L439.3 105.4L439.3 106.9L439.1 109.7L438.7 113.8L438.1 119.3L437.3 126.1L436.6 131.8L435.8 136.4L435.0 139.9L434.3 142.3L433.5 144.3L432.7 145.7L432.0 146.7L431.2 147.2L430.0 146.5L428.2 144.5L426.0 141.4L423.3 137.0L421.0 133.5L419.1 130.8L417.6 129.0L416.4 128.0L414.1 129.6L410.7 133.7L406.1 140.4L400.3 149.6L395.2 157.4L390.8 163.7L387.0 168.5L384.0 171.9L381.3 173.5L379.0 173.3L377.1 171.2L375.5 167.3L374.4 162.8L373.6 157.7L373.2 152.0L373.2 145.7L373.1 140.3L372.9 135.7L372.6 131.9L372.3 129.0L371.8 126.4L371.2 124.2L370.5 122.4L369.8 121.0L368.7 120.1L367.4 119.9L365.7 120.2L363.8 121.2L362.3 122.4L361.1 123.9L360.4 125.6L360.0 127.5L359.7 129.7L359.5 132.1L359.4 134.8L359.4 137.7L359.2 140.4L358.8 142.8L358.2 145.0L357.5 146.9L356.6 148.4L355.7 149.4L354.6 149.9L353.4 149.9L352.4 149.5L351.4 148.8L350.6 147.7L349.8 146.2L349.1 144.4L348.5 142.2L348.1 139.7L347.7 136.7L347.4 133.7L347.2 130.6L347.1 127.3L347.1 123.9L347.2 120.4L347.4 116.7L347.7 113.0L348.1 109.1L348.6 105.6L349.4 102.4L350.4 99.6L351.5 97.2L354.0 92.9L357.9 86.9L363.0 79.0L369.6 69.3L374.9 61.7L379.2 56.4L382.2 53.2L384.2 52.3L386.1 52.2L388.0 52.9L389.9 54.5L391.8 56.9L393.9 60.3L396.0 64.7L398.2 70.0L400.5 76.3L402.6 81.5L404.5 85.6L406.2 88.7L407.8 90.6L409.4 91.7L411.1 92.0L413.0 91.4L414.9 89.9L416.6 87.2L418.1 83.3L419.5 78.2L420.6 71.9L421.0 65.9L420.6 60.0L419.5 54.5L417.6 49.1L415.4 44.1L412.9 39.5L410.1 35.3L407.0 31.4L404.3 27.6L402.0 24.0L400.1 20.5L398.6 17.1L397.6 13.8L397.3 10.6Z' + 'M279.5 257.6C282.2 257.0 291.8 256.2 296.5 254.2C301.3 252.1 305.7 247.9 309.3 244.9C313.0 242.0 317.4 238.5 319.1 235.7C320.9 233.0 321.5 229.9 320.4 227.7C319.4 225.5 315.8 221.8 312.7 221.9C309.7 222.1 304.8 226.1 301.2 228.8C297.7 231.6 293.5 236.3 290.6 239.2C287.6 242.1 284.7 244.3 282.9 247.3C281.1 250.2 280.0 255.9 279.5 257.6Z' + 'M164.3 387.6C165.4 386.3 169.1 380.1 171.5 379.5C173.9 378.9 177.8 381.5 179.2 384.1C180.6 386.7 181.1 392.8 180.1 395.6C179.0 398.4 175.1 401.2 172.8 401.4C170.5 401.5 166.9 399.0 165.5 396.7C164.2 394.5 164.5 389.0 164.3 387.6Z';
+var INSET_PATH = 'M178.4 118.0L155.2 118.0L144.5 117.0L146.3 115.1L147.1 113.9L146.9 113.7L146.4 113.6L145.6 113.7L145.2 113.6L145.2 113.2L145.8 112.8L147.0 112.4L147.6 111.8L147.7 111.1L148.2 110.6L149.1 110.3L151.5 110.2L155.5 110.5L157.8 111.0L158.4 111.8L158.3 112.7L157.5 113.9L157.5 114.6L158.3 114.9L159.5 114.4L161.2 113.0L163.3 111.9L166.0 110.9L168.2 109.8L170.1 108.6L169.5 108.2L166.5 108.5L163.4 108.5L160.2 108.2L158.9 107.7L159.4 107.0L159.4 106.5L158.9 106.2L158.1 106.2L157.1 106.4L156.3 106.3L155.9 106.1L155.9 105.8L156.2 105.4L156.2 105.1L155.9 104.7L155.2 104.4L154.0 104.0L153.6 103.5L154.0 102.8L154.9 101.9L156.4 100.6L159.8 98.9L165.0 96.5L168.6 95.2L170.5 94.8L171.7 94.8L172.4 94.9L173.6 95.6L175.2 96.8L176.3 97.8L176.7 98.6L176.0 99.1L174.4 99.3L172.6 98.6L170.8 97.1L169.5 96.3L168.9 96.1L168.4 96.4L167.8 97.2L168.2 98.4L169.5 99.9L170.5 100.8L170.9 100.9L170.6 101.7L169.4 103.2L167.1 104.0L163.7 104.0L161.3 104.3L159.8 104.9L159.4 105.4L160.1 105.6L162.6 105.8L167.0 105.8L170.1 105.1L171.7 103.7L173.2 102.9L174.5 102.6L175.8 101.9L177.2 100.9L178.1 100.5L178.6 100.8L178.7 101.1L178.5 101.6L178.5 101.9L178.6 102.3L178.9 102.6L179.5 103.0L179.8 103.3L179.8 103.7L179.0 104.0L177.3 104.4L176.5 104.7L176.5 105.1L176.8 105.4L177.3 105.8L177.3 106.7L176.5 108.3L176.0 109.5L175.8 110.3L176.8 110.0L178.9 108.6L180.2 107.1L180.6 105.8L180.9 105.0L181.2 104.8L183.5 104.6L187.8 104.3L190.0 103.3L190.0 101.7L187.8 100.6L183.5 100.0L181.2 99.4L180.8 98.8L180.7 97.8L180.9 96.4L181.4 95.4L182.1 94.9L182.2 94.5L181.6 94.1L181.8 93.7L182.8 93.2L185.0 93.2L188.3 93.7L190.0 92.7L190.0 90.3L189.6 89.2L188.8 89.6L188.6 90.1L189.0 90.7L188.8 91.2L188.1 91.7L186.6 91.4L184.3 90.3L182.4 90.2L181.1 90.9L180.0 91.2L179.2 91.3L178.6 91.2L178.2 90.7L178.3 89.8L178.8 88.4L180.9 86.7L184.7 84.5L185.8 83.2L184.0 82.9L183.5 82.0L184.3 80.6L185.1 79.9L185.9 79.9L186.8 80.2L187.9 80.7L188.8 81.4L189.6 82.1L190.0 79.1L190.0 72.3L189.8 68.2L189.4 66.8L189.0 65.9L188.6 65.4L188.2 65.6L187.8 66.2L188.0 67.8L188.8 70.2L187.5 72.7L184.2 75.3L182.0 76.9L180.9 77.4L179.8 78.4L178.8 79.9L174.6 82.2L167.4 85.4L162.7 87.3L160.5 87.7L158.3 87.8L155.9 87.5L154.4 87.1L153.8 86.5L155.5 85.1L159.6 83.1L161.6 81.8L161.6 81.5L160.3 81.2L157.7 80.8L156.5 80.2L156.9 79.5L158.0 79.2L159.6 79.5L160.7 79.4L161.3 79.1L164.9 78.6L171.4 78.1L174.3 77.7L173.4 77.3L172.0 77.2L170.0 77.3L168.7 76.7L168.2 75.5L168.5 74.6L169.6 73.9L168.1 73.8L163.8 74.3L161.0 74.8L159.7 75.3L159.3 75.4L159.7 75.1L159.7 74.7L159.3 74.4L159.1 73.8L159.1 73.1L158.9 72.5L158.6 72.3L158.1 72.5L157.2 73.2L156.5 73.4L156.0 73.0L155.6 72.5L155.2 71.8L155.2 71.1L155.7 70.5L156.4 70.0L157.4 69.5L158.8 69.3L160.5 69.5L162.6 69.2L164.9 68.4L167.5 67.9L170.4 67.9L172.3 67.5L173.4 66.9L173.5 66.3L172.8 65.8L169.3 66.0L163.1 66.9L160.1 67.1L160.1 66.8L160.5 66.4L161.5 66.1L162.2 65.5L162.6 64.7L164.2 63.8L166.9 62.7L170.9 62.3L176.0 62.7L179.2 63.3L180.4 64.0L180.5 64.7L179.6 65.4L179.1 66.0L178.9 66.6L178.9 67.4L179.0 68.2L180.4 67.2L183.3 64.1L185.2 62.4L186.1 61.8L186.6 61.8L186.6 62.2L186.9 62.4L187.5 62.4L188.4 62.2L189.5 61.8L190.0 58.3L190.0 51.7L189.8 48.6L189.4 48.8L189.3 49.2L189.5 49.8L189.7 50.2L189.9 50.2L190.0 50.6L190.0 51.4L189.4 51.8L188.2 51.7L187.1 51.3L186.0 50.7L185.0 49.6L184.0 48.2L183.9 47.1L184.7 46.4L185.5 45.8L186.4 45.6L187.0 44.9L187.4 43.6L188.2 42.5L189.4 41.3L190.0 60.1L190.0 98.7ZM116.3 23.8L118.0 22.8L119.3 22.5L120.3 22.9L121.2 23.6L122.1 24.7L121.9 26.4L120.6 28.8L119.4 30.2L118.1 30.6L117.1 31.3L116.3 32.3L114.7 32.9L112.4 33.1L110.7 33.4L109.6 33.8L108.6 33.7L107.7 33.1L107.0 33.2L106.4 34.1L105.9 34.6L105.5 34.8L104.5 34.9L102.7 34.9L102.0 35.2L102.3 35.9L102.9 36.4L104.0 36.5L104.8 36.9L105.3 37.4L105.6 38.0L105.7 38.6L105.4 39.3L104.8 40.0L103.7 40.5L101.9 40.6L100.9 40.1L100.6 39.2L100.1 38.7L99.3 38.7L98.6 39.4L98.0 40.7L98.0 41.8L98.4 42.9L98.4 43.6L98.0 43.9L96.9 44.1L95.4 44.1L94.7 43.9L94.9 43.6L94.6 43.2L93.9 42.7L93.6 41.9L93.6 40.8L93.2 39.9L92.4 39.2L91.6 38.9L90.6 39.0L89.8 39.7L89.4 40.9L89.4 41.8L90.0 42.5L89.8 43.9L88.8 45.8L88.1 46.9L87.7 47.1L86.8 46.4L85.2 44.9L84.8 43.1L85.6 41.2L87.4 38.9L90.2 36.2L91.3 34.8L90.6 34.5L89.6 35.1L88.1 36.6L87.0 37.4L86.2 37.6L85.8 37.5L85.8 37.1L86.2 36.7L87.0 36.2L87.4 35.7L87.5 35.1L87.1 34.7L86.2 34.4L86.4 34.0L87.7 33.7L87.7 33.2L86.4 32.5L86.3 31.6L87.3 30.4L89.1 29.4L91.8 28.6L92.7 27.9L91.8 27.4L90.1 26.9L87.9 26.6L88.6 25.1L92.3 22.4L94.9 21.2L96.2 21.5L97.3 22.1L98.1 22.8L99.0 22.9L100.0 22.5L100.7 22.3L101.3 22.5L101.9 22.9L102.4 23.5L102.7 23.8L103.0 23.7L103.4 23.2L103.9 22.2L104.6 21.4L105.3 20.7L106.1 19.7L106.7 18.5L107.7 17.5L109.0 16.7L110.5 16.4L112.3 16.6L113.5 17.8L114.2 19.9L113.9 21.7L112.8 23.0L112.6 23.9L113.3 24.5L114.2 24.7L115.1 24.5ZM62.7 41.1L62.7 40.8L63.1 40.6L63.8 40.6L65.1 41.1L67.2 42.0L68.2 42.7L68.2 43.2L68.0 43.4L67.6 43.4L67.1 43.8L66.5 44.5L65.9 45.1L65.2 45.3L64.9 45.6L64.9 46.0L65.5 46.2L66.6 46.2L67.0 46.5L66.5 47.1L65.5 47.5L63.9 47.8L63.0 48.1L62.7 48.5L62.5 49.0L62.5 49.4L62.8 49.8L63.4 50.1L64.2 49.8L65.2 48.9L65.9 49.4L66.4 51.5L66.7 53.5L66.8 55.3L66.7 56.4L66.5 56.9L65.3 57.2L63.1 57.3L61.1 56.7L59.3 55.2L58.6 55.0L58.9 56.2L58.7 56.7L58.0 56.7L57.6 56.9L57.6 57.2L57.8 57.6L58.1 57.9L59.2 58.4L61.0 58.9L62.0 59.4L62.2 59.8L62.1 60.5L61.8 61.4L61.4 62.0L61.0 62.3L60.7 62.7L60.6 63.2L59.0 64.1L55.7 65.4L53.8 66.9L53.1 68.4L52.4 69.5L51.6 70.0L50.4 70.4L48.9 70.6L48.2 70.5L48.4 70.0L49.2 68.9L50.7 67.2L51.3 65.7L51.2 64.3L51.8 62.4L53.1 59.9L53.9 57.9L54.2 56.4L54.7 55.5L55.5 55.2L55.9 54.3L55.9 53.0L56.7 51.0L58.4 48.1L60.2 46.0L62.1 44.7L63.3 43.7L63.6 42.9L63.5 42.2L63.0 41.6ZM75.1 37.4L75.6 36.3L76.3 35.7L77.1 35.5L78.6 35.6L80.5 36.1L82.0 36.8L83.0 37.8L83.2 39.5L82.6 41.7L82.0 43.4L81.5 44.5L81.1 45.4L80.6 45.9L80.1 47.1L79.7 49.0L79.4 50.0L79.2 50.1L78.7 49.7L77.7 48.7L76.1 49.4L73.8 51.6L72.5 52.4L72.1 51.7L71.9 50.8L71.9 49.7L71.8 48.7L71.5 47.9L71.1 47.6L70.6 47.8L70.2 48.5L69.9 49.7L69.5 50.2L69.0 49.9L68.8 48.9L68.8 47.1L69.8 45.1L71.7 42.9L72.9 41.7L73.4 41.6L74.4 42.4L75.9 44.3L76.8 45.2L77.3 44.9L77.7 44.2L78.0 43.1L77.9 42.0L77.4 41.1L76.6 40.0L75.4 38.7ZM125.4 19.0L126.5 19.1L127.4 19.9L128.2 21.5L128.2 22.9L127.6 24.3L126.6 25.2L125.5 25.5L124.1 25.1L122.5 23.9L121.7 23.0L121.6 22.4L121.7 21.8L121.8 21.3L120.8 21.0L118.4 20.9L117.0 20.5L116.5 19.7L116.8 19.2L117.7 19.0L118.1 18.5L117.8 17.6L118.3 17.1L119.7 16.8L120.8 16.8L121.6 17.0L122.2 17.3L122.8 18.0L123.6 18.4L124.4 18.8ZM177.2 52.5L177.0 52.0L176.9 51.6L177.0 51.3L178.0 50.3L179.8 48.4L181.4 48.6L182.7 50.7L183.5 52.2L183.7 53.1L183.7 53.9L183.2 54.4L181.7 54.6L179.4 54.6L178.0 54.2L177.5 53.2ZM136.4 110.3L136.7 110.4L136.7 110.7L136.5 111.2L136.1 111.9L135.5 112.6L134.9 113.2L134.2 113.6L132.4 114.2L129.3 115.2L127.4 115.5L126.6 115.2L126.3 114.9L126.4 114.6L126.7 114.3L127.2 114.2L127.4 113.9L127.3 113.7L127.4 113.5L127.8 113.4L128.7 112.6L130.1 111.2L131.6 110.0L133.4 109.1L134.6 108.8L135.4 109.0L135.8 109.4L135.7 110.2L135.8 110.5L136.1 110.3ZM160.6 28.2L158.9 27.7L157.9 27.1L157.4 26.4L157.4 25.5L158.0 24.4L159.3 23.0L161.2 21.3L162.9 20.5L164.3 20.4L165.1 20.9L165.5 22.2L164.6 24.2L162.5 27.0ZM167.5 14.3L166.1 15.0L165.8 15.7L166.6 16.4L166.5 17.0L165.3 17.5L162.1 19.6L156.7 23.3L153.8 25.0L153.3 24.5L153.1 23.9L153.2 23.0L153.9 21.6L155.4 19.7L155.9 18.8L155.4 18.8L154.8 18.3L154.1 17.2L153.6 16.7L153.2 16.7L152.9 16.8L152.6 17.1L152.2 17.8L151.8 18.9L151.8 19.8L152.1 20.5L152.1 21.1L151.8 21.6L150.9 22.2L149.5 22.9L148.5 23.5L148.1 24.1L148.6 24.7L149.8 25.4L149.7 26.4L148.1 27.7L146.8 28.4L145.6 28.7L144.0 29.4L142.1 30.5L139.8 31.2L137.3 31.5L135.7 31.9L135.1 32.5L134.0 32.6L132.4 32.3L131.6 32.5L131.8 33.2L131.7 33.6L131.2 33.9L130.4 34.0L129.5 34.0L128.6 34.3L127.8 34.8L126.7 35.2L125.4 35.5L125.0 35.0L125.6 33.9L125.6 32.7L125.0 31.4L125.2 30.2L126.3 29.2L128.4 28.1L131.7 27.0L132.5 26.6L131.1 26.9L130.0 27.0L129.3 27.0L128.7 26.6L128.1 26.0L128.0 25.5L128.4 25.1L129.4 24.7L131.1 24.5L131.6 24.0L130.9 23.4L130.4 22.6L130.3 21.7L130.3 20.7L130.4 19.8L130.9 19.0L131.6 18.4L132.3 18.2L133.1 18.3L134.0 19.3L134.9 21.0L135.8 22.0L136.6 22.2L137.0 22.1L137.0 21.7L136.8 21.4L136.6 21.0L136.7 20.6L137.1 20.2L137.5 19.6L137.8 18.9L138.4 19.0L139.3 19.8L140.0 20.1L140.6 19.9L140.9 19.6L140.9 19.0L140.5 18.1L139.7 16.7L139.0 16.2L138.5 16.5L138.0 16.5L137.7 16.2L137.6 15.6L137.7 14.8L137.0 14.1L135.6 13.4L136.3 12.7L139.2 12.0L142.0 12.2L144.7 13.4L145.9 13.5L145.7 12.6L145.2 11.8L144.4 11.2L143.9 10.5L143.6 9.9L145.0 9.0L148.0 7.9L149.7 7.6L150.2 8.3L150.5 8.9L150.5 9.6L151.0 10.6L151.9 11.9L152.4 11.6L152.3 9.8L152.5 8.5L153.1 7.6L153.9 7.1L154.9 6.9L156.1 7.2L157.6 7.9L158.4 8.9L158.7 10.2L157.9 11.7L155.9 13.5L155.0 14.7L155.0 15.1L156.5 14.6L159.7 13.1L161.4 12.2L161.7 11.8L161.9 10.8L162.0 9.1L162.2 7.9L162.6 7.2L163.2 6.7L164.1 6.6L165.6 6.7L167.8 7.1L169.6 6.8L171.0 5.8L173.2 5.1L176.2 4.9L175.8 7.0L172.1 11.6L169.9 14.1L169.3 14.3L169.0 13.9L169.0 12.9L168.9 12.4L168.6 12.5L168.4 12.9L168.3 13.6ZM190.0 4.4L190.0 13.2L189.2 17.5L187.5 17.3L186.4 16.7L186.0 15.8L186.1 15.4L186.6 15.6L187.1 15.5L187.6 15.1L188.4 14.1L189.5 12.3L190.0 10.7L190.0 9.3L189.8 8.5L189.4 8.3L188.9 8.6L188.3 9.2L187.4 9.9L186.1 10.5L185.0 11.4L184.0 12.5L182.6 13.2L180.7 13.6L179.4 14.1L178.8 14.9L178.8 15.3L179.6 15.2L180.1 15.2L180.4 15.4L180.7 15.8L180.9 16.4L179.7 17.3L177.3 18.5L175.7 19.8L174.9 21.2L174.1 22.3L173.3 23.1L172.3 23.8L171.0 24.6L169.9 25.1L168.8 25.3L168.1 24.9L167.7 24.1L167.8 23.3L168.4 22.6L168.5 21.9L168.2 21.1L168.3 20.3L168.7 19.5L169.6 18.5L171.2 17.2L172.7 15.1L174.2 12.4L175.9 9.9L177.8 7.7L179.8 6.0L181.9 4.7L184.1 4.0L186.4 4.0L186.3 3.9L183.7 3.5L182.1 3.1L181.6 2.7L181.5 2.2L181.6 1.7L183.0 1.4L185.4 1.2L185.8 0.8L184.0 0.3L184.8 0.0L188.3 0.0ZM154.8 0.7L153.6 0.8L152.9 0.7L152.8 0.2L155.4 0.0L160.7 0.0L163.2 0.1L162.7 0.4L160.6 0.6L157.1 0.6ZM184.4 56.9L184.7 56.9L184.9 57.1L184.9 57.5L184.6 58.1L184.1 58.7L183.5 59.2L182.6 59.6L181.9 59.8L181.6 59.6L180.3 59.8L178.1 60.3L174.5 60.4L169.3 60.0L166.6 59.2L166.3 57.9L166.2 57.0L166.3 56.5L166.5 56.0L166.9 55.7L167.0 55.2L166.8 54.6L167.8 54.4L170.1 54.6L171.9 53.8L173.2 52.0L174.1 51.3L174.4 51.7L174.4 52.3L174.2 53.3L174.6 54.2L175.4 55.1L177.5 56.0L180.7 56.9L182.4 57.6L182.5 58.1L183.0 57.9L183.8 57.2Z';
+var ROUTE_PTS = [[333.7, 109.2], [317.0, 116.1], [315.3, 239.2], [270.1, 300.1]];
+var ROUTE_PATH = 'M333.7 109.2C331.0 110.4 317.0 116.1 317.0 116.1C317.0 116.1 334.9 108.7 333.7 109.2C332.4 109.8 314.1 114.6 309.3 119.6C304.6 124.6 302.4 133.3 303.8 140.3C305.2 147.3 314.0 154.8 317.9 163.3C321.7 171.8 326.7 184.4 327.7 193.2C328.7 202.0 326.2 211.1 324.3 218.5C322.3 225.9 319.4 233.7 315.3 239.2C311.2 244.7 303.2 247.7 298.7 253.0C294.1 258.3 289.8 267.0 286.7 272.5C283.6 278.1 282.1 283.1 279.5 287.5C276.8 291.9 271.6 298.1 270.1 300.1';
+var ROAD_PATH = 'M473.6 46.0C468.1 49.3 450.7 59.7 439.5 66.7C428.2 73.7 415.1 84.2 403.2 89.7C391.3 95.2 374.7 98.3 364.8 101.2C354.9 104.1 349.0 105.7 341.3 108.1C333.7 110.5 318.2 116.0 317.0 116.1C315.8 116.3 334.9 108.7 333.7 109.2C332.4 109.8 314.1 114.6 309.3 119.6C304.6 124.6 302.4 133.3 303.8 140.3C305.2 147.3 314.0 154.8 317.9 163.3C321.7 171.8 326.7 184.4 327.7 193.2C328.7 202.0 326.2 211.1 324.3 218.5C322.3 225.9 319.4 233.7 315.3 239.2C311.2 244.7 303.2 247.7 298.7 253.0C294.1 258.3 289.8 267.0 286.7 272.5C283.6 278.1 282.1 283.1 279.5 287.5C276.8 291.9 273.0 296.5 270.1 300.1C267.1 303.8 262.6 308.8 261.1 310.5';
+function buildRouteSvg(){
+  var svg = $('#route-svg');
+  var html = '';
+  html += '<defs>' +
+    '<radialGradient id="sea-grad" cx="62%" cy="30%" r="95%">' +
+      '<stop offset="0%" stop-color="#103252"/><stop offset="60%" stop-color="#0a2038"/>' +
+      '<stop offset="100%" stop-color="#07182b"/></radialGradient>' +
+    '<linearGradient id="lofo-land" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#356a5e"/><stop offset="50%" stop-color="#28544c"/>' +
+      '<stop offset="100%" stop-color="#1e4440"/></linearGradient>' +
+    '<radialGradient id="lofo-terrain" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0%" stop-color="rgba(242,224,186,0.22)"/>' +
+      '<stop offset="100%" stop-color="rgba(242,224,186,0)"/></radialGradient>' +
+    '<path id="lofo-shape" d="' + LOFOTEN_PATH + '"/>' +
+    '<path id="inset-shape" d="' + INSET_PATH + '"/>' +
+    '<clipPath id="lofo-clip"><use href="#lofo-shape"/></clipPath>' +
+    '<clipPath id="inset-clip"><rect x="0" y="0" width="190" height="118" rx="9"/></clipPath>' +
+    '<mask id="route-mask"><path id="route-mask-path" d="' + ROUTE_PATH + '" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"></path></mask>' +
+    '</defs>';
+  html += '<rect width="640" height="460" rx="12" fill="url(#sea-grad)"/>';
+  /* graticule + edge coordinates */
+  var lon, lat, x, y;
+  html += '<g stroke="rgba(120,160,200,0.12)" stroke-width="1">';
+  for (lon = 12.5; lon <= 13.76; lon += 0.25){ x = (lon - 12.35) / 1.5 * 640;
+    html += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="460"/>'; }
+  for (lat = 67.8; lat <= 68.11; lat += 0.1){ y = (68.14 - lat) / 0.4 * 460;
+    html += '<line x1="0" y1="' + y.toFixed(1) + '" x2="640" y2="' + y.toFixed(1) + '"/>'; }
+  html += '</g><g font-family="var(--mono)" font-size="9" fill="rgba(157,180,204,0.55)">';
+  for (lon = 12.5; lon <= 13.76; lon += 0.25){ x = (lon - 12.35) / 1.5 * 640;
+    html += '<text x="' + x.toFixed(1) + '" y="452" text-anchor="middle">' + lon.toFixed(2).replace(/0$/, '') + '°E</text>'; }
+  for (lat = 67.8; lat <= 68.11; lat += 0.1){ y = (68.14 - lat) / 0.4 * 460;
+    html += '<text x="7" y="' + (y - 4).toFixed(1) + '">' + lat.toFixed(1) + '°N</text>'; }
+  html += '</g>';
+  /* bathymetry rings around the islands */
+  [[38,0.08],[21,0.10],[10,0.14]].forEach(function(b){
+    html += '<use href="#lofo-shape" fill="none" stroke="rgba(96,150,200,' + b[1] + ')" stroke-width="' + b[0] + '" stroke-linejoin="round"/>';
+  });
+  html += '<use href="#lofo-shape" fill="url(#lofo-land)"/>';
+  /* mountain shading + inner contours, clipped to land */
+  html += '<g clip-path="url(#lofo-clip)">';
+  html += '<ellipse cx="282" cy="178" rx="92" ry="128" fill="url(#lofo-terrain)" transform="rotate(-30 282 178)"/>';
+  html += '<ellipse cx="458" cy="52" rx="112" ry="56" fill="url(#lofo-terrain)"/>';
+  html += '<ellipse cx="578" cy="24" rx="92" ry="46" fill="url(#lofo-terrain)"/>';
+  [[25,0.09],[12,0.11],[5,0.13]].forEach(function(b){
+    html += '<use href="#lofo-shape" fill="none" stroke="rgba(170,205,235,' + b[1] + ')" stroke-width="' + b[0] + '" stroke-linejoin="round"/>';
+  });
+  html += '</g>';
+  html += '<use href="#lofo-shape" fill="none" stroke="rgba(140,190,228,0.35)" stroke-width="3" stroke-linejoin="round"/>';
+  html += '<use href="#lofo-shape" fill="none" stroke="rgba(244,234,214,0.55)" stroke-width="1.4" stroke-linejoin="round"/>';
+  /* peaks */
+  var peaks = [
+    [286,167,'赫尔曼斯达尔峰 1029m',278,163,'end'],
+    [305,224,'雷讷布林根 448m',314,220,'start'],
+    [297,121,'奥尔斯峰 675m',284,117,'end']
+  ];
+  peaks.forEach(function(p){
+    html += '<path d="M' + p[0] + ' ' + (p[1] - 8) + ' L' + (p[0] + 6) + ' ' + (p[1] + 3) + ' L' + (p[0] - 6) + ' ' + (p[1] + 3) +
+            ' Z" fill="rgba(244,234,214,0.16)" stroke="rgba(244,234,214,0.75)" stroke-width="1.1" stroke-linejoin="round"/>';
+    html += '<text x="' + p[3] + '" y="' + p[4] + '" text-anchor="' + p[5] + '" font-size="10" fill="rgba(232,238,244,0.78)">' + p[2] + '</text>';
+  });
+  /* place + water names */
+  html += '<text x="250" y="240" text-anchor="middle" transform="rotate(-38 250 240)" font-family="var(--serif)" font-size="13" letter-spacing="5" fill="rgba(244,234,214,0.55)">莫斯克内斯岛</text>';
+  html += '<text x="462" y="40" text-anchor="middle" font-family="var(--serif)" font-size="11.5" letter-spacing="3" fill="rgba(244,234,214,0.5)">弗拉克斯塔岛</text>';
+  html += '<text x="86" y="422" font-family="var(--serif)" font-size="17" letter-spacing="10" fill="rgba(140,175,205,0.5)">挪威海</text>';
+  html += '<text x="588" y="300" text-anchor="middle" transform="rotate(90 588 300)" font-family="var(--serif)" font-size="14" letter-spacing="8" fill="rgba(140,175,205,0.5)">韦斯特峡湾</text>';
+  html += '<text x="352" y="206" font-family="var(--serif)" font-size="11" letter-spacing="3" fill="rgba(140,175,205,0.68)">雷讷峡湾</text>';
+  html += '<text x="628" y="74" text-anchor="end" font-family="var(--mono)" font-size="11.5" letter-spacing="1.5" fill="#9db4cc">E10 → 斯沃尔韦尔</text>';
+  html += '<text x="230" y="350" text-anchor="end" font-family="var(--mono)" font-size="10.5" letter-spacing="1.5" fill="#9db4cc">公路尽头</text>';
+  /* E10: full road underlay, then the sewn station-order line */
+  html += '<path d="' + ROAD_PATH + '" fill="none" stroke="rgba(244,234,214,0.14)" stroke-width="7.5" stroke-linecap="round"/>';
+  html += '<path d="' + ROAD_PATH + '" fill="none" stroke="#7d9ab5" stroke-width="3.6" stroke-linecap="round"/>';
+  html += '<path id="route-base" d="' + ROUTE_PATH + '" fill="none" stroke="#93aec6" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.9"></path>';
+  html += '<g mask="url(#route-mask)">';
+  html += '<path id="route-done" d="' + ROUTE_PATH + '" fill="none" stroke="#f2762e" stroke-width="5.5" stroke-linecap="round"></path>';
+  html += '<path id="route-stitch" d="' + ROUTE_PATH + '" fill="none" stroke="#ffe3c4" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 7"></path>';
+  html += '</g>';
+  html += '<g id="route-marker"><circle r="8" fill="#f4ead6" stroke="#f2762e" stroke-width="3.5"></circle>' +
+          '<path d="M0 -5.5 L2.6 3.4 L0 1.6 L-2.6 3.4 Z" fill="#f2762e"></path></g>';
+  /* stations with leader-line labels kept off the road */
+  var labelPos = [
+    { x:356, y:102, anchor:'start' }, { x:302, y:84, anchor:'end' },
+    { x:338, y:246, anchor:'start' }, { x:248, y:328, anchor:'end' }
+  ];
+  STATIONS.forEach(function(s, i){
+    var p = ROUTE_PTS[i], lp = labelPos[i];
+    var lx = lp.anchor === 'start' ? lp.x - 6 : lp.x + 6;
+    html += '<g class="route-stop" data-i="' + i + '" style="cursor:pointer" role="button" aria-label="跳到第' + (i + 1) + '站 ' + s.name + '">' +
+      '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + lx + '" y2="' + (lp.y - 5) + '" stroke="rgba(244,234,214,0.55)" stroke-width="1" stroke-dasharray="2 3"/>' +
+      '<circle class="stop-halo" cx="' + p[0] + '" cy="' + p[1] + '" r="17" fill="rgba(242,118,46,0.28)"></circle>' +
+      '<circle class="stop-dot" cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="#0c2138" stroke="#f4ead6" stroke-width="2"></circle>' +
+      '<text class="stop-num" x="' + p[0] + '" y="' + (p[1] + 4.5) + '" text-anchor="middle" fill="#f4ead6" font-size="11.5" font-weight="700" font-family="var(--mono)">' + (i + 1) + '</text>' +
+      '<text x="' + lp.x + '" y="' + lp.y + '" text-anchor="' + lp.anchor + '" fill="#f2f6fa" font-size="16" font-weight="700" letter-spacing="1" font-family="var(--serif)">' + s.name + '</text>' +
+      '</g>';
+  });
+  /* locator inset: the whole island chain, orange box = this map */
+  html += '<g transform="translate(16 14)">' +
+    '<rect width="190" height="118" rx="9" fill="rgba(8,26,44,0.9)" stroke="rgba(157,180,204,0.4)"/>' +
+    '<g clip-path="url(#inset-clip)">' +
+      '<rect width="190" height="118" fill="#0a2038"/>' +
+      '<use href="#inset-shape" fill="#28544c" stroke="rgba(244,234,214,0.45)" stroke-width="0.8" stroke-linejoin="round"/>' +
+      '<rect x="24.4" y="36.9" width="81.5" height="41.1" fill="rgba(242,118,46,0.13)" stroke="#f2762e" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+      '<circle cx="64.5" cy="58.3" r="2.6" fill="#f2762e"/>' +
+      '<circle cx="144.9" cy="27.7" r="2.2" fill="#f4ead6"/>' +
+    '</g>' +
+    '<text x="9" y="17" font-family="var(--serif)" font-size="11.5" font-weight="700" letter-spacing="2" fill="#f4ead6">罗弗敦群岛</text>' +
+    '<text x="140" y="19" text-anchor="end" font-size="9.5" fill="rgba(205,220,235,0.85)">斯沃尔韦尔</text>' +
+    '<text x="9" y="110" font-size="9" fill="rgba(157,180,204,0.8)">橙框 = 本图范围 · 点为雷讷</text>' +
+    '</g>';
+  /* scale bar + north arrow */
+  html += '<g transform="translate(516 424)" font-family="var(--mono)" font-size="9.5" fill="rgba(205,220,235,0.8)">' +
+    '<text x="0" y="-5">0</text><text x="51" y="-5" text-anchor="end">5 km</text>' +
+    '<rect x="0" y="0" width="25.5" height="5" fill="rgba(244,234,214,0.85)"/>' +
+    '<rect x="25.5" y="0" width="25.5" height="5" fill="none" stroke="rgba(205,220,235,0.65)"/></g>';
+  html += '<g transform="translate(612 34)">' +
+    '<circle r="15" fill="rgba(8,26,44,0.62)" stroke="rgba(157,180,204,0.45)"/>' +
+    '<path d="M0 -11 L4.2 6.5 L0 2.4 L-4.2 6.5 Z" fill="#ffa25e"/>' +
+    '<text y="-20" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="#f4ead6">N</text></g>';
+  svg.innerHTML = html;
+  svg.querySelectorAll('.route-stop').forEach(function(g){
+    g.addEventListener('click', function(){ goStation(parseInt(g.dataset.i, 10), true); });
+  });
+}
+var routeLen = 0, stationDist = [];
+function measureRoute(){
+  var base = $('#route-base');
+  routeLen = base.getTotalLength();
+  stationDist = ROUTE_PTS.map(function(p){
+    var best = 0, bestErr = Infinity;
+    for (var i=0;i<=400;i++){
+      var pt = base.getPointAtLength(routeLen*i/400);
+      var err = (pt.x-p[0])*(pt.x-p[0]) + (pt.y-p[1])*(pt.y-p[1]);
+      if (err < bestErr){ bestErr = err; best = routeLen*i/400; }
+    }
+    return best;
+  });
+}
+function setRouteProgress(dist){
+  var mask = $('#route-mask-path'), marker = $('#route-marker'), base = $('#route-base');
+  var clamped = Math.max(0, Math.min(routeLen, dist));
+  mask.style.strokeDasharray = routeLen;
+  mask.style.strokeDashoffset = routeLen - clamped;
+  var p = base.getPointAtLength(clamped);
+  var p2 = base.getPointAtLength(Math.min(routeLen, clamped+2));
+  var ang = Math.atan2(p2.y-p.y, p2.x-p.x)*180/Math.PI + 90;
+  marker.setAttribute('transform', 'translate('+p.x+' '+p.y+') rotate('+ang+')');
+  document.querySelectorAll('.route-stop').forEach(function(g, i){
+    var current = i === state.station;
+    g.classList.toggle('is-current', current);
+    var halo = g.querySelector('.stop-halo'), dot = g.querySelector('.stop-dot');
+    halo.setAttribute('r', current ? 18 : 0);
+    dot.setAttribute('fill', current ? '#f2762e' : (i < state.station ? '#f2762e' : '#0c2138'));
+    dot.setAttribute('r', current ? 12.5 : 11);
+  });
+}
+var shownStation = -1;
+function renderStation(){
+  var i = state.station, s = STATIONS[i];
+  $('#route-crumb-here').textContent = s.name;
+  var main = $('#st-photo'), next = $('#st-photo-next');
+  if (shownStation !== i && !reduced.matches && shownStation >= 0){
+    var dir = i > shownStation ? 1 : -1;
+    next.src = s.photo;
+    next.style.transition = 'none';
+    next.style.opacity = '0';
+    next.style.transform = 'scale(1.14) translateX('+(dir*26)+'px)';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      next.style.transition = 'opacity .65s var(--ease), transform .85s var(--ease)';
+      next.style.opacity = '1';
+      next.style.transform = 'scale(1.09) translateY(var(--photo-par,0px))';
+      setTimeout(function(){
+        main.src = s.photo;
+        next.style.transition = 'none'; next.style.opacity = '0';
+      }, 700);
+    }); });
+    var cap = document.querySelector('.station-photo .sp-cap');
+    cap.classList.remove('sp-swap'); void cap.offsetWidth; cap.classList.add('sp-swap');
+    var body = document.querySelector('.station-body');
+    body.classList.remove('sp-swap'); void body.offsetWidth; body.classList.add('sp-swap');
+  } else {
+    main.src = s.photo; next.src = s.photo;
+  }
+  shownStation = i;
+  main.alt = s.alt;
+  $('#st-ghost').textContent = '00'+(i+1);
+  $('#st-seq').textContent = '停靠站 00'+(i+1)+' / 004';
+  $('#st-roman').textContent = '00'+(i+1)+' / '+s.roman+' · '+s.leg;
+  $('#st-name').textContent = s.name;
+  $('#st-credit').textContent = s.credit;
+  $('#st-story').textContent = s.story;
+  $('#st-advice').textContent = '⚠ '+s.advice;
+  $('#st-info').innerHTML =
+    '<div class="info"><dt>停留时长</dt><dd>'+s.stay+'</dd></div>' +
+    '<div class="info"><dt>最佳拍摄</dt><dd>'+s.photoTime+'</dd></div>' +
+    '<div class="info"><dt>交通衔接</dt><dd>'+s.transfer+'</dd></div>' +
+    '<div class="info"><dt>这一段</dt><dd>'+(i===0 ? '南段起点' : '上一站 '+STATIONS[i-1].name+' → '+s.leg)+'</dd></div>';
+  $('#st-tags').innerHTML = s.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('');
+  var prev = $('#btn-prev-station'), next = $('#btn-next-station');
+  prev.disabled = i === 0;
+  next.disabled = i === STATIONS.length-1;
+  prev.textContent = i === 0 ? '已到首站' : '← '+STATIONS[i-1].name;
+  next.textContent = i === STATIONS.length-1 ? '已到终点' : '下一站：'+STATIONS[i+1].name+' →';
+  $('#rc-progress').innerHTML = '<b>00'+(i+1)+'</b> / 004<span class="rc-name"> · '+s.name+'</span>';
+  document.querySelectorAll('#slider-stops button').forEach(function(b, j){
+    b.setAttribute('aria-pressed', String(j === i));
+  });
+  /* preload neighbours so slider drags never flash */
+  [i-1, i+1].forEach(function(j){
+    if (STATIONS[j]){ var im = new Image(); im.src = STATIONS[j].photo; }
+  });
+}
+var driveRaf = 0, currentDist = 0;
+function animateDistTo(target){
+  cancelAnimationFrame(driveRaf);
+  if (reduced.matches){ currentDist = target; setRouteProgress(target); return; }
+  var from = currentDist, t0 = performance.now();
+  var dur = Math.max(480, Math.min(950, Math.abs(target-from)*1.15));
+  function step(now){
+    var t = Math.min(1, (now-t0)/dur);
+    var c = 1.15; /* gentle overshoot: the needle settles into the stitch */
+    var e = 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2);
+    currentDist = from + (target-from)*e;
+    setRouteProgress(currentDist);
+    if (t < 1) driveRaf = requestAnimationFrame(step);
+  }
+  driveRaf = requestAnimationFrame(step);
+}
+function syncSlider(){
+  var slider = $('#route-slider');
+  var v = state.station*100;
+  slider.value = v;
+  slider.style.setProperty('--fill', (v/3)+'%');
+}
+function goStation(i, animate){
+  i = Math.max(0, Math.min(STATIONS.length-1, i));
+  var changed = i !== state.station;
+  state.station = i;
+  renderStation();
+  syncSlider();
+  if (animate) animateDistTo(stationDist[i]);
+  else { currentDist = stationDist[i]; setRouteProgress(currentDist); }
+  if (changed) announce('罗弗敦 E10：第 '+(i+1)+' 站，'+STATIONS[i].name);
+}
+function showRoute(i){
+  state.dest = 'norway';
+  showView('route');
+  if (!routeLen){ buildRouteSvg(); measureRoute(); }
+  goStation(typeof i === 'number' ? i : state.station, false);
+}
+$('#btn-prev-station').addEventListener('click', function(){ goStation(state.station-1, true); });
+$('#btn-next-station').addEventListener('click', function(){ goStation(state.station+1, true); });
+(function(){
+  var stops = $('#slider-stops');
+  STATIONS.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(i === 0));
+    b.innerHTML = '<span class="ss-no">00'+(i+1)+'</span>'+s.name;
+    b.addEventListener('click', function(){ goStation(i, true); });
+    stops.appendChild(b);
+  });
+  var slider = $('#route-slider');
+  var sliderTarget = null;
+  slider.addEventListener('input', function(){
+    var v = parseFloat(slider.value);
+    /* magnetic ticks: the thumb leans toward a station when close */
+    var nearestTick = Math.round(v/100)*100;
+    if (Math.abs(v-nearestTick) < 9) v = v + (nearestTick-v)*0.55;
+    slider.style.setProperty('--fill', (v/3)+'%');
+    var seg = v/100, i0 = Math.floor(seg), frac = seg - i0;
+    var d0 = stationDist[Math.min(i0, 3)], d1 = stationDist[Math.min(i0+1, 3)];
+    sliderTarget = d0 + (d1-d0)*frac;
+    var nearest = Math.round(seg);
+    if (nearest !== state.station){
+      state.station = nearest;
+      renderStation();
+      announce('罗弗敦 E10：第 '+(nearest+1)+' 站，'+STATIONS[nearest].name);
+    }
+    /* damped follow: the sewn line trails the thumb with a little weight */
+    cancelAnimationFrame(driveRaf);
+    (function follow(){
+      currentDist += (sliderTarget-currentDist)*0.22;
+      setRouteProgress(currentDist);
+      if (Math.abs(sliderTarget-currentDist) > 0.4)
+        driveRaf = requestAnimationFrame(follow);
+    })();
+  });
+  slider.addEventListener('change', function(){ goStation(Math.round(parseFloat(slider.value)/100), true); });
+})();
+
+/* ---------- atlas long-scroll (scroll-sewn chapters) ---------- */
+(function(){
+  var host = $('#atlas-cards');
+  STATIONS.forEach(function(s, i){
+    var card = document.createElement('button');
+    card.type = 'button'; card.className = 'atlas-card';
+    card.setAttribute('aria-label', '回到第 '+(i+1)+' 站 '+s.name);
+    card.innerHTML =
+      '<span class="ac-photo"><img src="'+s.photo+'" alt="'+s.alt+'" loading="lazy">' +
+      '<span class="ac-no">00'+(i+1)+'</span></span>' +
+      '<span class="ac-body"><span class="ac-roman">'+s.roman+' · '+s.leg+'</span>' +
+      '<span class="ac-name">'+s.name+'</span>' +
+      '<span class="ac-line">'+s.story+'</span>' +
+      '<span class="ac-meta"><span>停留 '+s.stay+'</span><span>最佳拍摄 '+s.photoTime+'</span><span>'+s.tags.join(' / ')+'</span></span>' +
+      '<span class="ac-go">缝到这一站 ↑</span></span>';
+    card.addEventListener('click', function(){
+      goStation(i, true);
+      window.scrollTo({ top:0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    });
+    host.appendChild(card);
+  });
+})();
+
+/* depth parallax for hero / station photos while scrolling */
+(function(){
+  var ticking = false;
+  function update(){
+    ticking = false;
+    if (reduced.matches) return;
+    if (state.view === 'overview'){
+      var hero = document.querySelector('.ov-hero');
+      if (hero) hero.style.setProperty('--hero-par', Math.min(46, window.scrollY*0.14)+'px');
+    }
+    if (state.view === 'route'){
+      var ph = $('#station-photo');
+      if (ph){
+        var r = ph.getBoundingClientRect();
+        var off = (r.top + r.height/2 - window.innerHeight/2) * -0.045;
+        ph.style.setProperty('--photo-par', Math.max(-26, Math.min(26, off))+'px');
+      }
+    }
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, { passive:true });
+})();
+
+/* ---------- guide (keeps context: lands on current station) ---------- */
+$('#btn-full-guide').addEventListener('click', function(){ window.location.href = 'abroad/norway/index.html#lofoten-route-v2'; });
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){
+    if (!$('#flight').hidden){ finishFlight(); return; }
+    closePreview(); closeDrawer(); closeCluster();
+    return;
+  }
+  if (state.view === 'route' && document.activeElement !== $('#route-slider')){
+    if (e.key === 'ArrowRight') goStation(state.station+1, true);
+    if (e.key === 'ArrowLeft') goStation(state.station-1, true);
+  }
+  if (state.view === 'globe'){
+    globe.lastInteract = performance.now();
+    if (e.key === '+' || e.key === '=') animateGlobe({ zoom:Math.min(2.6, globe.zoom * 1.4) }, 460);
+    if (e.key === '-') animateGlobe({ zoom:Math.max(1, globe.zoom / 1.4) }, 460);
+    if (e.key === 'Home') animateGlobe(GLOBE_HOME, 640);
+    if (e.key === 'ArrowRight') animateGlobe({ rotLon:globe.rotLon + 18 }, 520);
+    if (e.key === 'ArrowLeft') animateGlobe({ rotLon:globe.rotLon - 18 }, 520);
+    if (e.key === 'ArrowUp') animateGlobe({ rotLat:globe.rotLat + 12 }, 520);
+    if (e.key === 'ArrowDown') animateGlobe({ rotLat:globe.rotLat - 12 }, 520);
+  }
+});
+
+/* ---------- init ---------- */
+buildSigns();
+buildChips('#region-chips', REGION_CHIPS, 'region');
+buildChips('#season-chips', SEASON_CHIPS, 'season');
+drawStars();
+initGlobe();
+var resizeTimer = 0;
+window.addEventListener('resize', function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){
+    if (state.view === 'globe'){ drawStars(); resizeGlobe(); requestGlobe(); }
+  }, 160);
+});
+})();
+</script>
+</body>
+</html>
