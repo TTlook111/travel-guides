@@ -67,7 +67,7 @@
     font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.02em;
     padding:5px 13px 6px 12px;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.45);
     transition:background .15s,transform .15s}
-  .sign .pill small{font-family:var(--mono);font-weight:400;font-size:10px;color:#8a6a3b;letter-spacing:.1em}
+  .sign .pill small{font-family:var(--mono);font-weight:700;font-size:10px;color:#6f4a12;letter-spacing:.1em}
   .sign .pill::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(calc(-50% - var(--dx,0px)));
     border:6px solid transparent;border-top-color:var(--cream)}
   .sign:hover .pill,.sign:focus-visible .pill{background:#fff6e3}
@@ -122,7 +122,20 @@
     background:none;color:var(--muted);font-size:13px}
   .chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
   .chips .chip-label{width:100%;font-size:11px;color:var(--faint);letter-spacing:.2em;margin-top:4px}
-  .dest-list{overflow-y:auto;padding:12px 12px 20px;flex:1}
+  .drawer-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 20px 2px;font-size:12.5px;color:var(--muted)}
+  .drawer-tools .dest-count{font-family:var(--mono);letter-spacing:.08em}
+  .drawer-tools .dest-count b{color:var(--orange2);font-size:14px}
+  .btn-clear{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+    background:none;color:var(--cream);font-size:13px}
+  .btn-clear:hover:not(:disabled){border-color:var(--orange2);color:var(--orange2)}
+  .btn-clear:disabled{opacity:.38;cursor:default}
+  .dest-list{overflow-y:auto;padding:12px 12px 20px;flex:1;
+    scrollbar-width:thin;scrollbar-color:rgba(242,118,46,.55) rgba(157,180,204,.08)}
+  .dest-list::-webkit-scrollbar{width:8px}
+  .dest-list::-webkit-scrollbar-track{background:rgba(157,180,204,.08);border-radius:4px}
+  .dest-list::-webkit-scrollbar-thumb{background:rgba(242,118,46,.5);border-radius:4px}
+  .dest-list::-webkit-scrollbar-thumb:hover{background:rgba(242,118,46,.8)}
   .dest-item{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:14px;
     padding:10px;color:var(--text);align-items:center}
   .dest-item:hover{background:var(--panel2)}
@@ -132,7 +145,8 @@
   .dest-item .di-name small{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--orange2);margin-right:7px;letter-spacing:.1em}
   .dest-item .di-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dest-item .di-meta{font-size:11px;color:var(--faint);text-align:right;flex:none;line-height:1.6}
-  .list-empty{padding:28px 20px;color:var(--muted);font-size:14px;text-align:center;line-height:1.8}
+  .list-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    min-height:240px;padding:28px 20px;color:var(--muted);font-size:14px;text-align:center;line-height:1.8}
 
   /* ---------- preview card / bottom sheet ---------- */
   .preview{position:fixed;z-index:90;right:22px;top:50%;width:min(392px,calc(100vw - 32px));
@@ -186,7 +200,7 @@
   .flight .fl-route{stroke:var(--grey-route);stroke-width:1.6;stroke-dasharray:5 6;fill:none}
   .flight .fl-done{stroke:var(--orange);stroke-width:2.4;fill:none;stroke-linecap:round}
   .flight .fl-city{fill:var(--cream);font-family:var(--serif);font-size:17px;font-weight:700}
-  .flight .fl-coord{fill:var(--faint);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+  .flight .fl-coord{fill:#ffb37a;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em}
   .flight .fl-plane{fill:var(--orange2)}
   .flight .fl-skip{margin-top:20px;min-height:46px;padding:10px 26px;border-radius:999px;
     background:none;border:1px solid var(--line);color:var(--cream);font-size:15px}
@@ -203,7 +217,7 @@
   .ov-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .ov-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,31,.18),transparent 40%,rgba(6,18,31,.88) 88%)}
   .ov-hero .ov-cap{position:relative;z-index:2;padding:26px 28px;width:100%}
-  .ov-hero .ov-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--orange2)}
+  .ov-hero .ov-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;color:#ffb37a;text-shadow:0 1px 8px rgba(3,10,18,.9)}
   .ov-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(36px,6vw,58px);margin:8px 0 6px;color:#fff;line-height:1.12;text-shadow:0 3px 20px rgba(0,0,0,.55)}
   .ov-hero .ov-sub{color:#e6edf4;font-size:15.5px;line-height:1.75;max-width:640px;margin:0}
   .ov-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
@@ -392,7 +406,7 @@
     text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
   .postmark b{font-size:13px;letter-spacing:.06em}
   .preview .pv-body{position:relative;padding:16px 20px 20px}
-  .preview .pv-coord{color:#8a6a3b}
+  .preview .pv-coord{color:#6f4a12;font-weight:700}
   .preview .pv-post{color:#2c3e52;font-size:15px}
   .preview .pv-hand{font-family:var(--hand);font-size:19px;color:#b3541e;margin:10px 0 0;transform:rotate(-1deg)}
   .pv-facts .fact{background:rgba(255,252,244,.65);border:1px dashed rgba(138,106,59,.45)}
@@ -415,7 +429,14 @@
   .flight .fl-skip{pointer-events:auto;background:rgba(8,24,42,.85)}
   .flight h2{animation:fade-rise .7s .15s var(--ease) both}
   .flight .fl-kicker,.flight .fl-dist{animation:fade-rise .7s var(--ease) both}
-  .flight svg{width:min(560px,90vw);margin:4px 0 0}
+  .flight svg{width:min(560px,90vw);margin:4px 0 0;overflow:visible;flex:none}
+  .flight h2,.flight .fl-dist,.flight .fl-kicker{max-width:min(92vw,760px);overflow-wrap:anywhere}
+  .flight{overflow-y:auto}
+  @media (max-height:640px){
+    .flight svg{width:min(400px,90vw)}
+    .flight h2{font-size:26px}
+    .flight{justify-content:center;padding-top:20px}
+  }
   .flight .fl-route{stroke:rgba(157,180,204,.55);stroke-dasharray:2 8}
   .flight .fl-done{stroke-dasharray:9 7;stroke-linecap:round}
 
@@ -502,16 +523,19 @@
   #map-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
   .ml{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity}
   .ml-continent{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.42em;
-    text-indent:.42em;color:rgba(244,234,214,.52);text-shadow:0 1px 10px rgba(3,10,18,.65)}
+    text-indent:.42em;color:rgba(244,234,214,.78);
+    text-shadow:0 1px 3px rgba(3,10,18,.92),0 0 14px rgba(3,10,18,.75)}
   .ml-ocean{font-family:var(--serif);font-weight:700;font-style:italic;font-size:15px;
-    letter-spacing:.5em;text-indent:.5em;color:rgba(175,208,235,.46);
-    text-shadow:0 1px 10px rgba(3,10,18,.6)}
+    letter-spacing:.5em;text-indent:.5em;color:rgba(196,228,250,.85);
+    text-shadow:0 1px 3px rgba(3,10,18,.92),0 0 14px rgba(3,10,18,.8)}
   .ml-sea{font-family:var(--serif);font-size:12px;letter-spacing:.34em;text-indent:.34em;
-    color:rgba(140,175,205,.6)}
+    color:rgba(175,212,238,.88);
+    text-shadow:0 1px 3px rgba(3,10,18,.92),0 0 10px rgba(3,10,18,.8)}
   .ml-land{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.4em;
     text-indent:.4em;color:rgba(244,234,214,.48)}
   .ml-range{font-size:11px;letter-spacing:.22em;color:rgba(255,178,120,.58)}
-  .ml-coord{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:rgba(255,190,140,.6)}
+  .ml-coord{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:#ffc79a;
+    text-shadow:0 1px 3px rgba(3,10,18,.95),0 0 10px rgba(3,10,18,.85)}
   .ml-city{font-size:11px;color:rgba(205,220,235,.82);padding-left:10px}
   .ml-city::before{content:"";position:absolute;left:-2.5px;top:50%;width:5px;height:5px;
     margin-top:-2.5px;border-radius:50%;background:rgba(244,234,214,.9);
@@ -544,6 +568,10 @@
     .sign[data-id="yili"] .pill{--dx:16px!important;--dy:-28px!important}
     .sign[data-id="ejina"] .pill{--dx:28px!important;--dy:20px!important}
     .sign.cluster .pill{--dx:2px!important;--dy:-42px!important}
+    .sign[data-id="switzerland"] .pill{--dx:-34px!important;--dy:0px!important}
+    .sign[data-id="greece"] .pill{--dx:34px!important;--dy:-6px!important}
+    .sign[data-id="mohe"] .pill{--dx:20px!important;--dy:-10px!important}
+    .sign[data-id="norway"] .pill{--dx:-4px!important;--dy:-10px!important}
     .ml-city.home{font-size:0}
   }
 
@@ -576,7 +604,7 @@
       transform:translateY(105%);padding-bottom:var(--bottom-pad);max-height:88dvh;overflow-y:auto}
     .preview.on{transform:translateY(0)}
     .preview .pv-photo{height:168px}
-    .drawer{width:100vw}
+    .drawer{width:min(380px,92vw)}
     .view-pad{padding:70px 14px calc(20px + var(--bottom-pad))}
     .station-photo{min-height:240px}
     .route-controls{background:none;border:0;padding:0}
@@ -662,7 +690,7 @@
     <span><b>点路牌</b> 先预览</span><span class="sep">→</span>
     <span><b>点飞往</b> 才起飞</span><span class="sep">→</span>
     <span><b>直接读</b> 跳过转场</span>
-    <span class="count">13 站 · 拖动地球探索</span>
+    <span class="count">13 站 · 上下拖动可到南北极</span>
   </div>
 </main>
 
@@ -784,6 +812,10 @@
   <div class="chips" id="season-chips" role="group" aria-label="按季节筛选">
     <span class="chip-label">最佳季节</span>
   </div>
+  <div class="drawer-tools">
+    <span class="dest-count" id="dest-count" aria-live="polite"></span>
+    <button type="button" class="btn-clear" id="dest-clear" disabled>清除筛选</button>
+  </div>
   <div class="dest-list" id="dest-list"></div>
 </aside>
 
@@ -861,7 +893,7 @@ var DESTS = [
   photo:'assets/atlas/stills/02.webp',credit:'攻略配图',summary:'大兴安岭的森林与雪夜',
   postcard:'木屋、白桦林和雪夜，一路往北看冬天的颜色。',
   season:'12–2 月雪夜',seasons:['winter'],transport:'哈尔滨飞漠河 / 火车 + 包车',days:'3 天',
-  chapters:['漠河市区·松苑公园', '北极村', '北红村', '龙江第一湾', '九曲十八弯'],sign:true,dx:0,dy:-6},
+  chapters:['漠河市区·松苑公园', '北极村', '北红村', '龙江第一湾', '九曲十八弯'],sign:true,dx:36,dy:-14},
  {id:'xinjiang',url:'xinjiang-travel/index.html',no:'03',name:'新疆',region:'新疆 · 喀什标注',area:'china',lat:39.46718,lon:75.98675,anchor:'喀什城区',
   photo:'assets/atlas/stills/03.webp',credit:'攻略配图',summary:'从赛里木湖到南疆古城',
   postcard:'从湖畔草原到老城街巷，一篇攻略看懂南北疆怎么选。',
@@ -891,12 +923,12 @@ var DESTS = [
   photo:'assets/atlas/stills/08.webp',credit:'攻略配图',summary:'雪峰之下的桃花谷',
   postcard:'在雪山下追春天，沿着花期从河谷往高处走。',
   season:'3 月底–4 月桃花',seasons:['spring'],transport:'飞林芝米林机场 + 包车',days:'4–6 天',
-  chapters:['嘎拉桃花村', '索松村·大峡谷', '波密桃花沟', '巴松措·工布江达', '拉萨/返程'],sign:true,minor:true,dx:-74,dy:28},
+  chapters:['嘎拉桃花村', '索松村·大峡谷', '波密桃花沟', '巴松措·工布江达', '拉萨/返程'],sign:true,minor:true,dx:-18,dy:46},
  {id:'yili',url:'yili-guide/index.html',no:'09',name:'伊犁',region:'新疆 · 伊犁',area:'china',lat:43.91515,lon:81.32151,anchor:'伊宁市',
   photo:'assets/atlas/stills/09.webp',credit:'攻略配图',summary:'草原、花海与山间公路',
   postcard:'把湖面、雪山和草原连成一段天山脚下的公路。',
   season:'5–6 月花海 / 7–8 月草原',seasons:['spring','summer'],transport:'飞伊宁 + 自驾环线',days:'5–7 天',
-  chapters:['伊宁', '赛里木湖·果子沟', '霍城薰衣草→昭苏', '夏塔古道', '喀拉峻→特克斯', '那拉提→伊宁返程'],sign:true,dx:-20,dy:-12},
+  chapters:['伊宁', '赛里木湖·果子沟', '霍城薰衣草→昭苏', '夏塔古道', '喀拉峻→特克斯', '那拉提→伊宁返程'],sign:true,dx:-20,dy:0},
  {id:'yuanyang',url:'yuanyang-terraces-guide/index.html',no:'10',name:'元阳梯田',region:'云南 · 红河',area:'china',lat:23.09192,lon:102.79474,anchor:'多依树观景台',
   photo:'assets/atlas/stills/10.webp',credit:'攻略配图',summary:'云海与层叠的田埂',
   postcard:'在日出和日落之间，看梯田一层一层接住天光。',
@@ -906,17 +938,17 @@ var DESTS = [
   photo:'assets/atlas/stills/11.webp',credit:'攻略配图',summary:'雪山、湖泊与红色列车',
   postcard:'从湖边上火车，在雪峰和山谷小镇之间换站。',
   season:'6–9 月徒步 / 12–2 月滑雪',seasons:['summer','winter'],transport:'飞苏黎世 + 铁路通票',days:'6–9 天',
-  chapters:['卢塞恩', '龙疆湖', '因特拉肯与两湖', '少女峰地区', '采尔马特', '蒙特勒与拉沃'],sign:true,dx:30,dy:10},
+  chapters:['卢塞恩', '龙疆湖', '因特拉肯与两湖', '少女峰地区', '采尔马特', '蒙特勒与拉沃'],sign:true,dx:-56,dy:0},
  {id:'norway',url:'abroad/norway/index.html',no:'12',name:'罗弗敦',region:'挪威 · 罗弗敦',area:'europe',lat:67.93241,lon:13.08874,anchor:'雷讷村',
   photo:'assets/atlas/stills/12.webp',credit:'雷讷湾 · Siegfried Rabanser',summary:'罗弗敦、海上渔村与峡湾',
   postcard:'沿着峡湾开到公路尽头。下一站，是海边渔村。',
   season:'9–3 月极光 / 6–8 月午夜太阳',seasons:['winter','summer'],transport:'奥斯陆转机博德 + 渡轮 / E10 自驾',days:'E10 南段 2–3 天',
-  chapters:['挪威全国行程','交通与住宿','E10 四站专题'],sign:true,dx:34,dy:-6},
+  chapters:['挪威全国行程','交通与住宿','E10 四站专题'],sign:true,dx:-8,dy:-12},
  {id:'greece',url:'abroad/greece/index.html',no:'13',name:'希腊',region:'希腊 · 雅典标注',area:'europe',lat:37.98376,lon:23.72784,anchor:'雅典',
   photo:'assets/atlas/stills/13.webp',credit:'攻略配图',summary:'爱琴海、白色岛屿与古城',
   postcard:'从雅典出发，在白色岛屿之间挑一站看日落。',
   season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'飞雅典 + 渡轮跳岛',days:'7–10 天',
-  chapters:['雅典', '德尔斐', '梅黛奥拉', '纳夫普利奥', '圣托里尼'],sign:true,dx:30,dy:4}
+  chapters:['雅典', '德尔斐', '梅黛奥拉', '纳夫普利奥', '圣托里尼'],sign:true,dx:58,dy:-8}
 ];
 var byId = {};
 DESTS.forEach(function(d){ byId[d.id]=d; });
@@ -967,11 +999,18 @@ var state = { view:'globe', dest:null, station:0, zoom:1,
 var HOME = { name:'上海', lat:31.2304, lon:121.4737 };
 
 function announce(msg){ $('#announcer').textContent = msg; }
+function hideCursorHint(){
+  var h = $('#cursor-hint');
+  if (h) h.classList.remove('on','hot');
+}
 var toastTimer = 0;
 function toast(msg){
   var t = $('#toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  toastTimer = setTimeout(function(){
+    t.classList.remove('on');
+    setTimeout(function(){ if (!t.classList.contains('on')) t.textContent = ''; }, 350);
+  }, 2600);
 }
 
 /* ---------- chart drawing ---------- */
@@ -994,7 +1033,7 @@ function drawStars(){
    labelled at their true centres; markers and labels are HTML pinned
    to lon/lat and fade around the limb; routes are great-circle arcs. */
 var GLOBE_CODE = 'OgqmCutO3C9CqCYArBxEGhD1BpBmB0L8j_B4nPyD9OwEYkFtEclJgDjDsBxET9DmCtEwGvCsI1FYlBnBTqDrDkDnI2BVUuC8CvCaciBvGmGjEsIvLJ1HkDnJlEnR_CpGrHjHhD9I3DjF1BzK5CvB_JfrGxE_DNyBVN9BnG6DQ8BnDzBvBgBwCyBtBmBtI3F3G2CtGGvG8C5DiEJwF3E-EgCFBuB5GtBgC2DzCqFvChGhFTcgCqCCU2E4C0DdoGrDxGhFvCrD9DQ_B_BIpDmCiCCtB8DjDsEzCSnB0CaoBpTyG1NnBlKvD3IHvKtExE1F7WJvCvC9JnErIMtJyED2EqCZgC6CEqJ7DkHrB8IpE0GbyEpFqHkBUsB_CyBMrC0F2BpDkDfB4C9E6IkCsGP8EkC4EY3DyDkEwMqHsEN0KyE6LuCuIqJpBoEmBqCgE8D2D3GGiDwBRKoBtC2CY2BoHjBpCUyB2C1BWM2ByBsBqChBrB4BoDIjBwC6C8CG1BoCGGoDoDjBiC0CwD5BwEnEV7DmDwDgDVe3BM6BqC1BA6BqBE9C4C8CkF0C2BRkC6CqDyBZ0CiDepB-HgBH-C3DkBxBiBcYmTpGyFoCpBrCuBMc1B8C8CyCtChDvFpDNE9DjDlGwRnL4EjBwB1C-EpC-COgCsB0DsIsBqGf8HcsF-BctB6C2B8BqB8G4CoB0B1GKo_lC-lOuCtEtEjB_DkBmBsDQonjC-zNmGnD-KnIGtBjDMzJiG3EiFZ-Beqj8B63RiDuDiDaBzC3CrCgElD3FyBRhBsDtHzEiEzB0IoBsEyCoCFtFnC_Bcs1wBy_HyCclBpBcN8EmBwBbhBtB9DAiDTZhBhGiB3BjBHsFuBmBKixvB8qhBpFYmLmCsFF2BpBIovuBonhB9DIxBiCyNdLime4tfG1BjFnBrLI0C0CKuriCy4P4Dd-C3ChGOtB0BOmi6BonTI2B2LiLiCmFchF1FzDjCjEO0i7Bi7TkENHxBlC9CjFrCewHjBqBQym7BkrTxE4E8C2BYgF4BU-BpBxC3FgB1DSyv7Bs5T8CZwBzF3BMIjCxBcHuE7BIZyDO4z7B6gU8BjCoBjHlDUtB8DlE-DHiBMs36B4mUkDJgC7BEhD7BzCzFuHK4zhC2oQvBhBrCczD-EFgDKihhC40QpEsHxJoFQiB2NzJK6m-B6-PvFX2CkFqEkBsB9BU-v8BygRkFzBwBxEhGqDpCX5DqBjCpBtC6BtBjC8B-DK897Bm_QuCrC9B5BvFkCG-BSsk7B28P7K_B1HuBO4ByEkB2KtCqDiCAqBevBKiz6B83P-ExEnCjB3I8Dc6BSgo6Bw-PqEEe1CpO3BIgDiCgBiFnC0Bc9C4CKg-5B28PJ3BxEUsD2DgCbIy25Bw_PyBxBtD3CnEoEQ473BioRgC9E8CVdjDlEwBpBiEjEciC-CKsynB8gdsEhBnInDmBuBhCkCYisnB49gB2CD0BlCmHPhCfkLtBjN_CpCI0BuB_KRwE8C7IwDKypvB2rhBRpBtGnB_Ke2C2BKwtsB6rhB6HrBjGa5J9B1HgBSo_sBqshB8IvBhSjCiBlB3HPegB5HMqPsBe8BKm_sB-ifvI5C9D8Bc-BsDgBK6-uB0nfBpB_EBpHuD0DmBM2-wBs7f1EDQ4BmCYmEE6D1BGoo1BwkhBhK8BiRNI2p5BwjgB5D9B_H0B2DoBIq2-BghgB3DP9B0BoFSQi6nBywY4LjBMtBqDmBd5BxIRxHiCD2BIs3nBgmZuE9B6C9DzKmFMs8pB-wYnD7BW7BvGzCpEsC8D4CKm8mBg8cxBZS9B3E_CBgEUyzlBmvclC_BmBjBtDnDvF-FiEwBmBzBK2BmCeoCLKwnlBiuckB5BlB1B5E-BAgBM04jBmrZgCRtCvCrE2BqDkC8BKRwzLwlD6BtBxEjChINhEU-BiCvEakCiBTuvKuoD0GrCpDZ8HMkDboBlChVmDrB2BgBeJunWg-BnKqDmLNoDhCRu7XmiFqCS0BzBlGdmBazCagBmB6CYLk6Wy_EkCTzFzBpDa-E4CNq4Ug5D9EhCxMD4JwCoCnBmBqBJqwU2-DqDlBpBpBhHSf-_PixDPpB2DwBuB9BgDkC0EJpF_ByIeGjC9ChB3OGrY-CiNyB4CpBqH4BTq0U0pD_BjB8BjBnBdxJ8CmFU7CiBmCMwGTRi8V6sElF3B_BuBmI0FeR5B_B4BXtDrBQA0xf4JA2F3B5LjC0lmCM5GfV6BwHyCOm1XiyH0D7BmCiBQ9BxKpDHgCmDuBMk9bygH6EjBqDlD3BVhFqDhHiCQ-3UyjJ7DYmC-ImDTW5BJ3B_BXmClCQmsX8wHsGG3H3E5CawE6BjCMkCOhC4BYwzUq_HVrF5B4BgB-B9BzCnDKwB8BfasCSXY-B0CmCHI68U06IxCCc0CgDfK4iXqlb3HchJkEmKjBwG1CYinX0xayBInB3BgCK4CwD-ClCnFpC7EaI6C4FoFgB1Bf9COs1BogeuGM2KtC_FlCpHgD7ERXmCK02C8rdyCNcvCvDdhI6CKonDkqcwC9BtJ1B_Bc2CqCMkiU8lVyGtD_DMlCzBxDiBtD-CK2nW6lVkDNjCvC1HCImDcspF87c-CCsBxBxEP0BfxG5BvB3BkBsB7CeRrBpC0C2D-B2ClCdwDMssFo_c6CJbd9HN6DmBNcOsyJqtcpB3BzBoB9BvBPmBqB-CoCaWmiJ0ycqCDuGnF7CBiEzBH_C7G4DS0BhEoB4CajDIOujJ42cqCNIxBpCekB7BhCPjDwDWu5I-4ckC1DJrD7B8BWe7CeaqBxBsBnCvBB2BqCyBOo7Ig-c4CD0ClDhDyCwClEnD9BjD-HW20Iw-cYxBiEGBnBpCJoCJKvB9DmBlCrBjEoDyByBKyhKs9bZhEN-C3CuBgB6BS8nJ6kciDhBnC9BsFiDjCvFzEKgCGzCiBxBkDOytJg_bY3BjCHoDjBbXqC1CpImGUm2W-0amLJlDrBArBhDSIyBjER1EyCwC0CT3BM6_U2yZ6DOhIxCnFB8C4BkIuBgBw6gC03QiDHL_CpCxBUtCvDRxGtEjFFlI8DSoB4IJ0BmDSlDwDC6F-DPoEM0g8B89P5LrFjGtFjFXUiEmJiGgBwv_ByzJgIpC8L-BYxIXyBnB5BHzFnEqC1CjFlFMiBuBvEuC5BsEgCX1EgGJwEYqg2BothBsI_B3Ed-B5BxBP_VtBnNmCkI0B2CiBhEE2EsBoLwBaun2BwnhBmCbpCzB-F6BkJ1BrC7C_DFsF3B7CjBzbsB_EmClHUgM4DUgo3B6hhB9CxC2I-BsIhCiB_BzlB7CiHuEqDIUiCsDuBmBqw-BusgB6EnBiBiCkDkBmY5DrIhDvHuBXkBwB0B9DDrBFW1B6FzCxVBzD7BjN0D6BWDwC2J6CM29-BsggBmHhCWjCvXmBqEMsEuCMw6_BypgBkZpBjGpCzJCtNwC6BoCwC-_kCm4KyG_B0BrDlBByClDPpDkFnCPwEiEnHoHlC0E4CoDb7D1JtCiB3CdvB7FrFxGlEvC3CuCtBNoDmEK0ChJwFiFgDoCwGjCsEkCC7Ce3B6CqBVBoC9CiCkB_CpEqFsBsBxBjBzB6BOmB_CwDiCGwCg_kCwwJmFoCdlCoB4B8BFzBrBiCc7BhCqB9BzG3H3D5BRnBsDpBAnBtGkBcnB7FnC7ChK5GnE1DPvEEnF8CtEPS2B1CAmDyB1BiBcuB6BTZ6BwF6C8C2DiFiBmLuHOb6C0G8C0BgC8EmEwBvBdgCy47B4sT8BpChBlCgCvCY9FtCvCArDpCsGZN9BxD6BtE_BrCX-C7BlBpFoDR2DsByCrD0C3BxC5EmC_ChFvBYkCuFmEsBqDsDyC1BJrC4DuDiCHcyC-DIF2EmC856B8mV2EhC0CiBX_EqCrDrC5FrDzBpB5DsClH4CvBBsB2CiB-BZgB3CsB-BiDrBzBlBwBrDmCNP9CVmC_DYvEuFCvEjF2E3C5BrEgB8BoFlCuBd1CnCwC9B4I4DbByJwBuFiFmn9B-tRgEXQjJ2BnDiB6B8ChFwCC0F2GoEgBK2B-EoC4LtFmFTkYzIiIlGDzDuKxDsCjCCtCrFjB-BzDuF_D6C9F8DEM9C2ElBxBXWnBkGtBvCNoBpBhCZxD8BrM4B7KuMvJmDpClBhD8B6BhDzCJSnB3IAqHvDxExDvJWhHsGY4BzE1BZqB_B3BgBmEjCkC2CMzDyB2BQ1CoDvBqDcaxBFFwB7EoDhNkDlDqCqBc3FY5BkCgB2C3CpF1ClBrBgFzE2CsBkBiDV-CmCmDjBsBoDhKbrCoE5Fc0BwD6HmD-Cyx7B44R7CpDnEf5TsBtCzBZjF6DjFgDG2CmDuCTwHoC0BpBJrB_CUhEhExFhC6FtGHtE4D5CE_B1EdP5B5COGmExEyDgB6EvCQtC3BiBvQtFDnB6B0BiIdoDtDGb4EsD-EmBsGoBuBajBX6EuD0GiCXgDgDgL_CqGBkHsFwBnBmBik4B-sQgG3BmCjD-KfyCqDkC1BwIvB-CxE4IZiBjGpIgD7KB9N2DzGNhLyCOgC5HgCqBJ2DuFwCig2BmzS0GD4E_G8I1FgFlGoCvBL6BsBEsI7IwDjBMvB7CnB-E6BiCrBYvBnCvBCtC8FhDa1EkC1BnBjD2EqBgExE5B9QvC2B1BnB3CuBHtC7SkRpE4FzD8I_DwFlD8BvDwJzFiDViD7DyEpDwBpGwGdyEwDi_5Bq8S0CyB8C1DlB9CkDiBFjCsCU2F3CZ1BtFV6B5DpFHnBpB4B3CvENoGjI1B5BwHxG7ChB7D6BtCrFIpGhE5ChBkBC5B9C7C2B7D1DrH7HzDnC6F9DrBlEqD3BtCzFtBfkE_IP3ByKpE2CQqBvBmBagDlC4EiBuEuDqDuB1BwInCjBuB-C-GoJ0CsG6IkG6C4CJesBfsB8CoBuFyI2ByswBgvgBhoB3FxKtEjHVS1BpFrBBvB5COuBjB1FlCxOIrD0CwFmBsE8CgFQvDa4FiCzDqBiEN2ByB6EB6CgCgSyC0BqBsUU-T-DiI7BwB4-tB28f-GV9BtCvEzBYhCrB3BmHlFqHrC1HAKhB_QyBjCMqBkByDO1EsBAmB_JHpC6Bc6BwGuB8BqCpCUkFeX0ByBoh_BumcyD9IbpGwJ1UjE6D9FJrDjJkE9F0BHUtCdhCdqDrEcjD7ExBqDmC4J_B0E4BkFOqKhDoDLqDiB2GsEWkB4CpCuCsB8n_Boma0FlBiEwCtBlEoBnCiDSzLlDxEvF1I0DrFvBlDsBd1BkF_ChDC7DlCjB-GyDqCHmCmGDsCwHR4F2BW8D23-Bi1ZsBGDnEqC1CkBrFlDtGlDxBIvG1CvF8BlDxCpBThCvDrB8B-D1BOdlD1CalChEjBiDpDnDhHDqBmBnCLVkC1BpCgCnCnDb_DpEvDoD6B6DnEe_J9ClFEhB_CvCqBjFNQyCmCE6J8GkOwBerByDQiBmD-D8DcgEgDczCvCmCpC2G-C4G4FwC0E0B0E_B8B2BkCHyC0CwDwBFYpCqCKaiC5CIcyBY4s9B0oY4BFUxCvDxDtD0BlF3E9BiBPmDrCR2F4EyBhB4E0CoB848BwkYmDAdhCoCDWhClEvJ1BIrC1CSsErBdGrC3CuBwC8I9BmCU_CxDZRiD-BpBxCuCkHqEQq56B8_V1BjEjEiHKwD2F0IuDyBkC9BpDnLQi64BuvVYhClG3HjDnBjFgCF4E2D0D2I0BU84yB6vTyE3CoH_MtBrF1F5C9DiBvBoEduIqC4ImCTmC06sB6kPwC_D-C_PrBhC7BkDtBLkBhGtC1ER7GzNpoB5CnCjKtC3GsDnCsEGwF3CwGwBsG8BkB4D8HzC6PkDqHwKgDwBlBO0C-C6BgBpByBkEavBiDkCnB8BiBuEgCLsD6CBgF0CuCP-iE2_BzRWhP6CgB0BsF2BuFH-Q_DJstVwgCtIWuB4Cyd2EnBsqa-lCwKR4DnEZ9BlEVqBlB_mB1DzcEAmBgG8C6GFoMkEtCoBmCkDkIyEiO2B-NxB-EzBHvBd2vXs8BTtC1ErBhNY9CuBhHdzP8CkgBJ2CQ_CwB8G4BwFZRtB-CTrCmvViiE-DtC-GpIO1FhGtEpWJ9BiBmCa6PKhJDvBa4GqB_I2BlE3BpFOwBhB7CdzIkC4B2BuEPQwBmFjBC0B8HD9Ee6BYyOYmDjBAyBnIsBsF8BuEHlNmCB-DvCwB2BwBiJe4B20VqpHsDEuC1CxBjBwH9EyG_C0Gd5BtBvGX1hB2C8G2BiDnBtD0CiCgDenCxBBuClCkDI2CzB0Bc7GsD4EoDjFHxBoBiC2BxBmB4CN4CiC4BwlTojW0M1BuD_CiLrD-DrDmHrBAvCoFLwE_C_F1BnQH8DuDZuBxFY5DmF9DBtLqERfxDUtBkBqCWZiBzFEhI1EhFVmDwBF-BgC6BuB0nnBiohB2InBgBmCwDO-BJpBtBiIiBsPnBkCxB3JlDhRhBpBUiBQxSYwFsBpPWqDkB7FU8IDoBInCiByDTbuB6C-tmB-lhBwGVfxCyEsB0CjBbhBiMdVZyFvB_NnCd7BvDJpBlD3G9CRtCnCP7Q6FmSuCzRZxC0B4UkCtDaiCgBvIlBH8BpEJzBtBqBPpJhBjLuEuGAzCQA0B5EfpD-D6SUuBHbVzHb4ItBQyBuDqB-KjFlDyE0CkCWmhlBgyZiBrCvBpIjDOR3B_BFtB4Ba-DlCuGkDGqDoCOoglBi-ZQhEpC5ErCoBvB6E2EmCI-BOsmmBshZ_C3EmBvCjBpC1QiH8BoCyGnBVu7Y0nfmFjCvKjC3DcmCc5GiBawB-CBlDmB8CmBoBgqKgvb4K_BiE9EkGxCsDtE3JwB1BeiCyCnE3B3C-C7DE0CyBlGqBZ0B5DBJgC0CHGiB3DPvB6BuBojV4tVqGmBmGvBsBpCmDFtCd8FrBgCnChChCzDuB_KhBxC_D7D4DhJErCpBxDmCOuBgKjB4CkB7C6CWqCrEqCoDYO6uZixR4HN3C5GhGvCtEA3BwFcgEsEyxiBogdvFvDab1BvB6MY8BtBhF1FvEnBgEV_GfuHL-F7C0CtFmHzDoBlD7EW6FrCQjB7BxBiKfN9DpHhEoGVDjBvHzCjKc7D7B_FYvCR3BtCnDe7IjC-IkHyGEuEqDrFlC3LmCBqBwH2DXsCzDVyCiCwJiB_BoBsB-DvEiCU8B2CkBtMlBbuBiDmDlBqC6BOrBsB1C1Bc-B_DtFsD-I7CtB_CkBwCciBsCzBqBwBWfYaqB6CAxBmBwCmBB-BkCk4hB0qcyGgByCvCfjByCbvFlDgCzG1C1DcRhNnCAjBxFpBrDDgCoB3DPoD2BzEN2CgC5CS8J-CjHVmGgEnHoBmDuChCMdwCwJDyCwC9DIiD-C4DWC5BmCwCmCZypDA0hfiHtBiF_C0BO5CoBkSrFD_BoDBNxEqD3B8BaGvB4BoB5CoBc-B7CeuFKoDNTtB0EWhDWyHZwHnEkFVxFnD1EmBgC7BvKiBuDtB1CnB6CnBrFnBqEzCnDUzBxBhB0BvCjB1K8CxCmBvB8CvOEpDsDyCqClHrBV3B4CrChE5C-omCHlI1CnKgDrDFsEJkBbdNpGiBtJ3BuJsB6BnBpBV6HkB8B9CsDM8CnDrB1BsFrCNjB-BvB5C5CjN8CcrB7a5GKfnDxBjL9DzB7C_G-D5EB1HjB_FtDZYqBkD7HrCZzBnDuB9FjBrB1DlIzH2CnC2BuByDf9CtDI1C8CXQ7CjDhBpBiByC6BpCFzDvCpC1DsC1E9CtBrFErElCtBxCkBhE1JTEhEtCxDtInFtHua0CsJuF2DEmD4IqB4XsPoK6CdW6C-BpBYyCmFyHgBnG0B5GfvBjGrES7NrGqBsC1DLoD6FjUpBvRxLb7BkFPmBzBnLErD3BpJJpBoByGoB5PiDzDbebxCILfsBAtBV1NoBhD5BjDwBxShBlL7FjChDlLnFhGlFlPvHApB2Dd-FIPjF4CEDoCqDUhCjBkDd1DvCsEK0DoC3B3CoBEyB8E6GL-JhGnB3BjCQ0CxBZxCoCxBhGzIUvElDrK9c1cvOhHrFkBC2CnCpBMkBpBF_D7D5CGEhChG7DJpFrN3GhBxD6FpD6GjKc9GlC5ErEPNtBxESCvB_BUPnCN8BvE5CzBoCgCe7BiC8CwEzBkFhCQiCwBiDNlCoFlDHlCyBxC1BpCqBsBenDKsC2CgDarCYmBwEzDuBbd5BwCtJxCvKtFJmByDmBc4BrDABgBmG-F1C-ChENrElE5G_CxCxDvHJZtEiIrCiBnFiEJkDqDiDeyFpCuGLhCxDxCa_GhChBjD7COWrB_GhH8GzD2DhKoGnFrI6BhDhBoEI-FjEsBvCvKnE0GMkF1CxDtC8CCJnC9CAuBjBpB9BclC7CIvC_BjErIjDY6B7CzC3B_BOgDXA5D3CMWrB9BD_B1DjFdsBrBpEjE7CM3CrEjKhCnBaTrB3BCAvBpCUWWhD2DlBlBsBpE7CBjD1CtBoBLvBnCWjC5BtHrBxBvCmCzCftBxCA3B-D2BwDxCqB3CxBhD8CR1BpEZhEtD_CKOzB5E_EnChGwFrGdjBuP9O-DrRtBKIrE1B5D5K7FxB0BLzBjCOehB5BAgCjBlBzB7CoC2CzDlBPtD4CkC3DxG5ElCF0BmJ5E-ClECakClB0BrCvBFuDnD0EvFiDjFHM8EnCczDrBFrHlFxLSxG0DE6CrG0BvGrBiDfX0BxC4GhC0K_JyB1DB7KqDlEqBxFnByBCflDZzN4JAoCzDwE3DuPnD4FvBCjEyFvCFLsD8C8IjBPJyDyCwGvBEN8IhC6EZrB7BmHtBoHcuDjCJpDwFPpEjCpBvB2BahC5FvEHsChB1BvBBJoCtB3BI6D9ChDoC2JrD4KXtC3C-CkCZiBoBtCkCUa7CgBXpBLoDvBnBRsCDzBxCiD5C4JrCqDpD3BlCmGhCZgClBfnDkBtCrCpDfMc2B5BHMmCxCrERmDZvD7BqCA3C7BNVsDL7C7CDQkDzBuBsBxBpB5B5G1DYrDtBtCpDxChGbNhB0BIpIrI9KtHTrDhGrB9BzDhCcnClBvB_D0B7JxBY4BxBhE5MelGpDLpCpE-CrClGRnCvErD7BhGkFnBsG5IwQvDiMvGqM9C0NcsCpBMmBoB_BuDuBoF5B-EkD6BxDJgB2BdmB0BO9DIb5CqB5BtBpCnGzCrDUtJiJyH4B-BoDjFhCpF6BvCoDoC4BtDxBN0B3DEtCwF9CU1BwEhLvC3DsBxQ7BzFkC9QqB7Cc5DsI5DCnJ9D5FsB1HyFxFwBvJ0OlDhBvDgDhB9CpFFiB3C1CjBiCH2ElKuIzGXtDsE3H2B-G0BiB4BxBOpF7BtEiFpC2MoBkO0NHpI2BtD0DtD2JvCyGzHtI5L7BkB9BlCJzHlG1B3C3EzFdzC_ElGHpJpDjC7BDlD9RrGnE1DnEAvHzDhHZ7DnD9GnB3CQzByD5BuK3B6Ba0HhDmG_DyDzF8KtGgE7C0D3B2FOuE3DgH3F0DtCoGpMmRvDEmCqJ1ElLhGiF7EwIV7B8BrEyFtGyC5H4HzN0DpD1BfmBlFiHpF2ClGNlG4BjI8G1E6F7P6BxCOmCkC7CkGtCyNhOBjC_EnD8DMgH7GkEFwFwC0ERoF0C-QoCoE6C-CdtB1IoCJ7CJV1F3R5ehM1MxOhKxOhRjDdPpC1D7BTvDxF7I1C3I0E9FxBjDC3F0C3JyFjEpBlEkBlId7BwCxLlGpKxOhH7GvHjJvG7BWkE7Qc4BSjBT1L5C_C3NlGnBnC0B1BWmBN1ElDtKvGvFxIjMlN5K5HjE_EFvB7B7SG3EnC7HRlDhCtH2CP4B5B1BVgBQ-CzDyFgDiCX4ElJiR3IkKpC2G9CoNH-K3Q6bFyNgF-OkHoIgB2GpFwMsCoE7GiO-EyB7DZpBmB7C4HzM6M8BF3CkBzD0G4B_BkBQ3CyBnCuEyBTmCkCKqE6C7BoBgBlEmC6BGD-CpBS0C-EcmHtCwEa0BpEGP8ClCD_BuCInCxHgBQpBvBXdiCSlC7EP1DuDXkDkBalCM0BQlCGnEuEjGQ2BiBhP5CnCjCpEJjOnG5HmCuBEZsBnBrBpGiB3FRsBPvP7E9JsElHuG5NmICoCpCOzC6DsCoB5BJY8B9DkEAuCzEgCfoD7BoBXhBHkCjCQH4BoCU1CkB0CmBrFjBtC0BQmBrDuBmCchCEEgFkCfkGoBpGXhCuDec1FuEsCiB0DiFsDwNjB-G9BoC-BuFlEsFrBtBiBwGyDqE8C6HmGwFkDyJmFiD-DqH4IwCuI2GqDyEbmIwDmH0EoEiKwEkGsLgEWG5B8DvCsKoBa3B6FH6T-I4PsCkGAqDxBwH4C8ItBkLgDcnBqCOqB_CsDiCkBlB_D5D-DrGzGtGyB_CiETwBrC4GtCoGM8LpDqD_FoNjD-G_DiEY0CuCc4BrB0EmBwCgKwEyI_BoBxC-JtBmC5C0JLsO_DyM6EiFLyBnBxBcXlBiCnBeqBmCtB2GMiF8CqH0QiC8BhBgLqCkD9EvBpEyBpG_DzFb1J8E1DKnB3D3EV9CgBxBwC9IHsEmCjGJ2BkB7CkDgBgC7F8BeoCuB7B-CWrC0ByBkBhCwCsB0B9EPOoDwDyCmOBrBciBUyFWxEoBG4BkNV2MyF4KM8BhC2EJoCxCqCSgK1CyGkBmFdmH8CmCuDjC6E7Q2JhNsFwB4B8EJ4B8DwDSvEuDyEELemFuBNuBhVhE5EnDiBkCrCxBiBhD4CrC-GOjB_B3FG3JtE7CgBUuDvG8BoHuDPe_KkBkBe5CasGMpDE5ByDWvD9Ba3EtBzDnE1DdNvFlDPXqBpClJ1CTvBhExC3BwE1FsFhCTrBjJHjIzF2DwDnEDpGsCrIvBWhC-C1B5DkBsBnCnD6ByB7B5BG9C4D5BRH7C0ErFxCae1BjDhB4I3DSjDnD0BhDZ4C3ChCZ1CqB2C5G3CkCtBjCxC0DlB5BdYLqDvDkDuE4CsGnCiCgB3E-BlIJjCgDmCgBjF8BjG4G0B0I5FiEhK0DoEhBjFsD1Fa_EiE4BU3FuGvBI5CjDjCgE0BexDc7F_ByB_C1BxBejDoHhE6CvFqD5C-D9BoGF1BtC8MrFkD1CXvC9C8C7FkBxCtE2DpCMrCtDnBPtC_C9CxCSwD2FnDyGzEyBjB2C1CNYaxCQ_B2CpEG3IsGjDU9D0D_BkG9I-CxQtI7MoD9EvCrBlCqBzF7P_GkBTzHvHa7CwC7BvE3CnBpE3FvB9C5DjOL7HpE1E6DgB2BjBP7C6CjG1BnHEY8IqBFrDGHqB8C0ClCjCjCM-EmMnBsGoBkDhD0FoJ4DgErB2fnBkDqByCiHfDgBsFqDpDhEuEiBGXyD7FwDDuCqCH3ESOgBnCgBvJmBpCsBmCaxBYkCC_CMAkBqJ8BsD7BmIW_CuG4DAY5B4JM5BMMmB0HuCoCoFsK8C-EA5EemFN1BaiBCdgC0EqG4EiCiIiBsCfCsC0CIsF9BaiDoHhChH0E-ByB3ByBFsDnD2BGqGmDVqDoBRkCjC_BjDGmCoCiFMsHyDhC_GiEjBvDlB7E3EZ5CwDpCdnBkHRdpCsDLsHoD6CL2J5EDkB9DMTyBuDpBkX4FoEf_BOwCrCyDEwDqDuEkB4CoDpD_D4DJf2KsE6FmFe6G1EyE4Be8G3ECzB8BiBaxBaO2ByM6C8OtBiBqC6GsBqGTvJgDZ8BrM1BIsBhFnCjR5CkBoB5BmB5CjBYmCjHsBiBmGjDuGsD0CViB8EUqBkC2GuCgG4EiFqBD-CvEsC9NAdzBnF3BgBlB1C_BsClC3E1DtNpE7BjBeTzDFgB1B9DRsB3BftDjCVYtFuEVqGlFnGvC2DG1B3BlI7C5EBwEd3BLXvIpDpFzHLxDhCa7BfZrFJ1CMQkCjDsDiCFbkBsBkBlK-KT8DwBQvDWtB0DzC1E7DUUbpJlF_INjHuDEuC2EB9CUqD6C5HtCOwCkG0BhDIyCqCsCkBCzB-CoCpFfnGtEM6CgDGtDgCmDyBpDJVwCiLU0BlByD0BzBSSa1BzB7MEVwBkCKxCwCoLBjJOZsBgJyB3CAqBoB8KYvIBoFsCyGxB7C-B-CkB1BgB-BYiNfmEwDxIlD5C6BgM8FtBEmBsB6HuBkBajDf7BkB2F4DvBc4HoB1FNSyC2EgB9BW8CqBmIQjGOoD8B-DrBUiB3CQMiBlDIyH0C8BlCT4CsIWtGU8J-DgB-B4DfxBkB4GgCJtCoEqDpB5D-DkBXuCwIP7DwCqIcmEtCE2B2I4EqGlBlD1BtB3CmJgFuBLf3CiGuCrBoBiFIwBhB_ClBqCBPzCgE6DkN7ClE3BnJGkFhBSvBgLJqD0BuGtBlFJoBlB2GJ9BnCsDwB0NX-fnJuCjDhBrC5GpD_ItBjagDpI6BrByBvGOgLvE5BVqIrCSjBpCpC8D_FiP9D8D4BVuB5ES3DsC8BsCgS1DoEoB_DyDEyB-O4FsGVwFvCgC6FhEgC0CmGtF0CgQlBgF9DnHR9DlC-J5DqHkBsB4D-FUPsBoUgEyClBgCarCakJuCqEBpEPa9ClEhBgKNwDqC2KDiM8C-B1B1B7B-DRiBoCuG4B3E4D0E0BwU_B-arHgE4D3DE3F6DvEFG8C-BUK-D1DQewBpBEmK4DgHgImNJmIrBvBnErEtDmFjDAjDtBjBWlIqGhD5C7BNxCzH3E_CJiB3BjFfjCQ-BcvKKiGtCiNd4K0E6B0CqEoCrCiEmBiCsDWsIY8ElDLpE8KlBpIgBQ4CiCOlCgEpKkC7NHWsB9BsC4E8E5HsF0DyCoI8BW2B9BuCiFtBc3B9CjCuB9BrBrB6CfyU_BlQ4DvCoCwNA1EyBwGwB8FDgOjEiJAZ1BjElBfjEMnBqCiD0CCE_BlCnCwCZBmBmE2B1DuDsC0D7QiFhBsBkBwBzC4BgBkCunBgC7G5CyFhCzEmCmKmC5JmD2HI_I6B6Ha2CuB7CgBksB0ErHAqCmBwOIkDL1ClBqFAwNmC-GpBtBtB-BaFqB9FqCiRNlEYM2C8S0E6MjCzL5BmUhBpGzCqdqBmFhBeNdToEAIhC6DoB6BnC8BG5BlC_G0BgIrChF1CnTrEnK9D5FNpNnFmjB2FzGKuD4BiIC_BLiBb2EXwFoBuCzBzBlBiCVhCzDmDZ5CiBmEsDrCeuDQubCiDV_CDFpBoI1BuRT4G-B7BwBSqBiHWyMzCgDsBuENwIpCjDpBiEnBlFhBsFRAlC1JgCsHjE8BiByBjB7DP4FrD8HpCsGiD6DqEwGjDgPmByLhDsCoBvCK-BsBgLV1BwCnCMmFwBpGFHiBkM0B1B8BgiB5CnMxB8PUvEjCYmB9CSA5BpEBYtBwFWuHoDgOhBoDzBxGpBmKhBjD5BoJMmD1BhCH2EdkV2ByRfyH1CPxE4GhBalD8BnB_CnCsEoCDgDsKkCiXrBiGuB4C7CqGlB8B5B6FI8C-BzC4CzCKkCuBByBuR5BwQQ2YxFoD4htB83apIzCjE1CIlB9HrBzE1H2DlCerDmBiClBrF2BlC6K3L2FnDjFRlBnFnB_BnBKY5I4QzG6NqBTqNhB0BrDMQkCoCLVoCjDQIrB5B-DoBgE6FtCmDIgCsC3D6ClC6D7EdX7ErCqEauFjIyC9CsGzDsBgBqBiHRpDuCyC4CkLF1CwBwC8GxB4B7EX_F4BsD8jgBuwe8FelD3ByCPZzB4CGPrBqFJjBhBoB9BpIvEnX1F1Je9FsCrJVJyBgEB4D-B1DN8CgClPuBqNmBWcxECmEyBtQO6DEtBwBgFFrDU-BGzBciCgBqG1BlD8B-CM_DOuBUoJxCG5B3BDqD5CiCqCmCNwBqDwEhCW-BsDUsE5Cf2C2EnB0GwBJyB6BOH8ljC6-CvBY-CUH48jCkqCvIhB1BqBNo5jCovCmOnBrQhClDiCyCcXmBHwqkCwmDnCM8BsBJk82Bg4EtEQ6DsBsCdHs9zBiwEjDiBiDCH6g2B41EyCX9DLHgnxBi5DlC6BeQH6xJsgD5GesHEL65LqjDlCGwBSbkB4FNJsrMgjDjEIsGyBuBHH-oKkgD3E6B0FTJywDgrBpL4B2IL6EZHi6Dy0B3VoBqJQHqgGwwC3Jc4FWHg4jBo5D7CO6DcJktjBs7DbXpB6B8CKLm1iBm4D4CJpElCtBgCvDeHqhkBg6D7CmB0CIHsqmB-8DjEeqGcH8soB06D1FYkEkBPwid4_BkCeoHzB_ET3IgBjBYgCSH8wc4iCzQI2GmBJwwiB25DrBIiCkBiDNLmkf2kDY3DnEoCrFEsIgDHonao4FsDpB3EWJ0gW-hChICoFuBgELHmsY8zFrBewEJH-pY2nFqCjBrIBHo_X--EpBWwDaH06XyvFkCVvIlBHwhX4-DxDsD4EnBJu_W8_E5CLiC-CuCZJiqXwrF8ELpCZnFOHspXy4DnBkBiDBH-pXqjF_BEyBkBNorRkpDlCDe6B9B6BsFCGrCHizQqsD8CoBcbH8kVq7DoCJlCXHkjV8-DjGiBkDQHo3UgoDxBQ2DgBHupWg3E7BOmDsBHigW-qEtCWiDMGyshC2mbnBOqB2BGkjvBushB3GI4IWIwztB0nhBlIQkGekEbI4puB2ohBR3B9HI-BuBIi6uBomhB5EG8DaqCZIitU4hIbiB0ByDuB3DSsxVo7G4HHdnBwD_CjH-ChBZkBjB3BMnD2BGyvUohIpDnCMkCIg1tBwhU2ER9EtBxCqBGmkuB46WzF3B-C-BG8gkCssOpCWuBeG6hkC8kOOzBnCSOk3jC61OOhC2BsBC_DhCJZsBTiEKq7jC8tO2ClCtCV7BgDUoBGosiCm9P7ImGiGhDGq9hC2kQtCChEoEIo66Bu4SuBNTZxCQI-yU6iIlCH3BkEqCYGyxWw8GyEBjFhBOo9UokHwEhC_D9BQ0B5CZT0BrDkBI4hW65GlGNtBwByGAIqpVy7GyDHYnB7GkBGgzUgyHxEjCckCI8vUk4HtCHYiC6CTIsxU6vH4BhCf_BxCiDM6mV6gHqCPXzBhFOzByBqBiBMm4Ui9I1BnByBnElCJnDmE-DmDGy0U-0IrCGsCiDGo5U2uavCFiD0BIys5BkmQ_GG6HoBUXG-vBq-OWhCvD4BG0t_BslURiB0BiBGqnkCk8NjCOGuBIo7jCouNhCgBD4ByBBI2xiCy-P8DjI3DiEjB2DK43iCyxPsCL2BpClFyBtBqCKg_hCg_PMpCzBkCjCC2B6BGq4hCghQZmCyBdM8XkhJ_BFgB3BjBNF2B7BGG8zjCo1HhCJqB2BI-_jC0tISpBvElB2BwDI-s-B-qOnCbcwB-BOKu79Bo8OkBCAjDtDQSmCIs08BwpPebxDGyB6CMs18BsrPiEmB2BxB1DhD3C-BbwCGyo_B43JOsDcpCGikgCy2JOjBtCWIgigCg6J-BxCnBRjCuCKgh-BkzKoDVlEtB1FmB-E8BI0z6By-TsBf9BAX6BIio7BytTEoDiEkIFtFI4v7B2vT_ClB7BsBoDkCGig7B26SzBuB8CDGy27BuwTlBqBiBgCG--6BknUqBPXzBIig7B2_TPvBRsBsBgCKoq7Bq_TgCrDxD-C9B5BOiEGmu7B2nU9BGkB0CG2_6BowUTjCV8BKm8_BomRqCJtBhBlEFYwBGoxgC8hR_CmB2BSKo1gC8zPsBMNtB1BUlBsCG6xgCi4PoC_B5CKGkz9BuuRmG3C7CRG2z9ByoR8IpBjERGip-Bi-PhCQwBcG2z8B-nRTnClDkBG438BoqRhCoCoCIMy28BwyR-CdDrBzD6BsBjCjEqBG6n8Bq_RtByBsC8BIqi8BwwR2BpDrCIf-BG-l8BkoR3EC0BgCOmv9B6uQF1D3BF5B2BmBuBbYqC4BI8t9BoqQrBxCtBEEgEM8m7Bi2QpB1DsBlBtDhCqBwGuBuBIwj7ByxQnCJSuDiCeG4_6BwwQtBkBUmBIiy7B6nRmChBlGESoBMin7BmrR8B3BjChBDgCzB5BEyCK458BwgQnBAEgCkDyDKhCIw97ByiQhC3BlEFiBgCIul7BquPTeoD6BKjBGyv7B0_PwDlBpEXGyr7B6-PrEzBgByBI875Bq6QpBjBNmCyB6CG2y4BkrRxBTE6BGgq4BypS_B6ByBwBI2g3Bw_RC5BrBLR6BG-o3Bm3RrDWEuBG2y3Bk6RBtChCkBI8z3BsxRab7CaSqBI-x3BuwRYbtBlBToBKqp4B4_QdtB5CEMgEuDZIom2B27R6CjDVxCzEuFI4w2BsnRhCiBdgEyBEGss2BmvRbqDuBzBIo0nBmidrCb_CyB2DeG69sB-mhBhDSqEMIquuBmwhB2EZ9G3BrMiBIg7tBwthByShC7SJ7DaIszuBgthB-BpB5BL9IyBIqrlB69gBuFrCnGuBvD4CGkxtB4vfX1B7EmCG03xB-5fvDesFIImqyBq2f3EGwF-B6DdI81yBg5ftFaqDyBsCjBGyi0BkngB-CHxERGymzB8pgBlBhB_CYG4-1B-zgBpGB8HmBGgk5BsxgBKhBvDkBI229B6pgBjDDyB6C-CtBIwmkCslf5I0ByDkBsGbK2jjC4gdnBDiC2CiFqBKhCGy2jCopczF6CqDEIwzhC8sbnDzBnBsB0FmDIysgC4vavBJsByBwFqCM4lgC4tazK3FsGkGwCT6CyBOhBKkj-B6qc2BLhDpChDamCyCG62_B0oa-BZ3G9DI0m8Bi5W5DvD0B4DmCmBGiu8B6iX5BIqD2BG0l-B8-YR0ByBwBGqw9B6oYzBAiCyBIy67BkiYfSiBe2DDGsv3BuzTHnChBkCG6v1Bm9StBmBgBsBGwo1B06TlBiCqDuKKs80By8V1BDiB0BjBmDqClCK04EqpV7BMhBoEsBqDuG3EI-yEq1VkDhBzCd3B6BK4qE04VWjBzCIf2B-BWG-gEy7VzCW4CkBIi9kC69b-DfjDT5CmBImrC8_b_GlDgFmE8CCO0zCsjcuCG_BnBwBFrJrCoGiCtB6BGohB43b5DD-H-BIqV22bcZlDb0BuCG6R41bnDDsDuBGoNq1b9BuBsDJGgzoBizYZwBoD0BIiooBshZnBEHiC-BFGiqoBqoZMnC9DuBGy5f-_XkDVhCTI8-f8jX_BpCvBiC8EwBIosgByiX5BN-DgENhDG22gBghTzCaiCOI4kgBuiXHjCpCQa0BGy1fykXTmCqBXGuyeqwUxBJJqCGg7rBgnPG3B5BmBG20rBkoPvBeOsCI87qB-rQD3B7B4Ba6CGqtuBwyNhCKkC4CI4huBktN3COJqCmCBGk-qB6zQVpDPmDI07kBgqSqBZxBxCrBIGupiBklcrCVoCkCK8giB0ycpDJiBoBjBQsBQG2-hBiwcI1BvCIK68iB8sd0BTxBvDC2BrCaG4qiB4_bhBlBnB0BIy7hBu3dpBVWhB3CiCKo-hBo_crBjCjEpBsBWhB8BM0-hB-5cAnB-CL3BnBhFuCwCuBI-hnB2rdoBf5CRJiBGqsmBqycX4BuE2EI26lBsmcjCZlB6BwBgBGgslBypcyCpBxESG-4kB-ocS2BuBhBIiujB4lZtBDakB0BCGyhmB0rapCYaaG6lnBsiZe9BxCWGwinB-oZ1CkC2BAHmmZmlfjC8BmEAHu2Ywuf1CSsCiBHktYu5ftDtBhEgBG6jasudnDA2DgBG0_TiqWQlDzCgDMqiUs0WhBagBqDrEkCyCA8CpCIy8U-2VbpBlDAgBqBK-lU6xWoDlCHhDdiBgB8BGoxU0hWrC2BRkDGquU4pWlBLrBuDKk_T-sW7BzCvCkCoBEQuDIghTq5V7DEqBADmCIu6Ty5WyDHlFlBvBmBG6oXitUtBDdsCM2nX6xTxFLwCoBd6CyDWgBCG-1Wi4TNvB_CSGo3D0gdpBS0CaG0pGqodwDuDsBNMy_I41cyBlBpBnDvBJUsC3BsCG8jJ0tclC1BRuBIkwJ4qcWjBrBCZkCIqnJ4zcnBKWsB2BpBIqrJmxczBhBhC0BgC8BGknJiyczBYuCMGu5J6-blEqCyDTG2iKg6bN8BmBQGmwT-_QTsBgCGIihZypR4B8E6BWD_CIkuZm0RjB5BzCMOmBGgwZ6xRtCEiCiBG6pZszRjBOwBsCGuwR2tRnBmB0BSMyqR0yR-C5EhC1BpCgBsC8B_CwDI4nN6nXPvBtBQSmCG0oN-rWvBwBckDG06wBkyetDsB6DDGm2iCkhftCmD2CuBgN6nSqufiLEY4DxHoC2DwBwGlBxIoEuCuBoGdvH-B6MoDqLOoI5F9F7C8DchCvByBVzBjB2G0BtBe4BYmFjBBtB2Cf3BsBgByBsHhBzFuCqHiB-M9BanBtFlD6EkCwFDJnBxFZmDF7B7CmD2C8DYhCpCiDmBqD9BT0BsCc8Hf0C3B5IxCoMsBRzBhHnC6DOdpCuF6D2IEiF3BzK3CgIgBtBrB2BHoEsCyFnD_M5BgQrB1OlByHFJ5B_IQkQvC5BZWzBuEqBtB5CkDwB2CTW5BBoBiDeTvBqHrBfrBpEAsKXjExC8JuBkFvCjFBsDtB3BTpEUwDrC3DAqBnB3BlB_EqBlBlB-BHDtCxB7BzEwBQuB3B3BpFgE-FwDxI_BgBoBvCN5FkD_BLQzBhEgBsE3ChBT3I2BqDXmC9BNpBkFXrBRgEpDOkB0C3B2BiBmDfgBTzBX6CNjDd0FzBXVuCpBzB9CnDoDcpDsC9BhDCK7B1J-DLjBpHiEa9B7GiCwEzDwN_FP7B1BHrfwH_DmC6DgB_GwB9F0DkBkB_Ed5DwCvBLsB1BvNzBtH0BJ4C0E0BGyBsJrBsCtCSiB3C6BiOkBtFqE4N6GzG8GrDAAiC5Cd7D2BiBuB1LjCG-ByFepFoC6BcrFDuBcxEOjBuCjIoChCnB-CVW3BjRUgErC_DqBraUrDWPgC_IrBpG2B5DsDwOJ7QgDjB8CoCsBnBwB-DsEuJ6D-QMrKrGmC7BUvDwHtDiI2yVs5hBmTR5M3BmegBuDxBfV2JI2CpBruBlGkYevdzGnHgB6C9BnLVqJFjFhC3SW4FV2BffTjWCkP3BJjBpZG-ZnCtMpB2HjB7EjC3MHN1CxCd_MJ5GqBsCfvDf0OB4BzB0HR3B3BhPtC9BGG0B3JyB8BxBrKDhCsBL9BrFLlI4BtBnBhFqBBnBzFERoCJlCtGOOkC6QoChG8B9BuBiCY0IFoK5CiHQ8F6C9GnC3GF1CMzBqCqIyBpEMa6BhFzC9DF8B0BlKf0E2D0fqBzQEmFK3R-EP0CsRFoU7DoCMxFErM-DqmBuDzLQwLgD5Z5E3LPuCkBxQvBhIqB2T0CxPVhMrCjJ4BuamCndzBhCc0EQ9CQgNoB9QZvBMyEiBzLC0W8C6SX5JwB4KuBmiB3D7SsD6Ea3CWmIHnBmBkOTjH0BiPLmJjCqCUpJqCgRA-K5B7EmB-DiBm1Cy3QizfkDA8E1CKhD6IlE1EMlBbqDL1FpCuPpBjFhB4ExCTvCiCpBiGmG4H5CuB7CrDLIjC-F5EgF8BuFuHkFUvBOyBuBpDgBX8D0TpBtCd0I7BzD9BuEbjI5B8H9FjB1CjMrEhH4DxDLyFtBmC9C3EAhGoC9GJ2EvCpJ7ErO4DrKEqJjB-F1CkMd3GrG5GNOb1FiBkBjB9BEE5BjEVhSyDc5BwId1Bd-DciHvCNhC7Jd0CtB5DHrBnBwBjBnEmB-BbnE3B2BhB3D5BpFjGnB9ImElCHzCqB4C8FB2E5IpCvC6N8BgLxCuI9EoLzC8CxBd1B-BqBmHEwJvBiBzBnBxD4BzCd9EqE3DtBpBqH7CsBpCxC1B2EgB2EnDjC2DuC2BwCzCiB8BxB4BqDgDhE4ISoCrEiEiM8D2H2GDkF_B0DjK4F2EsEG8BsCTM4C7BORkCkBW5BUmBkBzDAmE0ElD2BV6C4E6BkR7C4FoCsGjCP5BsDBmBdhBRyDGpBjB2C3B-I7BoDe3BnDQxClGJ6FVKzDiCHjB1C9DVkJcgCfEzDnEzB-DeuC2CajBhBf-B0BOxCoIgFoCnCHuCkEwB_Be6BUNgB4CPpCeDwBwCBbcmC0CgCL1BzBiDKK_BgDtBnBZqDlBtDbwEEFnByCnBlEjC6FiBhEhD6EcqDvBB7BnDXyDNLhBiEvBHhChHY2G3C3BZmCBRrB-GpBe9B1CzCsFyBgCZvCpC0DuCgDnCkFIwD5B3S7F8BftBrB-OkFpCWyFH6BpCtCjBmBbgF8ByD7BgBlFnDT0DN1BPkCnBlIxExJhB5JvGhoBH5CrB1C_D1Fd1InGtI0BoH5BZ1C_H7F_S9HiCjBxElCmH0CwC2DwQsGyG8F2HkEgRgE8HlCxBP2BdV1B1FvClEiB5EhBqFVwBvB2FM7D9DiDH6BjFmL1DgFsB4D7BVnB2CPhQ5DBnBnEOCrBvHhFhE6BLiCgC2CrBNoKoF-B_BKoBwEcrJAuDgD9BWd9B9GzCboBxC_BnEOajC1G3CtCYPxB3BQKuB9CzD9FrBhE7FsBpB1C5B6DxD2COVyBgBvCtEdHmB9CtBE0BvBIZxC3IT1GpDEkDIjChCrC6BZV5DnFpFEqB7DkC6CiDvCnBT7BqDxGxF_H2BgFlBEBuCvCQwBkB_BSUgDqCgCrEvBkBzF3BiBiC5CxFgCoBgD3BhDyGlDtBpB7DgDiF1Dd7B9BwBgD7ChG4B4E1CiDC-C5GzCoFatDhCiBxCzBhBqBA1BkECB3BgCexChDtFkBqDzB1B3B5BgBUZqDjBhGVnD9EDuBLzBlFlB7GxGrEfMrBrBgBWtB1ErGmB5IyEjIM1Dd8DPjBd0CSrCsE5JPjGlC3D9DRFiBoBJtFyFDsDpBbGyC3BR1C-DgCkC3CCmBwG1IyH_HzC3B6DlBXjEuBmBS7FdoBuBnGjCqBMrBwCX_B3NRexB8EEKtBpCnBsEzCbjBnGoDEvCnCgBxBhBjHuEpC3B5JgBB0BJ5BtF9BuBiBhDeahC_FxErCdsBc9DQsBxBzE_BSdnCdBlDhCa6BrBI1E8B7CpDnKlBhLUlD6CtDT5BjC4EW1C4KrR0EXwEpD0MkD2FpB0BgBhB2BsE8CuCsK4LwD-IEsB1DtFvI0BLtBtBgBLlCrGjByD_B_C2BZtB_JzDzE4ElB2CqB-Ed4F0BsGFuEhBkD3DuCEqBxBxBfsBhD7B3DDpIP8BfpBUrFrBjCoDjG-H1I8BGXkBmC9BiDDoJ-E-CLgI9CwGjHZgEyFgFuCQU2EhBL0B-C6DkDmDVNtB0BuDmFD2KiH8CrCjF_CoC1FlDnFiD5EsCWmBuD3CkFE2CsKmD_C0C6B6BqCrEgFJ2C1B0BlE6LcwCpCwElB4I2CxDckPUtGpBiB9CmBcuBzCwBoBkClCe0BgFpD7C3EpCAgClBiHqBwIvFiCxClB7FyB8C4CL2E5DKhEqB8C2G5BO0BmJJ-BTV5C-B0C-FlCoFtEMpCiB6BkBzDUyBiCrBkDnM4E9CMjDzI3HrEhInEjBuEHyGiEqBjF6BxB4G4B_B5F2C0EkD2CoCCTiCiCyCwEWkMxEanCyByB2C3BW7BrBpBgCSMnBjClFiDyEIjCiF2C8LrDuJMqJrFkItH0KzBiExLB9FjD7HzMzMvF9JzBXlBkCfhBvB_EqBlO3BvLhDtDZnIrHtKH3ErE9BjC_D3FDnBwBLzB7INOpBxFpDlDCzF5CpIrHpDKiCtBlClEmB5FvBzI9F7EpH7L_GrFD6B-EmCqEwGEmB9CX1BiCEtEpE9DnE_KvJxJxEzBhIEjG8CjEF5D4EQsD2BqBVkD_BtLwBrC-GnEpBrDkEhDBxDjFhH9DlCpStD1HmBI3CyBZlClFCpE1H1B5H0CzBbczHyDhC-DgCiB1DzCjB5CqC_CfiE7B5F3DH9EnC7BClCjIxBjE9EStCyExD6FdQxC5CzByCVrKpG3CtGlCXxCmC9BxBwDfnDrBzChEgBIcvDvCFkDTwD9DnFU3JvDlBpG9BTvFyBtB4B-CYexBwDmExG_B1BhCjDsBgCgD0HevHOxCpDnDuBoDmCxFdxBqD2CXwG4BsBxBdfoBWDsD9D0ByDlC3FvBlEoC0BMBmCtFqB3BsCyCEI8BmFzDgB6ChCjCrBsByBUnEgCmEoBhCuC8CBzBkBeyC3B_CdUGgFiCY9CET8CuHdhCiDlD9B1C2BqDWlCgBgCyBduCpEKEuBvDlBWtB3BuB8EsDb4B2FWoBqCLjEpCf0COwBkCX3E0BmEb0CgFG_CmCyEmD1D0CmBqFgC4BB8EoCZRyC_BOkDyCvH7B3CoEyE8L1C4L4CiB2D8JyCiD6EoPzB8LwC-GpBwEuFoQ0BoRnBgCkDgL1BqTpH8GrW6LjF8E5C6EeiD3IgNhH2Q1HyLlHuE0B2C7CgGW4C-H2GuB0DVmDR_CPoB3BnClEoDmBWZoG8D8CnByB2CqDH-DuH0CZyC6CeB2D8EoCyEuH3C8BuBmDxBkF6BwBrBwCUuCxGqJ4BiCsCzBjCqC9BbrDyDhDQrG_E6CtElF3BrBoEpB1B7CmD9FkBnBxBxC4DjBIkB7B_BOZmEnF0CnEqEqC3ClBrBtD8BrBuCkB6CvBgBiBmBhMqLiCKdwCrGhBpMwEzFS1SqOqCzBzFwCXbsBN1KvDjb2J1G4EvJqC9CkDtGgDrDmElBwCyCoBxBuB8BoE3CkDbgErMwL0BE3CahC8CuBBjGyCeyB1CTVwC8BsBf4BvH-EJsD1DWvDkDzGuJpCiFMuCtEsCtCJ7EuC8B7KgL7Kc1DuFlHgBTR8BsBhBwFvLGpD6BvBWwBoFrFP_BjD1BnCwE1K2HAyE9BgE_DqCZqC5CtB1IsGqEauBlBnByBsBkDxF4FxEyCnLkW7F4CT4BrNwDEkD5H6HOoD1DoCTiCK0BsC_BvBqD-EKtFQZ9B_CgBSqB9EuEZuFpD2D6B6G9CuIuCwFgB6P6ENpFakBsCrBoB2BU7BBxD-IiMvBYzB_CnD6DwDJ9D5CdwCA4BuBWgEzC4CY-BjEuCgCyBvCLSkCjC3BzCaHqByCL7BMA2CzBrCvDiBnC8CoB6CnBnCtGBnCSsDW3DDBsCrDlBhE4B6B8CyEShEC7BtBpBmBKoDoCiByE7B_CwCkBsC5GxGzBqC0CuChClBsBuD9BPhFsEgCiBJbiG3BzE2BRoBuBW1CD3D1D5E-C6ByC0CU9CJjCwBuFwGtBUzBjDGmFD1DjDtDlDyC8BgB3B6E5GnDRkBkE8C9DqBhEgE_DWjB-CqDNxC0BiCKnDH9BuBe6ChC5B5CerEwGbrByC9FhFeb0CqBQ_BeP3B5EyBLdoGzCtDpB3TiI0B0CsBjC8BuB3CiBlG7BlGmBAsBjRT1EgCqBiCvD5BhEUuBiBzFQkBQpBwB-BM_JrBciChFtC8BdrClBoEB9ChDhGYnBjCVezHlEhFLboBoFsChFC6CiDI6C4F8BwIbhG6BwEiC7BBnMlD9FtE_CGoC7BlGlCpDjD4ElBDnBhF3DzN_EnBlCjLxDbZ2BVnBX7QpE3BB0BgB_BQvD_CtDWHxB5CMrBrBM4B8J-E6IVxBqBwB8B0IyDyBPmCkDsFqBvBiBSqC0CchCuBuDgCgBuCzIlD9BuB0CaxEBbxDvEmDpEcjLxC0CeQgCjCIe4C1DqE-CwCxExCW3BrIjBhJyEwDmCgDXJjBqCkB2BjB-BiBhDSgCKvJGwBkBvCgB7BhB3DuDoCK1BU-COTuBoDqC2CGiBqBnBRB8B0CWFmBgHhBqGgDuIaegBpB2CjDkBwDeIsBtFE9F3ChD2BMtB3SgB9E0D6EahMqCyKgD6EBdmBoI2BkFDxBCbnCiCb0QWvFsB7DwCkBc6EhDwIHZmBrJScgCpLQ1DmD1Q2EyCOiB8C0OeuMiInBhB4GewF4B0B9BKsB0CEpEYwCeiLOgJuDyF5BxDlBkBRgF0BkG7B6LKhBnBsERhBV2QKidnD4Ic4xB_IhE2C6EoCoECKoBqDhB7BzB-VwFiHD1TpFxEzC4BRnBQ4EEbuB6FmCyEESvBqFmD0HyBzBhB-BJqHmDhDgBkBe8KtGyElBmCQlBoB2DoCrBI2CYerC6BPnCzBcNiFGkD0CgGCoe1FgOLuG5CpH1B7BtB8BP8Qb4O-BgNxEAflDB4HpEhDwD2DP_E8FgBsByIgBoEuC1P3C7CeyC-BuN-BuKrFsGKmHpCoVBmDQrB0BsH5CwBwBjGM7C4CsFGHc4IrB5B1B2EqBvCzE-FjDnGG-DzCxBgCgECc-BtCgDmB4BwEKiIuDvCsCpBrBrDEmDgCfmBkFMrQ8ChDkDiEoC9CBhB6C-C4BkDNee7CQmEiC2DSGusTm8blI8B0FgBK84Uk6erFG1BqB8HDQpBIo-Tm_dmCvBxCX3D-BMwkTg8dX9BzF3CnEJpB2BqD-CK8zTy4d2BrBvCtD1DkBQuCKw3O00gBjEIpFsD8EP-EhCKmwQ24gB4OZzClBnPCnBsBGy7PsmhBfzBrH4BKyzRu1gBnHMlBuBqGG6CdOs8QungBFnChGF7M0CiEsC2GmBiGpBK02Ni-gB8CfZhB3XCiPyCGuhM8qgBzGIgLkDK-yOo6frK2DgJ0BsFfG7BgCg0P2ggBoFrB6MMWX9DhBoCVnH1CgFOkDvC2DOO1BhCVqBXjBdgBrBhGnBzEsBbP0BhChGN7I8E9MyD8CoC6FnCkHmBxC6BwECzK4BoGH3CkCiGAvBUoBoySsqe0CoBqPjFqC1CpBlB0GOyD5B9EjCpIyBRsBlFqBpIlF3ElBrC0DzIVsB-BoEwBX2CwD8HyDFOisUw9e6DjBN3D1BhB1JXnC4C8DyDO8zT6-fyOdgH7DpXJnCwC3DUNuC8BsiQuwgBiBnCnClCgDROxBrDAsB1BxCKQdrODlBgBkCMxDgBwJ6BxWTiE2BsHNpFwB0BoBzDImCiBgMpDvBoByDGtFS2COpFqBkMJZc-BQyBy-OoihBmDRkClCwFoBkEbRbgHN2ChB1BXUb2E7B_FpB9GwChXgBdoBsIB5CSiEWhFI8BY1BS1EjBesBjFGawB-C2mRythB6HrD4IPIxBkCRkELxCeSgBqFJIjB5BR8FpB_B9BqKG6DhCjQ3D7BOS8BpBJpBhC2BZ3EIalBpBnBzH0CoD5C3TuBiFe3IOlCgB8CCnGqB8RsC3XPvDwB8HqBjJN1F-C2PMpNYoFK3DkBsBiBwMf7J4B8N0BxFwB8C23QmzgB0Gb7B_B8NuB6EjBtFHoNfnNPqN1CpCrByEX2BqB8QzB0M0CkLCyPrCelBtFtBkGV9FDoBTZrBrKVlGU1DiCkBZlBjBzFP9YDbQsBqBlBKtG1BnI0BlEfnF4DgCwCVmB1FkDzNR5EuBuCS1HgBgDMnCiB2FUS2rQq9gBiIbxChBwCb7M1BlE4BwEM9GkB5B0CQ0yN06gBoFH3HtB0EVvD1BxKR_EiBV4BwB6yMg2gB7ErBoDnB3CH-BlBzGjBtBxB3EaWuC1F5BiBbpCrB1DkBfpBoBbpCXjDF3CmC1JvBjDmB6XqHiOInBYqDS0CmgO8tgByDL7BnBiFS8BpBuBkCyGNexBhDxD5GnBhLchXhElHG_D0BkUuDrQlBbmBsCgBrDClDdOlB_HX1L8BsPyCzMFyNyBtKM6CuB-IDvGUkFuBsO7BqKhEoMHcmB3FuB4CkBvF6BoJ0CoCPfdmDnCa2-QgigBuRjC7K1GhNCoEzBlD9ClHAL-ClCsCFkF6FH5CyBkBaUgkQ4lfyNhFpIpC3R8CDqBoGoBRwBmDVxBiBSiByDo5Mm4fiLwCoJ3B7DlCsBLkJoC5CmCiEF6H1CyDlFsCRmD2BvCyBrDoG-BOTa2Jd2GxCuGxHZnD4F1C0PhDkBhCpIGrC5BhFYsCnBN1BiG6BoC9B7GnC5NUQgB_GQnD4B7E3C1M_B7WlBhDmCNmCzRwBnE8D4iB0BpNsC9XLnEwCyS8CvQT5BQiDmB5HUKuByE2Bf2BoLqDmO2ByBpCkB04L2hgB-NYoNxEhXrF1CjClER3CrEtPzC3F2DtL8BqF6DEyBuCSrBoBoGgEzF0DgUmBkM9BIm2Q-rgBpCkBwCMoBnBU03TmyctBtCBiC9BjC1BLsBgC9CrBuD-DPnC2B0CGkoQs6f5BmB-CLG6-PmggBlHGkKqBGgxU29enDwB0CMG4lU2-dnEoBuBSG8vWw5dwCNzCPGy6VgrdSgCgCVG6vWiyd3D4BgECGy0T2mftD3BhFkBI-1T6gfjBS0EyC0CHI4jU0if_BKDqBkEDI6lS2ofmCFhBT1DUI45S4teuChB9EclCgCI4nS85enCoC0BqB4BZI6zSqse1CmBJ0BuCfKimP0tgB5GxB4BexImBwKoBI86OkxgBmGdpITtB4BGupPk4gB7EiBgIHIm0R2wgBlFwB6DSyBTGwsQuqgB7FHiEkBIy9Mu4gBvHsBsEWuExBIo6OwngB5EWiF2B4CzBwDsqY00bxDpBuB7BzFhGX5CgEmDEjBkEI_DnC2BKrBrBsFMX1CqF6CKnBmFBKjB1DlC6CZvC1B4GwBnF5DuBArBrBmBdiF8C9B3DuC0BarBzCtFnDHBmDzD1BiCwDjC0C7B7CjIpDZekHgE_EnBtDI2BgC1FxBxPMP8BqG2DnFIiCmBad8BgD0CRrBwC0CUbqByFmIqGwDG0yPygfrCHBsBKiwQqlfCrBzBqBtBhBYsBGuoPm_e7CSgDYGw3nBktf5D3BnFYI-koBkvfwDTxDP1BSGy4nBurfjCxBlCSIsymBwlfmDTL7BjHZMq9mBuofkCThFtCvEE8DkB6C8CUwnmBg_ewEwBIhBrDtB3KpBmH2CO0CgD0BgBP9BnBIikmBshfmBfjBfpFSI82TitgB_DJqE2BgBHJysawzhBvPoDmPXiBPI-2fulhBxJEoHoBmDDGouf65gB_BqCuCQI8wf4tgBlDuCG2BiCLIw0f6pgB6DpCrJGGyBG40f43gBpBOiDe3T6pd48hB-Z7B9mB3BmrBkBiE3BsRnB9IlCpqB3B0dJsF7BuH-BgLMqBbThC5LjF6VsF0NvBqIsC4LGyRlC7S9CsBX1BVjOlBkFbtDjBrSCvExBQvBwEHLrC0ChBrNnDkBV7EnFuFoByIlBmBThBJxHKsBhB0MlBUjC1avByEVuC7BmKd8C9DX9BhGanH5BzDU4HJqBjBzBvBkBB4CkC2CAwE_DzLtBjFamBwBrBSnClDqMpB1BtC1KlBpLkDnDhBnFyByEjC9HzBxHmByElBrGVuV2BiNhDxB_EjLsCvDsD1M_ByLkBgB_B9CtBuDOqQnEnDnCyEUuB9FrFNLwCxBzC_DC_DoB1DyD5PyC6HdU7BjGtBvKIyCRPnBnGzBqPE7FjCkBZyLoCoU_B7J5BadvDBzNzFva1CWZpCLtIsCiB5CnGnClJvHvDjBnEmBwB7BpNtDvBYwE2DtFSwCZtCnCrCWgC7BpMdoD1B_IzB2FtD3DzB_EQgGhBOvCnFlE9EesDvB1BtBtGD-EdhBzCqB5B_CbwBTpE7GvFQuEpBShClFH6BfxBJjDWmBmCtCxB5EkB8D-C7DtBlEiBkB6DnGvClIJyCuB7DCzF0DR8BuDmB9EPOuB5EwBEyBmDiC3DtB3GkFPqCiIoBhJBuGgDmEtBVyBnFkDwBvCrDHjErDjC6F3BkBiJ6CjJ_BhEaSuC3BOwNmF7OxEmBkDuGuBjIWlBeQ4BiIkC8LtBvDgBoBYzIG1I5B2DkE2Jd2CiC5NRkC-B-LBiCmB5CJgBuC-EI7EI4EkFjMGlOgE6KKoNlC5G6D2EBtMkBVauBe-GsBrKT6BuBrDmCIoB3BH6C9CrDlBMnBlKS2BwDgD2BzEnB6BiB9BUoEYkB8B5FcsCgChFuB0BoBtCqCnGBiGyCtOkFgCgB1BkB5dkEjXbgBvBpJYnH-ByIyB3JSrBSoBgB3FhBtDyB8S-B-KTQ6B_STrHuByCclHF1JsCmC6BkFcukBuDuGmF6DUzQDnCcqBmBwP2DoJVpBmByBa2JPkC2BTmC6EiB6XvDvQiEudkCwFlBWlDoDsBE6CoN1CwIG3I8C0FSmhBpEwCqE1H4BmaA5dWjCS-BW4ToB2Kf8FuB6NhCqBgBhFqBuGalhBAqjBkzEnFlG4BmFOn1B2C0IS5FiB6DoBnXgBnoBoGskB3CwREsHzBqIc-WpB4lB-FuCc1KmD4EwBlTsC23B0CrPuDoCoB8LQVcmCOrZ0E7OO9J-BnCU0BQgM8BnWmBhE6B6B8DoVG6flE6JkCrEkB4BiBiSrCZsB6BO5CakCYXoB9J-BvOOsI2BgS9B7F-BuCqB8WwCkJzBlCoByJkCgTK0CgCuFeogBnBk2BcgSoCwVT4D2D-GlBvB3B0CPxDlBpBjCiPmBVoD-DQ-FlChHnE0dX8VwB6IFmE5BwPuB9LgC8CqBVchHG9C-CvGcHuBuYIjZiC7C8C0BU2EHJtBoaFsL3BmiBDsNgE0DVnChCcVmKZmGiBkF9BwRnCuFYaiDoFf1BiCiBc4Fd0EzCiMKnBrCuzByEmH2BoF2E9DwDtBoFrG8HsIEwCyBzC8B4D8DnCsB-C8CtFEM2C8CiBa_BwCFB4D0EMAkC4DiBTa4EGbqBmFsBxByB-ByBsEVLoBqJkC6EqD2VoF-BFwBpC5CchG1B9E9C0B5BpHSnNnFgC7BpDlC6CnB0HmBxCxCvCoBhC5B3FmBK9C9D6ChDDhCpCiCrB7FMjCvCqBTnENb1EiFA7DpB6CNfpB4GdRmByBQmGMjF1ByCTXtBuF3C-D_DzCvBwFZ7CxCiEGmCpCnGzC2EUiBzBzHnB0JJBnCvDhB4ENcjC2CDfxB7EH9GiBqClCqFpBxG_BgFR_EhB0GKtBvB1HIuCjCnDhBhF2BDtBvETqEbxGb4FfllBzFzF_BzrBIEnB8IxDgS5BjMhDpqBiC-Z1D3C9BjPN5VoFuDzC_CAYpB8QxF0EuByYXmBvBpD1BrTTqUTqI3E6ML0O6B4FhCoajDkUXtUdoJbtMP0ChC-ERubiB5NhCkF5CsEBpClCgBL-LLoXkGmgBkDubGqBpB9C5BmJC0IiB8P0G4OiC4JjB4LyCokB-ColBsBxEmBpjBiBpC4ChCIlWC3MkCM8BkNwGkgB0Gmd4DqlBkC5CmBmIsFiLF8G-CpKG4BezDYQqBoFiCgJAgBU7B2B6GJ2KqCiDiEjHenBsBwJf-E0CtBmBwGtB0DjD8FYHuEsLakCdpD9C2ZT8FgBqD3CqPuEikBgEoFV8D6BgQ1D2HwD7Bc4CE2E5BgQoBiCzB6IbyFiCmBPhBrCsCxBsKQgE0DkErBRrBsEVwGwC0E_C8KZomBsGqCsCzCuDOoBkFoByEFrCvC8EC6E1DmPJ8G3CoIyImRsEwVgDPsBwBa-ERtBpBqCfwEGiB5ByB-C2D6B1EmB8EUkIxBrB2E4J0CkLgBkKR2KnDkBblBRpFOkCtBnEjCoCLmJyBkK9C6bF-crC2Ha0CrE5C3BUhDvEb4B3BVrBzFG1F1CsMfrC3DlFnClH3JtCjBkFhBiEqBAkC6CuBiHc6K4EiDkFmGwCM8BkDyBuOAgDoC2K0CyHyF2a0DsHgDuvB6D0MjBiasB-GjBwJ6BiDuCiIUuqBvGoHuC6B4C2N4B6PhGnCzB_HjBItB4QuCwMXoJoBzGvCoe4EqFPyGgCgFZuFtDgJJkHiF4UqBqFvC0GmCwH9B-ESuhBjEwGakBpBuEJ_DvEwMwBqFjCF9B6BTiYCmC7C6MAqCSoByCiKrE0ajD2C5CmFlCsClD6EpBhB4DiEcoE_ByGW6T7B4DpCuM5C2BqB2C5ClFvBP5B-BGJnBjLmB4IlC3B_B9OTtEqB8H5CxLnByBb3EdrBkD_BDiBpDnBT-DpDtKAjCkB_E3ClBzCrJRgIb-DrCrC7BsC9BpCjDgENoElEiEjB3CjCiET-E4BwB1B4IpBBhBhPSvM7BhGoChBb6ClC3GDtCdiBtBlEfqCT5ChBkEdtMxC-MFXZ-BdxDL8CXxB1CyT7EvOpC2Vc6RrEqGD7Ff4CZ-nC1F';
-var GLOBE_LABELS = [[82, 51, "亚洲", 0, "continent"], [20, 6, "非洲", 0, "continent"], [23, 52, "欧洲", 0, "continent"], [-102, 46, "北美洲", 0, "continent"], [-60, -18, "南美洲", 0, "continent"], [134, -25, "大洋洲", 0, "continent"], [45, -80, "南极洲", 0, "continent"], [168, 22, "北太平洋", 0, "ocean"], [-140, -30, "南太平洋", 0, "ocean"], [-38, 28, "北大西洋", 0, "ocean"], [-14, -18, "南大西洋", 0, "ocean"], [80, -20, "印度洋", 0, "ocean"], [60, 83, "北冰洋", 0, "ocean"], [30, -57, "南大洋", 0, "ocean"], [18, 34, "地中海", 0, "sea"], [108, 66, "西伯利亚", 1, "land"], [63, 45.5, "中亚", 1, "land"], [45, 24, "阿拉伯半岛", 1, "land"], [84, 33.5, "青藏高原", 1, "land"], [1, 65, "挪威海", 1, "sea"], [3.2, 56.8, "北海", 1, "sea"], [20.5, 58.8, "波罗的海", 1, "sea"], [34.5, 43.2, "黑海", 1, "sea"], [50.8, 42.5, "里海", 1, "sea", "c", 72], [38.8, 20.5, "红海", 1, "sea", "c", -52], [51.5, 26.5, "波斯湾", 1, "sea"], [62, 16.5, "阿拉伯海", 1, "sea"], [88.5, 15.5, "孟加拉湾", 1, "sea"], [113.5, 14.5, "南海", 1, "sea"], [125.5, 27.5, "东海", 1, "sea"], [123, 35.8, "黄海", 1, "sea"], [134.5, 39.5, "日本海", 1, "sea"], [145.5, 56, "鄂霍次克海", 1, "sea"], [42, 71.5, "巴伦支海", 1, "sea"], [12.5, 46.2, "阿尔卑斯山", 1, "range"], [58.5, 61, "乌拉尔山", 1, "range", "c", 76], [43.5, 42.7, "高加索山脉", 1, "range"], [77.5, 41.6, "天山", 1, "range"], [83, 35.8, "昆仑山", 1, "range"], [84.5, 28.2, "喜马拉雅山", 1, "range"], [121.5, 48.5, "大兴安岭", 1, "range", "c", -38], [88.5, 47.8, "阿尔泰山", 1, "range"], [56, 66.56, "北极圈 66.5°N", 1, "coord", "l"], [58, 23.44, "北回归线 23.5°N", 1, "coord", "l"], [105, 46.5, "蒙古高原", 2, "land"], [-3.5, 40.3, "伊比利亚半岛", 2, "land"], [32.5, 39, "小亚细亚", 2, "land"], [101.5, 17.5, "中南半岛", 2, "land"], [141.3, 43.3, "北海道", 2, "land"], [121, 23.7, "台湾", 2, "land"], [109.7, 19.2, "海南", 2, "land"], [119.8, 38.8, "渤海", 2, "sea"], [128, 42, "长白山", 2, "range"], [99, 38.8, "祁连山", 2, "range"], [108.5, 33.8, "秦岭", 2, "range"], [76.5, 35.8, "喀喇昆仑", 2, "range"], [70.5, 36.3, "兴都库什", 2, "range"], [25.5, 47.5, "喀尔巴阡", 2, "range"], [13.5, 64, "斯堪的纳维亚山脉", 2, "range", "c", -42], [-0.13, 51.5, "伦敦", 2, "city", "r"], [2.35, 48.86, "巴黎", 2, "city"], [13.4, 52.52, "柏林", 2, "city"], [12.5, 41.9, "罗马", 2, "city"], [10.75, 59.91, "奥斯陆", 2, "city"], [18.07, 59.33, "斯德哥尔摩", 2, "city"], [24.94, 60.17, "赫尔辛基", 2, "city"], [37.62, 55.76, "莫斯科", 2, "city"], [28.98, 41.01, "伊斯坦布尔", 2, "city"], [-21.9, 64.15, "雷克雅未克", 2, "city"], [31.24, 30.04, "开罗", 2, "city"], [51.39, 35.69, "德黑兰", 2, "city"], [77.21, 28.61, "新德里", 2, "city"], [100.5, 13.76, "曼谷", 2, "city"], [105.85, 21.03, "河内", 2, "city"], [139.69, 35.69, "东京", 2, "city", "r"], [126.98, 37.57, "首尔", 2, "city", "r"], [131.89, 43.12, "海参崴", 2, "city", "r"], [129.73, 62.03, "雅库茨克", 2, "city", "r"], [82.95, 55.03, "新西伯利亚", 2, "city"], [60.65, 56.84, "叶卡捷琳堡", 2, "city"], [87.62, 43.83, "乌鲁木齐", 2, "city"], [91.1, 29.65, "拉萨", 2, "city", "r"], [104.07, 30.57, "成都", 2, "city"], [102.71, 25.04, "昆明", 2, "city"], [113.26, 23.13, "广州", 2, "city"], [108.94, 34.34, "西安", 2, "city"], [103.83, 36.06, "兰州", 2, "city"], [116.4, 39.9, "北京", 2, "city"], [126.63, 45.75, "哈尔滨", 2, "city"], [14.4, 67.28, "博德", 2, "city"], [18.96, 69.65, "特罗姆瑟", 2, "city"]];
+var GLOBE_LABELS = [[92, 54, "亚洲", 0, "continent"], [20, 6, "非洲", 0, "continent"], [23, 52, "欧洲", 0, "continent"], [-102, 46, "北美洲", 0, "continent"], [-60, -18, "南美洲", 0, "continent"], [134, -25, "大洋洲", 0, "continent"], [90, -80, "南极洲", 0, "continent"], [168, 22, "北太平洋", 0, "ocean"], [-140, -30, "南太平洋", 0, "ocean"], [-38, 28, "北大西洋", 0, "ocean"], [-14, -18, "南大西洋", 0, "ocean"], [80, -20, "印度洋", 0, "ocean"], [90, 86, "北冰洋", 0, "ocean"], [90, -62, "南大洋", 0, "ocean"], [15.5, 35.8, "地中海", 0, "sea"], [108, 66, "西伯利亚", 1, "land"], [63, 45.5, "中亚", 1, "land"], [45, 24, "阿拉伯半岛", 1, "land"], [84, 33.5, "青藏高原", 1, "land"], [1, 65, "挪威海", 1, "sea"], [3.2, 56.8, "北海", 1, "sea"], [20.5, 58.8, "波罗的海", 1, "sea"], [34.5, 43.2, "黑海", 1, "sea"], [50.8, 42.5, "里海", 1, "sea", "c", 72], [38.8, 20.5, "红海", 1, "sea", "c", -52], [51.5, 26.5, "波斯湾", 1, "sea"], [62, 16.5, "阿拉伯海", 1, "sea"], [88.5, 15.5, "孟加拉湾", 1, "sea"], [113.5, 14.5, "南海", 1, "sea"], [125.5, 27.5, "东海", 1, "sea"], [123, 35.8, "黄海", 1, "sea"], [134.5, 39.5, "日本海", 1, "sea"], [145.5, 56, "鄂霍次克海", 1, "sea"], [42, 71.5, "巴伦支海", 1, "sea"], [12.5, 46.2, "阿尔卑斯山", 1, "range"], [58.5, 61, "乌拉尔山", 1, "range", "c", 76], [43.5, 42.7, "高加索山脉", 1, "range"], [77.5, 41.6, "天山", 1, "range"], [83, 35.8, "昆仑山", 1, "range"], [84.5, 28.2, "喜马拉雅山", 1, "range"], [121.5, 48.5, "大兴安岭", 1, "range", "c", -38], [88.5, 47.8, "阿尔泰山", 1, "range"], [56, 66.56, "北极圈 66.5°N", 1, "coord", "l"], [58, 23.44, "北回归线 23.5°N", 1, "coord", "l"], [105, 46.5, "蒙古高原", 2, "land"], [-3.5, 40.3, "伊比利亚半岛", 2, "land"], [32.5, 39, "小亚细亚", 2, "land"], [101.5, 17.5, "中南半岛", 2, "land"], [141.3, 43.3, "北海道", 2, "land"], [121, 23.7, "台湾", 2, "land"], [109.7, 19.2, "海南", 2, "land"], [119.8, 38.8, "渤海", 2, "sea"], [128, 42, "长白山", 2, "range"], [99, 38.8, "祁连山", 2, "range"], [108.5, 33.8, "秦岭", 2, "range"], [76.5, 35.8, "喀喇昆仑", 2, "range"], [70.5, 36.3, "兴都库什", 2, "range"], [25.5, 47.5, "喀尔巴阡", 2, "range"], [13.5, 64, "斯堪的纳维亚山脉", 2, "range", "c", -42], [-0.13, 51.5, "伦敦", 2, "city", "r"], [2.35, 48.86, "巴黎", 2, "city"], [13.4, 52.52, "柏林", 2, "city"], [12.5, 41.9, "罗马", 2, "city"], [10.75, 59.91, "奥斯陆", 2, "city"], [18.07, 59.33, "斯德哥尔摩", 2, "city"], [24.94, 60.17, "赫尔辛基", 2, "city"], [37.62, 55.76, "莫斯科", 2, "city"], [28.98, 41.01, "伊斯坦布尔", 2, "city"], [-21.9, 64.15, "雷克雅未克", 2, "city"], [31.24, 30.04, "开罗", 2, "city"], [51.39, 35.69, "德黑兰", 2, "city"], [77.21, 28.61, "新德里", 2, "city"], [100.5, 13.76, "曼谷", 2, "city"], [105.85, 21.03, "河内", 2, "city"], [139.69, 35.69, "东京", 2, "city", "r"], [126.98, 37.57, "首尔", 2, "city", "r"], [131.89, 43.12, "海参崴", 2, "city", "r"], [129.73, 62.03, "雅库茨克", 2, "city", "r"], [82.95, 55.03, "新西伯利亚", 2, "city"], [60.65, 56.84, "叶卡捷琳堡", 2, "city"], [87.62, 43.83, "乌鲁木齐", 2, "city"], [91.1, 29.65, "拉萨", 2, "city", "r"], [104.07, 30.57, "成都", 2, "city"], [102.71, 25.04, "昆明", 2, "city"], [113.26, 23.13, "广州", 2, "city"], [108.94, 34.34, "西安", 2, "city"], [103.83, 36.06, "兰州", 2, "city"], [116.4, 39.9, "北京", 2, "city"], [126.63, 45.75, "哈尔滨", 2, "city"], [14.4, 67.28, "博德", 2, "city"], [18.96, 69.65, "特罗姆瑟", 2, "city"]];
 var GLOBE_HOME = { rotLon:68, rotLat:34, zoom:1 };
 var globe = { rotLon:68, rotLat:34, zoom:1, velLon:0, velLat:0, raf:0, dragging:false,
               lastInteract:0, entrance:0, W:0, H:0, cx:0, cy:0, R:0, Rbase:0, camAnim:null };
@@ -1184,7 +1223,7 @@ function renderGlobe(now){
         var t = s / 42;
         var a = Math.sin((1 - t) * omega) / so, b = Math.sin(t * omega) / so;
         var wv = viewVec(v0[0]*a + v1[0]*b, v0[1]*a + v1[1]*b, v0[2]*a + v1[2]*b, m);
-        if (wv[2] > -0.04){
+        if (wv[2] > 0.05){
           var lift = 1 + 0.05 * Math.sin(Math.PI * t) * Math.min(1, omega / 1.1);
           var x = cx + R * lift * wv[0], y = cy - R * lift * wv[1];
           if (!pen){ ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
@@ -1196,7 +1235,7 @@ function renderGlobe(now){
   ctx.setLineDash([]);
   /* home port diamond */
   var hp = projectLonLat(HOME.lon, HOME.lat, m);
-  if (hp.z > 0.03){
+  if (hp.z > 0.14){
     ctx.save(); ctx.translate(hp.x, hp.y); ctx.rotate(Math.PI / 4);
     ctx.fillStyle = '#f2762e'; ctx.strokeStyle = 'rgba(244,234,214,0.9)'; ctx.lineWidth = 1.2;
     ctx.fillRect(-4, -4, 8, 8); ctx.strokeRect(-4, -4, 8, 8); ctx.restore();
@@ -1223,7 +1262,7 @@ function clamp01(v){ return Math.max(0, Math.min(1, v)); }
 function placeSignsLabels(now, m, ease){
   signEls.forEach(function(s){
     var p = projectLonLat(s.lon, s.lat, m);
-    var fade = clamp01((p.z - 0.02) / 0.2);
+    var fade = clamp01((p.z - 0.14) / 0.22); /* gone well before the limb */
     var ei = reduced.matches ? 1 : clamp01((now - globe.entrance - 260 - s.idx * 55) / 560);
     var back = 1 + 2.70158 * Math.pow(ei - 1, 3) + 1.70158 * Math.pow(ei - 1, 2);
     var scale = (0.82 + 0.28 * Math.max(0, p.z)) * Math.max(0.01, back);
@@ -1231,14 +1270,17 @@ function placeSignsLabels(now, m, ease){
       'px) translate(-50%,-50%) scale(' + scale.toFixed(3) + ')';
     s.el.style.opacity = (fade * clamp01(ei * 1.6) * ease).toFixed(3);
     s.el.style.visibility = fade <= 0 ? 'hidden' : 'visible';
-    s.el.style.pointerEvents = fade > 0.35 ? 'auto' : 'none';
-    s.el.tabIndex = fade > 0.35 ? 0 : -1;
+    s.el.style.pointerEvents = fade > 0.5 ? 'auto' : 'none';
+    s.el.tabIndex = fade > 0.5 ? 0 : -1;
+    s.el.setAttribute('aria-hidden', fade <= 0.5 ? 'true' : 'false');
     s.el.style.zIndex = 3 + Math.round(p.z * 10);
   });
   var tierNow = globe.zoom < 1.35 ? 0 : (globe.zoom < 1.9 ? 1 : 2);
   labelEls.forEach(function(L){
     var p = projectLonLat(L.lon, L.lat, m);
-    var op = L.tier <= tierNow ? clamp01((p.z - 0.10) / 0.28) : 0;
+    var limb = (L.kind === 'continent' || L.kind === 'ocean' || L.kind === 'sea')
+      ? clamp01((p.z - 0.16) / 0.30) : clamp01((p.z - 0.12) / 0.26);
+    var op = L.tier <= tierNow ? limb : 0;
     if (tierNow === 2 && (L.kind === 'ocean' || L.kind === 'continent')) op *= 0.72;
     op *= ease;
     if (op <= 0.01){ L.el.style.visibility = 'hidden'; return; }
@@ -1273,7 +1315,7 @@ function globeFrame(now){
   } else if (!globe.dragging){
     if (Math.abs(globe.velLon) > 0.004 || Math.abs(globe.velLat) > 0.004){
       globe.rotLon += globe.velLon;
-      globe.rotLat = Math.max(-64, Math.min(74, globe.rotLat + globe.velLat));
+      globe.rotLat = Math.max(-82, Math.min(82, globe.rotLat + globe.velLat));
       globe.velLon *= 0.94; globe.velLat *= 0.94;
       animating = true;
       if (Math.abs(globe.velLon) <= 0.004 && Math.abs(globe.velLat) <= 0.004) snapToNearestSign();
@@ -1292,7 +1334,7 @@ function animateGlobe(to, dur, done){
   var target = { rotLon:(to.rotLon !== undefined ? to.rotLon : globe.rotLon),
                  rotLat:(to.rotLat !== undefined ? to.rotLat : globe.rotLat),
                  zoom:(to.zoom !== undefined ? to.zoom : globe.zoom) };
-  target.rotLat = Math.max(-64, Math.min(74, target.rotLat));
+  target.rotLat = Math.max(-82, Math.min(82, target.rotLat));
   target.zoom = Math.max(1, Math.min(2.6, target.zoom));
   globe.velLon = 0; globe.velLat = 0;
   if (reduced.matches || !dur){
@@ -1341,7 +1383,7 @@ function buildSigns(){
   var cl = document.createElement('button');
   cl.type = 'button'; cl.className = 'sign cluster'; cl.id = 'sign-cluster';
   cl.setAttribute('aria-label', '横断山脉聚合点，含稻城亚丁、九寨沟、梅里雪山，点开逐个预览');
-  cl.innerHTML = '<span class="halo"></span><span class="pill" style="--dx:32px;--dy:16px"><small>3 站</small>横断山脉</span><span class="dot"></span>';
+  cl.innerHTML = '<span class="halo"></span><span class="pill" style="--dx:16px;--dy:20px"><small>3 站</small>横断山脉</span><span class="dot"></span>';
   cl.addEventListener('click', function(ev){ ev.stopPropagation(); openCluster(); });
   host.appendChild(cl);
   signEls.push({ el:cl, lon:100.9, lat:30.6, idx:10 });
@@ -1385,8 +1427,7 @@ $('#zoom-out').addEventListener('click', function(){
   animateGlobe({ zoom:Math.max(1, globe.zoom / 1.4) }, 520);
 });
 $('#zoom-reset').addEventListener('click', function(){
-  globe.lastInteract = performance.now();
-  animateGlobe(GLOBE_HOME, 680);
+  resetGlobeView(680);
   toast('地球已复位');
 });
 (function(){
@@ -1412,7 +1453,7 @@ $('#zoom-reset').addEventListener('click', function(){
     var now = performance.now(), dt = Math.max(8, now - lastT); lastT = now;
     var dLon = -dx * degPerPx, dLat = dy * degPerPx;
     globe.rotLon += dLon;
-    globe.rotLat = Math.max(-64, Math.min(74, globe.rotLat + dLat));
+    globe.rotLat = Math.max(-82, Math.min(82, globe.rotLat + dLat));
     globe.velLon = globe.velLon * 0.6 + (dLon / dt * 16) * 0.4;
     globe.velLat = globe.velLat * 0.6 + (dLat / dt * 16) * 0.4;
     drag = { x:e.clientX, y:e.clientY };
@@ -1461,7 +1502,10 @@ $('#zoom-reset').addEventListener('click', function(){
     var sign = e.target.closest && e.target.closest('.sign');
     var overChart = e.target.closest && e.target.closest('#chart-wrap');
     if (sign) globe.lastInteract = performance.now();
-    hint.classList.toggle('on', !!overChart && !$('#preview').classList.contains('on'));
+    var overlayOpen = $('#preview').classList.contains('on') ||
+      $('#cluster-pop').classList.contains('on') ||
+      $('#drawer').classList.contains('on') || !$('#flight').hidden;
+    hint.classList.toggle('on', !!overChart && !overlayOpen);
     hint.classList.toggle('hot', !!sign);
     hint.textContent = sign ? '点开预览' : '拖动旋转地球';
   });
@@ -1473,6 +1517,7 @@ $('#zoom-reset').addEventListener('click', function(){
 var previewId = null;
 function openPreview(id){
   var d = byId[id]; if (!d) return;
+  hideCursorHint();
   previewId = id;
   $('#pv-photo').src = d.photo;
   $('#pv-photo').alt = d.name+' · '+d.summary;
@@ -1496,9 +1541,11 @@ function openPreview(id){
                  zoom:Math.max(globe.zoom, 1.18) }, reduced.matches ? 0 : 780);
 }
 function closePreview(){
+  hideCursorHint();
   var p = $('#preview');
   p.classList.remove('on');
   setTimeout(function(){ if (!p.classList.contains('on')) p.hidden = true; }, reduced.matches ? 0 : 320);
+  if (previewId) announce('已关闭预览，回到地球');
   previewId = null;
   markActiveSign(null);
 }
@@ -1549,6 +1596,8 @@ $('#pv-read').addEventListener('click', function(){
 
 /* ---------- cluster ---------- */
 function openCluster(){
+  hideCursorHint();
+  announce('已打开横断山脉聚合点，共 3 站，点任意一站预览。');
   var host = $('#cluster-items'); host.innerHTML = '';
   DESTS.filter(function(d){ return d.cluster; }).forEach(function(d){
     host.appendChild(destItemEl(d, function(){ closeCluster(); openPreview(d.id); }));
@@ -1557,7 +1606,9 @@ function openCluster(){
   requestAnimationFrame(function(){ p.classList.add('on'); });
 }
 function closeCluster(){
-  var p = $('#cluster-pop'); p.classList.remove('on');
+  var p = $('#cluster-pop');
+  if (p.classList.contains('on')) announce('已关闭横断山脉聚合点');
+  p.classList.remove('on');
   setTimeout(function(){ if (!p.classList.contains('on')) p.hidden = true; }, reduced.matches ? 0 : 260);
 }
 $('#cluster-close').addEventListener('click', closeCluster);
@@ -1585,6 +1636,7 @@ function buildChips(hostId, defs, key){
   defs.forEach(function(def){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = def[1];
+    b.dataset.value = def[0];
     b.setAttribute('aria-pressed', String(state[key] === def[0]));
     b.addEventListener('click', function(){
       state[key] = def[0];
@@ -1595,6 +1647,19 @@ function buildChips(hostId, defs, key){
     host.appendChild(b);
   });
 }
+function filtersActive(){
+  return state.region !== 'all' || state.season !== 'all' || state.query.trim() !== '';
+}
+function clearFilters(){
+  state.region = 'all'; state.season = 'all'; state.query = '';
+  $('#dest-search').value = '';
+  [['#region-chips','region'],['#season-chips','season']].forEach(function(pair){
+    document.querySelectorAll(pair[0]+' .chip').forEach(function(c){
+      c.setAttribute('aria-pressed', String(c.dataset.value === state[pair[1]]));
+    });
+  });
+  renderList();
+}
 function renderList(){
   var host = $('#dest-list'); host.innerHTML = '';
   var q = state.query.trim();
@@ -1604,14 +1669,26 @@ function renderList(){
     if (q && (d.name+d.region+d.summary+d.postcard).indexOf(q) < 0) return false;
     return true;
   });
+  $('#dest-count').innerHTML = '找到 <b>'+list.length+'</b> / '+DESTS.length+' 站';
+  $('#dest-clear').disabled = !filtersActive();
   if (!list.length){
-    host.innerHTML = '<div class="list-empty">没有符合的目的地。<br>换个季节或清空搜索试试。</div>';
+    var empty = document.createElement('div');
+    empty.className = 'list-empty';
+    var msg = document.createElement('div');
+    msg.innerHTML = '没有符合的目的地。<br>换个季节，或清除筛选再看看。';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn-clear'; btn.textContent = '清除筛选';
+    btn.addEventListener('click', clearFilters);
+    empty.append(msg, btn);
+    host.appendChild(empty);
     return;
   }
   list.forEach(function(d, i){ var el = destItemEl(d); el.style.setProperty('--i', i); host.appendChild(el); });
 }
 function openDrawer(){
+  hideCursorHint();
   renderList();
+  announce('已打开全部目的地列表，共 '+DESTS.length+' 站。');
   $('#drawer').hidden = false;
   requestAnimationFrame(function(){
     $('#drawer').classList.add('on');
@@ -1619,11 +1696,13 @@ function openDrawer(){
   });
 }
 function closeDrawer(){
+  if ($('#drawer').classList.contains('on')) announce('已关闭目的地列表');
   $('#drawer').classList.remove('on');
   $('#scrim').classList.remove('on');
   setTimeout(function(){ if (!$('#drawer').classList.contains('on')) $('#drawer').hidden = true; }, reduced.matches ? 0 : 320);
 }
 $('#btn-open-list').addEventListener('click', openDrawer);
+$('#dest-clear').addEventListener('click', clearFilters);
 $('#drawer-close').addEventListener('click', closeDrawer);
 $('#scrim').addEventListener('click', function(){ closeDrawer(); closeCluster(); });
 $('#dest-search').addEventListener('input', function(e){ state.query = e.target.value; renderList(); });
@@ -1640,10 +1719,22 @@ function showView(name){
   window.scrollTo(0,0);
   if (name === 'globe'){ drawStars(); resizeGlobe(); requestGlobe(); }
 }
-function showGlobe(){
-  closePreview(); showView('globe'); announce('回到世界地球');
+function resetGlobeView(dur){
+  globe.velLon = 0; globe.velLat = 0; globe.dragging = false;
   globe.lastInteract = performance.now();
-  animateGlobe(GLOBE_HOME, reduced.matches ? 0 : 840);
+  animateGlobe({ rotLon:GLOBE_HOME.rotLon, rotLat:GLOBE_HOME.rotLat, zoom:GLOBE_HOME.zoom },
+    dur, function(){
+      /* land exactly on the initial view, whatever the flight left behind */
+      globe.rotLon = GLOBE_HOME.rotLon; globe.rotLat = GLOBE_HOME.rotLat;
+      globe.zoom = GLOBE_HOME.zoom; state.zoom = GLOBE_HOME.zoom;
+      globe.velLon = 0; globe.velLat = 0; requestGlobe();
+    });
+}
+function showGlobe(){
+  hideCursorHint();
+  closePreview(); closeDrawer(); closeCluster();
+  showView('globe'); announce('回到世界地球，已复位到初始视角');
+  resetGlobeView(reduced.matches ? 0 : 840);
 }
 $('#btn-home').addEventListener('click', showGlobe);
 document.querySelectorAll('[data-nav]').forEach(function(b){
@@ -1661,6 +1752,7 @@ document.querySelectorAll('[data-nav]').forEach(function(b){
 var flightTimer = 0, flightRaf = 0, flightDest = null;
 function startFlight(id){
   var d = byId[id]; if (!d) return;
+  hideCursorHint();
   closePreview(); closeDrawer(); closeCluster();
   if (state.view !== 'globe') showView('globe');
   if (reduced.matches){ landAt(id); return; }
@@ -1706,8 +1798,13 @@ function finishFlight(){
   globe.camAnim = null;
   $('#flight').hidden = true;
   $('#view-globe').classList.remove('dollying');
-  if (flightDest) landAt(flightDest);
+  hideCursorHint();
+  if (flightDest) landAt(flightDest); /* showOverview announces the landing */
   flightDest = null;
+  /* drop stale transition copy so nothing outdated lingers in the DOM */
+  $('#fl-title').textContent = ''; $('#fl-dist').textContent = '';
+  $('#fl-from').textContent = ''; $('#fl-to').textContent = '';
+  $('#fl-coord').textContent = '';
 }
 $('#fl-skip').addEventListener('click', finishFlight);
 function landAt(id){
@@ -1717,6 +1814,9 @@ function landAt(id){
 
 /* ---------- overview (flight always lands here, never mid-route) ---------- */
 function crumbsEl(parts){
+  parts = parts.filter(function(part, i){
+    return i === parts.length - 1 || part.label !== parts[i+1].label;
+  });
   var nav = $('#ov-crumbs'); nav.innerHTML = '';
   parts.forEach(function(part, i){
     if (i > 0){
@@ -1811,6 +1911,7 @@ function showOverview(id){
     });
     extra.append(h2, sub2, ul);
   }
+  hideCursorHint();
   showView('overview');
   announce('已到达'+d.name+'总览');
 }
@@ -2068,10 +2169,12 @@ function goStation(i, animate){
   if (changed) announce('罗弗敦 E10：第 '+(i+1)+' 站，'+STATIONS[i].name);
 }
 function showRoute(i){
+  hideCursorHint();
   state.dest = 'norway';
   showView('route');
   if (!routeLen){ buildRouteSvg(); measureRoute(); }
   goStation(typeof i === 'number' ? i : state.station, false);
+  announce('罗弗敦 E10 路线：第 '+(state.station+1)+' 站，'+STATIONS[state.station].name);
 }
 $('#btn-prev-station').addEventListener('click', function(){ goStation(state.station-1, true); });
 $('#btn-next-station').addEventListener('click', function(){ goStation(state.station+1, true); });
@@ -2179,7 +2282,7 @@ document.addEventListener('keydown', function(e){
     globe.lastInteract = performance.now();
     if (e.key === '+' || e.key === '=') animateGlobe({ zoom:Math.min(2.6, globe.zoom * 1.4) }, 460);
     if (e.key === '-') animateGlobe({ zoom:Math.max(1, globe.zoom / 1.4) }, 460);
-    if (e.key === 'Home') animateGlobe(GLOBE_HOME, 640);
+    if (e.key === 'Home') resetGlobeView(640);
     if (e.key === 'ArrowRight') animateGlobe({ rotLon:globe.rotLon + 18 }, 520);
     if (e.key === 'ArrowLeft') animateGlobe({ rotLon:globe.rotLon - 18 }, 520);
     if (e.key === 'ArrowUp') animateGlobe({ rotLat:globe.rotLat + 12 }, 520);

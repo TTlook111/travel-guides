@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2311141A'/%3E%3Cpath d='M4 24 L12 11 L16 17 L20 9 L28 24 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='23' cy='8' r='2.4' fill='%23E05536'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap">
+<link rel="preload" as="image" href="../../assets/e10/reine-panorama-hd.webp" imagesrcset="../../assets/e10/reine-panorama-compact.webp 740w, ../../assets/e10/reine-panorama-hd.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/atlas/atlas.css">
 <script defer src="../../assets/atlas/atlas.js"></script>
@@ -18,6 +19,25 @@
 <link rel="stylesheet" href="../../assets/motion/voyage-guide.css?v=folio-2"><link rel="stylesheet" href="../../assets/atlas/tokens.css?v=1">
 <script defer src="../../assets/motion/gsap.min.js"></script>
 <script defer src="../../assets/motion/voyage-guide.js?v=folio-2"></script>
+<style>
+/* QA 2026-12-25: hero placeholder / chapter-nav contrast / static coast notes */
+body.expedition-norway .exp-hero.no-hero{background:linear-gradient(180deg,#0d2c47 0%,#07182b 62%,#04101f 100%)!important}
+body.expedition-norway .no-cover{background:linear-gradient(180deg,#17405f,#07182b)}
+body.expedition-norway .no-cover img{background:linear-gradient(180deg,#17405f,#07182b)}
+body.expedition-norway .subnav{background:rgba(7,24,43,.97)!important}
+body.expedition-norway .subnav a,body.expedition-norway .subnav-inner a{color:#d7e5f4!important}
+body.expedition-norway .subnav a:hover,body.expedition-norway .subnav a:focus-visible{color:#fff!important}
+body.expedition-norway .subnav a.active{color:#fff!important;font-weight:700}
+.coast-static{list-style:none;margin:22px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.coast-static li{border:1px solid rgba(127,150,175,.38);background:rgba(127,150,175,.09);border-radius:14px;padding:16px 18px}
+.coast-static h3{margin:4px 0 8px;font-size:20px}
+.coast-static p{margin:0 0 10px;line-height:1.8}
+.coast-static .coast-advice{margin:0;font-size:14px;line-height:1.75;opacity:.92}
+.coast-static .coast-advice b{display:block;font-size:12px;letter-spacing:.14em;margin-bottom:3px}
+.coast-static-links{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 4px}
+.coast-static-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.coast-static{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="atlas-guide journey-guide expedition-page expedition-norway" style="--j-accent:#ff9b80">
 <!-- ===== 导航 ===== -->
@@ -27,12 +47,12 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="exp-hero no-hero">
- <picture class="no-cover"><source media="(max-width:740px)" srcset="../../assets/e10/reine-panorama-compact.webp"><img src="../../assets/e10/reine-panorama-hd.webp" alt="从雷讷布林根俯瞰雷讷湾与罗弗敦群岛" fetchpriority="high"></picture>
+ <picture class="no-cover"><source media="(max-width:740px)" srcset="../../assets/e10/reine-panorama-compact.webp"><img src="../../assets/e10/reine-panorama-hd.webp" alt="从雷讷布林根俯瞰雷讷湾与罗弗敦群岛" fetchpriority="high" decoding="async"></picture>
  <div class="exp-shell no-open">
  
  <div class="no-horizon"><span>海岸特辑 / 挪威 · 罗弗敦</span><span>北极圈以北</span></div>
  <h1>沿海而行<span>挪威 / E10 公路</span></h1>
- <div class="no-intro"><p>沿着海峡、桥和渔村，走到公路尽头。</p><div class="exp-actions"><a class="exp-btn" href="#chapter-desk">开始沿海探索 ↓</a><a class="exp-text-link" href="#no-route">查挪威完整路线 ↗</a></div></div>
+ <div class="no-intro"><p>沿着海峡、桥和渔村，走到公路尽头。</p><div class="exp-actions"><a class="exp-btn" href="#lofoten-route-v2">开始沿海探索 ↓</a><a class="exp-text-link" href="#no-route">查挪威完整路线 ↗</a></div></div>
  </div>
  <a class="no-photo-credit" href="#exp-photo-sources">雷讷湾实拍 · Siegfried Rabanser</a>
 </header>
@@ -51,9 +71,9 @@
 .lv2-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--lv2-muted);font-size:12px;margin-bottom:8px}
 .lv2 svg{width:100%;height:auto;display:block}
 .lv2-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--lv2-muted);font-size:12px;margin-top:10px}
-.lv2-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.lv2-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(160deg,#17405f,#07182b)}
 .lv2-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
-.lv2-photo .lv2-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.lv2-photo .lv2-ghost{position:absolute;right:12px;top:10px;font-family:"Noto Serif SC",serif;font-size:60px;line-height:1.05;font-weight:900;color:rgba(246,236,217,.82);-webkit-text-stroke:1.5px rgba(7,24,43,.9);text-shadow:0 2px 10px rgba(4,14,26,.85);background:rgba(7,24,43,.48);padding:0 12px;border-radius:14px;backdrop-filter:blur(2px)}
 .lv2-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
 .lv2-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
 .lv2-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
@@ -66,9 +86,9 @@
 .lv2-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
 .lv2-advice{color:var(--lv2-muted);font-size:13px;line-height:1.75;border-left:3px solid var(--lv2-orange);padding-left:12px}
 .lv2-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
-.lv2-btn{background:var(--lv2-orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.lv2-btn{background:var(--lv2-orange);color:#0a2038;font-weight:700;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
 .lv2-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--lv2-cream)}
-.lv2-btn:disabled{opacity:.4;cursor:default}
+.lv2-btn:disabled,.lv2-btn.ghost:disabled{opacity:1;background:#33465c;color:#93a9bf;border:1px solid rgba(157,180,204,.35);cursor:not-allowed;filter:grayscale(1);box-shadow:none}
 .lv2-slider{flex:1;min-width:180px;accent-color:var(--lv2-orange);height:28px}
 .lv2-progress{font-family:ui-monospace,monospace;color:var(--lv2-muted);font-size:13px}
 .lv2-atlas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
@@ -90,7 +110,7 @@
  <div class="lv2-grid">
   <div class="lv2-card">
    <div class="lv2-map-head"><span>E10 海岸公路 · 罗弗敦南段</span><span>海岸线 Natural Earth · 示意，非导航</span></div>
-   <svg id="lv2-svg" viewBox="0 0 640 460" role="img" aria-label="E10 路线示意图：哈姆诺伊、萨克里索伊、雷讷、奥镇四站"></svg>
+   <svg id="lv2-svg" viewBox="-26 -30 692 520" role="img" aria-label="E10 路线示意图：哈姆诺伊、萨克里索伊、雷讷、奥镇四站"></svg>
    <div class="lv2-legend"><span>— 已缝好的路（橙）</span><span>┄ 还没缝的路（灰）</span><span>点地图上的号码也能跳站</span></div>
   </div>
   <div class="lv2-card">
@@ -124,7 +144,7 @@ var $=function(id){return document.getElementById(id);};
 var svg=$('lv2-svg');
 var NS='http://www.w3.org/2000/svg';
 function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
-svg.appendChild(el('rect',{width:640,height:460,rx:12,fill:'#0a2038'}));
+svg.appendChild(el('rect',{x:-26,y:-30,width:692,height:520,rx:12,fill:'#0a2038'}));
 svg.appendChild(el('path',{d:LOFOTEN_PATH,fill:'#28544c',stroke:'rgba(246,236,217,.35)','stroke-width':1}));
 svg.appendChild(el('path',{d:ROAD_PATH,fill:'none',stroke:'rgba(157,180,204,.5)','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round'}));
 var done=el('path',{d:ROUTE_PATH,fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round'});
@@ -136,7 +156,8 @@ var pins=STATIONS.map(function(s,i){
   g.appendChild(el('circle',{cx:ROUTE_PTS[i][0],cy:ROUTE_PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
   var t=el('text',{x:ROUTE_PTS[i][0],y:ROUTE_PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});
   t.textContent=i+1; g.appendChild(t);
-  var lab=el('text',{x:ROUTE_PTS[i][0]+20,y:ROUTE_PTS[i][1]+4,'font-size':13,fill:'#f6ecd9'});
+  var LAB=[[24,-16,'start'],[-24,26,'end'],[22,5,'start'],[22,20,'start']][i];
+  var lab=el('text',{x:ROUTE_PTS[i][0]+LAB[0],y:ROUTE_PTS[i][1]+LAB[1],'text-anchor':LAB[2],'font-size':13,'font-weight':600,fill:'#f6ecd9',stroke:'#0a2038','stroke-width':3.5,'paint-order':'stroke','stroke-linejoin':'round'});
   lab.textContent=s.name; g.appendChild(lab);
   g.addEventListener('click',function(){go(i);});
   g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
@@ -157,8 +178,8 @@ var pins=STATIONS.map(function(s,i){
  peaks.forEach(function(pk){
    var tri=el('path',{d:'M'+pk[2]+' '+(pk[3]-7)+' L'+(pk[2]+7)+' '+(pk[3]+5)+' L'+(pk[2]-7)+' '+(pk[3]+5)+' Z',fill:'none',stroke:'#ffd9bd','stroke-width':1.6});
    svg.appendChild(tri);
-   var a=el('text',{x:pk[2]-10,y:pk[3]-2,'text-anchor':'end','font-size':11,fill:'#ffd9bd'}); a.textContent=pk[0]; svg.appendChild(a);
-   var b=el('text',{x:pk[2]-10,y:pk[3]+12,'text-anchor':'end','font-size':11,fill:'#9db4cc'}); b.textContent='△ '+pk[1]; svg.appendChild(b);
+   var a=el('text',{x:pk[2]-10,y:pk[3]-2,'text-anchor':'end','font-size':11,fill:'#ffd9bd',stroke:'#0a2038','stroke-width':3,'paint-order':'stroke'}); a.textContent=pk[0]; svg.appendChild(a);
+   var b=el('text',{x:pk[2]-10,y:pk[3]+12,'text-anchor':'end','font-size':11,fill:'#9db4cc',stroke:'#0a2038','stroke-width':3,'paint-order':'stroke'}); b.textContent='△ '+pk[1]; svg.appendChild(b);
  });
  var north=el('text',{x:612,y:440,'font-size':12,fill:'#9db4cc'}); north.textContent='↑ 北'; svg.appendChild(north);
 })();
@@ -215,21 +236,17 @@ render(); paint(0);
 })();
 </script>
 </section>
-<section class="sea-room exp-shell" id="chapter-desk" aria-labelledby="chapter-title" data-coast>
-<header class="exp-heading"><div><span class="exp-coordinate">02 / 四站，走到西端</span><h2 id="chapter-title">开到路的尽头。</h2></div><p>拖动路线或点选一站。地形上会走到同一个位置，画面和停靠提示一起换。</p></header>
-<div class="sea-spread">
- <figure class="sea-photo"><img src="../../assets/e10/hamnoy-hd.webp" alt="哈姆诺伊渔村与海峡" width="1920" height="1040" loading="lazy"><figcaption><span data-coast-camera>01 / CAM</span><span data-coast-credit>实拍 · Henrique Pinto</span></figcaption></figure>
- <div class="sea-map"><div class="sea-map-label"><span>罗弗敦南段</span><span>↑ N</span></div>
-  <svg viewBox="195 115 470 490" role="img" aria-label="哈姆诺伊到奥镇的 E10 公路与罗弗敦海岸地形">
-   <image href="../../assets/e10/lofoten-relief.webp" width="960" height="650" opacity=".82"/><path d="M589.68,172.29 L578.84,173.04 L573.7,175.62 L570.11,181.08 L565.49,193.89 L564.05,195.57 L562.61,196.2 L559.45,196.28 L555.14,194.67 L550.68,194.31 L545.7,192.76 L536.17,191.9 L531.03,190.28 L527.68,188.33 L526.01,188.21 L523.32,189.67 L520.41,195.14 L514.55,197.7 L509.62,204.42 L504.46,208.35 L499.58,209.23 L495.9,207.46 L492.08,206.9 L487.39,209.64 L485.25,210.09 L482.52,208.81 L479.55,208.39 L475.82,206.09 L473.17,205.48 L471.23,206.23 L467.3,210.17 L463.24,217.79 L462.62,220.96 L463.16,222.55 L466.17,226.13 L467.5,228.73 L466.54,235.17 L468.23,240.42 L467.91,246.22 L468.41,248.68 L469.54,250.99 L471.21,252.83 L482.69,260.45 L487.42,272.17 L492.54,271.43 L495.67,270.08 L499.85,264.31 L500.31,261.29 L498.34,249.7 L501.01,244.49 L502.17,243.94 L501.01,244.49 L498.34,249.7 L500.31,261.29 L499.85,264.31 L495.67,270.08 L492.54,271.43 L487.42,272.17 L487.67,275.51 L485.91,287.61 L476.94,298.27 L475.53,301.37 L475.41,304.79 L476.64,309.56 L476.43,315.77 L479.87,323.49 L482.92,328.75 L483.91,332.66 L483.52,336.31 L481.62,342.88 L480.96,348.57 L479.9,351.16 L467.28,365.13 L460.74,373.6 L458.97,375.09 L455.09,375.65 L448.52,372.98 L444.29,372.93 L416.07,386.2 L414.08,388.05 L412.64,390.35 L410.95,398.02 L409.67,401.09 L400.99,415.22 L395.67,422.6 L393.51,424.11 L390.98,424.87 L382.71,424.27 L378.82,424.89 L374.64,426.9 L371.46,429.88 L366.63,436.46 L366.25,438.44 L368.6,443.18 L371.78,446.79 L372.42,451.24 L373.5,451.85 L375.9,452.01 L376.6,452.77 L377.31,458.36 L375.88,464.54 L370.09,473.68 L367.03,480.82 L364.15,483.41 L363.13,486.33 L361.73,488.4 L354.95,493.79 L352.88,494.84 L350.19,495.35 L335.85,495.89 L330.23,498.79 L324.03,502.97 L322.77,502.75 L320.48,500.02 L318.4,499.44 L316.68,500.0 L314.35,503.25 L310.66,502.17 L309.9,503.25 L309.69,508.21 L309.0,509.67 L306.97,511.26 L303.36,512.11 L300.99,515.82 L300.79,522.89 L297.55,528.55 L294.9,529.7 L290.47,530.55 L289.28,530.15 L287.23,528.2 L284.28,527.24 L280.97,526.89 L273.52,527.41 L272.02,528.4 L268.19,534.83 L262.94,537.46 L261.59,540.96 L266.53,544.99 L267.44,547.88" class="sea-road-base"/><path d="M589.68,172.29 L578.84,173.04 L573.7,175.62 L570.11,181.08 L565.49,193.89 L564.05,195.57 L562.61,196.2 L559.45,196.28 L555.14,194.67 L550.68,194.31 L545.7,192.76 L536.17,191.9 L531.03,190.28 L527.68,188.33 L526.01,188.21 L523.32,189.67 L520.41,195.14 L514.55,197.7 L509.62,204.42 L504.46,208.35 L499.58,209.23 L495.9,207.46 L492.08,206.9 L487.39,209.64 L485.25,210.09 L482.52,208.81 L479.55,208.39 L475.82,206.09 L473.17,205.48 L471.23,206.23 L467.3,210.17 L463.24,217.79 L462.62,220.96 L463.16,222.55 L466.17,226.13 L467.5,228.73 L466.54,235.17 L468.23,240.42 L467.91,246.22 L468.41,248.68 L469.54,250.99 L471.21,252.83 L482.69,260.45 L487.42,272.17 L492.54,271.43 L495.67,270.08 L499.85,264.31 L500.31,261.29 L498.34,249.7 L501.01,244.49 L502.17,243.94 L501.01,244.49 L498.34,249.7 L500.31,261.29 L499.85,264.31 L495.67,270.08 L492.54,271.43 L487.42,272.17 L487.67,275.51 L485.91,287.61 L476.94,298.27 L475.53,301.37 L475.41,304.79 L476.64,309.56 L476.43,315.77 L479.87,323.49 L482.92,328.75 L483.91,332.66 L483.52,336.31 L481.62,342.88 L480.96,348.57 L479.9,351.16 L467.28,365.13 L460.74,373.6 L458.97,375.09 L455.09,375.65 L448.52,372.98 L444.29,372.93 L416.07,386.2 L414.08,388.05 L412.64,390.35 L410.95,398.02 L409.67,401.09 L400.99,415.22 L395.67,422.6 L393.51,424.11 L390.98,424.87 L382.71,424.27 L378.82,424.89 L374.64,426.9 L371.46,429.88 L366.63,436.46 L366.25,438.44 L368.6,443.18 L371.78,446.79 L372.42,451.24 L373.5,451.85 L375.9,452.01 L376.6,452.77 L377.31,458.36 L375.88,464.54 L370.09,473.68 L367.03,480.82 L364.15,483.41 L363.13,486.33 L361.73,488.4 L354.95,493.79 L352.88,494.84 L350.19,495.35 L335.85,495.89 L330.23,498.79 L324.03,502.97 L322.77,502.75 L320.48,500.02 L318.4,499.44 L316.68,500.0 L314.35,503.25 L310.66,502.17 L309.9,503.25 L309.69,508.21 L309.0,509.67 L306.97,511.26 L303.36,512.11 L300.99,515.82 L300.79,522.89 L297.55,528.55 L294.9,529.7 L290.47,530.55 L289.28,530.15 L287.23,528.2 L284.28,527.24 L280.97,526.89 L273.52,527.41 L272.02,528.4 L268.19,534.83 L262.94,537.46 L261.59,540.96 L266.53,544.99 L267.44,547.88" class="sea-road" pathLength="1" stroke-dasharray="0 1"/><circle cx="589.68" cy="172.29" r="9" class="sea-dot" data-coast-dot="0"/><circle cx="537.2" cy="192.1" r="9" class="sea-dot" data-coast-dot="1"/><circle cx="500.96" cy="244.72" r="9" class="sea-dot" data-coast-dot="2"/><circle cx="267.44" cy="547.88" r="9" class="sea-dot" data-coast-dot="3"/><circle class="sea-cursor" cx="589.68" cy="172.29" r="12"/>
-  </svg>
-  <a href="../../e10.html#e10">打开道路地图与 3D 地形 ↗</a>
- </div>
-</div>
-<div class="sea-control exp-ui"><label for="coast-range">拖动沿岸路线</label><input id="coast-range" type="range" min="0" max="300" value="0" step="1" aria-valuetext="第 1 站 哈姆诺伊"><div class="sea-stations" role="group" aria-label="E10 停靠站"><button type="button" data-coast-stop="0" aria-pressed="true"><span>01</span><b>哈姆诺伊</b><small>HAMNØY</small></button><button type="button" data-coast-stop="1" aria-pressed="false"><span>02</span><b>萨克里索伊</b><small>SAKRISØY</small></button><button type="button" data-coast-stop="2" aria-pressed="false"><span>03</span><b>雷讷</b><small>REINE</small></button><button type="button" data-coast-stop="3" aria-pressed="false"><span>04</span><b>奥镇 Å</b><small>Å I LOFOTEN</small></button></div></div>
-<div class="sea-note" aria-live="polite"><div><span class="exp-coordinate" data-coast-index>01 / HAMNØY</span><h3 data-coast-name>哈姆诺伊</h3><p data-coast-description>公路过桥，红色渔屋沿岸排开。这一站先找到海与山之间那条窄窄的通道。</p></div><aside><span>停靠前看一眼</span><p data-coast-advice>拍桥和渔村时使用合法停车处，不在桥面或窄路停车。</p><a class="exp-text-link" href="#no-route">看挪威完整行程 ↗</a></aside></div>
+<section class="sea-room exp-shell" id="chapter-desk" aria-labelledby="chapter-title">
+<header class="exp-heading"><div><span class="exp-coordinate">02 / 四站，走到西端</span><h2 id="chapter-title">开到路的尽头。</h2></div><p>拖动路线或点选一站。地形上会走到同一个位置，画面和停靠提示一起换。路线探索已统一在上方<a href="#lofoten-route-v2">「沿 E10，把四站一针一线缝完」</a>一处，本节保留四站的停靠说明。</p></header>
+<ol class="coast-static">
+<li><span class="exp-coordinate">01 / HAMNØY</span><h3>哈姆诺伊</h3><p>公路过桥，红色渔屋沿岸排开。这一站先找到海与山之间那条窄窄的通道。</p><p class="coast-advice"><b>停靠前看一眼</b>拍桥和渔村时使用合法停车处，不在桥面或窄路停车。</p></li>
+<li><span class="exp-coordinate">02 / SAKRISØY</span><h3>萨克里索伊</h3><p>下一段还是渔村，但房子的颜色变了。沿岸公共通道可以把金色渔屋和峭壁放在同一眼里。</p><p class="coast-advice"><b>停靠前看一眼</b>在公共通道看风景，不进入私人码头或住宅。</p></li>
+<li><span class="exp-coordinate">03 / REINE</span><h3>雷讷</h3><p>山挡住了外海，渔港藏在湾里。先认清海岸和车道，再考虑是不是要安排徒步。</p><p class="coast-advice"><b>停靠前看一眼</b>冬季不走雷讷布林根；可按当天路况考虑公路旁的 Reinehalsen 观景点。</p></li>
+<li><span class="exp-coordinate">04 / Å I LOFOTEN</span><h3>奥镇 Å</h3><p>在 E10 西端，让这段公路停下来。渔村建筑与岸线，就是最后一站。</p><p class="coast-advice"><b>停靠前看一眼</b>核对开放、停车和返程条件，再安排村里的步行。</p></li>
+</ol>
+<div class="coast-static-links"><a href="#lofoten-route-v2">回到上方路线探索 ↑</a><a href="../../e10.html#e10">打开道路地图与 3D 地形 ↗</a><a class="exp-text-link" href="#no-route">看挪威完整行程 ↗</a></div>
 <noscript><p>四站顺序：哈姆诺伊 → 萨克里索伊 → 雷讷 → 奥镇。<a href="#no-route">看完整路线</a>。</p></noscript>
-<details class="exp-credits" id="exp-photo-sources"><summary>摄影出处与授权</summary><p>本专题的大图为实拍，网页版本仅做尺寸、编码和版面裁切。</p><ul><li>雷讷湾 · <a href="https://commons.wikimedia.org/wiki/File:Blick_vom_Reinebringen.jpg">Siegfried Rabanser</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li>哈姆诺伊 · <a href="https://commons.wikimedia.org/wiki/File:Lofoten_-1_Hamn%C3%B8y,_Lofoten,_Norway_2024-08-22_Henrique_Pinto_(Flickr_public_domain).jpg">Henrique Pinto</a> · <a href="https://creativecommons.org/licenses/zero/1.0/">CC0 1.0</a></li><li>萨克里索伊 · <a href="https://commons.wikimedia.org/wiki/File:Sakris%C3%B8y_Lofoten_Islands_tunliweb_landscape.jpg">Svein-Magne Tunli</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li>奥镇 Å · <a href="https://commons.wikimedia.org/wiki/File:%C3%85_i_Lofoten_(28869940126).jpg">Robert Anders</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li></ul></details></section><script id="coast-data" type="application/json">[["哈姆诺伊", "HAMNØY", "../../assets/e10/hamnoy-hd.webp", "哈姆诺伊渔村与海峡", "Henrique Pinto", "公路过桥，红色渔屋沿岸排开。这一站先找到海与山之间那条窄窄的通道。", "拍桥和渔村时使用合法停车处，不在桥面或窄路停车。"], ["萨克里索伊", "SAKRISØY", "../../assets/expedition/sakrisoy.webp", "萨克里索伊岸边的黄色渔屋", "Svein-Magne Tunli", "下一段还是渔村，但房子的颜色变了。沿岸公共通道可以把金色渔屋和峭壁放在同一眼里。", "在公共通道看风景，不进入私人码头或住宅。"], ["雷讷", "REINE", "../../assets/e10/reine-panorama-compact.webp", "从高处望向雷讷湾", "Siegfried Rabanser", "山挡住了外海，渔港藏在湾里。先认清海岸和车道，再考虑是不是要安排徒步。", "冬季不走雷讷布林根；可按当天路况考虑公路旁的 Reinehalsen 观景点。"], ["奥镇 Å", "Å I LOFOTEN", "../../assets/expedition/a.webp", "奥镇 Å 的沿岸建筑和山海", "Robert Anders", "在 E10 西端，让这段公路停下来。渔村建筑与岸线，就是最后一站。", "核对开放、停车和返程条件，再安排村里的步行。"]]</script>
+<details class="exp-credits" id="exp-photo-sources"><summary>摄影出处与授权</summary><p>本专题的大图为实拍，网页版本仅做尺寸、编码和版面裁切。</p><ul><li>雷讷湾 · <a href="https://commons.wikimedia.org/wiki/File:Blick_vom_Reinebringen.jpg">Siegfried Rabanser</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li>哈姆诺伊 · <a href="https://commons.wikimedia.org/wiki/File:Lofoten_-1_Hamn%C3%B8y,_Lofoten,_Norway_2024-08-22_Henrique_Pinto_(Flickr_public_domain).jpg">Henrique Pinto</a> · <a href="https://creativecommons.org/licenses/zero/1.0/">CC0 1.0</a></li><li>萨克里索伊 · <a href="https://commons.wikimedia.org/wiki/File:Sakris%C3%B8y_Lofoten_Islands_tunliweb_landscape.jpg">Svein-Magne Tunli</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li>奥镇 Å · <a href="https://commons.wikimedia.org/wiki/File:%C3%85_i_Lofoten_(28869940126).jpg">Robert Anders</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li></ul></details>
 
 <!-- ===== 国家档案 ===== -->
 <div class="wrap dossier-wrap reveal">
@@ -244,7 +261,7 @@ render(); paint(0);
 </div>
 
 <!-- ===== 页内锚点条 ===== -->
-<aside class="atlas-guide-card" aria-label="罗弗敦快速入口"><div><span>目的地 / 罗弗敦</span><strong>沿着挪威的海岸向西</strong></div><nav aria-label="攻略快速入口"><a href="#no-route">挪威全国行程 <span aria-hidden="true">↓</span></a><a href="#no-plan">交通与住宿 <span aria-hidden="true">↓</span></a><a href="#chapter-desk">E10 四站专题 <span aria-hidden="true">↓</span></a><a href="../../index.html#place-norway" data-atlas-back>回到地图 <span aria-hidden="true">↗</span></a></nav></aside>
+<aside class="atlas-guide-card" aria-label="罗弗敦快速入口"><div><span>目的地 / 罗弗敦</span><strong>沿着挪威的海岸向西</strong></div><nav aria-label="攻略快速入口"><a href="#no-route">挪威全国行程 <span aria-hidden="true">↓</span></a><a href="#no-plan">交通与住宿 <span aria-hidden="true">↓</span></a><a href="#lofoten-route-v2">E10 四站专题 <span aria-hidden="true">↓</span></a><a href="../../index.html#place-norway" data-atlas-back>回到地图 <span aria-hidden="true">↗</span></a></nav></aside>
 <div class="subnav" aria-label="攻略章节导航"><div class="journey-read-rule" aria-hidden="true"></div>
   <div class="subnav-inner">
     <a href="#no-places" data-spy="no-places" class="active">地点</a>

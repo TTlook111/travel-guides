@@ -19,6 +19,23 @@
 <link rel="stylesheet" href="../assets/motion/voyage-guide.css?v=folio-2"><link rel="stylesheet" href="../assets/atlas/tokens.css?v=1">
 <script defer src="../assets/motion/gsap.min.js"></script>
 <script defer src="../assets/motion/voyage-guide.js?v=folio-2"></script>
+<!-- rv2-fix P3-4: hero preload/placeholder + chapter-nav contrast (page-local, no original content removed) -->
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+<style>
+.journey-guide .journey-cover{background-color:#0e1d27}
+.journey-guide .journey-cover .cover-image{background:linear-gradient(135deg,#23404e,#0e2231 55%,#2b4d3a)!important}
+.journey-guide .journey-cover .cover-image img{background:linear-gradient(135deg,#23404e,#0e2231 55%,#2b4d3a);color:transparent}
+.journey-guide .ya-hero-image picture{background:linear-gradient(135deg,#8a7a5c,#4c5a4a 60%,#2e4038)!important}
+.journey-guide .ya-hero-image img{color:transparent}
+.journey-guide .cover-index{background:rgba(7,19,27,.45)}
+.journey-guide .cover-index a{color:#fff8e6!important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.journey-guide .cover-index a span{text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.journey-guide .subnav a{color:#d9e4d4!important}
+.journey-guide .subnav a.active,.journey-guide .subnav a[aria-current="location"]{color:#fff6e7!important}
+.journey-guide .chapter-desk .desk-buttons button:not([aria-pressed="true"]){color:#16242f!important}
+.journey-guide .chapter-desk .desk-buttons button:not([aria-pressed="true"]) .j-mono{color:#3d4f5c!important}
+.journey-guide .chapter-desk .desk-buttons button[aria-pressed="true"]{color:#fff4df!important}
+</style>
 </head>
 <body class="atlas-guide journey-guide" style="--j-accent:#e8bb70">
 <a class="atlas-skip" href="#main">跳到正文</a>
@@ -72,6 +89,32 @@
 @media(max-width:820px){.rv2-ejina-grid{grid-template-columns:1fr}.rv2-ejina-atlas{grid-template-columns:repeat(2,1fr)}.rv2-ejina-info{grid-template-columns:1fr}}
 @media(max-width:480px){.rv2-ejina-atlas{grid-template-columns:1fr}.rv2-ejina-ghost{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.rv2-ejina-photo img{transition:none}}
+
+/* rv2-fix P1-1/P3-5: namespace contrast hardening (!important vs original page title/body/button rules) */
+#route-v2.rv2-ejina{color:#f6ecd9!important}
+#route-v2.rv2-ejina h2,#route-v2.rv2-ejina h3,#route-v2.rv2-ejina .rv2-ejina-name{color:#f6ecd9!important}
+#route-v2.rv2-ejina .rv2-ejina-kicker{color:#ff9a5c!important}
+#route-v2.rv2-ejina .rv2-ejina-sub,#route-v2.rv2-ejina .rv2-ejina-advice{color:#c3d3e4!important}
+#route-v2.rv2-ejina .rv2-ejina-story{color:#f0e6d2!important}
+#route-v2.rv2-ejina .rv2-ejina-map-head,#route-v2.rv2-ejina .rv2-ejina-legend,#route-v2.rv2-ejina .rv2-ejina-note,#route-v2.rv2-ejina .rv2-ejina-progress,#route-v2.rv2-ejina .rv2-ejina-credit{color:#b8cadd!important}
+#route-v2.rv2-ejina .rv2-ejina-roman{color:#ffd9bd!important;text-shadow:0 1px 3px rgba(4,14,26,.8)}
+#route-v2.rv2-ejina .rv2-ejina-name{text-shadow:0 1px 4px rgba(4,14,26,.85)}
+#route-v2.rv2-ejina .rv2-ejina-info dt{color:#b8cadd!important}
+#route-v2.rv2-ejina .rv2-ejina-info dd{color:#f6ecd9!important}
+#route-v2.rv2-ejina .rv2-ejina-tags span{color:#ffd9bd!important;border-color:rgba(255,154,92,.65)!important}
+#route-v2.rv2-ejina .rv2-ejina-btn{background:#c6531a!important;color:#fff!important;font-weight:700}
+#route-v2.rv2-ejina .rv2-ejina-btn.ghost,#route-v2.rv2-ejina .rv2-ejina-btn-ghost{background:transparent!important;border:1px solid rgba(246,236,217,.55)!important;color:#f6ecd9!important}
+#route-v2.rv2-ejina .rv2-ejina-btn:disabled{background:#5a6570!important;color:#d3dae0!important;border-color:transparent!important;opacity:.55!important;filter:grayscale(1);cursor:not-allowed!important;box-shadow:none!important}
+#route-v2.rv2-ejina .rv2-ejina-atlas button{color:#f6ecd9!important;background:rgba(255,255,255,.05)!important}
+#route-v2.rv2-ejina .rv2-ejina-atlas .no,#route-v2.rv2-ejina .rv2-ejina-atlas-no{color:#ff9a5c!important}
+#route-v2.rv2-ejina .rv2-ejina-atlas .nm,#route-v2.rv2-ejina .rv2-ejina-atlas-nm{color:#f6ecd9!important}
+#route-v2.rv2-ejina .rv2-ejina-atlas .ln,#route-v2.rv2-ejina .rv2-ejina-atlas-ln{color:#b8cadd!important}
+#route-v2.rv2-ejina .rv2-ejina-photo{background:linear-gradient(135deg,#1d3a4a,#0a2038 60%,#274b3a)!important}
+#route-v2.rv2-ejina .rv2-ejina-atlas img{background:linear-gradient(135deg,#1d3a4a,#0a2038)}
+#route-v2.rv2-ejina .rv2-ejina-ghost{color:rgba(246,236,217,.52)!important;-webkit-text-stroke:1.5px rgba(6,18,28,.55);text-shadow:0 1px 0 rgba(6,18,28,.45),0 0 18px rgba(6,18,28,.35);background:linear-gradient(rgba(6,18,28,.30),rgba(6,18,28,.12));border-radius:12px;padding:2px 12px;line-height:1.05;right:10px;top:10px}
+#route-v2.rv2-ejina svg text{fill:#b8cadd!important;paint-order:stroke;stroke:rgba(5,16,28,.55);stroke-width:3px;stroke-linejoin:round}
+#route-v2.rv2-ejina svg g[role="button"] text{fill:#f6ecd9!important}
+#route-v2.rv2-ejina svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-ejina-wrap">
  <div class="rv2-ejina-kicker">Ejina · Juyanhai → Badaoqiao · Route Explorer</div>
@@ -80,7 +123,7 @@
  <div class="rv2-ejina-grid">
   <div class="rv2-ejina-card">
    <div class="rv2-ejina-map-head"><span>达来呼布镇为圆心 · 居延海 + 黑城 + 胡杨林</span><span>示意 · 非导航</span></div>
-   <svg id="rv2-ejina-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：居延海日出、黑城遗址 · 怪树林、二道桥 · 倒影林、四道桥 · 英雄林、七道桥 · 梦境林、八道桥 · 沙海王国"><rect width="640" height="460" rx="12" fill="#0a2038"/><ellipse cx="505" cy="82" rx="105" ry="46" fill="#2c5f74" opacity=".8"/><path d="M0 235 C130 205 230 250 360 222 C480 198 560 228 640 205" fill="none" stroke="#5b8fa8" stroke-width="12" stroke-linecap="round" opacity=".5"/><path d="M0 460 L0 360 C120 320 210 385 330 350 C460 312 550 375 640 335 L640 460 Z" fill="#4a3a22"/><path d="M430 460 C480 385 560 360 640 395 L640 460 Z M520 300 C570 262 615 268 640 292 L640 360 C590 330 550 330 520 300 Z" fill="#6b5327" opacity=".85"/><text x="452" y="86" fill="#cfe3ee" font-size="13">居延海（示意）</text><text x="24" y="222" fill="#9db4cc" font-size="12">黑河 · 额济纳河（示意）</text><text x="545" y="440" fill="#e8cf9a" font-size="12">巴丹吉林边缘（示意）</text></svg>
+   <svg id="rv2-ejina-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：居延海日出、黑城遗址 · 怪树林、二道桥 · 倒影林、四道桥 · 英雄林、七道桥 · 梦境林、八道桥 · 沙海王国"><rect width="640" height="460" rx="12" fill="#0a2038"/><ellipse cx="505" cy="82" rx="105" ry="46" fill="#2c5f74" opacity=".8"/><path d="M0 235 C130 205 230 250 360 222 C480 198 560 228 640 205" fill="none" stroke="#5b8fa8" stroke-width="12" stroke-linecap="round" opacity=".5"/><path d="M0 460 L0 360 C120 320 210 385 330 350 C460 312 550 375 640 335 L640 460 Z" fill="#4a3a22"/><path d="M430 460 C480 385 560 360 640 395 L640 460 Z M520 300 C570 262 615 268 640 292 L640 360 C590 330 550 330 520 300 Z" fill="#6b5327" opacity=".85"/><text x="536" y="78" fill="#cfe3ee" font-size="13">居延海（示意）</text><text x="24" y="258" fill="#9db4cc" font-size="12">黑河 · 额济纳河（示意）</text><text x="512" y="440" fill="#e8cf9a" font-size="12">巴丹吉林边缘（示意）</text></svg>
    <div class="rv2-ejina-legend"><span>— 已缝好的路（橙）</span><span>┄ 还没缝的路（灰）</span><span>点地图上的号码也能跳站</span></div>
   </div>
   <div class="rv2-ejina-card">

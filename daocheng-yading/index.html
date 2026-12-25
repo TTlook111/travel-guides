@@ -19,6 +19,23 @@
 <link rel="stylesheet" href="../assets/motion/voyage-guide.css?v=folio-2"><link rel="stylesheet" href="../assets/atlas/tokens.css?v=1">
 <script defer src="../assets/motion/gsap.min.js"></script>
 <script defer src="../assets/motion/voyage-guide.js?v=folio-2"></script>
+<!-- rv2-fix P3-4: hero preload/placeholder + chapter-nav contrast (page-local, no original content removed) -->
+<link rel="preload" as="image" href="../assets/expedition/yading.webp" imagesrcset="../assets/expedition/yading-compact.webp 740w, ../assets/expedition/yading.webp 2560w" imagesizes="(max-width:740px) 100vw, 60vw" fetchpriority="high">
+<style>
+.journey-guide .journey-cover{background-color:#0e1d27}
+.journey-guide .journey-cover .cover-image{background:linear-gradient(135deg,#23404e,#0e2231 55%,#2b4d3a)!important}
+.journey-guide .journey-cover .cover-image img{background:linear-gradient(135deg,#23404e,#0e2231 55%,#2b4d3a);color:transparent}
+.journey-guide .ya-hero-image picture{background:linear-gradient(135deg,#8a7a5c,#4c5a4a 60%,#2e4038)!important}
+.journey-guide .ya-hero-image img{color:transparent}
+.journey-guide .cover-index{background:rgba(7,19,27,.45)}
+.journey-guide .cover-index a{color:#fff8e6!important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.journey-guide .cover-index a span{text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.journey-guide .subnav a{color:#d9e4d4!important}
+.journey-guide .subnav a.active,.journey-guide .subnav a[aria-current="location"]{color:#fff6e7!important}
+.journey-guide .chapter-desk .desk-buttons button:not([aria-pressed="true"]){color:#16242f!important}
+.journey-guide .chapter-desk .desk-buttons button:not([aria-pressed="true"]) .j-mono{color:#3d4f5c!important}
+.journey-guide .chapter-desk .desk-buttons button[aria-pressed="true"]{color:#fff4df!important}
+</style>
 </head>
 <body class="atlas-guide journey-guide expedition-page expedition-yading" style="--j-accent:#e6ac78">
 <!-- ===== 导航 ===== -->
@@ -86,6 +103,32 @@
 .rv2-yd-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
 @media(max-width:820px){.rv2-yd-grid{grid-template-columns:1fr}.rv2-yd-atlas{grid-template-columns:repeat(2,1fr)}.rv2-yd-info{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rv2-yd-photo img{transition:none}}
+
+/* rv2-fix P1-1/P3-5: namespace contrast hardening (!important vs original page title/body/button rules) */
+#route-v2.rv2-yd{color:#f6ecd9!important}
+#route-v2.rv2-yd h2,#route-v2.rv2-yd h3,#route-v2.rv2-yd .rv2-yd-name{color:#f6ecd9!important}
+#route-v2.rv2-yd .rv2-yd-kicker{color:#ff9a5c!important}
+#route-v2.rv2-yd .rv2-yd-sub,#route-v2.rv2-yd .rv2-yd-advice{color:#c3d3e4!important}
+#route-v2.rv2-yd .rv2-yd-story{color:#f0e6d2!important}
+#route-v2.rv2-yd .rv2-yd-map-head,#route-v2.rv2-yd .rv2-yd-legend,#route-v2.rv2-yd .rv2-yd-note,#route-v2.rv2-yd .rv2-yd-progress,#route-v2.rv2-yd .rv2-yd-credit{color:#b8cadd!important}
+#route-v2.rv2-yd .rv2-yd-roman{color:#ffd9bd!important;text-shadow:0 1px 3px rgba(4,14,26,.8)}
+#route-v2.rv2-yd .rv2-yd-name{text-shadow:0 1px 4px rgba(4,14,26,.85)}
+#route-v2.rv2-yd .rv2-yd-info dt{color:#b8cadd!important}
+#route-v2.rv2-yd .rv2-yd-info dd{color:#f6ecd9!important}
+#route-v2.rv2-yd .rv2-yd-tags span{color:#ffd9bd!important;border-color:rgba(255,154,92,.65)!important}
+#route-v2.rv2-yd .rv2-yd-btn{background:#c6531a!important;color:#fff!important;font-weight:700}
+#route-v2.rv2-yd .rv2-yd-btn.ghost,#route-v2.rv2-yd .rv2-yd-btn-ghost{background:transparent!important;border:1px solid rgba(246,236,217,.55)!important;color:#f6ecd9!important}
+#route-v2.rv2-yd .rv2-yd-btn:disabled{background:#5a6570!important;color:#d3dae0!important;border-color:transparent!important;opacity:.55!important;filter:grayscale(1);cursor:not-allowed!important;box-shadow:none!important}
+#route-v2.rv2-yd .rv2-yd-atlas button{color:#f6ecd9!important;background:rgba(255,255,255,.05)!important}
+#route-v2.rv2-yd .rv2-yd-atlas .no,#route-v2.rv2-yd .rv2-yd-atlas-no{color:#ff9a5c!important}
+#route-v2.rv2-yd .rv2-yd-atlas .nm,#route-v2.rv2-yd .rv2-yd-atlas-nm{color:#f6ecd9!important}
+#route-v2.rv2-yd .rv2-yd-atlas .ln,#route-v2.rv2-yd .rv2-yd-atlas-ln{color:#b8cadd!important}
+#route-v2.rv2-yd .rv2-yd-photo{background:linear-gradient(135deg,#1d3a4a,#0a2038 60%,#274b3a)!important}
+#route-v2.rv2-yd .rv2-yd-atlas img{background:linear-gradient(135deg,#1d3a4a,#0a2038)}
+#route-v2.rv2-yd .rv2-yd-ghost{color:rgba(246,236,217,.52)!important;-webkit-text-stroke:1.5px rgba(6,18,28,.55);text-shadow:0 1px 0 rgba(6,18,28,.45),0 0 18px rgba(6,18,28,.35);background:linear-gradient(rgba(6,18,28,.30),rgba(6,18,28,.12));border-radius:12px;padding:2px 12px;line-height:1.05;right:10px;top:10px}
+#route-v2.rv2-yd svg text{fill:#b8cadd!important;paint-order:stroke;stroke:rgba(5,16,28,.55);stroke-width:3px;stroke-linejoin:round}
+#route-v2.rv2-yd svg g[role="button"] text{fill:#f6ecd9!important}
+#route-v2.rv2-yd svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-yd-wrap">
  <div class="rv2-yd-kicker">Yading / Two Trails · Route Explorer</div>
@@ -95,21 +138,21 @@
   <div class="rv2-yd-card">
    <div class="rv2-yd-map-head"><span>进山线 · 冲古草甸分岔</span><span>三神山与海子为简化轮廓 · 示意 · 非导航</span></div>
    <svg viewBox="0 0 640 460" role="img" aria-label="路线示意图：冲古寺 · 冲古草甸、珍珠海、洛绒牛场、长线垭口、牛奶海 · 五色海">
-    <defs><mask id="rv2-yd-mask"><path id="rv2-yd-reveal" d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></mask></defs>
+    <defs><mask id="rv2-yd-mask"><path id="rv2-yd-reveal" d="M205 285 C185 268 165 250 150 232 C168 272 182 318 238 330 C278 338 312 322 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></mask></defs>
     <rect width="640" height="460" rx="12" fill="#173a3a"/>
     <path d="M40 400 L120 300 L210 340 L300 260 L400 320 L500 250 L600 340 L610 430 L40 430 Z" fill="#2c4a3a" stroke="rgba(246,236,217,.3)"/>
 <path d="M95 210 L150 105 L205 210 M250 215 L320 85 L390 215 M430 225 L495 115 L560 225" fill="none" stroke="rgba(246,236,217,.7)" stroke-width="2.5" stroke-linejoin="round"/>
 <path d="M132 140 L150 105 L168 140 M300 122 L320 85 L340 122 M478 148 L495 115 L512 148" fill="rgba(246,236,217,.85)"/>
 <text x="118" y="92" font-size="13" fill="#cfe3d4">仙乃日</text><text x="288" y="72" font-size="13" fill="#cfe3d4">央迈勇</text><text x="462" y="102" font-size="13" fill="#cfe3d4">夏诺多吉</text>
 <ellipse cx="150" cy="238" rx="30" ry="10" fill="#173a3a"/><ellipse cx="520" cy="392" rx="34" ry="11" fill="#173a3a"/>
-<text x="70" y="300" font-size="12" fill="#9db4cc">短线 · 珍珠海</text><text x="380" y="292" font-size="12" fill="#9db4cc">长线 · 次日</text>
-    <path d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="rgba(157,180,204,.75)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="52" y="308" font-size="12" fill="#9db4cc">短线 · 珍珠海</text><text x="380" y="292" font-size="12" fill="#9db4cc">长线 · 次日</text>
+    <path d="M205 285 C185 268 165 250 150 232 C168 272 182 318 238 330 C278 338 312 322 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="rgba(157,180,204,.75)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
     <g mask="url(#rv2-yd-mask)">
-      <path id="rv2-yd-done" d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#f2762e" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#ffd9bd" stroke-width="1.6" stroke-dasharray="9 7" stroke-linecap="round"/>
+      <path id="rv2-yd-done" d="M205 285 C185 268 165 250 150 232 C168 272 182 318 238 330 C278 338 312 322 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#f2762e" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M205 285 C185 268 165 250 150 232 C168 272 182 318 238 330 C278 338 312 322 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#ffd9bd" stroke-width="1.6" stroke-dasharray="9 7" stroke-linecap="round"/>
     </g>
     <circle id="rv2-yd-needle" r="6" fill="#fff" stroke="#f2762e" stroke-width="3"/>
-    <g class="rv2-yd-pin" data-i="0" tabindex="0" role="button" aria-label="跳到第 1 站 冲古寺 · 冲古草甸"><circle cx="205" cy="285" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="205" y="289" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">1</text><text x="87" y="295" font-size="13" fill="#f6ecd9">冲古寺 · 冲古草甸</text></g><g class="rv2-yd-pin" data-i="1" tabindex="0" role="button" aria-label="跳到第 2 站 珍珠海"><circle cx="150" cy="232" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="150" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">2</text><text x="130" y="208" font-size="13" fill="#f6ecd9">珍珠海</text></g><g class="rv2-yd-pin" data-i="2" tabindex="0" role="button" aria-label="跳到第 3 站 洛绒牛场"><circle cx="335" cy="300" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="335" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">3</text><text x="295" y="334" font-size="13" fill="#f6ecd9">洛绒牛场</text></g><g class="rv2-yd-pin" data-i="3" tabindex="0" role="button" aria-label="跳到第 4 站 长线垭口"><circle cx="435" cy="345" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="435" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">4</text><text x="405" y="323" font-size="13" fill="#f6ecd9">长线垭口</text></g><g class="rv2-yd-pin" data-i="4" tabindex="0" role="button" aria-label="跳到第 5 站 牛奶海 · 五色海"><circle cx="520" cy="388" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="520" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">5</text><text x="392" y="396" font-size="13" fill="#f6ecd9">牛奶海 · 五色海</text></g>
+    <g class="rv2-yd-pin" data-i="0" tabindex="0" role="button" aria-label="跳到第 1 站 冲古寺 · 冲古草甸"><circle cx="205" cy="285" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="205" y="289" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">1</text><text x="228" y="276" font-size="13" fill="#f6ecd9">冲古寺 · 冲古草甸</text></g><g class="rv2-yd-pin" data-i="1" tabindex="0" role="button" aria-label="跳到第 2 站 珍珠海"><circle cx="150" cy="232" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="150" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">2</text><text x="130" y="208" font-size="13" fill="#f6ecd9">珍珠海</text></g><g class="rv2-yd-pin" data-i="2" tabindex="0" role="button" aria-label="跳到第 3 站 洛绒牛场"><circle cx="335" cy="300" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="335" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">3</text><text x="306" y="342" font-size="13" fill="#f6ecd9">洛绒牛场</text></g><g class="rv2-yd-pin" data-i="3" tabindex="0" role="button" aria-label="跳到第 4 站 长线垭口"><circle cx="435" cy="345" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="435" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">4</text><text x="408" y="316" font-size="13" fill="#f6ecd9">长线垭口</text></g><g class="rv2-yd-pin" data-i="4" tabindex="0" role="button" aria-label="跳到第 5 站 牛奶海 · 五色海"><circle cx="520" cy="388" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="520" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">5</text><text x="380" y="420" font-size="13" fill="#f6ecd9">牛奶海 · 五色海</text></g>
     <g font-size="12" fill="#f6ecd9"><path d="M604 52 L612 26 L620 52 L612 44 Z" fill="#f2762e"/><text x="606" y="68">N ↑</text></g>
     <g stroke="#9db4cc" stroke-width="2"><path d="M36 428 H116"/><path d="M36 422 V434 M76 422 V434 M116 422 V434"/></g>
     <text x="36" y="446" font-size="11" fill="#9db4cc">比例示意 · 示意 · 非导航</text>
