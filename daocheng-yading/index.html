@@ -38,6 +38,167 @@
     <div class="ya-ruler" aria-hidden="true"><span>5958</span><span>4500</span><span>3900</span><span>2900</span><small>m</small></div>
   </div>
 </header>
+<!-- ===== 路线探索 route-v2（yd，自包含，勿删原内容） ===== -->
+<section class="rv2-yd" id="route-v2" aria-label="路线探索">
+<style>
+.rv2-yd{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#14201c,#1c2f28);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-yd *{box-sizing:border-box}
+.rv2-yd-wrap{max-width:1180px;margin:0 auto}
+.rv2-yd-kicker{letter-spacing:.28em;font-size:11px;color:var(--orange);text-transform:uppercase}
+.rv2-yd h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px;line-height:1.25}
+.rv2-yd-sub{color:var(--muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-yd-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-yd-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-yd-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-yd svg{width:100%;height:auto;display:block}
+.rv2-yd-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.rv2-yd-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-yd-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-yd-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-yd-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-yd-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-yd-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-yd-credit{font-size:11px;color:var(--muted)}
+.rv2-yd-story{line-height:1.85;color:#e8dfca}
+.rv2-yd-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-yd-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-yd-info dt{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.rv2-yd-info dd{margin:4px 0 0;font-size:14px;line-height:1.6}
+.rv2-yd-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-yd-advice{color:var(--muted);font-size:13px;line-height:1.75;border-left:3px solid var(--orange);padding-left:12px}
+.rv2-yd-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-yd-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-yd-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--cream)}
+.rv2-yd-btn:disabled{opacity:.4;cursor:default}
+.rv2-yd-slider{flex:1;min-width:180px;accent-color:var(--orange);height:28px}
+.rv2-yd-progress{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px}
+.rv2-yd-atlas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.rv2-yd-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-yd-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-yd-atlas-body{display:block;padding:12px 14px}
+.rv2-yd-atlas .no{color:var(--orange);letter-spacing:.24em;font-size:11px}
+.rv2-yd-atlas .nm{display:block;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-yd-atlas .ln{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.rv2-yd-atlas button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.rv2-yd-pin{cursor:pointer}
+.rv2-yd-pin:focus{outline:none}
+.rv2-yd-pin:focus circle{stroke:#fff;stroke-width:3}
+.rv2-yd-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-yd-grid{grid-template-columns:1fr}.rv2-yd-atlas{grid-template-columns:repeat(2,1fr)}.rv2-yd-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-yd-photo img{transition:none}}
+</style>
+<div class="rv2-yd-wrap">
+ <div class="rv2-yd-kicker">Yading / Two Trails · Route Explorer</div>
+ <h2>在冲古分岔，一针短线、一针长线。</h2>
+ <p class="rv2-yd-sub">按攻略 Day 3 短线、Day 4 长线的顺序走：冲古寺 → 珍珠海（短线终点）→ 次日洛绒牛场 → 长线垭口 → 牛奶海 · 五色海。珍珠海与洛绒牛场是两天的分岔，不是同日直达。</p>
+ <div class="rv2-yd-grid">
+  <div class="rv2-yd-card">
+   <div class="rv2-yd-map-head"><span>进山线 · 冲古草甸分岔</span><span>三神山与海子为简化轮廓 · 示意 · 非导航</span></div>
+   <svg viewBox="0 0 640 460" role="img" aria-label="路线示意图：冲古寺 · 冲古草甸、珍珠海、洛绒牛场、长线垭口、牛奶海 · 五色海">
+    <defs><mask id="rv2-yd-mask"><path id="rv2-yd-reveal" d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></mask></defs>
+    <rect width="640" height="460" rx="12" fill="#173a3a"/>
+    <path d="M40 400 L120 300 L210 340 L300 260 L400 320 L500 250 L600 340 L610 430 L40 430 Z" fill="#2c4a3a" stroke="rgba(246,236,217,.3)"/>
+<path d="M95 210 L150 105 L205 210 M250 215 L320 85 L390 215 M430 225 L495 115 L560 225" fill="none" stroke="rgba(246,236,217,.7)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M132 140 L150 105 L168 140 M300 122 L320 85 L340 122 M478 148 L495 115 L512 148" fill="rgba(246,236,217,.85)"/>
+<text x="118" y="92" font-size="13" fill="#cfe3d4">仙乃日</text><text x="288" y="72" font-size="13" fill="#cfe3d4">央迈勇</text><text x="462" y="102" font-size="13" fill="#cfe3d4">夏诺多吉</text>
+<ellipse cx="150" cy="238" rx="30" ry="10" fill="#173a3a"/><ellipse cx="520" cy="392" rx="34" ry="11" fill="#173a3a"/>
+<text x="70" y="300" font-size="12" fill="#9db4cc">短线 · 珍珠海</text><text x="380" y="292" font-size="12" fill="#9db4cc">长线 · 次日</text>
+    <path d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="rgba(157,180,204,.75)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <g mask="url(#rv2-yd-mask)">
+      <path id="rv2-yd-done" d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#f2762e" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M205 285 C185 268 165 250 150 232 C190 272 255 292 335 300 C372 315 405 330 435 345 C465 362 495 376 520 388" fill="none" stroke="#ffd9bd" stroke-width="1.6" stroke-dasharray="9 7" stroke-linecap="round"/>
+    </g>
+    <circle id="rv2-yd-needle" r="6" fill="#fff" stroke="#f2762e" stroke-width="3"/>
+    <g class="rv2-yd-pin" data-i="0" tabindex="0" role="button" aria-label="跳到第 1 站 冲古寺 · 冲古草甸"><circle cx="205" cy="285" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="205" y="289" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">1</text><text x="87" y="295" font-size="13" fill="#f6ecd9">冲古寺 · 冲古草甸</text></g><g class="rv2-yd-pin" data-i="1" tabindex="0" role="button" aria-label="跳到第 2 站 珍珠海"><circle cx="150" cy="232" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="150" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">2</text><text x="130" y="208" font-size="13" fill="#f6ecd9">珍珠海</text></g><g class="rv2-yd-pin" data-i="2" tabindex="0" role="button" aria-label="跳到第 3 站 洛绒牛场"><circle cx="335" cy="300" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="335" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">3</text><text x="295" y="334" font-size="13" fill="#f6ecd9">洛绒牛场</text></g><g class="rv2-yd-pin" data-i="3" tabindex="0" role="button" aria-label="跳到第 4 站 长线垭口"><circle cx="435" cy="345" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="435" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">4</text><text x="405" y="323" font-size="13" fill="#f6ecd9">长线垭口</text></g><g class="rv2-yd-pin" data-i="4" tabindex="0" role="button" aria-label="跳到第 5 站 牛奶海 · 五色海"><circle cx="520" cy="388" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="520" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">5</text><text x="392" y="396" font-size="13" fill="#f6ecd9">牛奶海 · 五色海</text></g>
+    <g font-size="12" fill="#f6ecd9"><path d="M604 52 L612 26 L620 52 L612 44 Z" fill="#f2762e"/><text x="606" y="68">N ↑</text></g>
+    <g stroke="#9db4cc" stroke-width="2"><path d="M36 428 H116"/><path d="M36 422 V434 M76 422 V434 M116 422 V434"/></g>
+    <text x="36" y="446" font-size="11" fill="#9db4cc">比例示意 · 示意 · 非导航</text>
+   </svg>
+   <div class="rv2-yd-legend"><span>— 已缝好的路（橙实线带针脚）</span><span>┄ 还没缝的路（灰虚线）</span><span>点地图上的号码也能跳站</span></div>
+  </div>
+  <div class="rv2-yd-card">
+   <div class="rv2-yd-photo"><img id="rv2-yd-photo" src="assets/chonggu-temple.jpg" alt="冲古寺 · 冲古草甸"><span class="rv2-yd-ghost" id="rv2-yd-ghost">001</span>
+    <div class="rv2-yd-cap"><div class="rv2-yd-roman" id="rv2-yd-roman"></div><div class="rv2-yd-name" id="rv2-yd-name"></div><div class="rv2-yd-credit" id="rv2-yd-credit"></div></div></div>
+   <p class="rv2-yd-story" id="rv2-yd-story"></p>
+   <dl class="rv2-yd-info" id="rv2-yd-info"></dl>
+   <div class="rv2-yd-tags" id="rv2-yd-tags"></div>
+   <p class="rv2-yd-advice" id="rv2-yd-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-yd-controls">
+  <button class="rv2-yd-btn ghost" id="rv2-yd-prev" type="button">← 上一站</button>
+  <input class="rv2-yd-slider" id="rv2-yd-slider" type="range" min="0" max="400" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-yd-progress" id="rv2-yd-progress">001 / 005</span>
+  <button class="rv2-yd-btn" id="rv2-yd-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-yd-atlas" id="rv2-yd-atlas" aria-label="沿线图鉴"></div>
+ <p class="rv2-yd-note">冬春封闭：公告所列 2026.11.26–2027.04.15，长线贡嘎措至牛奶海、五色海不开放，长线只供了解。海拔与时长为攻略约数，路线为示意、不能代替导航，出发前核对景区公告。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var STATIONS=[{"name": "冲古寺 · 冲古草甸", "roman": "CHONGGU", "photo": "assets/chonggu-temple.jpg", "credit": "攻略配图（原页注：示意配图）", "story": "短线途经的百年古寺，金顶正对央迈勇雪峰。冲古草甸是高山牧场风光，也是电瓶车与徒步的分界点——两条线在这里分岔。", "stay": "短线途经（见攻略 Day 3）", "best": "见攻略", "transport": "观光车进山至扎灌崩后步行（见攻略）", "tags": ["百年古寺", "冲古草甸", "短长线分界"], "advice": "寺庙内不喧哗、不随意拍照、不触摸法器，绕行顺时针；不要随意拍摄当地僧众。"}, {"name": "珍珠海", "roman": "PEARL LAKE", "photo": "assets/pearl-lake.jpg", "credit": "攻略配图", "story": "卓玛拉措，海拔约 4080 m，碧绿湖面完美倒映仙乃日神山。短线终点，适合老人、亲子、首次上高原的人先适应海拔。", "stay": "短线往返约 2–3 小时（Day 3）", "best": "清晨无风时倒影最静最出片", "transport": "扎灌崩 → 冲古寺 → 冲古草甸 → 珍珠海，往返约 3 km", "tags": ["仙乃日倒影", "短线终点", "适应海拔"], "advice": "路线较短，但仍在高海拔；下午回镇上休息，为第二天长线储备体力。"}, {"name": "洛绒牛场", "roman": "LUORONG PASTURE", "photo": "assets/luorong.jpg", "credit": "攻略配图", "story": "长线电瓶车终点，草甸正面仰望央迈勇。从这里开始徒步，台阶与碎石坡一路向上。", "stay": "长线途经（Day 4，见攻略）", "best": "早出发（攻略建议早 7 点前后入园）", "transport": "电瓶车冲古寺—洛绒牛场往返约 80 元", "tags": ["央迈勇正面", "草甸", "长线徒步起点"], "advice": "赶最早一班观光车进山；高反严重、雨雪大风天气应果断放弃下撤。"}, {"name": "长线垭口", "roman": "HIKE PASS", "photo": "assets/hike-flags.jpg", "credit": "攻略配图", "story": "经幡猎猎的碎石坡之上，牛奶海与五色海在更高处。走过这里，就离圣湖不远了。", "stay": "长线途经（见攻略）", "best": "14:30 前完成上行（攻略截止时间）", "transport": "徒步台阶 / 碎石坡；可骑马一段到舍身崖", "tags": ["五色经幡", "碎石坡", "舍身崖"], "advice": "长线务必早入园赶首班车，14:30 后停止向上放行；雨雪大风天长线湿滑危险，量力而行。"}, {"name": "牛奶海 · 五色海", "roman": "MILK LAKE & FIVE-COLOR LAKE", "photo": "assets/milk-lake.jpg", "credit": "牛奶海实拍 · Izeberg007（原页摄影出处）", "story": "牛奶海（俄绒措）海拔约 4500 m，碧蓝湖水如宝石；再往上 100 m 即五色海（丹增措），海拔约 4700 m，是景区最高点。", "stay": "长线徒步 6–8 小时（Day 4，仅开放期）", "best": "9 月下旬–10 月中旬（攻略最佳时间）", "transport": "洛绒牛场徒步往返约 10 km", "tags": ["双海子", "最高点约 4700 m", "长线终点"], "advice": "公告所列 2026.11.26–2027.04.15 贡嘎措至牛奶海、五色海不开放，不进入封闭区；出现胸闷、呼吸困难立即吸氧并下撤就医。"}];
+var cur=0,prog=0,anim=0,MAX=(STATIONS.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var P="rv2-yd";
+var done=$(P+"-done"),reveal=$(P+"-reveal"),needle=$(P+"-needle"),slider=$(P+"-slider");
+var total=done.getTotalLength();
+function pad(n){return ("00"+n).slice(-3);}
+function render(){
+  var s=STATIONS[cur];
+  var img=$(P+"-photo");img.style.opacity=0;
+  setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  $(P+"-ghost").textContent=pad(cur+1);
+  $(P+"-roman").textContent=pad(cur+1)+" \u00b7 "+s.roman;
+  $(P+"-name").textContent=s.name;
+  $(P+"-credit").textContent=s.credit;
+  $(P+"-story").textContent=s.story;
+  $(P+"-info").innerHTML="<div><dt>停留</dt><dd>"+s.stay+"</dd></div><div><dt>最佳时间</dt><dd>"+s.best+"</dd></div><div><dt>交通</dt><dd>"+s.transport+"</dd></div>";
+  $(P+"-tags").innerHTML=s.tags.map(function(t){return "<span>"+t+"</span>";}).join("");
+  $(P+"-advice").textContent=s.advice;
+  $(P+"-progress").textContent=pad(cur+1)+" / "+pad(STATIONS.length)+" \u00b7 "+s.name;
+  $(P+"-prev").disabled=cur===0;$(P+"-next").disabled=cur===STATIONS.length-1;
+  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);});
+  document.querySelectorAll("#route-v2 ."+P+"-pin circle").forEach(function(c,j){c.setAttribute("fill",j===cur?"#f2762e":"#f6ecd9");});
+}
+function paint(p){
+  prog=p;var frac=MAX?Math.min(1,p/MAX):0;
+  reveal.setAttribute("stroke-dashoffset",String(1000*(1-frac)));
+  var pt=done.getPointAtLength(total*frac);
+  needle.setAttribute("cx",pt.x);needle.setAttribute("cy",pt.y);
+  slider.value=Math.round(p);
+}
+function go(i){
+  cur=Math.max(0,Math.min(STATIONS.length-1,i));render();
+  cancelAnimationFrame(anim);
+  var from=prog,to=cur*100,t0=performance.now();
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){paint(to);return;}
+  (function step(now){var t=Math.min(1,(now-t0)/650);var e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$(P+"-prev").addEventListener("click",function(){go(cur-1);});
+$(P+"-next").addEventListener("click",function(){go(cur+1);});
+slider.addEventListener("input",function(){
+  cancelAnimationFrame(anim);paint(parseFloat(this.value));
+  var i=Math.round(parseFloat(this.value)/100);
+  if(i!==cur){cur=i;render();}
+});
+slider.addEventListener("change",function(){go(Math.round(parseFloat(this.value)/100));});
+document.querySelectorAll("#route-v2 ."+P+"-pin").forEach(function(g){
+  var i=parseInt(g.getAttribute("data-i"),10);
+  g.addEventListener("click",function(){go(i);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i);}});
+});
+var atlas=$(P+"-atlas");
+STATIONS.forEach(function(s,i){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="'+P+'-atlas-body"><span class="no">'+pad(i+1)+" \u00b7 "+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+" \u00b7 "+s.tags.slice(0,2).join(" / ")+"</span></span>";
+  b.addEventListener("click",function(){go(i);document.getElementById("route-v2").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+  atlas.appendChild(b);
+});
+render();paint(0);
+})();
+</script>
+</section>
 <section class="ya-profile exp-shell" id="chapter-desk" aria-labelledby="chapter-title" data-alpine>
   <header class="exp-heading"><div><span class="exp-coordinate">01 / 海拔剖面</span><h2 id="chapter-title">同一个起点。<br>两种走法。</h2></div><p>先比较海拔和体力，再决定去哪。切换路线时，剖面、途中照片和行程要点一起变。</p></header>
   <aside class="exp-status"><strong>冬春封闭</strong><span>公告所列 2026.11.26–2027.04.15，长线贡嘎措至牛奶海、五色海不开放。下方长线只供了解。</span><a href="https://www.513337.com/tourism/news/26004.html">查看景区公告 ↗</a></aside>

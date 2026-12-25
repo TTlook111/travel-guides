@@ -28,6 +28,158 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 04　湖泊</div><h1>九寨沟</h1><div class="j-en">Jiuzhaigou</div><p>沿海子走进彩林。</p><div class="cover-actions"><a class="j-primary" href="#route">看三条沟怎么走 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-jiuzhaigou-guide"><img src="assets/hero.jpg" alt="九寨沟秋季五花海，碧蓝梯湖与金秋彩林雪山" fetchpriority="high"><figcaption><span>四川 / 湖泊</span><span class="j-mono">04 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#overview"><span>01</span>认识九寨</a><a href="#route"><span>02</span>游玩流程</a><a href="#gallery"><span>03</span>沿线风景</a><a href="#seasons"><span>04</span>四季指南</a><a href="#best"><span>05</span>最佳时间</a><a href="#tips"><span>06</span>实用贴士</a></nav></header>
+<!-- ===== 路线探索 v2（自包含 section，模式参考罗弗敦 lv2） ===== -->
+<section class="rv2-jz" id="route-v2" aria-label="沿 Y 字先上后下，把六站一针一线缝完。">
+<style>
+.rv2-jz{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-jz *{box-sizing:border-box}
+.rv2-jz-wrap{max-width:1180px;margin:0 auto}
+.rv2-jz-kicker{letter-spacing:.28em;font-size:11px;color:var(--orange);text-transform:uppercase}
+.rv2-jz h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px}
+.rv2-jz-sub{color:var(--muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-jz-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-jz-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-jz-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-jz svg{width:100%;height:auto;display:block}
+.rv2-jz-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.rv2-jz-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-jz-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-jz-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-jz-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-jz-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-jz-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-jz-credit{font-size:11px;color:var(--muted)}
+.rv2-jz-story{line-height:1.85;color:#e8dfca}
+.rv2-jz-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-jz-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-jz-info dt{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.rv2-jz-info dd{margin:4px 0 0;font-size:14px;line-height:1.6}
+.rv2-jz-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-jz-advice{color:var(--muted);font-size:13px;line-height:1.75;border-left:3px solid var(--orange);padding-left:12px}
+.rv2-jz-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-jz-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-jz-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--cream)}
+.rv2-jz-btn:disabled{opacity:.4;cursor:default}
+.rv2-jz-slider{flex:1;min-width:180px;accent-color:var(--orange);height:28px}
+.rv2-jz-progress{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px}
+.rv2-jz-atlas{display:grid;gap:14px;margin-top:26px}
+.rv2-jz-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-jz-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-jz-atlas-body{display:block;padding:12px 14px}
+.rv2-jz-atlas .no{color:var(--orange);letter-spacing:.24em;font-size:11px}
+.rv2-jz-atlas .nm{display:block;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-jz-atlas .ln{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.rv2-jz-atlas button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.rv2-jz-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-jz-grid{grid-template-columns:1fr}.rv2-jz-atlas{grid-template-columns:repeat(2,1fr)!important}.rv2-jz-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-jz-photo img{transition:none}}
+</style>
+<div class="rv2-jz-wrap">
+ <div class="rv2-jz-kicker">Jiuzhaigou / Y 字三沟 · Route Explorer</div>
+ <h2>沿 Y 字先上后下，把六站一针一线缝完。</h2>
+ <p class="rv2-jz-sub">攻略 Day 2 全天进沟的真实动线：观光车直上日则沟，由高到低走五花海、珍珠滩、镜海；中午诺日朗补给，下午乘车游则查洼沟的长海、五彩池，再沿树正沟看诺日朗瀑布出沟。</p>
+ <div class="rv2-jz-grid">
+  <div class="rv2-jz-card">
+   <div class="rv2-jz-map-head"><span>Y 字三沟 · 日则沟 → 则查洼沟 → 树正沟</span><span>示意 · 非导航</span></div>
+   <svg id="rv2-jz-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：五花海、珍珠滩瀑布、镜海、长海、五彩池、诺日朗瀑布"><rect width="640" height="460" rx="12" fill="#0a2038"/>
+<g fill="none" stroke="rgba(127,178,217,.35)" stroke-width="26" stroke-linecap="round">
+<path d="M520 70 C470 160 420 240 335 330"/><path d="M120 60 C180 150 260 250 335 330"/><path d="M335 330 C330 380 325 415 320 445"/></g>
+<g fill="#28544c" stroke="rgba(246,236,217,.25)"><path d="M60 300 l22 -52 l22 52 Z"/><path d="M540 300 l22 -52 l22 52 Z"/><path d="M470 380 l18 -42 l18 42 Z"/><path d="M120 400 l18 -42 l18 42 Z"/></g>
+<text x="505" y="52" font-size="13" fill="#9db4cc">日则沟（精华段）</text>
+<text x="52" y="52" font-size="13" fill="#9db4cc">则查洼沟（最长最高）</text>
+<text x="345" y="445" font-size="13" fill="#9db4cc">树正沟 → 沟口</text>
+<text x="250" y="315" font-size="12" fill="#9db4cc">三沟交汇</text>
+<g><circle cx="596" cy="52" r="20" fill="none" stroke="rgba(246,236,217,.5)"/><path d="M596 38 L602 56 L596 51 L590 56 Z" fill="#f2762e"/><text x="596" y="30" font-size="12" fill="#f6ecd9" text-anchor="middle">N</text></g></svg>
+   <div class="rv2-jz-legend"><span>— 已缝好的路（橙）</span><span>┄ 还没缝的路（灰）</span><span>点地图上的号码也能跳站</span></div>
+  </div>
+  <div class="rv2-jz-card">
+   <div class="rv2-jz-photo"><img id="rv2-jz-photo" src="assets/wuhuahai.jpg" alt="五花海"><span class="rv2-jz-ghost" id="rv2-jz-ghost">001</span>
+    <div class="rv2-jz-cap"><div class="rv2-jz-roman" id="rv2-jz-roman"></div><div class="rv2-jz-name" id="rv2-jz-name"></div><div class="rv2-jz-credit" id="rv2-jz-credit"></div></div></div>
+   <p class="rv2-jz-story" id="rv2-jz-story"></p>
+   <dl class="rv2-jz-info" id="rv2-jz-info"></dl>
+   <div class="rv2-jz-tags" id="rv2-jz-tags"></div>
+   <p class="rv2-jz-advice" id="rv2-jz-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-jz-controls">
+  <button class="rv2-jz-btn ghost" id="rv2-jz-prev" type="button">← 上一站</button>
+  <input class="rv2-jz-slider" id="rv2-jz-slider" type="range" min="0" max="500" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-jz-progress" id="rv2-jz-progress">001 / 006</span>
+  <button class="rv2-jz-btn" id="rv2-jz-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-jz-atlas" id="rv2-jz-atlas" style="grid-template-columns:repeat(6,1fr)" aria-label="沿线图鉴"></div>
+ <p class="rv2-jz-note">顺序 / 时间摘自下方攻略 Day 2 行程与贴士；地图为示意 · 非导航，沟内统一换乘观光车、私家车不能进沟，开放与预约以景区官方公告为准。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var PTS=[[500, 100], [445, 185], [395, 262], [140, 85], [208, 172], [335, 330]], ROUTE='M500 100 C480 140 462 162 445 185 C428 212 410 238 395 262 C375 292 352 315 335 330 C280 265 205 160 140 85 C165 120 188 148 208 172 C250 228 298 285 335 330', ST=[{"name": "五花海", "roman": "FIVE-FLOWER LAKE", "photo": "assets/wuhuahai.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "九寨沟的招牌，一湖之内呈现宝蓝、翡翠绿、孔雀翎、藏青等千百种色彩。老虎嘴观景台俯瞰全景。", "stay": "Day 2 上午（停留见攻略）", "best": "把最好的晨光留给日则沟", "transport": "观光车直上日则沟，由高到低步行", "tags": ["一湖数色", "老虎嘴观景台", "日则沟精华"], "advice": "第一次来、时间有限，日则沟优先；全景机位在老虎嘴观景台。", "dx": 20, "dy": 4, "anchor": "start"}, {"name": "珍珠滩瀑布", "roman": "PEARL SHOAL FALLS", "photo": "assets/zhenzhutan.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "水流漫过钙华滩溅起亿万「珍珠」，是 86 版《西游记》片头取景地。", "stay": "Day 2 上午（停留见攻略）", "best": "晴天午后易见彩虹（见贴士）", "transport": "沿日则沟栈道下行", "tags": ["钙华滩", "西游记取景地", "叠瀑"], "advice": "木质栈道临水湿滑，穿防滑运动鞋 / 徒步鞋。", "dx": 20, "dy": 4, "anchor": "start"}, {"name": "镜海", "roman": "MIRROR LAKE", "photo": "assets/jinghai.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "清晨无风时湖面如镜，雪峰彩林倒影真假难辨，务必赶早。", "stay": "Day 2 上午（停留见攻略）", "best": "清晨无风时", "transport": "沿日则沟下行至诺日朗一带", "tags": ["倒影如镜", "雪峰彩林", "赶早"], "advice": "贴士提醒把镜海安排在最前面；若二次进沟，可专门补清晨无人的镜海倒影。", "dx": 20, "dy": 16, "anchor": "start"}, {"name": "长海", "roman": "LONG LAKE", "photo": "assets/changhai.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "沟内最大、海拔最高的湖泊（约 3100 m），水面宽阔如镜，远处雪山倒映。", "stay": "Day 2 下午（停留见攻略）", "best": "见攻略（最佳 9 月下旬 – 10 月中旬）", "transport": "中午诺日朗补给后乘车游则查洼沟", "tags": ["最大海子", "海拔约 3100 m", "雪山倒映"], "advice": "在长海放慢脚步、避免剧烈跑跳；头痛胸闷明显时下到低海拔即可缓解。", "dx": -20, "dy": 4, "anchor": "end"}, {"name": "五彩池", "roman": "FIVE-COLOR POND", "photo": "assets/wucaichi.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "面积最小却最艳丽，一池分数色、清澈见底，四季不冻。从长海下行即到。", "stay": "Day 2 下午（停留见攻略）", "best": "四季不冻（见攻略）", "transport": "长海下行即到", "tags": ["最小最艳", "一池分数色", "四季不冻"], "advice": "与长海同在则查洼沟高处，同样放慢脚步；自带干粮热水，诺日朗是唯一餐厅。", "dx": -20, "dy": 4, "anchor": "end"}, {"name": "诺日朗瀑布", "roman": "NUORILANG FALLS", "photo": "assets/nuorilang.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "宽约 270 米，中国最宽的钙华瀑布，三条沟在此交汇。丰水期声如雷鸣、水雾弥漫，晴天午后常能撞见彩虹。", "stay": "Day 2 下午出沟（停留见攻略）", "best": "丰水期 · 晴天午后彩虹", "transport": "沿树正沟看瀑布与群海出沟", "tags": ["中国最宽钙华瀑布", "三沟交汇", "树正沟"], "advice": "诺日朗中午是用餐补给点、旺季排队；门票车票当日有效，二次进沟需另行购票。", "dx": 20, "dy": 20, "anchor": "start"}];
+var cur=0,prog=0,anim=0,MAX=(ST.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var svg=$('rv2-jz-svg'),NS='http://www.w3.org/2000/svg';
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+var defs=el('defs',{}),mask=el('mask',{id:'rv2-jz-mask',maskUnits:'userSpaceOnUse',x:0,y:0,width:640,height:460});
+var maskPath=el('path',{d:ROUTE,fill:'none',stroke:'#fff','stroke-width':10,'stroke-linecap':'round'});
+mask.appendChild(maskPath);defs.appendChild(mask);svg.appendChild(defs);
+svg.appendChild(el('path',{d:ROUTE,fill:'none',stroke:'rgba(157,180,204,.65)','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round'}));
+var done=el('path',{d:ROUTE,fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round',mask:'url(#rv2-jz-mask)'});
+svg.appendChild(done);
+var needle=el('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3});svg.appendChild(needle);
+ST.forEach(function(s,i){
+ var g=el('g',{cursor:'pointer',tabindex:0,role:'button','aria-label':'跳到第 '+(i+1)+' 站 '+s.name});
+ g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+ var t=el('text',{x:PTS[i][0],y:PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});t.textContent=i+1;g.appendChild(t);
+ var lab=el('text',{x:PTS[i][0]+s.dx,y:PTS[i][1]+s.dy,'font-size':13,fill:'#f6ecd9','text-anchor':s.anchor||'start'});lab.textContent=s.name;g.appendChild(lab);
+ g.addEventListener('click',function(){go(i);});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
+ svg.appendChild(g);
+});
+var total=done.getTotalLength();
+function pad(i){return ('00'+(i+1)).slice(-3);}
+function render(){
+ var s=ST[cur],img=$('rv2-jz-photo');
+ img.style.opacity=0;
+ setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+ $('rv2-jz-ghost').textContent=pad(cur);
+ $('rv2-jz-roman').textContent=pad(cur)+' · '+s.roman;
+ $('rv2-jz-name').textContent=s.name;
+ $('rv2-jz-credit').textContent=s.credit;
+ $('rv2-jz-story').textContent=s.story;
+ $('rv2-jz-info').innerHTML='<div><dt>停留</dt><dd>'+s.stay+'</dd></div><div><dt>最佳时间</dt><dd>'+s.best+'</dd></div><div><dt>交通</dt><dd>'+s.transport+'</dd></div>';
+ $('rv2-jz-tags').innerHTML=s.tags.map(function(t){return '<span>'+t+'</span>';}).join('');
+ $('rv2-jz-advice').textContent=s.advice;
+ $('rv2-jz-progress').textContent=pad(cur)+' / '+pad(ST.length-1)+' · '+s.name;
+ $('rv2-jz-prev').disabled=cur===0;$('rv2-jz-next').disabled=cur===ST.length-1;
+ document.querySelectorAll('#rv2-jz-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);});
+}
+function paint(p){
+ prog=p;var L=total*(MAX?p/MAX:0);
+ maskPath.setAttribute('stroke-dasharray',L+' '+(total+10));
+ var pt=done.getPointAtLength(Math.min(total,L));
+ needle.setAttribute('cx',pt.x);needle.setAttribute('cy',pt.y);
+ $('rv2-jz-slider').value=Math.round(p);
+}
+function go(i){
+ cur=Math.max(0,Math.min(ST.length-1,i));render();cancelAnimationFrame(anim);
+ var from=prog,to=cur*100,t0=performance.now();
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paint(to);return;}
+ (function step(now){var t=Math.min(1,(now-t0)/650),e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$('rv2-jz-prev').addEventListener('click',function(){go(cur-1);});
+$('rv2-jz-next').addEventListener('click',function(){go(cur+1);});
+$('rv2-jz-slider').addEventListener('input',function(){cancelAnimationFrame(anim);paint(parseFloat(this.value));var i=Math.round(parseFloat(this.value)/100);if(i!==cur){cur=i;render();}});
+$('rv2-jz-slider').addEventListener('change',function(){go(Math.round(parseFloat(this.value)/100));});
+var atlas=$('rv2-jz-atlas');
+ST.forEach(function(s,i){
+ var b=document.createElement('button');b.type='button';
+ b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="rv2-jz-atlas-body"><span class="no">'+pad(i)+' · '+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
+ b.addEventListener('click',function(){go(i);document.getElementById('route-v2').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+ atlas.appendChild(b);
+});
+render();paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="1"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">04 / 湖泊档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#overview">认识九寨</a> · <a href="#route">游玩流程</a> · <a href="#gallery">沿线风景</a> · <a href="#seasons">四季指南</a> · <a href="#best">最佳时间</a> · <a href="#tips">实用贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>认识九寨</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="true"><span class="j-mono">02</span><span>游玩流程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>沿线风景</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>四季指南</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>实用贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/wuhuahai.jpg" alt="五花海碧蓝翠绿多色湖水与秋日彩林" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>游玩流程</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>先到沟口，再乘观光车沿「Y」字先上后下</h3><p>先看该从哪里进、沿途怎么安排，再决定走哪一段。</p></div><a href="#route">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>九寨沟 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "九寨沟", "chapters": [{"id": "overview", "label": "认识九寨", "title": "一百零八个海子，铺展在「Y」字形的三条沟里", "src": "assets/overview.jpg", "alt": "九寨沟Y字形山谷与层叠海子航拍", "desc": "九寨沟位于四川省阿坝藏族羌族自治州九寨沟县，因沟内九个藏族村寨而得名，是世界自然遗产、世界生物圈保护区与国家 5A 级景区。翠海、叠瀑、彩林、雪峰、藏情、蓝冰并称「九寨六绝」，而水，是…"}, {"id": "route", "label": "游玩流程", "title": "先到沟口，再乘观光车沿「Y」字先上后下", "src": "assets/wuhuahai.jpg", "alt": "五花海碧蓝翠绿多色湖水与秋日彩林", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "gallery", "label": "沿线风景", "title": "除了五花海，沟里还藏着这些不容错过的画面", "src": "assets/nuorilang.jpg", "alt": "诺日朗瀑布秋季宽阔水帘与彩林", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "seasons", "label": "四季指南", "title": "四季皆景，但水色与山林完全不同", "src": "assets/spring.jpg", "alt": "春季野桃花映碧蓝海子与残雪", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "best", "label": "最佳时间", "title": "最佳时间", "src": "assets/best-autumn.jpg", "alt": "秋季九寨沟彩林倒映在碧蓝平静海子中", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "tips", "label": "实用贴士", "title": "门票预约、高原反应与装备清单", "src": "../assets/atlas/stills/04.webp", "alt": "九寨沟秋季五花海，碧蓝梯湖与金秋彩林雪山", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/best-autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 
 <!-- ===== 档案 ===== -->

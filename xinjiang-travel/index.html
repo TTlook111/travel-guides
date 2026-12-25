@@ -28,6 +28,159 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 03　公路</div><h1>新疆</h1><div class="j-en">Xinjiang</div><p>从高山湖泊到古城。</p><div class="cover-actions"><a class="j-primary" href="#flow">挑一条新疆路线 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-xinjiang-travel"><img src="assets/hero-sayram-lake.jpg" alt="赛里木湖碧蓝湖面与远处雪山" fetchpriority="high"><figcaption><span>中国西北 / 公路</span><span class="j-mono">03 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#flow"><span>01</span>流程</a><a href="#region"><span>02</span>区域</a><a href="#season"><span>03</span>四季</a><a href="#calendar"><span>04</span>月历</a><a href="#route"><span>05</span>路线</a><a href="#final"><span>06</span>结论</a><a href="#tips"><span>07</span>贴士</a></nav></header>
+<!-- ===== 路线探索 v2（自包含 section，模式参考罗弗敦 lv2） ===== -->
+<section class="rv2-xj" id="route-v2" aria-label="沿伊犁环线，把五站一针一线缝完。">
+<style>
+.rv2-xj{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-xj *{box-sizing:border-box}
+.rv2-xj-wrap{max-width:1180px;margin:0 auto}
+.rv2-xj-kicker{letter-spacing:.28em;font-size:11px;color:var(--orange);text-transform:uppercase}
+.rv2-xj h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px}
+.rv2-xj-sub{color:var(--muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-xj-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-xj-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-xj-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-xj svg{width:100%;height:auto;display:block}
+.rv2-xj-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.rv2-xj-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-xj-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-xj-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-xj-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-xj-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-xj-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-xj-credit{font-size:11px;color:var(--muted)}
+.rv2-xj-story{line-height:1.85;color:#e8dfca}
+.rv2-xj-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-xj-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-xj-info dt{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.rv2-xj-info dd{margin:4px 0 0;font-size:14px;line-height:1.6}
+.rv2-xj-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-xj-advice{color:var(--muted);font-size:13px;line-height:1.75;border-left:3px solid var(--orange);padding-left:12px}
+.rv2-xj-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-xj-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-xj-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--cream)}
+.rv2-xj-btn:disabled{opacity:.4;cursor:default}
+.rv2-xj-slider{flex:1;min-width:180px;accent-color:var(--orange);height:28px}
+.rv2-xj-progress{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px}
+.rv2-xj-atlas{display:grid;gap:14px;margin-top:26px}
+.rv2-xj-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-xj-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-xj-atlas-body{display:block;padding:12px 14px}
+.rv2-xj-atlas .no{color:var(--orange);letter-spacing:.24em;font-size:11px}
+.rv2-xj-atlas .nm{display:block;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-xj-atlas .ln{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.rv2-xj-atlas button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.rv2-xj-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-xj-grid{grid-template-columns:1fr}.rv2-xj-atlas{grid-template-columns:repeat(2,1fr)!important}.rv2-xj-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-xj-photo img{transition:none}}
+</style>
+<div class="rv2-xj-wrap">
+ <div class="rv2-xj-kicker">Xinjiang / 伊犁环线 · Route Explorer</div>
+ <h2>沿伊犁环线，把五站一针一线缝完。</h2>
+ <p class="rv2-xj-sub">攻略「三条经典环线」中的伊犁环线（夏季首选）：Day 1 乌鲁木齐集合后，赛里木湖 → 霍尔果斯 → 那拉提 → 巴音布鲁克 → 独库公路南下库车，Day 7 返回乌鲁木齐。拖动滑杆或点地图号码一起走。</p>
+ <div class="rv2-xj-grid">
+  <div class="rv2-xj-card">
+   <div class="rv2-xj-map-head"><span>伊犁环线 · 天山北麓至独库南段</span><span>示意 · 非导航</span></div>
+   <svg id="rv2-xj-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：赛里木湖、霍尔果斯 · 霍城薰衣草、那拉提空中草原、巴音布鲁克、独库公路南段 → 库车"><rect width="640" height="460" rx="12" fill="#0a2038"/>
+<path d="M0 300 L90 210 L150 280 L240 180 L310 270 L400 170 L470 260 L560 190 L640 270 L640 460 L0 460 Z" fill="#1d3a52"/>
+<g fill="#28544c" stroke="rgba(246,236,217,.3)"><path d="M210 250 l26 -62 l26 62 Z"/><path d="M370 240 l30 -72 l30 72 Z"/><path d="M520 260 l24 -58 l24 58 Z"/></g>
+<text x="330" y="150" font-size="13" fill="#9db4cc">天 山</text>
+<ellipse cx="110" cy="140" rx="62" ry="26" fill="#17557e" stroke="#7fb2d9"/>
+<text x="110" y="105" font-size="12" fill="#9db4cc" text-anchor="middle">赛里木湖</text>
+<path d="M430 330 C470 310 510 335 555 315" fill="none" stroke="#7fb2d9" stroke-width="3" stroke-linecap="round"/>
+<text x="470" y="356" font-size="12" fill="#9db4cc">开都河</text>
+<text x="40" y="440" font-size="13" fill="#9db4cc">草原 · 戈壁（南段）</text>
+<g><circle cx="596" cy="52" r="20" fill="none" stroke="rgba(246,236,217,.5)"/><path d="M596 38 L602 56 L596 51 L590 56 Z" fill="#f2762e"/><text x="596" y="30" font-size="12" fill="#f6ecd9" text-anchor="middle">N</text></g></svg>
+   <div class="rv2-xj-legend"><span>— 已缝好的路（橙）</span><span>┄ 还没缝的路（灰）</span><span>点地图上的号码也能跳站</span></div>
+  </div>
+  <div class="rv2-xj-card">
+   <div class="rv2-xj-photo"><img id="rv2-xj-photo" src="assets/hero-sayram-lake.jpg" alt="赛里木湖"><span class="rv2-xj-ghost" id="rv2-xj-ghost">001</span>
+    <div class="rv2-xj-cap"><div class="rv2-xj-roman" id="rv2-xj-roman"></div><div class="rv2-xj-name" id="rv2-xj-name"></div><div class="rv2-xj-credit" id="rv2-xj-credit"></div></div></div>
+   <p class="rv2-xj-story" id="rv2-xj-story"></p>
+   <dl class="rv2-xj-info" id="rv2-xj-info"></dl>
+   <div class="rv2-xj-tags" id="rv2-xj-tags"></div>
+   <p class="rv2-xj-advice" id="rv2-xj-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-xj-controls">
+  <button class="rv2-xj-btn ghost" id="rv2-xj-prev" type="button">← 上一站</button>
+  <input class="rv2-xj-slider" id="rv2-xj-slider" type="range" min="0" max="400" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-xj-progress" id="rv2-xj-progress">001 / 005</span>
+  <button class="rv2-xj-btn" id="rv2-xj-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-xj-atlas" id="rv2-xj-atlas" style="grid-template-columns:repeat(5,1fr)" aria-label="沿线图鉴"></div>
+ <p class="rv2-xj-note">里程 / 季节 / 开放时间均摘自下方攻略的伊犁环线与独库公路提示；地图为示意 · 非导航，独库通车时间以当年官方信息为准。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var PTS=[[110, 140], [185, 235], [360, 255], [485, 295], [530, 395]], ROUTE='M110 140 C140 185 160 210 185 235 C245 265 300 250 360 255 C410 260 450 278 485 295 C505 330 518 362 530 395', ST=[{"name": "赛里木湖", "roman": "SAYRAM LAKE", "photo": "assets/hero-sayram-lake.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "环湖看「大西洋最后一滴眼泪」，湖水碧蓝如宝石，6 月湖边野花盛开。", "stay": "Day 2（停留见攻略）", "best": "6 月湖边野花", "transport": "乌鲁木齐出发约 550 km", "tags": ["环湖", "高山湖泊", "野花"], "advice": "新疆一天开 500 km 是常态，别排太满，每天车程控制在 6–8 小时以内。", "dx": 0, "dy": -40, "anchor": "middle"}, {"name": "霍尔果斯 · 霍城薰衣草", "roman": "KHORGOS / LAVENDER", "photo": "assets/summer-lavender.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "经果子沟大桥到霍尔果斯一带，6 月中霍城薰衣草田紫色如海浪。", "stay": "Day 3（停留见攻略）", "best": "6 月中薰衣草盛放", "transport": "赛里木湖出发约 100 km", "tags": ["果子沟大桥", "薰衣草", "伊犁河谷"], "advice": "薰衣草是 6 月限定；旺季（7–9 月）住宿紧张，提前 2–4 周订。", "dx": -20, "dy": 4, "anchor": "end"}, {"name": "那拉提空中草原", "roman": "NALATI GRASSLAND", "photo": "assets/nalati-grassland.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "那拉提空中草原，7–8 月草原全绿，牛羊散布在缓坡上。", "stay": "Day 4（停留见攻略）", "best": "7–8 月草原全绿", "transport": "霍尔果斯出发约 250 km", "tags": ["空中草原", "牛羊缓坡", "夏季首选"], "advice": "昼夜温差可达 15℃ 以上，冲锋衣 + 短袖都要带；紫外线强，做好防晒。", "dx": 0, "dy": -24, "anchor": "middle"}, {"name": "巴音布鲁克", "roman": "BAYANBULAK", "photo": "assets/bayanbulak.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "中国第二大草原，开都河在草原上蜿蜒出九曲十八弯，日落时能看到九个太阳。", "stay": "Day 5（停留见攻略）", "best": "日落时分（九曲十八弯）", "transport": "那拉提出发约 100 km", "tags": ["九曲十八弯", "开都河", "草原日落"], "advice": "把日落留给这一站，当天行程别再往后赶；住宿旺季提前订。", "dx": 20, "dy": -10, "anchor": "start"}, {"name": "独库公路南段 → 库车", "roman": "DUKU HIGHWAY", "photo": "assets/doku-highway.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "沿独库南段往库车，一天经历四季，从草原到雪山到戈壁。纵贯天山脊梁的景观大道。", "stay": "Day 6（停留见攻略）", "best": "仅 6 月中 – 10 月初开放", "transport": "独库南段至库车（里程见攻略）", "tags": ["一天四季", "天山脊梁", "自驾朝圣之路"], "advice": "独库全程 561 km、弯道极多，新手慎驾；沿途无加油站，见站必加满。", "dx": -20, "dy": 4, "anchor": "end"}];
+var cur=0,prog=0,anim=0,MAX=(ST.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var svg=$('rv2-xj-svg'),NS='http://www.w3.org/2000/svg';
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+var defs=el('defs',{}),mask=el('mask',{id:'rv2-xj-mask',maskUnits:'userSpaceOnUse',x:0,y:0,width:640,height:460});
+var maskPath=el('path',{d:ROUTE,fill:'none',stroke:'#fff','stroke-width':10,'stroke-linecap':'round'});
+mask.appendChild(maskPath);defs.appendChild(mask);svg.appendChild(defs);
+svg.appendChild(el('path',{d:ROUTE,fill:'none',stroke:'rgba(157,180,204,.65)','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round'}));
+var done=el('path',{d:ROUTE,fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round',mask:'url(#rv2-xj-mask)'});
+svg.appendChild(done);
+var needle=el('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3});svg.appendChild(needle);
+ST.forEach(function(s,i){
+ var g=el('g',{cursor:'pointer',tabindex:0,role:'button','aria-label':'跳到第 '+(i+1)+' 站 '+s.name});
+ g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+ var t=el('text',{x:PTS[i][0],y:PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});t.textContent=i+1;g.appendChild(t);
+ var lab=el('text',{x:PTS[i][0]+s.dx,y:PTS[i][1]+s.dy,'font-size':13,fill:'#f6ecd9','text-anchor':s.anchor||'start'});lab.textContent=s.name;g.appendChild(lab);
+ g.addEventListener('click',function(){go(i);});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
+ svg.appendChild(g);
+});
+var total=done.getTotalLength();
+function pad(i){return ('00'+(i+1)).slice(-3);}
+function render(){
+ var s=ST[cur],img=$('rv2-xj-photo');
+ img.style.opacity=0;
+ setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+ $('rv2-xj-ghost').textContent=pad(cur);
+ $('rv2-xj-roman').textContent=pad(cur)+' · '+s.roman;
+ $('rv2-xj-name').textContent=s.name;
+ $('rv2-xj-credit').textContent=s.credit;
+ $('rv2-xj-story').textContent=s.story;
+ $('rv2-xj-info').innerHTML='<div><dt>停留</dt><dd>'+s.stay+'</dd></div><div><dt>最佳时间</dt><dd>'+s.best+'</dd></div><div><dt>交通</dt><dd>'+s.transport+'</dd></div>';
+ $('rv2-xj-tags').innerHTML=s.tags.map(function(t){return '<span>'+t+'</span>';}).join('');
+ $('rv2-xj-advice').textContent=s.advice;
+ $('rv2-xj-progress').textContent=pad(cur)+' / '+pad(ST.length-1)+' · '+s.name;
+ $('rv2-xj-prev').disabled=cur===0;$('rv2-xj-next').disabled=cur===ST.length-1;
+ document.querySelectorAll('#rv2-xj-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);});
+}
+function paint(p){
+ prog=p;var L=total*(MAX?p/MAX:0);
+ maskPath.setAttribute('stroke-dasharray',L+' '+(total+10));
+ var pt=done.getPointAtLength(Math.min(total,L));
+ needle.setAttribute('cx',pt.x);needle.setAttribute('cy',pt.y);
+ $('rv2-xj-slider').value=Math.round(p);
+}
+function go(i){
+ cur=Math.max(0,Math.min(ST.length-1,i));render();cancelAnimationFrame(anim);
+ var from=prog,to=cur*100,t0=performance.now();
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paint(to);return;}
+ (function step(now){var t=Math.min(1,(now-t0)/650),e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$('rv2-xj-prev').addEventListener('click',function(){go(cur-1);});
+$('rv2-xj-next').addEventListener('click',function(){go(cur+1);});
+$('rv2-xj-slider').addEventListener('input',function(){cancelAnimationFrame(anim);paint(parseFloat(this.value));var i=Math.round(parseFloat(this.value)/100);if(i!==cur){cur=i;render();}});
+$('rv2-xj-slider').addEventListener('change',function(){go(Math.round(parseFloat(this.value)/100));});
+var atlas=$('rv2-xj-atlas');
+ST.forEach(function(s,i){
+ var b=document.createElement('button');b.type='button';
+ b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="rv2-xj-atlas-body"><span class="no">'+pad(i)+' · '+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
+ b.addEventListener('click',function(){go(i);document.getElementById('route-v2').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+ atlas.appendChild(b);
+});
+render();paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="0"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">03 / 公路档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#flow">流程</a> · <a href="#region">区域</a> · <a href="#season">四季</a> · <a href="#calendar">月历</a> · <a href="#route">路线</a> · <a href="#final">结论</a> · <a href="#tips">贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="true"><span class="j-mono">01</span><span>流程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>区域</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>月历</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>路线</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>结论</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="6" aria-pressed="false"><span class="j-mono">07</span><span>贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/summer-grassland.jpg" alt="夏季伊犁那拉提翠绿空中草原" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>流程</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>第一次去新疆，按这六步走</h3><p>新疆太大了，一次玩不完。第一次去，先把「北疆环线」走明白，再考虑南疆。</p></div><a href="#flow">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#season">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring-apricot.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>新疆 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "新疆", "chapters": [{"id": "flow", "label": "流程", "title": "第一次去新疆，按这六步走", "src": "assets/summer-grassland.jpg", "alt": "夏季伊犁那拉提翠绿空中草原", "desc": "新疆太大了，一次玩不完。第一次去，先把「北疆环线」走明白，再考虑南疆。"}, {"id": "region", "label": "区域", "title": "北疆看风景，南疆看人文", "src": "assets/nalati-grassland.jpg", "alt": "北疆那拉提空中草原与雪山", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "season", "label": "四季", "title": "十二个月，四个完全不同的新疆", "src": "assets/spring-apricot.jpg", "alt": "春季伊犁杏花沟粉白杏花山谷", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "calendar", "label": "月历", "title": "十二个月，哪个月最值得？", "src": "../assets/atlas/stills/03.webp", "alt": "赛里木湖碧蓝湖面与远处雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "route", "label": "路线", "title": "三条经典环线，对号入座", "src": "assets/kanas-lake.jpg", "alt": "喀纳斯湖碧蓝湖水与秋日白桦林", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "final", "label": "结论", "title": "如果只能选一个时间：9 月", "src": "assets/autumn-mist-bay.jpg", "alt": "秋季禾木晨雾炊烟与金黄白桦林", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "tips", "label": "贴士", "title": "出发前记住这几件事", "src": "../assets/atlas/stills/03.webp", "alt": "赛里木湖碧蓝湖面与远处雪山", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring-apricot.jpg"], ["夏", "assets/summer-grassland.jpg"], ["秋", "assets/autumn-kanas.jpg"], ["冬", "assets/winter-hemu.jpg"]]}</script></div></section>
 
 <!-- ===== 档案 ===== -->

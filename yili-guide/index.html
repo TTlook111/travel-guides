@@ -28,6 +28,168 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 09　花野</div><h1>伊犁</h1><div class="j-en">Ili</div><p>走进草原和花海。</p><div class="cover-actions"><a class="j-primary" href="#yl-seasons">比较伊犁四季 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-yili-guide"><img src="assets/hero.jpg" alt="伊犁薰衣草、草原与天山雪山夏日全景" fetchpriority="high"><figcaption><span>新疆 / 花野</span><span class="j-mono">09 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#yl-overview"><span>01</span>认识</a><a href="#yl-places"><span>02</span>地点</a><a href="#yl-route"><span>03</span>路线</a><a href="#yl-seasons"><span>04</span>四季</a><a href="#yl-best"><span>05</span>最佳时间</a><a href="#yl-tips"><span>06</span>实用贴士</a></nav></header>
+
+<!-- ===== 路线探索 v2（yili-guide，自包含插入，原内容零删除） ===== -->
+<section class="rv2-yl" id="route-v2" aria-label="伊犁河谷环线 · 伊宁起止（逆时针，攻略推荐包车环线）">
+<style>
+.rv2-yl{--rv2-yl-ink:#0d1f33;--rv2-yl-cream:#f6ecd9;--rv2-yl-orange:#f2762e;--rv2-yl-muted:#9db4cc;background:linear-gradient(180deg,#0d1f33,#12304d);color:var(--rv2-yl-cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-yl *{box-sizing:border-box}
+.rv2-yl-wrap{max-width:1180px;margin:0 auto}
+.rv2-yl-kicker{letter-spacing:.28em;font-size:11px;color:var(--rv2-yl-orange);text-transform:uppercase}
+.rv2-yl h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px}
+.rv2-yl-sub{color:var(--rv2-yl-muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-yl-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-yl-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-yl-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--rv2-yl-muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-yl svg{width:100%;height:auto;display:block}
+.rv2-yl-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--rv2-yl-muted);font-size:12px;margin-top:10px}
+.rv2-yl-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-yl-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-yl-photo .rv2-yl-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-yl-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-yl-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-yl-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-yl-credit{font-size:11px;color:var(--rv2-yl-muted)}
+.rv2-yl-story{line-height:1.85;color:#e8dfca}
+.rv2-yl-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-yl-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-yl-info dt{font-size:11px;color:var(--rv2-yl-muted);letter-spacing:.14em}
+.rv2-yl-info dd{margin:4px 0 0;font-size:14px}
+.rv2-yl-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-yl-advice{color:var(--rv2-yl-muted);font-size:13px;line-height:1.75;border-left:3px solid var(--rv2-yl-orange);padding-left:12px}
+.rv2-yl-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-yl-btn{background:var(--rv2-yl-orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-yl-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--rv2-yl-cream)}
+.rv2-yl-btn:disabled{opacity:.4;cursor:default}
+.rv2-yl-slider{flex:1;min-width:180px;accent-color:var(--rv2-yl-orange);height:28px}
+.rv2-yl-progress{font-family:ui-monospace,monospace;color:var(--rv2-yl-muted);font-size:13px}
+.rv2-yl-atlas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:26px}
+.rv2-yl-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--rv2-yl-cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-yl-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-yl-atlas .rv2-yl-atlas-body{padding:12px 14px}
+.rv2-yl-atlas .no{color:var(--rv2-yl-orange);letter-spacing:.24em;font-size:11px}
+.rv2-yl-atlas .nm{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-yl-atlas .ln{color:var(--rv2-yl-muted);font-size:12px;line-height:1.6}
+.rv2-yl-atlas button.on{border-color:var(--rv2-yl-orange);box-shadow:0 0 0 1px var(--rv2-yl-orange)}
+.rv2-yl-note{color:var(--rv2-yl-muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-yl-grid{grid-template-columns:1fr}.rv2-yl-atlas{grid-template-columns:repeat(2,1fr)}.rv2-yl-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-yl-photo img{transition:none}}
+</style>
+<div class="rv2-yl-wrap">
+ <div class="rv2-yl-kicker">Ili / Valley Loop · Route Explorer</div>
+ <h2>以伊宁为针脚，缝完七天河谷环线。</h2>
+ <p class="rv2-yl-sub">按攻略 7 天 6 晚经典环线走：伊宁集合、赛里木湖、霍城薰衣草南下昭苏、夏塔冰川、喀拉峻与特克斯，最后那拉提收官返伊宁。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
+ <div class="rv2-yl-grid">
+  <div class="rv2-yl-card">
+   <div class="rv2-yl-map-head"><span>伊犁河谷环线 · 伊宁起止（逆时针，攻略推荐包车环线）</span><span>示意 · 非导航</span></div>
+   <svg id="rv2-yl-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：伊宁 · 蓝色街巷、赛里木湖 · 果子沟、霍城薰衣草 → 昭苏、夏塔古道、喀拉峻 → 特克斯、那拉提 → 伊宁返程">
+    <rect width="640" height="460" rx="12" fill="#0d1f33"/>
+    <path d="M0 90 L110 20 L210 85 L330 15 L450 90 L550 30 L640 95 L640 0 L0 0 Z" fill="#1d4a44" opacity=".85"/>
+<text x="250" y="34" font-size="12" fill="#f6ecd9">天山（示意）</text>
+<ellipse cx="150" cy="150" rx="95" ry="42" fill="#2e6ea6" opacity=".75"/>
+<text x="108" y="155" font-size="12" fill="#dbeafe">赛里木湖（示意）</text>
+<path d="M0 400 C160 360 320 405 480 365 C550 348 600 360 640 345 L640 460 L0 460 Z" fill="#1d4a44" opacity=".5"/>
+<path d="M40 300 C200 270 420 300 620 255" fill="none" stroke="#7fc4b5" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+<text x="430" y="322" font-size="12" fill="#9db4cc">伊犁河谷（示意）</text>
+    <g font-size="13" fill="#f6ecd9"><text x="606" y="34" text-anchor="middle">N</text><path d="M606 40 L600 62 L606 56 L612 62 Z" fill="#f2762e"/></g>
+   </svg>
+   <div class="rv2-yl-legend"><span>— 已走的缝线（橙）</span><span>┄ 未走的缝线（灰）</span><span>点地图上的号码也能跳站</span><span>示意 · 非导航</span></div>
+  </div>
+  <div class="rv2-yl-card">
+   <div class="rv2-yl-photo"><img id="rv2-yl-photo" src="assets/kazanki.jpg" alt="伊宁喀赞其蓝色门窗老街"><span class="rv2-yl-ghost" id="rv2-yl-ghost">001</span>
+    <div class="rv2-yl-cap"><div class="rv2-yl-roman" id="rv2-yl-roman"></div><div class="rv2-yl-name" id="rv2-yl-name"></div><div class="rv2-yl-credit" id="rv2-yl-credit"></div></div></div>
+   <p class="rv2-yl-story" id="rv2-yl-story"></p>
+   <dl class="rv2-yl-info" id="rv2-yl-info"></dl>
+   <div class="rv2-yl-tags" id="rv2-yl-tags"></div>
+   <p class="rv2-yl-advice" id="rv2-yl-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-yl-controls">
+  <button class="rv2-yl-btn ghost" id="rv2-yl-prev" type="button">← 上一站</button>
+  <input class="rv2-yl-slider" id="rv2-yl-slider" type="range" min="0" max="500" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-yl-progress" id="rv2-yl-progress">001 / 006</span>
+  <button class="rv2-yl-btn" id="rv2-yl-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-yl-atlas" id="rv2-yl-atlas" aria-label="沿线图鉴"></div>
+ <p class="rv2-yl-note">独库、伊昭公路为季节性公路，约 6 月中–10 月初通车，出发前查官方路况（攻略）；路线为示意，不能代替导航。停留 / 最佳时间 / 交通均摘自本页攻略，缺失处写「见攻略」。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var PTS=[[95, 300], [175, 150], [150, 360], [300, 395], [430, 330], [545, 225]], LABELS=[[18, 22, "start"], [18, -16, "start"], [18, 24, "start"], [0, 32, "middle"], [0, 34, "middle"], [-16, -18, "end"]], ROUTE='M95 300C108.3 275.0 165.8 140.0 175 150C184.2 160.0 129.2 319.2 150 360C170.8 400.8 253.3 400.0 300 395C346.7 390.0 389.2 358.3 430 330C470.8 301.7 525.8 242.5 545 225', STATIONS=[{"name": "伊宁 · 蓝色街巷", "roman": "YINING · D1", "photo": "assets/kazanki.jpg", "alt": "伊宁喀赞其蓝色门窗老街", "story": "环线集散地集合：抵达后逛喀赞其民俗村、六星街，傍晚到伊犁河大桥看日落，倒时差、适应节奏。攻略以伊宁为起止点逆时针环线。", "stay": "D1 · 宿伊宁", "best": "傍晚 · 伊犁河日落", "trans": "伊宁机场距市区约 20 分钟车程", "tags": ["喀赞其", "六星街", "伊犁河日落", "环线起点"], "advice": "旺季机票紧张，攻略建议提前 1 个月预订；直飞较少，多在乌鲁木齐等地中转。"}, {"name": "赛里木湖 · 果子沟", "roman": "SAYRAM · D2", "photo": "assets/sayram.jpg", "alt": "赛里木湖湛蓝湖水与雪山", "story": "高山湖泊如蓝宝石卧在天山垭口：环湖看雪山倒影与湖边野花，途经果子沟大桥——新疆最高 S 形斜拉桥，免费观景台可拍。", "stay": "环湖 4–5 小时 · 宿清水河 / 赛湖毡房", "best": "6–7 月湖边野花", "trans": "伊宁出发约 1.5 小时到赛湖", "tags": ["高山湖泊", "果子沟大桥", "雪山倒影"], "advice": "赛里木湖自驾车辆入园另收车辆通行费（攻略贴士）。"}, {"name": "霍城薰衣草 → 昭苏", "roman": "HUOCHENG–ZHAOSU · D3", "photo": "assets/lavender.jpg", "alt": "霍城薰衣草花田", "story": "上午拍霍城薰衣草——中国最大的薰衣草种植区；午后经伊昭公路南下昭苏，傍晚看天马浴河。七月昭苏万亩油菜花与紫苏，雪山脚下大地如织锦。", "stay": "D3 · 宿昭苏", "best": "薰衣草盛花 6/18–30 · 油菜盛花 7/5–20", "trans": "伊昭公路南下（季节性通车）", "tags": ["薰衣草之乡", "天马浴河", "昭苏油菜花"], "advice": "清晨与傍晚光线柔和，紫色花田最出片（攻略）；伊昭公路出发前查路况。"}, {"name": "夏塔古道", "roman": "XIATA · D4", "photo": "assets/xiata.jpg", "alt": "夏塔古道木扎尔特冰川下雪山森林溪流", "story": "全天冰川日：乘区间车到雪山脚下，沿木栈道轻徒步，近距离看木扎尔特冰川的雪山、森林与溪流——玄奘西行之路。", "stay": "全天 · 宿昭苏 / 特克斯", "best": "清晨入园", "trans": "区间车到雪山脚下 · 木栈道轻徒步", "tags": ["木扎尔特冰川", "玄奘西行之路", "森林溪流"], "advice": "清晨入园避开午后雷雨，随身带雨具（攻略贴士）。"}, {"name": "喀拉峻 → 特克斯", "roman": "KALAJUN–TEKES · D5–6", "photo": "assets/kalajun.jpg", "alt": "喀拉峻人体草原柔美曲线", "story": "看「人体草原」曲线、鲜花台与阔克苏大峡谷，光影在草坡上流动，傍晚抵达特克斯；次日上午登观光塔俯瞰世界唯一八卦布局、没有红绿灯的城市。", "stay": "D5 宿特克斯 · D6 上午八卦城", "best": "夕阳侧光勾勒草坡", "trans": "傍晚抵达特克斯（见攻略）", "tags": ["人体草原", "世界自然遗产", "八卦城"], "advice": "草原骑马选择正规马队、听从向导，不擅自奔跑（攻略贴士）。"}, {"name": "那拉提 → 伊宁返程", "roman": "NALATI · D6–7", "photo": "assets/narati.jpg", "alt": "那拉提空中草原毡房牛羊与野花", "story": "D6 午后可前往琼库什台云杉村或直奔那拉提；D7 上午游空中草原、毡房与牛羊，午后返回伊宁，草原收官。两大草原六七月野花遍地、草色最绿。", "stay": "D7 上午 · 午后返伊宁", "best": "6–7 月野花遍地", "trans": "午后返回伊宁结束行程", "tags": ["空中草原", "5A 景区", "琼库什台（备选）"], "advice": "那拉提自驾票限量，需在「智游那拉提」小程序提前预约（攻略贴士）。"}];
+var cur=0, prog=0, anim=0, MAX=(STATIONS.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var svg=$('rv2-yl-svg'), NS='http://www.w3.org/2000/svg';
+function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+svg.appendChild(el('path',{d:ROUTE,fill:'none',stroke:'rgba(157,180,204,.65)','stroke-width':3,'stroke-dasharray':'2 6','stroke-linecap':'round'}));
+var done=el('path',{d:'M'+PTS[0][0]+' '+PTS[0][1],fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round'});
+svg.appendChild(done);
+var guide=el('path',{d:ROUTE,fill:'none',stroke:'none'}); svg.appendChild(guide);
+var needle=el('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3}); svg.appendChild(needle);
+STATIONS.forEach(function(s,i){
+  var g=el('g',{cursor:'pointer',tabindex:0,role:'button','aria-label':'跳到第 '+(i+1)+' 站 '+s.name});
+  g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+  var t=el('text',{x:PTS[i][0],y:PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});
+  t.textContent=i+1; g.appendChild(t);
+  var lab=el('text',{x:PTS[i][0]+LABELS[i][0],y:PTS[i][1]+LABELS[i][1],'text-anchor':LABELS[i][2],'font-size':13,fill:'#f6ecd9'});
+  lab.textContent=s.name; g.appendChild(lab);
+  g.addEventListener('click',function(){go(i);});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
+  svg.appendChild(g);
+});
+var total=guide.getTotalLength();
+function pad(n){return ('00'+n).slice(-3);}
+function render(){
+  var s=STATIONS[cur], img=$('rv2-yl-photo');
+  img.style.opacity=0;
+  setTimeout(function(){img.src=s.photo;img.alt=s.alt;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  $('rv2-yl-ghost').textContent=pad(cur+1);
+  $('rv2-yl-roman').textContent=pad(cur+1)+' · '+s.roman;
+  $('rv2-yl-name').textContent=s.name;
+  $('rv2-yl-credit').textContent='攻略已有配图 · '+s.photo;
+  $('rv2-yl-story').textContent=s.story;
+  $('rv2-yl-info').innerHTML='<div><dt>停留</dt><dd>'+s.stay+'</dd></div><div><dt>最佳时间</dt><dd>'+s.best+'</dd></div><div><dt>交通</dt><dd>'+s.trans+'</dd></div>';
+  $('rv2-yl-tags').innerHTML=s.tags.map(function(t){return '<span>'+t+'</span>';}).join('');
+  $('rv2-yl-advice').textContent='提醒：'+s.advice;
+  $('rv2-yl-progress').textContent=pad(cur+1)+' / '+pad(STATIONS.length)+' · '+s.name;
+  $('rv2-yl-prev').disabled=cur===0; $('rv2-yl-next').disabled=cur===STATIONS.length-1;
+  document.querySelectorAll('#rv2-yl-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);});
+}
+function paint(p){
+  prog=p;
+  var len=total*(MAX? p/MAX : 0), d='M'+PTS[0][0]+' '+PTS[0][1], steps=Math.max(1,Math.ceil(len/4));
+  for(var k=1;k<=steps;k++){var pt=guide.getPointAtLength(len*k/steps);d+='L'+pt.x.toFixed(1)+' '+pt.y.toFixed(1);}
+  done.setAttribute('d',d);
+  var end=guide.getPointAtLength(len);
+  needle.setAttribute('cx',end.x); needle.setAttribute('cy',end.y);
+  $('rv2-yl-slider').value=Math.round(p);
+}
+function go(i){
+  cur=Math.max(0,Math.min(STATIONS.length-1,i)); render();
+  cancelAnimationFrame(anim);
+  var from=prog,to=cur*100,t0=performance.now();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paint(to);return;}
+  (function step(now){var t=Math.min(1,(now-t0)/650);var e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$('rv2-yl-prev').addEventListener('click',function(){go(cur-1);});
+$('rv2-yl-next').addEventListener('click',function(){go(cur+1);});
+$('rv2-yl-slider').addEventListener('input',function(){
+  cancelAnimationFrame(anim); paint(parseFloat(this.value));
+  var i=Math.round(parseFloat(this.value)/100);
+  if(i!==cur){cur=i;render();}
+});
+$('rv2-yl-slider').addEventListener('change',function(){go(Math.round(parseFloat(this.value)/100));});
+var atlas=$('rv2-yl-atlas');
+STATIONS.forEach(function(s,i){
+  var b=document.createElement('button'); b.type='button';
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.alt+'" loading="lazy"><span class="rv2-yl-atlas-body" style="display:block"><span class="no">'+pad(i+1)+' · '+s.roman+'</span><span class="nm" style="display:block">'+s.name+'</span><span class="ln" style="display:block">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
+  b.addEventListener('click',function(){go(i);document.getElementById('route-v2').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  atlas.appendChild(b);
+});
+render(); paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="3"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">09 / 花野档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#yl-overview">认识</a> · <a href="#yl-places">地点</a> · <a href="#yl-route">路线</a> · <a href="#yl-seasons">四季</a> · <a href="#yl-best">最佳时间</a> · <a href="#yl-tips">实用贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>认识</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>地点</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>路线</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="true"><span class="j-mono">04</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>实用贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/spring.jpg" alt="伊犁春季草原新绿与杏花" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>四季</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>伊犁的四季，各有各的模样</h3><p>来之前先对照这一章，看看四季的景色与出行差别。</p></div><a href="#yl-seasons">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#yl-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>伊犁 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "伊犁", "chapters": [{"id": "yl-overview", "label": "认识", "title": "天山北麓的「塞外江南」", "src": "assets/overview.jpg", "alt": "伊犁河谷航拍，河流穿过翠绿草原与紫色、金黄花田", "desc": "伊犁位于新疆西部、天山山脉西段的河谷地带，雨水丰沛、土地肥沃，草原、森林、雪山、河流与花海在此齐聚。它不是一个单点景区，而是一条以伊宁市为中心、沿河谷展开的风景环线。"}, {"id": "yl-places", "label": "地点", "title": "环线上八处不可错过的风景", "src": "assets/narati.jpg", "alt": "那拉提空中草原", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "yl-route", "label": "路线", "title": "什么时候到，决定了你看见什么花", "src": "assets/lavender.jpg", "alt": "霍城薰衣草花田与雪山", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "yl-seasons", "label": "四季", "title": "伊犁的四季，各有各的模样", "src": "assets/spring.jpg", "alt": "伊犁春季草原新绿与杏花", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "yl-best", "label": "最佳时间", "title": "最佳时间", "src": "assets/best-summer.jpg", "alt": "伊犁夏日巅峰航拍，薰衣草、草原、油菜花田与雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "yl-tips", "label": "实用贴士", "title": "出发前把这些准备好", "src": "../assets/atlas/stills/09.webp", "alt": "伊犁薰衣草、草原与天山雪山夏日全景", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 
 <!-- ===== 目的地档案 ===== -->

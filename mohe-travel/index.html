@@ -28,6 +28,158 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 02　森林</div><h1>漠河</h1><div class="j-en">Mohe</div><p>一路向北到界江。</p><div class="cover-actions"><a class="j-primary" href="#seasons">看漠河的四季 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-mohe-travel"><img src="assets/hero_aurora.jpg" alt="漠河北极光与雪夜森林木屋" fetchpriority="high"><figcaption><span>黑龙江 / 森林</span><span class="j-mono">02 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#about"><span>01</span>认识这里</a><a href="#how"><span>02</span>怎么去</a><a href="#play"><span>03</span>怎么玩</a><a href="#gallery"><span>04</span>找北图集</a><a href="#seasons"><span>05</span>四季月份</a><a href="#best"><span>06</span>最佳季节</a><a href="#tips"><span>07</span>行前贴士</a></nav></header>
+<!-- ===== 路线探索 v2（自包含 section，模式参考罗弗敦 lv2） ===== -->
+<section class="rv2-mh" id="route-v2" aria-label="一路向北，把五站一针一线缝完。">
+<style>
+.rv2-mh{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-mh *{box-sizing:border-box}
+.rv2-mh-wrap{max-width:1180px;margin:0 auto}
+.rv2-mh-kicker{letter-spacing:.28em;font-size:11px;color:var(--orange);text-transform:uppercase}
+.rv2-mh h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px}
+.rv2-mh-sub{color:var(--muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-mh-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-mh-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-mh-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-mh svg{width:100%;height:auto;display:block}
+.rv2-mh-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.rv2-mh-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-mh-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-mh-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-mh-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-mh-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-mh-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-mh-credit{font-size:11px;color:var(--muted)}
+.rv2-mh-story{line-height:1.85;color:#e8dfca}
+.rv2-mh-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-mh-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-mh-info dt{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.rv2-mh-info dd{margin:4px 0 0;font-size:14px;line-height:1.6}
+.rv2-mh-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-mh-advice{color:var(--muted);font-size:13px;line-height:1.75;border-left:3px solid var(--orange);padding-left:12px}
+.rv2-mh-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-mh-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-mh-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--cream)}
+.rv2-mh-btn:disabled{opacity:.4;cursor:default}
+.rv2-mh-slider{flex:1;min-width:180px;accent-color:var(--orange);height:28px}
+.rv2-mh-progress{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px}
+.rv2-mh-atlas{display:grid;gap:14px;margin-top:26px}
+.rv2-mh-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-mh-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-mh-atlas-body{display:block;padding:12px 14px}
+.rv2-mh-atlas .no{color:var(--orange);letter-spacing:.24em;font-size:11px}
+.rv2-mh-atlas .nm{display:block;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-mh-atlas .ln{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.rv2-mh-atlas button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.rv2-mh-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-mh-grid{grid-template-columns:1fr}.rv2-mh-atlas{grid-template-columns:repeat(2,1fr)!important}.rv2-mh-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-mh-photo img{transition:none}}
+</style>
+<div class="rv2-mh-wrap">
+ <div class="rv2-mh-kicker">Mohe / 寻北经典线 · Route Explorer</div>
+ <h2>一路向北，把五站一针一线缝完。</h2>
+ <p class="rv2-mh-sub">攻略「3 天 2 晚 · 寻北经典线」的真实顺序：漠河市区出发，北极村、北红村一路找北，再折返看龙江第一湾与九曲十八弯。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
+ <div class="rv2-mh-grid">
+  <div class="rv2-mh-card">
+   <div class="rv2-mh-map-head"><span>寻北经典线 · 大兴安岭北麓</span><span>示意 · 非导航</span></div>
+   <svg id="rv2-mh-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：漠河市区 · 松苑公园、北极村、北红村、龙江第一湾、九曲十八弯"><rect width="640" height="460" rx="12" fill="#0a2038"/>
+<path d="M0 70 C120 30 220 95 330 60 C440 25 540 80 640 45 L640 0 L0 0 Z" fill="#123a5c"/>
+<path d="M0 78 C120 38 220 103 330 68 C440 33 540 88 640 53" fill="none" stroke="#7fb2d9" stroke-width="5" stroke-linecap="round"/>
+<text x="300" y="34" font-size="13" fill="#9db4cc">黑龙江（界江）· 对岸俄罗斯</text>
+<g fill="#28544c" stroke="rgba(246,236,217,.25)"><path d="M60 300 l22 -52 l22 52 Z"/><path d="M110 330 l18 -42 l18 42 Z"/><path d="M180 290 l20 -48 l20 48 Z"/><path d="M520 360 l22 -52 l22 52 Z"/><path d="M90 410 l18 -42 l18 42 Z"/><path d="M380 400 l20 -48 l20 48 Z"/></g>
+<text x="52" y="440" font-size="13" fill="#9db4cc">大兴安岭林区</text>
+<path d="M430 330 C470 300 500 330 540 305" fill="none" stroke="#7fb2d9" stroke-width="3" stroke-linecap="round"/>
+<text x="452" y="356" font-size="12" fill="#9db4cc">额木尔河湿地</text>
+<g><circle cx="596" cy="52" r="20" fill="none" stroke="rgba(246,236,217,.5)"/><path d="M596 38 L602 56 L596 51 L590 56 Z" fill="#f2762e"/><text x="596" y="30" font-size="12" fill="#f6ecd9" text-anchor="middle">N</text></g></svg>
+   <div class="rv2-mh-legend"><span>— 已缝好的路（橙）</span><span>┄ 还没缝的路（灰）</span><span>点地图上的号码也能跳站</span></div>
+  </div>
+  <div class="rv2-mh-card">
+   <div class="rv2-mh-photo"><img id="rv2-mh-photo" src="assets/songyuan.jpg" alt="漠河市区 · 松苑公园"><span class="rv2-mh-ghost" id="rv2-mh-ghost">001</span>
+    <div class="rv2-mh-cap"><div class="rv2-mh-roman" id="rv2-mh-roman"></div><div class="rv2-mh-name" id="rv2-mh-name"></div><div class="rv2-mh-credit" id="rv2-mh-credit"></div></div></div>
+   <p class="rv2-mh-story" id="rv2-mh-story"></p>
+   <dl class="rv2-mh-info" id="rv2-mh-info"></dl>
+   <div class="rv2-mh-tags" id="rv2-mh-tags"></div>
+   <p class="rv2-mh-advice" id="rv2-mh-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-mh-controls">
+  <button class="rv2-mh-btn ghost" id="rv2-mh-prev" type="button">← 上一站</button>
+  <input class="rv2-mh-slider" id="rv2-mh-slider" type="range" min="0" max="400" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-mh-progress" id="rv2-mh-progress">001 / 005</span>
+  <button class="rv2-mh-btn" id="rv2-mh-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-mh-atlas" id="rv2-mh-atlas" style="grid-template-columns:repeat(5,1fr)" aria-label="沿线图鉴"></div>
+ <p class="rv2-mh-note">停留 / 时间 / 车程均摘自下方攻略的 3 天 2 晚行程；地图为示意 · 非导航，景点间距离以包车 / 拼小团的实际安排为准。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var PTS=[[120, 360], [270, 205], [415, 150], [545, 185], [470, 300]], ROUTE='M120 360 C180 310 220 255 270 205 C320 155 365 160 415 150 C470 140 505 160 545 185 C520 235 495 270 470 300', ST=[{"name": "漠河市区 · 松苑公园", "roman": "MOHE CITY", "photo": "assets/songyuan.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "中午前后抵达漠河，先逛市区的松苑原始森林公园——城内的一片原始松林，午后乘车向北。", "stay": "Day 1 中午前后", "best": "见攻略（最佳季节 12–2 月 / 6 月）", "transport": "哈尔滨火车卧铺约 15–17 小时 / 飞机约 1.5 小时抵达", "tags": ["原始松林", "找北起点", "哈尔滨中转"], "advice": "冬季火车卧铺比飞机更可靠，飞机易因天气延误，预留弹性。", "dx": 20, "dy": 4, "anchor": "start"}, {"name": "北极村", "roman": "ARCTIC VILLAGE", "photo": "assets/village_hut.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "傍晚找「神州北极」石碑，看黑龙江对岸俄罗斯村庄的日落；木刻楞小屋、最北邮局都在这里。", "stay": "宿 1 晚（Day 1）", "best": "傍晚日落 · 清晨江面晨雾", "transport": "漠河市区乘车约 1.5 小时", "tags": ["神州北极石碑", "木刻楞小屋", "最北邮局"], "advice": "北极村设施较完善；旺季住宿需提前 2–4 周预订。", "dx": -20, "dy": -18, "anchor": "end"}, {"name": "北红村", "roman": "BEIHONG VILLAGE", "photo": "assets/beihong.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "比北极村更北、更原生态，是真正地理上最北的行政村。下午找最北哨所、最北邮局、最北小学，夜里蹲守极光。", "stay": "宿 1 晚（Day 2）", "best": "夜里蹲极光（冬季晴朗夜概率更高）", "transport": "北极村乘车约 1.5 小时", "tags": ["最北行政村", "最北哨所", "东北火炕", "极光"], "advice": "极光是自然现象、非 guaranteed；北红村条件简陋但原生态。", "dx": 0, "dy": -24, "anchor": "middle"}, {"name": "龙江第一湾", "roman": "FIRST BAY OF AMUR", "photo": "assets/bay_autumn.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "清晨看黑龙江在此画出一个完美的 Ω 形大湾，对岸是俄罗斯。秋季彩林环绕江湾，是漠河最震撼的广角画面。", "stay": "Day 3 清晨（停留见攻略）", "best": "清晨 · 秋季彩林最浓", "transport": "Day 3 段车程约 2 小时（北红村出发折返）", "tags": ["Ω 形江湾", "界江", "秋日彩林"], "advice": "彩林期极短、约 2 周（9 月中 – 10 月上），与冬季极光不可兼得，先选季节。", "dx": -6, "dy": -24, "anchor": "end"}, {"name": "九曲十八弯", "roman": "NINE BENDS WETLAND", "photo": "assets/wetland.jpg", "credit": "攻略配图（AI 生成示意，见页脚说明）", "story": "经九曲十八弯观景台俯瞰额木尔河湿地蜿蜒河道，清晨雾气在河道间流淌，下午返回漠河市区返程。", "stay": "Day 3（停留见攻略）", "best": "清晨雾气 · 秋季色彩浓烈", "transport": "观景台后下午返漠河市区，赶火车或飞机", "tags": ["额木尔河湿地", "观景台", "返程站"], "advice": "景点分散、相距几十到上百公里，包车 / 拼小团是最主流方式，返程时间留足。", "dx": 20, "dy": 18, "anchor": "start"}];
+var cur=0,prog=0,anim=0,MAX=(ST.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var svg=$('rv2-mh-svg'),NS='http://www.w3.org/2000/svg';
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+var defs=el('defs',{}),mask=el('mask',{id:'rv2-mh-mask',maskUnits:'userSpaceOnUse',x:0,y:0,width:640,height:460});
+var maskPath=el('path',{d:ROUTE,fill:'none',stroke:'#fff','stroke-width':10,'stroke-linecap':'round'});
+mask.appendChild(maskPath);defs.appendChild(mask);svg.appendChild(defs);
+svg.appendChild(el('path',{d:ROUTE,fill:'none',stroke:'rgba(157,180,204,.65)','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round'}));
+var done=el('path',{d:ROUTE,fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round',mask:'url(#rv2-mh-mask)'});
+svg.appendChild(done);
+var needle=el('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3});svg.appendChild(needle);
+ST.forEach(function(s,i){
+ var g=el('g',{cursor:'pointer',tabindex:0,role:'button','aria-label':'跳到第 '+(i+1)+' 站 '+s.name});
+ g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+ var t=el('text',{x:PTS[i][0],y:PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});t.textContent=i+1;g.appendChild(t);
+ var lab=el('text',{x:PTS[i][0]+s.dx,y:PTS[i][1]+s.dy,'font-size':13,fill:'#f6ecd9','text-anchor':s.anchor||'start'});lab.textContent=s.name;g.appendChild(lab);
+ g.addEventListener('click',function(){go(i);});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
+ svg.appendChild(g);
+});
+var total=done.getTotalLength();
+function pad(i){return ('00'+(i+1)).slice(-3);}
+function render(){
+ var s=ST[cur],img=$('rv2-mh-photo');
+ img.style.opacity=0;
+ setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+ $('rv2-mh-ghost').textContent=pad(cur);
+ $('rv2-mh-roman').textContent=pad(cur)+' · '+s.roman;
+ $('rv2-mh-name').textContent=s.name;
+ $('rv2-mh-credit').textContent=s.credit;
+ $('rv2-mh-story').textContent=s.story;
+ $('rv2-mh-info').innerHTML='<div><dt>停留</dt><dd>'+s.stay+'</dd></div><div><dt>最佳时间</dt><dd>'+s.best+'</dd></div><div><dt>交通</dt><dd>'+s.transport+'</dd></div>';
+ $('rv2-mh-tags').innerHTML=s.tags.map(function(t){return '<span>'+t+'</span>';}).join('');
+ $('rv2-mh-advice').textContent=s.advice;
+ $('rv2-mh-progress').textContent=pad(cur)+' / '+pad(ST.length-1)+' · '+s.name;
+ $('rv2-mh-prev').disabled=cur===0;$('rv2-mh-next').disabled=cur===ST.length-1;
+ document.querySelectorAll('#rv2-mh-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);});
+}
+function paint(p){
+ prog=p;var L=total*(MAX?p/MAX:0);
+ maskPath.setAttribute('stroke-dasharray',L+' '+(total+10));
+ var pt=done.getPointAtLength(Math.min(total,L));
+ needle.setAttribute('cx',pt.x);needle.setAttribute('cy',pt.y);
+ $('rv2-mh-slider').value=Math.round(p);
+}
+function go(i){
+ cur=Math.max(0,Math.min(ST.length-1,i));render();cancelAnimationFrame(anim);
+ var from=prog,to=cur*100,t0=performance.now();
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paint(to);return;}
+ (function step(now){var t=Math.min(1,(now-t0)/650),e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$('rv2-mh-prev').addEventListener('click',function(){go(cur-1);});
+$('rv2-mh-next').addEventListener('click',function(){go(cur+1);});
+$('rv2-mh-slider').addEventListener('input',function(){cancelAnimationFrame(anim);paint(parseFloat(this.value));var i=Math.round(parseFloat(this.value)/100);if(i!==cur){cur=i;render();}});
+$('rv2-mh-slider').addEventListener('change',function(){go(Math.round(parseFloat(this.value)/100));});
+var atlas=$('rv2-mh-atlas');
+ST.forEach(function(s,i){
+ var b=document.createElement('button');b.type='button';
+ b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="rv2-mh-atlas-body"><span class="no">'+pad(i)+' · '+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
+ b.addEventListener('click',function(){go(i);document.getElementById('route-v2').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+ atlas.appendChild(b);
+});
+render();paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="4"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">02 / 森林档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#about">认识这里</a> · <a href="#how">怎么去</a> · <a href="#play">怎么玩</a> · <a href="#gallery">找北图集</a> · <a href="#seasons">四季月份</a> · <a href="#best">最佳季节</a> · <a href="#tips">行前贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>认识这里</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>怎么去</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>怎么玩</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>找北图集</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="true"><span class="j-mono">05</span><span>四季月份</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>最佳季节</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="6" aria-pressed="false"><span class="j-mono">07</span><span>行前贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/spring_rhodo.jpg" alt="春季兴安杜鹃漫山粉紫" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>四季月份</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>一年只有「冬夏」？其实有四种模样</h3><p>来之前先对照这一章，看看四季的景色与出行差别。</p></div><a href="#seasons">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring_rhodo.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>漠河 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "漠河", "chapters": [{"id": "about", "label": "认识这里", "title": "漠河与大兴安岭，是什么关系？", "src": "assets/songyuan.jpg", "alt": "漠河松苑公园冬季雪松林", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "how", "label": "怎么去", "title": "先到哈尔滨，再一路向北", "src": "assets/train.jpg", "alt": "冬季行驶在大兴安岭雪原中的绿皮火车", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}, {"id": "play", "label": "怎么玩", "title": "3 天 2 晚 · 寻北经典线", "src": "assets/village_hut.jpg", "alt": "北极村冬季雪地里的木刻楞木屋与烟囱炊烟", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "gallery", "label": "找北图集", "title": "这些画面，是大兴安岭的专属记忆", "src": "assets/wetland.jpg", "alt": "九曲十八弯湿地夏季晨雾蜿蜒河道", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "seasons", "label": "四季月份", "title": "一年只有「冬夏」？其实有四种模样", "src": "assets/spring_rhodo.jpg", "alt": "春季兴安杜鹃漫山粉紫", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "best", "label": "最佳季节", "title": "只去一次，最推荐哪个月？", "src": "../assets/atlas/stills/02.webp", "alt": "漠河北极光与雪夜森林木屋", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "tips", "label": "行前贴士", "title": "出发前，把这几点记牢", "src": "../assets/atlas/stills/02.webp", "alt": "漠河北极光与雪夜森林木屋", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring_rhodo.jpg"], ["夏", "assets/summer_forest.jpg"], ["秋", "assets/bay_autumn.jpg"], ["冬", "assets/winter_bay.jpg"]]}</script></div></section>
 
 <!-- ===== 档案 ===== -->

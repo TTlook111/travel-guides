@@ -26,6 +26,170 @@
 
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 10　梯田</div><h1>元阳梯田</h1><div class="j-en">Yuanyang</div><p>从云海看到水里的天光。</p><div class="cover-actions"><a class="j-primary" href="#yy-seasons">比较梯田四季 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-yuanyang-terraces-guide"><img src="assets/hero.jpg" alt="元阳梯田灌水期云海日出，水面如镜" fetchpriority="high"><figcaption><span>云南 / 梯田</span><span class="j-mono">10 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#yy-overview"><span>01</span>认识</a><a href="#yy-places"><span>02</span>地点</a><a href="#yy-route"><span>03</span>路线</a><a href="#yy-seasons"><span>04</span>四季</a><a href="#yy-best"><span>05</span>最佳时间</a><a href="#yy-tips"><span>06</span>实用贴士</a></nav></header>
+
+<!-- ===== 路线探索 v2（yuanyang-terraces-guide，自包含插入，原内容零删除） ===== -->
+<section class="rv2-yy" id="route-v2" aria-label="元阳追光线 · 建水 → 坝达 → 多依树 → 爱春/阿者科 → 龙树坝/全福庄">
+<style>
+.rv2-yy{--rv2-yy-ink:#12241f;--rv2-yy-cream:#f6ecd9;--rv2-yy-orange:#f2762e;--rv2-yy-muted:#9db4cc;background:linear-gradient(180deg,#12241f,#1a352b);color:var(--rv2-yy-cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-yy *{box-sizing:border-box}
+.rv2-yy-wrap{max-width:1180px;margin:0 auto}
+.rv2-yy-kicker{letter-spacing:.28em;font-size:11px;color:var(--rv2-yy-orange);text-transform:uppercase}
+.rv2-yy h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px}
+.rv2-yy-sub{color:var(--rv2-yy-muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-yy-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-yy-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-yy-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--rv2-yy-muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-yy svg{width:100%;height:auto;display:block}
+.rv2-yy-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--rv2-yy-muted);font-size:12px;margin-top:10px}
+.rv2-yy-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-yy-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-yy-photo .rv2-yy-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-yy-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-yy-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-yy-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-yy-credit{font-size:11px;color:var(--rv2-yy-muted)}
+.rv2-yy-story{line-height:1.85;color:#e8dfca}
+.rv2-yy-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-yy-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-yy-info dt{font-size:11px;color:var(--rv2-yy-muted);letter-spacing:.14em}
+.rv2-yy-info dd{margin:4px 0 0;font-size:14px}
+.rv2-yy-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-yy-advice{color:var(--rv2-yy-muted);font-size:13px;line-height:1.75;border-left:3px solid var(--rv2-yy-orange);padding-left:12px}
+.rv2-yy-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-yy-btn{background:var(--rv2-yy-orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-yy-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--rv2-yy-cream)}
+.rv2-yy-btn:disabled{opacity:.4;cursor:default}
+.rv2-yy-slider{flex:1;min-width:180px;accent-color:var(--rv2-yy-orange);height:28px}
+.rv2-yy-progress{font-family:ui-monospace,monospace;color:var(--rv2-yy-muted);font-size:13px}
+.rv2-yy-atlas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:26px}
+.rv2-yy-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--rv2-yy-cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-yy-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-yy-atlas .rv2-yy-atlas-body{padding:12px 14px}
+.rv2-yy-atlas .no{color:var(--rv2-yy-orange);letter-spacing:.24em;font-size:11px}
+.rv2-yy-atlas .nm{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-yy-atlas .ln{color:var(--rv2-yy-muted);font-size:12px;line-height:1.6}
+.rv2-yy-atlas button.on{border-color:var(--rv2-yy-orange);box-shadow:0 0 0 1px var(--rv2-yy-orange)}
+.rv2-yy-note{color:var(--rv2-yy-muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-yy-grid{grid-template-columns:1fr}.rv2-yy-atlas{grid-template-columns:repeat(2,1fr)}.rv2-yy-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-yy-photo img{transition:none}}
+</style>
+<div class="rv2-yy-wrap">
+ <div class="rv2-yy-kicker">Yuanyang / Light Chasing · Route Explorer</div>
+ <h2>先到新街镇，再按天光一针一线追。</h2>
+ <p class="rv2-yy-sub">按攻略 4 天 3 晚「建水 + 元阳」行程走：建水热身、坝达等日落、多依树守日出、爱春蓝梯田与阿者科、龙树坝红浮萍到全福庄晨雾返程。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
+ <div class="rv2-yy-grid">
+  <div class="rv2-yy-card">
+   <div class="rv2-yy-map-head"><span>元阳追光线 · 建水 → 坝达 → 多依树 → 爱春/阿者科 → 龙树坝/全福庄</span><span>示意 · 非导航</span></div>
+   <svg id="rv2-yy-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：建水古城、坝达日落、多依树日出、爱春蓝梯田 → 阿者科、龙树坝 → 全福庄晨雾">
+    <rect width="640" height="460" rx="12" fill="#12241f"/>
+    <path d="M0 460 L0 300 C120 260 220 310 340 270 C460 230 560 280 640 240 L640 460 Z" fill="#245040" opacity=".45"/>
+<g fill="none" stroke="#8fd0c2" stroke-width="2" opacity=".55">
+<path d="M-10 340 C140 300 300 350 650 285"/><path d="M-10 375 C140 335 300 385 650 320"/>
+<path d="M-10 410 C140 370 300 420 650 355"/><path d="M-10 445 C140 405 300 455 650 390"/></g>
+<text x="452" y="432" font-size="12" fill="#9db4cc">梯田等高线（示意）</text>
+<circle cx="545" cy="80" r="30" fill="#f6c177" opacity=".8"/>
+<text x="505" y="132" font-size="12" fill="#f6ecd9">日出 / 日落天光（示意）</text>
+<path d="M0 150 C160 110 320 160 640 105" fill="none" stroke="#f6ecd9" stroke-width="10" opacity=".18" stroke-linecap="round"/>
+<text x="60" y="128" font-size="12" fill="#9db4cc">云海（示意）</text>
+    <g font-size="13" fill="#f6ecd9"><text x="606" y="34" text-anchor="middle">N</text><path d="M606 40 L600 62 L606 56 L612 62 Z" fill="#f2762e"/></g>
+   </svg>
+   <div class="rv2-yy-legend"><span>— 已走的缝线（橙）</span><span>┄ 未走的缝线（灰）</span><span>点地图上的号码也能跳站</span><span>示意 · 非导航</span></div>
+  </div>
+  <div class="rv2-yy-card">
+   <div class="rv2-yy-photo"><img id="rv2-yy-photo" src="assets/jianshui.jpg" alt="建水古城朝阳楼与老街"><span class="rv2-yy-ghost" id="rv2-yy-ghost">001</span>
+    <div class="rv2-yy-cap"><div class="rv2-yy-roman" id="rv2-yy-roman"></div><div class="rv2-yy-name" id="rv2-yy-name"></div><div class="rv2-yy-credit" id="rv2-yy-credit"></div></div></div>
+   <p class="rv2-yy-story" id="rv2-yy-story"></p>
+   <dl class="rv2-yy-info" id="rv2-yy-info"></dl>
+   <div class="rv2-yy-tags" id="rv2-yy-tags"></div>
+   <p class="rv2-yy-advice" id="rv2-yy-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-yy-controls">
+  <button class="rv2-yy-btn ghost" id="rv2-yy-prev" type="button">← 上一站</button>
+  <input class="rv2-yy-slider" id="rv2-yy-slider" type="range" min="0" max="400" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-yy-progress" id="rv2-yy-progress">001 / 005</span>
+  <button class="rv2-yy-btn" id="rv2-yy-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-yy-atlas" id="rv2-yy-atlas" aria-label="沿线图鉴"></div>
+ <p class="rv2-yy-note">灌水期约 11 月–次年 4 月，12 月–次年 2 月云海镜面最稳定（攻略）；路线为示意，不能代替导航。停留 / 最佳时间 / 交通均摘自本页攻略，缺失处写「见攻略」。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var PTS=[[80, 205], [235, 300], [390, 215], [480, 300], [565, 185]], LABELS=[[18, -14, "start"], [0, 34, "middle"], [0, -24, "middle"], [0, 34, "middle"], [-16, -18, "end"]], ROUTE='M80 205C105.8 220.8 183.3 298.3 235 300C286.7 301.7 349.2 215.0 390 215C430.8 215.0 450.8 305.0 480 300C509.2 295.0 550.8 204.2 565 185', STATIONS=[{"name": "建水古城", "roman": "JIANSHUI · D1", "photo": "assets/jianshui.jpg", "alt": "建水古城朝阳楼与老街", "story": "人文热身：乘高铁到建水，逛朱家花园、朝阳楼、米轨小火车，夜宿建水尝烤豆腐。攻略称建水是进出元阳的最佳中转。", "stay": "D1 · 夜宿建水", "best": "见攻略", "trans": "昆明南高铁约 2 小时到建水", "tags": ["朱家花园", "朝阳楼", "米轨小火车", "紫陶"], "advice": "可顺路先游建水古城，行程更顺（攻略交通）。"}, {"name": "坝达日落", "roman": "BADA · D2", "photo": "assets/bada.jpg", "alt": "坝达梯田日落金色镜面", "story": "上午包车到元阳新街镇一带入住，傍晚到坝达拍金色梯田与云海日落：近万亩连片、落差大，夕阳染金最经典。老虎嘴为择一备选，观景条件以当年为准。", "stay": "D2 傍晚 · 宿胜村 / 多依树", "best": "日落 · 12 月–次年 2 月镜面最稳", "trans": "建水包车约 2 小时到元阳", "tags": ["金色日落", "万亩连片", "云海"], "advice": "日落机位人多，提前到、备三脚架（攻略）；用官方停车场。"}, {"name": "多依树日出", "roman": "DUOYISHU · D3", "photo": "assets/duoyishu.jpg", "alt": "多依树梯田云海日出镜面", "story": "清晨拍多依树云海日出：朝东，是日出与云海的 C 位。灌水季田面如镜，清晨云海翻涌，田垄如海中岛屿。", "stay": "D3 清晨", "best": "灌水季日出约 7:00", "trans": "住多依树 / 胜村一带，清晨最方便", "tags": ["日出 C 位", "云海镜面", "天空之镜"], "advice": "提前 40 分钟到观景台占位；清晨很冷备厚外套，带头灯（攻略）。"}, {"name": "爱春蓝梯田 → 阿者科", "roman": "AICHUN–AZHEKE · D3", "photo": "assets/aichun.jpg", "alt": "爱春蓝梯田倒映蓝天呈宝石蓝", "story": "日出后转场爱春，上午田水倒映蓝天、整片梯田呈纯净宝石蓝；再顺游阿者科原始蘑菇房古村，村下梯田云海相接（箐口亦可顺游）。", "stay": "D3 上午", "best": "9–10 点蓝梯田最纯净", "trans": "日出后转场（见攻略）", "tags": ["蓝梯田", "蘑菇房古村", "哈尼村寨"], "advice": "进蘑菇房先询问，尊重当地习俗（攻略贴士）。"}, {"name": "龙树坝 → 全福庄晨雾", "roman": "LONGSHUBA–QUANFUZHUANG · D3–4", "photo": "assets/longshuba.jpg", "alt": "龙树坝梯田红色浮萍红绿相间", "story": "D3 下午龙树坝红浮萍、红绿相间，是元阳独有色彩；D4 清晨补拍全福庄云雾梯田——晨雾在镜面梯田与村寨间流动，如水墨长卷，随后返程。", "stay": "D3 下午 + D4 清晨 · 随后返程", "best": "清晨晨雾（见攻略）", "trans": "经建水 / 蒙自乘高铁或大巴返回昆明", "tags": ["红色浮萍", "晨雾水墨", "返程收官"], "advice": "田埂湿滑，穿防滑徒步鞋；山路弯多易晕车，备晕车药（攻略）。"}];
+var cur=0, prog=0, anim=0, MAX=(STATIONS.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var svg=$('rv2-yy-svg'), NS='http://www.w3.org/2000/svg';
+function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+svg.appendChild(el('path',{d:ROUTE,fill:'none',stroke:'rgba(157,180,204,.65)','stroke-width':3,'stroke-dasharray':'2 6','stroke-linecap':'round'}));
+var done=el('path',{d:'M'+PTS[0][0]+' '+PTS[0][1],fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round'});
+svg.appendChild(done);
+var guide=el('path',{d:ROUTE,fill:'none',stroke:'none'}); svg.appendChild(guide);
+var needle=el('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3}); svg.appendChild(needle);
+STATIONS.forEach(function(s,i){
+  var g=el('g',{cursor:'pointer',tabindex:0,role:'button','aria-label':'跳到第 '+(i+1)+' 站 '+s.name});
+  g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+  var t=el('text',{x:PTS[i][0],y:PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});
+  t.textContent=i+1; g.appendChild(t);
+  var lab=el('text',{x:PTS[i][0]+LABELS[i][0],y:PTS[i][1]+LABELS[i][1],'text-anchor':LABELS[i][2],'font-size':13,fill:'#f6ecd9'});
+  lab.textContent=s.name; g.appendChild(lab);
+  g.addEventListener('click',function(){go(i);});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
+  svg.appendChild(g);
+});
+var total=guide.getTotalLength();
+function pad(n){return ('00'+n).slice(-3);}
+function render(){
+  var s=STATIONS[cur], img=$('rv2-yy-photo');
+  img.style.opacity=0;
+  setTimeout(function(){img.src=s.photo;img.alt=s.alt;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  $('rv2-yy-ghost').textContent=pad(cur+1);
+  $('rv2-yy-roman').textContent=pad(cur+1)+' · '+s.roman;
+  $('rv2-yy-name').textContent=s.name;
+  $('rv2-yy-credit').textContent='攻略已有配图 · '+s.photo;
+  $('rv2-yy-story').textContent=s.story;
+  $('rv2-yy-info').innerHTML='<div><dt>停留</dt><dd>'+s.stay+'</dd></div><div><dt>最佳时间</dt><dd>'+s.best+'</dd></div><div><dt>交通</dt><dd>'+s.trans+'</dd></div>';
+  $('rv2-yy-tags').innerHTML=s.tags.map(function(t){return '<span>'+t+'</span>';}).join('');
+  $('rv2-yy-advice').textContent='提醒：'+s.advice;
+  $('rv2-yy-progress').textContent=pad(cur+1)+' / '+pad(STATIONS.length)+' · '+s.name;
+  $('rv2-yy-prev').disabled=cur===0; $('rv2-yy-next').disabled=cur===STATIONS.length-1;
+  document.querySelectorAll('#rv2-yy-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);});
+}
+function paint(p){
+  prog=p;
+  var len=total*(MAX? p/MAX : 0), d='M'+PTS[0][0]+' '+PTS[0][1], steps=Math.max(1,Math.ceil(len/4));
+  for(var k=1;k<=steps;k++){var pt=guide.getPointAtLength(len*k/steps);d+='L'+pt.x.toFixed(1)+' '+pt.y.toFixed(1);}
+  done.setAttribute('d',d);
+  var end=guide.getPointAtLength(len);
+  needle.setAttribute('cx',end.x); needle.setAttribute('cy',end.y);
+  $('rv2-yy-slider').value=Math.round(p);
+}
+function go(i){
+  cur=Math.max(0,Math.min(STATIONS.length-1,i)); render();
+  cancelAnimationFrame(anim);
+  var from=prog,to=cur*100,t0=performance.now();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paint(to);return;}
+  (function step(now){var t=Math.min(1,(now-t0)/650);var e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$('rv2-yy-prev').addEventListener('click',function(){go(cur-1);});
+$('rv2-yy-next').addEventListener('click',function(){go(cur+1);});
+$('rv2-yy-slider').addEventListener('input',function(){
+  cancelAnimationFrame(anim); paint(parseFloat(this.value));
+  var i=Math.round(parseFloat(this.value)/100);
+  if(i!==cur){cur=i;render();}
+});
+$('rv2-yy-slider').addEventListener('change',function(){go(Math.round(parseFloat(this.value)/100));});
+var atlas=$('rv2-yy-atlas');
+STATIONS.forEach(function(s,i){
+  var b=document.createElement('button'); b.type='button';
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.alt+'" loading="lazy"><span class="rv2-yy-atlas-body" style="display:block"><span class="no">'+pad(i+1)+' · '+s.roman+'</span><span class="nm" style="display:block">'+s.name+'</span><span class="ln" style="display:block">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
+  b.addEventListener('click',function(){go(i);document.getElementById('route-v2').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  atlas.appendChild(b);
+});
+render(); paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="3"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">10 / 梯田档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#yy-overview">认识</a> · <a href="#yy-places">地点</a> · <a href="#yy-route">路线</a> · <a href="#yy-seasons">四季</a> · <a href="#yy-best">最佳时间</a> · <a href="#yy-tips">实用贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>认识</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>地点</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>路线</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="true"><span class="j-mono">04</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>实用贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/spring.jpg" alt="元阳春季镜面梯田与野樱花" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>四季</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>梯田四季，各有各的颜色</h3><p>来之前先对照这一章，看看四季的景色与出行差别。</p></div><a href="#yy-seasons">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#yy-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>元阳梯田 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "元阳梯田", "chapters": [{"id": "yy-overview", "label": "认识", "title": "群山间流动的大地雕塑", "src": "assets/overview.jpg", "alt": "元阳万亩梯田航拍，曲线蜿蜒、云海缭绕", "desc": "元阳梯田位于云南红河州元阳县，是哈尼族人历经 1300 多年开垦出的高山梯田，2013 年随「红河哈尼梯田」列入世界文化遗产。它不是一个单点，而是沿山势铺展、随光线与季节变幻的整片景观…"}, {"id": "yy-places", "label": "地点", "title": "八处梯田与村寨的光影", "src": "assets/laohuzui.jpg", "alt": "老虎嘴梯田线条凌厉", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "yy-route", "label": "路线", "title": "先到新街镇，再按天光安排", "src": "assets/duoyishu.jpg", "alt": "多依树梯田日出云海", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "yy-seasons", "label": "四季", "title": "梯田四季，各有各的颜色", "src": "assets/spring.jpg", "alt": "元阳春季镜面梯田与野樱花", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "yy-best", "label": "最佳时间", "title": "最佳时间", "src": "assets/best.jpg", "alt": "元阳灌水期巅峰航拍，镜面梯田与云海朝霞", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "yy-tips", "label": "实用贴士", "title": "出发前把这些准备好", "src": "../assets/atlas/stills/wide-10.webp", "alt": "元阳梯田灌水期云海日出，水面如镜", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 
 <div class="wrap dossier-wrap reveal">

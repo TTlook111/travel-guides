@@ -109,7 +109,7 @@
   <button class="lv2-btn" id="lv2-next" type="button">下一站 →</button>
  </div>
  <div class="lv2-atlas" id="lv2-atlas" aria-label="沿线图鉴"></div>
- <p class="lv2-note">停留时长 / 拍摄时间为规划参考，以当天路况与下方完整攻略为准。路线为示意，不能代替导航。</p>
+ <p class="lv2-note">山峰高程为公开数据（Reinebringen 448 m、Olstinden 675 m、Hermannsdalstinden 1,029 m），位置为示意；停留时长 / 拍摄时间为规划参考，以当天路况与下方完整攻略为准。路线为示意，不能代替导航。</p>
 </div>
 <script>
 (function(){
@@ -142,6 +142,26 @@ var pins=STATIONS.map(function(s,i){
   g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
   svg.appendChild(g); return g;
 });
+
+/* locator inset + peak elevation labels (public data, schematic) */
+(function(){
+ var g=el('g',{});
+ g.appendChild(el('rect',{x:512,y:14,width:114,height:132,rx:10,fill:'rgba(7,24,43,.82)',stroke:'rgba(246,236,217,.35)'}));
+ var no=el('path',{d:'M585 26 L600 34 L606 52 L598 66 L604 82 L592 96 L578 108 L560 122 L546 132 L540 124 L552 108 L566 94 L574 76 L570 58 L578 40 Z',fill:'#28544c',stroke:'rgba(246,236,217,.5)','stroke-width':1});
+ g.appendChild(no);
+ g.appendChild(el('circle',{cx:572,cy:58,r:4,fill:'#f2762e',stroke:'#fff','stroke-width':1.5}));
+ var t1=el('text',{x:569,y:140,'text-anchor':'middle','font-size':11,fill:'#f6ecd9'}); t1.textContent='挪威 · 罗弗敦'; g.appendChild(t1);
+ var t2=el('text',{x:524,y:34,'font-size':11,fill:'#9db4cc'}); t2.textContent='定位'; g.appendChild(t2);
+ svg.appendChild(g);
+ var peaks=[['Reinebringen 雷讷布林根','448 m',282,222],['Olstinden','675 m',292,158],['Hermannsdalstinden','1,029 m · Moskenesøya 最高',196,306]];
+ peaks.forEach(function(pk){
+   var tri=el('path',{d:'M'+pk[2]+' '+(pk[3]-7)+' L'+(pk[2]+7)+' '+(pk[3]+5)+' L'+(pk[2]-7)+' '+(pk[3]+5)+' Z',fill:'none',stroke:'#ffd9bd','stroke-width':1.6});
+   svg.appendChild(tri);
+   var a=el('text',{x:pk[2]-10,y:pk[3]-2,'text-anchor':'end','font-size':11,fill:'#ffd9bd'}); a.textContent=pk[0]; svg.appendChild(a);
+   var b=el('text',{x:pk[2]-10,y:pk[3]+12,'text-anchor':'end','font-size':11,fill:'#9db4cc'}); b.textContent='△ '+pk[1]; svg.appendChild(b);
+ });
+ var north=el('text',{x:612,y:440,'font-size':12,fill:'#9db4cc'}); north.textContent='↑ 北'; svg.appendChild(north);
+})();
 var total=done.getTotalLength();
 function render(){
   var s=STATIONS[cur];

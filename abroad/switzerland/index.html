@@ -27,6 +27,170 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 11　雪山</div><h1>瑞士</h1><div class="j-en">Switzerland</div><p>坐火车穿过湖谷与雪线。</p><div class="cover-actions"><a class="j-primary" href="#ch-route">看瑞士路线 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-switzerland"><img src="assets/ch-lungern.jpg" alt="瑞士龙疆湖、湖畔村庄与阿尔卑斯山" fetchpriority="high"><figcaption><span>欧洲 / 雪山</span><span class="j-mono">11 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#ch-places"><span>01</span>地点</a><a href="#ch-route"><span>02</span>路线</a><a href="#ch-plan"><span>03</span>费用住宿</a><a href="#ch-seasons"><span>04</span>四季</a><a href="#ch-best"><span>05</span>最佳月份</a><a href="#ch-tips"><span>06</span>实用贴士</a></nav></header>
+<!-- ===== 路线探索 route-v2（ch，自包含，勿删原内容） ===== -->
+<section class="rv2-ch" id="route-v2" aria-label="路线探索">
+<style>
+.rv2-ch{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07202e,#0a2e3d);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-ch *{box-sizing:border-box}
+.rv2-ch-wrap{max-width:1180px;margin:0 auto}
+.rv2-ch-kicker{letter-spacing:.28em;font-size:11px;color:var(--orange);text-transform:uppercase}
+.rv2-ch h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px;line-height:1.25}
+.rv2-ch-sub{color:var(--muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-ch-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-ch-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-ch svg{width:100%;height:auto;display:block}
+.rv2-ch-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.rv2-ch-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-ch-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-ch-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-ch-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-ch-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-ch-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-ch-credit{font-size:11px;color:var(--muted)}
+.rv2-ch-story{line-height:1.85;color:#e8dfca}
+.rv2-ch-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-ch-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-ch-info dt{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.rv2-ch-info dd{margin:4px 0 0;font-size:14px;line-height:1.6}
+.rv2-ch-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-ch-advice{color:var(--muted);font-size:13px;line-height:1.75;border-left:3px solid var(--orange);padding-left:12px}
+.rv2-ch-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-ch-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-ch-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--cream)}
+.rv2-ch-btn:disabled{opacity:.4;cursor:default}
+.rv2-ch-slider{flex:1;min-width:180px;accent-color:var(--orange);height:28px}
+.rv2-ch-progress{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px}
+.rv2-ch-atlas{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px}
+.rv2-ch-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-ch-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-ch-atlas-body{display:block;padding:12px 14px}
+.rv2-ch-atlas .no{color:var(--orange);letter-spacing:.24em;font-size:11px}
+.rv2-ch-atlas .nm{display:block;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-ch-atlas .ln{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.rv2-ch-atlas button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.rv2-ch-pin{cursor:pointer}
+.rv2-ch-pin:focus{outline:none}
+.rv2-ch-pin:focus circle{stroke:#fff;stroke-width:3}
+.rv2-ch-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-ch-grid{grid-template-columns:1fr}.rv2-ch-atlas{grid-template-columns:repeat(2,1fr)}.rv2-ch-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-ch-photo img{transition:none}}
+</style>
+<div class="rv2-ch-wrap">
+ <div class="rv2-ch-kicker">Switzerland / Rail Loop · Route Explorer</div>
+ <h2>坐火车，把湖与雪线一针一线缝完。</h2>
+ <p class="rv2-ch-sub">按攻略「8 天 7 晚 · 经典环线」Day 1–7 的顺序走：卢塞恩进、蒙特勒收（Day 8 日内瓦离境见下方攻略）。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
+ <div class="rv2-ch-grid">
+  <div class="rv2-ch-card">
+   <div class="rv2-ch-map-head"><span>铁路环线 · 卢塞恩 → 蒙特勒</span><span>阿尔卑斯山脊与湖泊为简化轮廓 · 示意 · 非导航</span></div>
+   <svg viewBox="0 0 640 460" role="img" aria-label="路线示意图：卢塞恩、龙疆湖、因特拉肯与两湖、少女峰地区、采尔马特、蒙特勒与拉沃">
+    <defs><mask id="rv2-ch-mask"><path id="rv2-ch-reveal" d="M400 158 C380 178 365 190 352 205 C335 225 318 232 300 240 C288 258 280 275 272 292 C248 322 218 340 188 352 C155 340 125 320 102 302" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></mask></defs>
+    <rect width="640" height="460" rx="12" fill="#0d3a52"/>
+    <path d="M70 120 L150 70 L300 45 L470 60 L575 110 L590 230 L520 360 L380 420 L190 415 L80 330 L55 210 Z" fill="#1d4a4a" stroke="rgba(246,236,217,.35)"/>
+<path d="M90 330 L170 250 L225 315 L285 225 L340 300 L405 215 L470 300 L535 240" fill="none" stroke="rgba(246,236,217,.5)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M150 285 l28-42 28 42 M255 268 l30-48 30 48 M360 262 l28-44 28 44" fill="none" stroke="rgba(246,236,217,.65)" stroke-width="2"/>
+<ellipse cx="415" cy="150" rx="42" ry="14" fill="#0d3a52" transform="rotate(-18 415 150)"/>
+<ellipse cx="352" cy="205" rx="20" ry="9" fill="#0d3a52" transform="rotate(35 352 205)"/>
+<ellipse cx="278" cy="232" rx="34" ry="10" fill="#0d3a52" transform="rotate(-12 278 232)"/>
+<path d="M45 300 Q95 285 130 310 Q95 330 55 322 Z" fill="#0d3a52"/>
+<text x="428" y="128" font-size="12" fill="#9db4cc">琉森湖</text><text x="232" y="218" font-size="12" fill="#9db4cc">图恩湖·布里恩茨湖</text>
+<text x="52" y="352" font-size="12" fill="#9db4cc">日内瓦湖</text><text x="300" y="405" font-size="12" fill="#9db4cc" letter-spacing="4">阿 尔 卑 斯 山 脉</text>
+    <path d="M400 158 C380 178 365 190 352 205 C335 225 318 232 300 240 C288 258 280 275 272 292 C248 322 218 340 188 352 C155 340 125 320 102 302" fill="none" stroke="rgba(157,180,204,.75)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <g mask="url(#rv2-ch-mask)">
+      <path id="rv2-ch-done" d="M400 158 C380 178 365 190 352 205 C335 225 318 232 300 240 C288 258 280 275 272 292 C248 322 218 340 188 352 C155 340 125 320 102 302" fill="none" stroke="#f2762e" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M400 158 C380 178 365 190 352 205 C335 225 318 232 300 240 C288 258 280 275 272 292 C248 322 218 340 188 352 C155 340 125 320 102 302" fill="none" stroke="#ffd9bd" stroke-width="1.6" stroke-dasharray="9 7" stroke-linecap="round"/>
+    </g>
+    <circle id="rv2-ch-needle" r="6" fill="#fff" stroke="#f2762e" stroke-width="3"/>
+    <g class="rv2-ch-pin" data-i="0" tabindex="0" role="button" aria-label="跳到第 1 站 卢塞恩"><circle cx="400" cy="158" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="400" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">1</text><text x="418" y="144" font-size="13" fill="#f6ecd9">卢塞恩</text></g><g class="rv2-ch-pin" data-i="1" tabindex="0" role="button" aria-label="跳到第 2 站 龙疆湖"><circle cx="352" cy="205" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="352" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">2</text><text x="368" y="209" font-size="13" fill="#f6ecd9">龙疆湖</text></g><g class="rv2-ch-pin" data-i="2" tabindex="0" role="button" aria-label="跳到第 3 站 因特拉肯与两湖"><circle cx="300" cy="240" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="300" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">3</text><text x="192" y="262" font-size="13" fill="#f6ecd9">因特拉肯与两湖</text></g><g class="rv2-ch-pin" data-i="3" tabindex="0" role="button" aria-label="跳到第 4 站 少女峰地区"><circle cx="272" cy="292" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="272" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">4</text><text x="144" y="298" font-size="13" fill="#f6ecd9">少女峰地区</text></g><g class="rv2-ch-pin" data-i="4" tabindex="0" role="button" aria-label="跳到第 5 站 采尔马特"><circle cx="188" cy="352" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="188" y="356" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">5</text><text x="158" y="386" font-size="13" fill="#f6ecd9">采尔马特</text></g><g class="rv2-ch-pin" data-i="5" tabindex="0" role="button" aria-label="跳到第 6 站 蒙特勒与拉沃"><circle cx="102" cy="302" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="102" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">6</text><text x="38" y="286" font-size="13" fill="#f6ecd9">蒙特勒与拉沃</text></g>
+    <g font-size="12" fill="#f6ecd9"><path d="M604 52 L612 26 L620 52 L612 44 Z" fill="#f2762e"/><text x="606" y="68">N ↑</text></g>
+    <g stroke="#9db4cc" stroke-width="2"><path d="M36 428 H116"/><path d="M36 422 V434 M76 422 V434 M116 422 V434"/></g>
+    <text x="36" y="446" font-size="11" fill="#9db4cc">比例示意 · 示意 · 非导航</text>
+   </svg>
+   <div class="rv2-ch-legend"><span>— 已缝好的路（橙实线带针脚）</span><span>┄ 还没缝的路（灰虚线）</span><span>点地图上的号码也能跳站</span></div>
+  </div>
+  <div class="rv2-ch-card">
+   <div class="rv2-ch-photo"><img id="rv2-ch-photo" src="assets/ch-lucerne.jpg" alt="卢塞恩"><span class="rv2-ch-ghost" id="rv2-ch-ghost">001</span>
+    <div class="rv2-ch-cap"><div class="rv2-ch-roman" id="rv2-ch-roman"></div><div class="rv2-ch-name" id="rv2-ch-name"></div><div class="rv2-ch-credit" id="rv2-ch-credit"></div></div></div>
+   <p class="rv2-ch-story" id="rv2-ch-story"></p>
+   <dl class="rv2-ch-info" id="rv2-ch-info"></dl>
+   <div class="rv2-ch-tags" id="rv2-ch-tags"></div>
+   <p class="rv2-ch-advice" id="rv2-ch-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-ch-controls">
+  <button class="rv2-ch-btn ghost" id="rv2-ch-prev" type="button">← 上一站</button>
+  <input class="rv2-ch-slider" id="rv2-ch-slider" type="range" min="0" max="500" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-ch-progress" id="rv2-ch-progress">001 / 006</span>
+  <button class="rv2-ch-btn" id="rv2-ch-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-ch-atlas" id="rv2-ch-atlas" aria-label="沿线图鉴"></div>
+ <p class="rv2-ch-note">停留与时刻取自下方攻略的 8 天环线与住宿章节；山顶天气决定值不值，出发前看各官网 webcam。路线为示意，不能代替导航。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var STATIONS=[{"name": "卢塞恩", "roman": "LUCERNE", "photo": "assets/ch-lucerne.jpg", "credit": "攻略配图", "story": "抵达瑞士，走进中世纪湖滨城：卡佩尔廊桥与水塔、垂死狮子像、老城广场，傍晚在琉森湖畔散步。", "stay": "1 晚（Day 1 宿老城 / 湖畔）", "best": "下午至傍晚（攻略 Day 1 时刻）", "transport": "苏黎世机场火车约 41 分钟 · 通票覆盖", "tags": ["卡佩尔廊桥", "水塔", "琉森湖", "金色环线起点"], "advice": "苏黎世机场地下直接上火车、班次密集；机场站激活通票、随到随走。"}, {"name": "龙疆湖", "roman": "LUNGERN", "photo": "assets/ch-lungern.jpg", "credit": "攻略配图", "story": "蓝绿色龙疆湖配红顶木屋，山坡教堂俯瞰 S 弯——它就在卢塞恩到因特拉肯的火车线上，下车拍红屋蓝湖。", "stay": "Day 2 午后下车停留（见攻略）", "best": "14:40 上坡教堂拍 S 弯（攻略时刻）", "transport": "卢塞恩 → 因特拉肯火车线中途下车", "tags": ["红顶木屋", "S 弯俯拍", "碧绿湖水"], "advice": "经典俯拍机位在村后山坡的小教堂 Bruderklausenkapelle，从车站步行上坡约 15 分钟，别只在火车站平拍。"}, {"name": "因特拉肯与两湖", "roman": "INTERLAKEN", "photo": "assets/ch-iseltwald.jpg", "credit": "攻略配图", "story": "图恩湖与布里恩茨湖夹着的小镇，少女峰地区门户。布里恩茨湖水色最碧，伊瑟尔特瓦尔德半岛木质栈桥是《爱的迫降》取景处。", "stay": "基地 2–3 晚（住宿章建议）", "best": "见攻略（两湖游船通票免费覆盖）", "transport": "Day 2 瑞吉游船 + 齿轨火车后南下，傍晚抵达", "tags": ["两湖游船", "伊瑟尔特瓦尔德", "滑翔伞", "少女峰门户"], "advice": "两湖方向别坐反：Iseltwald 在布里恩茨湖（东）、施皮茨在图恩湖（西）；滑翔伞受天气影响大，建议预留半天弹性。住 Interlaken Ost 东站附近上峰最方便。"}, {"name": "少女峰地区", "roman": "JUNGFRAU REGION", "photo": "assets/ch-lauterbrunnen.jpg", "credit": "攻略配图", "story": "艾格、僧侣、少女三座名峰围合的高山谷地：Day 3 登少女峰「欧洲之巅」，Day 4 格林德瓦 First 悬崖栈道，再下到 72 条瀑布的劳特布龙嫩。", "stay": "Day 3–4 两日（宿因特拉肯 / 文根）", "best": "早班上山（Day 3 攻略 07:30 出发）", "transport": "齿轨火车 / 艾格快线登顶；First 缆车", "tags": ["少女峰 3454m", "First 悬崖栈道", "劳特布龙嫩瀑布"], "advice": "山顶 3454m 易高反、别剧烈运动；天气差时山顶一片白，可果断改去 First。出发前看官网 webcam。"}, {"name": "采尔马特", "roman": "ZERMATT", "photo": "assets/ch-matterhorn.jpg", "credit": "攻略配图", "story": "无车高山小镇，抬头就是金字塔形的马特洪峰。Day 6 清晨齿轨火车上戈尔内格拉特，再走五湖徒步，在倒影湖里看峰。", "stay": "2 晚（Day 5–6 宿镇中心 / 靠南）", "best": "日出日照金山（夏季约 5:30–6:00）", "transport": "火车约 2 小时（施皮茨换乘）· 通票覆盖", "tags": ["马特洪峰 4478m", "戈尔内格拉特", "五湖徒步", "无车小镇"], "advice": "看马特洪峰全凭天气，午后极易起云；经典机位是教堂桥 Kirchbrücke 与镇南河畔，别只在镇中心干等。"}, {"name": "蒙特勒与拉沃", "roman": "MONTREUX · LAVAUX", "photo": "assets/ch-lavaux.jpg", "credit": "攻略配图", "story": "湖畔城堡与葡萄园梯田：水上西庸城堡入内参观，沿拉沃葡萄园精华段走到沃韦，看日内瓦湖日落。次日 Day 8 日内瓦离境。", "stay": "1 晚（Day 7 宿蒙特勒 / 沃韦）", "best": "傍晚沃韦湖畔日落（攻略 Day 7）", "transport": "火车约 2.5 小时 · 通票覆盖", "tags": ["西庸城堡", "拉沃梯田", "日内瓦湖日落"], "advice": "这里是法语区，周日酒庄与商店多关门，徒步安排在工作日；梯田几乎无遮挡，夏季务必防晒、带足水。"}];
+var cur=0,prog=0,anim=0,MAX=(STATIONS.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var P="rv2-ch";
+var done=$(P+"-done"),reveal=$(P+"-reveal"),needle=$(P+"-needle"),slider=$(P+"-slider");
+var total=done.getTotalLength();
+function pad(n){return ("00"+n).slice(-3);}
+function render(){
+  var s=STATIONS[cur];
+  var img=$(P+"-photo");img.style.opacity=0;
+  setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  $(P+"-ghost").textContent=pad(cur+1);
+  $(P+"-roman").textContent=pad(cur+1)+" \u00b7 "+s.roman;
+  $(P+"-name").textContent=s.name;
+  $(P+"-credit").textContent=s.credit;
+  $(P+"-story").textContent=s.story;
+  $(P+"-info").innerHTML="<div><dt>停留</dt><dd>"+s.stay+"</dd></div><div><dt>最佳时间</dt><dd>"+s.best+"</dd></div><div><dt>交通</dt><dd>"+s.transport+"</dd></div>";
+  $(P+"-tags").innerHTML=s.tags.map(function(t){return "<span>"+t+"</span>";}).join("");
+  $(P+"-advice").textContent=s.advice;
+  $(P+"-progress").textContent=pad(cur+1)+" / "+pad(STATIONS.length)+" \u00b7 "+s.name;
+  $(P+"-prev").disabled=cur===0;$(P+"-next").disabled=cur===STATIONS.length-1;
+  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);});
+  document.querySelectorAll("#route-v2 ."+P+"-pin circle").forEach(function(c,j){c.setAttribute("fill",j===cur?"#f2762e":"#f6ecd9");});
+}
+function paint(p){
+  prog=p;var frac=MAX?Math.min(1,p/MAX):0;
+  reveal.setAttribute("stroke-dashoffset",String(1000*(1-frac)));
+  var pt=done.getPointAtLength(total*frac);
+  needle.setAttribute("cx",pt.x);needle.setAttribute("cy",pt.y);
+  slider.value=Math.round(p);
+}
+function go(i){
+  cur=Math.max(0,Math.min(STATIONS.length-1,i));render();
+  cancelAnimationFrame(anim);
+  var from=prog,to=cur*100,t0=performance.now();
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){paint(to);return;}
+  (function step(now){var t=Math.min(1,(now-t0)/650);var e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$(P+"-prev").addEventListener("click",function(){go(cur-1);});
+$(P+"-next").addEventListener("click",function(){go(cur+1);});
+slider.addEventListener("input",function(){
+  cancelAnimationFrame(anim);paint(parseFloat(this.value));
+  var i=Math.round(parseFloat(this.value)/100);
+  if(i!==cur){cur=i;render();}
+});
+slider.addEventListener("change",function(){go(Math.round(parseFloat(this.value)/100));});
+document.querySelectorAll("#route-v2 ."+P+"-pin").forEach(function(g){
+  var i=parseInt(g.getAttribute("data-i"),10);
+  g.addEventListener("click",function(){go(i);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i);}});
+});
+var atlas=$(P+"-atlas");
+STATIONS.forEach(function(s,i){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="'+P+'-atlas-body"><span class="no">'+pad(i+1)+" \u00b7 "+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+" \u00b7 "+s.tags.slice(0,2).join(" / ")+"</span></span>";
+  b.addEventListener("click",function(){go(i);document.getElementById("route-v2").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+  atlas.appendChild(b);
+});
+render();paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="1"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">11 / 雪山档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#ch-places">地点</a> · <a href="#ch-route">路线</a> · <a href="#ch-plan">费用住宿</a> · <a href="#ch-seasons">四季</a> · <a href="#ch-best">最佳月份</a> · <a href="#ch-tips">实用贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>地点</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="true"><span class="j-mono">02</span><span>路线</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>费用住宿</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>最佳月份</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>实用贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="../../assets/atlas/stills/11.webp" alt="瑞士格林德瓦First" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>路线</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>推荐路线</h3><p>先看该从哪里进、沿途怎么安排，再决定走哪一段。</p></div><a href="#ch-route">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#ch-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/ch-spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>瑞士 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "瑞士", "chapters": [{"id": "ch-places", "label": "地点", "title": "必到地点", "src": "assets/ch-gornergrat.jpg", "alt": "采尔马特戈尔内格拉特", "desc": "无车高山小镇，抬头就是金字塔形的马特洪峰；瑞士的「山峰名片」，也是四季可滑的度假地。"}, {"id": "ch-route", "label": "路线", "title": "推荐路线", "src": "../../assets/atlas/stills/11.webp", "alt": "瑞士格林德瓦First", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "ch-plan", "label": "费用住宿", "title": "费用 · 通票 · 住宿", "src": "../../assets/atlas/stills/11.webp", "alt": "瑞士格林德瓦First", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}, {"id": "ch-seasons", "label": "四季", "title": "四季景色", "src": "assets/ch-spring.jpg", "alt": "瑞士春季花海", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "ch-best", "label": "最佳月份", "title": "最佳月份", "src": "../../assets/atlas/stills/11.webp", "alt": "瑞士格林德瓦First", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "ch-tips", "label": "实用贴士", "title": "实用贴士", "src": "../../assets/atlas/stills/11.webp", "alt": "瑞士格林德瓦First", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/ch-spring.jpg"], ["夏", "assets/ch-summer.jpg"], ["秋", "assets/ch-autumn.jpg"], ["冬", "assets/ch-winter.jpg"]]}</script></div></section>
 
 <!-- ===== 国家档案 ===== -->

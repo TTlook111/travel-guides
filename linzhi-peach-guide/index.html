@@ -28,6 +28,166 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 08　花野</div><h1>林芝</h1><div class="j-en">Nyingchi</div><p>沿峡谷找第一枝桃花。</p><div class="cover-actions"><a class="j-primary" href="#ly-route">看花期与行程 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-linzhi-peach-guide"><img src="assets/hero.jpg" alt="林芝雪山下漫野粉色桃花，南迦巴瓦与尼洋河" fetchpriority="high"><figcaption><span>西藏 / 花野</span><span class="j-mono">08 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#ly-overview"><span>01</span>概览</a><a href="#ly-route"><span>02</span>花期与行程</a><a href="#ly-gallery"><span>03</span>沿途图鉴</a><a href="#ly-extend"><span>04</span>顺路延伸</a><a href="#ly-seasons"><span>05</span>四季</a><a href="#ly-best"><span>06</span>最佳时间</a><a href="#ly-tips"><span>07</span>贴士</a></nav></header>
+
+<!-- ===== 路线探索 v2（linzhi-peach-guide，自包含插入，原内容零删除） ===== -->
+<section class="rv2-lz" id="route-v2" aria-label="林芝桃花线 · 嘎拉 → 索松 → 波密 → 巴松措 → 拉萨/返程">
+<style>
+.rv2-lz{--rv2-lz-ink:#10201c;--rv2-lz-cream:#f6ecd9;--rv2-lz-orange:#f2762e;--rv2-lz-muted:#9db4cc;background:linear-gradient(180deg,#10201c,#173129);color:var(--rv2-lz-cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-lz *{box-sizing:border-box}
+.rv2-lz-wrap{max-width:1180px;margin:0 auto}
+.rv2-lz-kicker{letter-spacing:.28em;font-size:11px;color:var(--rv2-lz-orange);text-transform:uppercase}
+.rv2-lz h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px}
+.rv2-lz-sub{color:var(--rv2-lz-muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-lz-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-lz-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-lz-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--rv2-lz-muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-lz svg{width:100%;height:auto;display:block}
+.rv2-lz-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--rv2-lz-muted);font-size:12px;margin-top:10px}
+.rv2-lz-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-lz-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-lz-photo .rv2-lz-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-lz-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-lz-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-lz-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-lz-credit{font-size:11px;color:var(--rv2-lz-muted)}
+.rv2-lz-story{line-height:1.85;color:#e8dfca}
+.rv2-lz-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-lz-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-lz-info dt{font-size:11px;color:var(--rv2-lz-muted);letter-spacing:.14em}
+.rv2-lz-info dd{margin:4px 0 0;font-size:14px}
+.rv2-lz-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-lz-advice{color:var(--rv2-lz-muted);font-size:13px;line-height:1.75;border-left:3px solid var(--rv2-lz-orange);padding-left:12px}
+.rv2-lz-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-lz-btn{background:var(--rv2-lz-orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-lz-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--rv2-lz-cream)}
+.rv2-lz-btn:disabled{opacity:.4;cursor:default}
+.rv2-lz-slider{flex:1;min-width:180px;accent-color:var(--rv2-lz-orange);height:28px}
+.rv2-lz-progress{font-family:ui-monospace,monospace;color:var(--rv2-lz-muted);font-size:13px}
+.rv2-lz-atlas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:26px}
+.rv2-lz-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--rv2-lz-cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-lz-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-lz-atlas .rv2-lz-atlas-body{padding:12px 14px}
+.rv2-lz-atlas .no{color:var(--rv2-lz-orange);letter-spacing:.24em;font-size:11px}
+.rv2-lz-atlas .nm{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-lz-atlas .ln{color:var(--rv2-lz-muted);font-size:12px;line-height:1.6}
+.rv2-lz-atlas button.on{border-color:var(--rv2-lz-orange);box-shadow:0 0 0 1px var(--rv2-lz-orange)}
+.rv2-lz-note{color:var(--rv2-lz-muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-lz-grid{grid-template-columns:1fr}.rv2-lz-atlas{grid-template-columns:repeat(2,1fr)}.rv2-lz-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-lz-photo img{transition:none}}
+</style>
+<div class="rv2-lz-wrap">
+ <div class="rv2-lz-kicker">Nyingchi / Peach Route · Route Explorer</div>
+ <h2>追着海拔，把六天桃花一针一线缝完。</h2>
+ <p class="rv2-lz-sub">按攻略「全程动线 · 五步」与 6 天 5 晚行程走：嘎拉村热身、索松村守雪山、波密桃花长廊，再经巴松措收尾到拉萨或返程。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
+ <div class="rv2-lz-grid">
+  <div class="rv2-lz-card">
+   <div class="rv2-lz-map-head"><span>林芝桃花线 · 嘎拉 → 索松 → 波密 → 巴松措 → 拉萨/返程</span><span>示意 · 非导航</span></div>
+   <svg id="rv2-lz-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：嘎拉桃花村、索松村 · 大峡谷、波密桃花沟、巴松措 · 工布江达、拉萨 / 返程">
+    <rect width="640" height="460" rx="12" fill="#10201c"/>
+    <path d="M0 330 C120 300 200 350 320 320 C440 290 520 340 640 300 L640 460 L0 460 Z" fill="#1e4a3a" opacity=".55"/>
+<path d="M0 120 L90 40 L160 110 L250 30 L340 115 L430 45 L520 120 L640 50 L640 0 L0 0 Z" fill="#1e4a3a" opacity=".8"/>
+<path d="M60 460 C160 380 240 400 330 340 C430 275 520 300 640 240" fill="none" stroke="#7fc4b5" stroke-width="7" opacity=".5" stroke-linecap="round"/>
+<text x="470" y="285" font-size="12" fill="#9db4cc">尼洋河 / 雅鲁藏布江（示意）</text>
+<text x="238" y="24" font-size="12" fill="#f6ecd9">南迦巴瓦方向（示意）</text>
+    <g font-size="13" fill="#f6ecd9"><text x="606" y="34" text-anchor="middle">N</text><path d="M606 40 L600 62 L606 56 L612 62 Z" fill="#f2762e"/></g>
+   </svg>
+   <div class="rv2-lz-legend"><span>— 已走的缝线（橙）</span><span>┄ 未走的缝线（灰）</span><span>点地图上的号码也能跳站</span><span>示意 · 非导航</span></div>
+  </div>
+  <div class="rv2-lz-card">
+   <div class="rv2-lz-photo"><img id="rv2-lz-photo" src="assets/gala.jpg" alt="嘎拉桃花村野桃林与田间水影"><span class="rv2-lz-ghost" id="rv2-lz-ghost">001</span>
+    <div class="rv2-lz-cap"><div class="rv2-lz-roman" id="rv2-lz-roman"></div><div class="rv2-lz-name" id="rv2-lz-name"></div><div class="rv2-lz-credit" id="rv2-lz-credit"></div></div></div>
+   <p class="rv2-lz-story" id="rv2-lz-story"></p>
+   <dl class="rv2-lz-info" id="rv2-lz-info"></dl>
+   <div class="rv2-lz-tags" id="rv2-lz-tags"></div>
+   <p class="rv2-lz-advice" id="rv2-lz-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-lz-controls">
+  <button class="rv2-lz-btn ghost" id="rv2-lz-prev" type="button">← 上一站</button>
+  <input class="rv2-lz-slider" id="rv2-lz-slider" type="range" min="0" max="400" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-lz-progress" id="rv2-lz-progress">001 / 005</span>
+  <button class="rv2-lz-btn" id="rv2-lz-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-lz-atlas" id="rv2-lz-atlas" aria-label="沿线图鉴"></div>
+ <p class="rv2-lz-note">花期随当年气温浮动，出发前关注林芝文旅实时花况（攻略贴士）；路线为示意，不能代替导航。停留 / 最佳时间 / 交通均摘自本页攻略，缺失处写「见攻略」。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var PTS=[[330, 210], [215, 320], [545, 185], [180, 150], [70, 255]], LABELS=[[18, -14, "start"], [-18, 26, "end"], [-14, -18, "end"], [18, -12, "start"], [18, 20, "start"]], ROUTE='M330 210C310.8 228.3 179.2 324.2 215 320C250.8 315.8 550.8 213.3 545 185C539.2 156.7 259.2 138.3 180 150C100.8 161.7 88.3 237.5 70 255', STATIONS=[{"name": "嘎拉桃花村", "roman": "GALA · DAY 1", "photo": "assets/gala.jpg", "alt": "嘎拉桃花村野桃林与田间水影", "story": "抵达林芝先热身：桃花节主会场山谷野桃林配田间水面倒影，傍晚沿尼洋河散步，适应约 2900 m 海拔。攻略近郊线：嘎拉桃花村 → 尼洋河风光带 → 雅尼湿地 → 米瑞乡。", "stay": "半天–1 天 · 宿巴宜（八一镇）", "best": "盛花 3 月 22–31 日", "trans": "距市区约 15 分钟车程 · 有公交", "tags": ["桃花节主会场", "桃林水影", "尼洋河", "抵达热身"], "advice": "抵达当天不洗澡、慢动作适应（攻略 Day 1）；不攀折桃花、不擅入农田。"}, {"name": "索松村 · 大峡谷", "roman": "SUOSONG · DAY 2", "photo": "assets/suosong.jpg", "alt": "索松村桃花与南迦巴瓦雪山同框", "story": "重头戏：派镇游客中心 → 大渡卡 → 南迦巴瓦观景台 → 直白村 → 宿索松村。观景台正对南迦巴瓦，屋顶可同框雪山、峡谷、桃花，住一晚等日照金山。", "stay": "1–2 天 · 住索松村", "best": "黄金期 3 月 27 日–4 月 10 日", "trans": "派镇乘观光车进峡谷", "tags": ["雪山桃花 C 位", "日照金山", "雅鲁藏布大峡谷"], "advice": "索松村民宿提前 1 个月订；峡谷春季多小飞虫，备好防护面罩（攻略）。"}, {"name": "波密桃花沟", "roman": "BOMI · DAY 3–4", "photo": "assets/bomi.jpg", "alt": "波密桃花沟桃花长廊沿河谷铺展", "story": "清晨再等金山，翻色季拉山口、经鲁朗林海沿帕隆藏布江进入波密；一整天泡在中国最大桃花谷——近 60 公里桃花长廊、20 余万株野桃，如纳村、倾多寺、玉许乡一路粉色。", "stay": "Day 4 一整天 · 宿波密", "best": "盛花 3 月 14–24 日（开得最早）", "trans": "经色季拉山口 · 鲁朗赴波密", "tags": ["桃花长廊", "中国最大桃花谷", "岗云杉林", "嘎朗湖"], "advice": "可加嘎朗湖、岗云杉林，时间充裕再赴然乌湖、来古冰川（攻略 Day 4）。"}, {"name": "巴松措 · 工布江达", "roman": "BASUM · DAY 5", "photo": "assets/basum.jpg", "alt": "巴松措碧蓝湖水与湖心岛", "story": "返程方向的高海拔晚桃收尾：工布江达桃花最晚、别有晚樱意味；游巴松措碧蓝圣湖、湖心岛与新措轻徒步，宿景区或返回林芝。", "stay": "Day 5 · 宿巴松措 / 林芝", "best": "盛花 3 月 31 日–4 月 15 日（最晚）", "trans": "工布江达方向返程", "tags": ["5A 圣湖", "湖心岛", "新措轻徒步", "晚桃收尾"], "advice": "门票与观光车、新措直通车价格以官方当年公告为准（攻略贴士）。"}, {"name": "拉萨 / 返程", "roman": "LHASA · DAY 6", "photo": "assets/lhasa.jpg", "alt": "拉萨布达拉宫", "story": "时间充裕可乘拉林铁路到拉萨，加 1–2 天看布达拉宫、羊卓雍措；否则从林芝直接返程。攻略经典走法是「拉萨进、林芝出」或反向串联。", "stay": "加 1–2 天，或林芝直接返程", "best": "见攻略", "trans": "拉林铁路动车约 2.5–3.5 小时", "tags": ["布达拉宫", "羊卓雍措", "拉林铁路"], "advice": "布达拉宫提前预约门票（攻略）；续往拉萨（3650 m）仍需预留适应时间。"}];
+var cur=0, prog=0, anim=0, MAX=(STATIONS.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var svg=$('rv2-lz-svg'), NS='http://www.w3.org/2000/svg';
+function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+svg.appendChild(el('path',{d:ROUTE,fill:'none',stroke:'rgba(157,180,204,.65)','stroke-width':3,'stroke-dasharray':'2 6','stroke-linecap':'round'}));
+var done=el('path',{d:'M'+PTS[0][0]+' '+PTS[0][1],fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round'});
+svg.appendChild(done);
+var guide=el('path',{d:ROUTE,fill:'none',stroke:'none'}); svg.appendChild(guide);
+var needle=el('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3}); svg.appendChild(needle);
+STATIONS.forEach(function(s,i){
+  var g=el('g',{cursor:'pointer',tabindex:0,role:'button','aria-label':'跳到第 '+(i+1)+' 站 '+s.name});
+  g.appendChild(el('circle',{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+  var t=el('text',{x:PTS[i][0],y:PTS[i][1]+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#0a2038'});
+  t.textContent=i+1; g.appendChild(t);
+  var lab=el('text',{x:PTS[i][0]+LABELS[i][0],y:PTS[i][1]+LABELS[i][1],'text-anchor':LABELS[i][2],'font-size':13,fill:'#f6ecd9'});
+  lab.textContent=s.name; g.appendChild(lab);
+  g.addEventListener('click',function(){go(i);});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);}});
+  svg.appendChild(g);
+});
+var total=guide.getTotalLength();
+function pad(n){return ('00'+n).slice(-3);}
+function render(){
+  var s=STATIONS[cur], img=$('rv2-lz-photo');
+  img.style.opacity=0;
+  setTimeout(function(){img.src=s.photo;img.alt=s.alt;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  $('rv2-lz-ghost').textContent=pad(cur+1);
+  $('rv2-lz-roman').textContent=pad(cur+1)+' · '+s.roman;
+  $('rv2-lz-name').textContent=s.name;
+  $('rv2-lz-credit').textContent='攻略已有配图 · '+s.photo;
+  $('rv2-lz-story').textContent=s.story;
+  $('rv2-lz-info').innerHTML='<div><dt>停留</dt><dd>'+s.stay+'</dd></div><div><dt>最佳时间</dt><dd>'+s.best+'</dd></div><div><dt>交通</dt><dd>'+s.trans+'</dd></div>';
+  $('rv2-lz-tags').innerHTML=s.tags.map(function(t){return '<span>'+t+'</span>';}).join('');
+  $('rv2-lz-advice').textContent='提醒：'+s.advice;
+  $('rv2-lz-progress').textContent=pad(cur+1)+' / '+pad(STATIONS.length)+' · '+s.name;
+  $('rv2-lz-prev').disabled=cur===0; $('rv2-lz-next').disabled=cur===STATIONS.length-1;
+  document.querySelectorAll('#rv2-lz-atlas button').forEach(function(b,j){b.classList.toggle('on',j===cur);});
+}
+function paint(p){
+  prog=p;
+  var len=total*(MAX? p/MAX : 0), d='M'+PTS[0][0]+' '+PTS[0][1], steps=Math.max(1,Math.ceil(len/4));
+  for(var k=1;k<=steps;k++){var pt=guide.getPointAtLength(len*k/steps);d+='L'+pt.x.toFixed(1)+' '+pt.y.toFixed(1);}
+  done.setAttribute('d',d);
+  var end=guide.getPointAtLength(len);
+  needle.setAttribute('cx',end.x); needle.setAttribute('cy',end.y);
+  $('rv2-lz-slider').value=Math.round(p);
+}
+function go(i){
+  cur=Math.max(0,Math.min(STATIONS.length-1,i)); render();
+  cancelAnimationFrame(anim);
+  var from=prog,to=cur*100,t0=performance.now();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paint(to);return;}
+  (function step(now){var t=Math.min(1,(now-t0)/650);var e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$('rv2-lz-prev').addEventListener('click',function(){go(cur-1);});
+$('rv2-lz-next').addEventListener('click',function(){go(cur+1);});
+$('rv2-lz-slider').addEventListener('input',function(){
+  cancelAnimationFrame(anim); paint(parseFloat(this.value));
+  var i=Math.round(parseFloat(this.value)/100);
+  if(i!==cur){cur=i;render();}
+});
+$('rv2-lz-slider').addEventListener('change',function(){go(Math.round(parseFloat(this.value)/100));});
+var atlas=$('rv2-lz-atlas');
+STATIONS.forEach(function(s,i){
+  var b=document.createElement('button'); b.type='button';
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.alt+'" loading="lazy"><span class="rv2-lz-atlas-body" style="display:block"><span class="no">'+pad(i+1)+' · '+s.roman+'</span><span class="nm" style="display:block">'+s.name+'</span><span class="ln" style="display:block">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
+  b.addEventListener('click',function(){go(i);document.getElementById('route-v2').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  atlas.appendChild(b);
+});
+render(); paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="1"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">08 / 花野档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#ly-overview">概览</a> · <a href="#ly-route">花期与行程</a> · <a href="#ly-gallery">沿途图鉴</a> · <a href="#ly-extend">顺路延伸</a> · <a href="#ly-seasons">四季</a> · <a href="#ly-best">最佳时间</a> · <a href="#ly-tips">贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>概览</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="true"><span class="j-mono">02</span><span>花期与行程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>沿途图鉴</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>顺路延伸</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="6" aria-pressed="false"><span class="j-mono">07</span><span>贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/gala.jpg" alt="嘎拉桃花村百年野桃花与田间水影、远处雪山" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>花期与行程</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>追着海拔看花，再用六天走完藏地春天</h3><p>先看该从哪里进、沿途怎么安排，再决定走哪一段。</p></div><a href="#ly-route">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#ly-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>林芝 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "林芝", "chapters": [{"id": "ly-overview", "label": "概览", "title": "雪域江南，桃花是高原写给春天的情书", "src": "assets/overview.jpg", "alt": "林芝春日河谷高空俯瞰，尼洋河、桃花村落与雪山", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "ly-route", "label": "花期与行程", "title": "追着海拔看花，再用六天走完藏地春天", "src": "assets/gala.jpg", "alt": "嘎拉桃花村百年野桃花与田间水影、远处雪山", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "ly-gallery", "label": "沿途图鉴", "title": "粉色之外，林芝还给了这些画面", "src": "assets/bomi.jpg", "alt": "波密桃花沟公路两侧粉色桃花长廊与雪山", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "ly-extend", "label": "顺路延伸", "title": "桃花是序章，拉萨与圣湖才是西藏的正文", "src": "assets/peach-field.jpg", "alt": "桃花环绕青稞田、藏寨白塔与雪山", "desc": "把这一段作为单独的行程来读，先看条件，再决定是否出发。"}, {"id": "ly-seasons", "label": "四季", "title": "林芝的四季，春天是毫无悬念的主角", "src": "assets/spring.jpg", "alt": "春季漫野粉色桃花、嫩绿青稞田与雪山", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "ly-best", "label": "最佳时间", "title": "最佳时间 · 逐月推荐", "src": "assets/best-spring.jpg", "alt": "林芝桃花季巅峰高空全景，粉色桃花铺满河谷与雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "ly-tips", "label": "贴士", "title": "门票、高反与装备，出发前看这一屏", "src": "../assets/atlas/stills/08.webp", "alt": "林芝雪山下漫野粉色桃花，南迦巴瓦与尼洋河", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 
 <!-- ===== 档案 ===== -->

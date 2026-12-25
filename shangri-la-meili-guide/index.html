@@ -26,6 +26,165 @@
 
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 05　雪山</div><h1>梅里雪山</h1><div class="j-en">Meili</div><p>雪山从天际落到山谷。</p><div class="cover-actions"><a class="j-primary" href="#sl-trek">展开雨崩徒步 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-shangri-la-meili-guide"><img src="assets/hero.jpg" alt="梅里雪山卡瓦格博峰清晨日照金山全景，云海与经幡剪影" fetchpriority="high"><figcaption><span>云南 / 雪山</span><span class="j-mono">05 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#sl-overview"><span>01</span>概览</a><a href="#sl-route"><span>02</span>行程</a><a href="#sl-gallery"><span>03</span>沿途图鉴</a><a href="#sl-trek"><span>04</span>雨崩徒步</a><a href="#sl-seasons"><span>05</span>四季</a><a href="#sl-best"><span>06</span>最佳时间</a><a href="#sl-tips"><span>07</span>贴士</a></nav></header>
+<!-- ===== 路线探索 v2（shangri-la-meili-guide） ===== -->
+<section class="rv2-meili" id="route-v2" aria-label="路线探索：独克宗古城、金沙江月亮湾、雾浓顶迎宾台、飞来寺 · 日照金山、雨崩村、神瀑">
+<style>
+.rv2-meili{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-meili *{box-sizing:border-box}
+.rv2-meili-wrap{max-width:1180px;margin:0 auto}
+.rv2-meili-kicker{letter-spacing:.28em;font-size:11px;color:var(--orange);text-transform:uppercase}
+.rv2-meili h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px}
+.rv2-meili-sub{color:var(--muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-meili-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-meili-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-meili-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-meili svg{width:100%;height:auto;display:block}
+.rv2-meili-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.rv2-meili-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-meili-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-meili-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-meili-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-meili-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-meili-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-meili-credit{font-size:11px;color:var(--muted)}
+.rv2-meili-story{line-height:1.85;color:#e8dfca}
+.rv2-meili-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-meili-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-meili-info dt{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.rv2-meili-info dd{margin:4px 0 0;font-size:14px;line-height:1.6}
+.rv2-meili-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-meili-advice{color:var(--muted);font-size:13px;line-height:1.75;border-left:3px solid var(--orange);padding-left:12px}
+.rv2-meili-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-meili-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-meili-btn-ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--cream)}
+.rv2-meili-btn:disabled{opacity:.4;cursor:default}
+.rv2-meili-slider{flex:1;min-width:180px;accent-color:var(--orange);height:28px}
+.rv2-meili-progress{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px}
+.rv2-meili-atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.rv2-meili-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-meili-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-meili-atlas-body{display:block;padding:12px 14px}
+.rv2-meili-atlas-no{color:var(--orange);letter-spacing:.24em;font-size:11px}
+.rv2-meili-atlas-nm{display:block;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-meili-atlas-ln{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.rv2-meili-atlas button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.rv2-meili-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-meili-grid{grid-template-columns:1fr}.rv2-meili-atlas{grid-template-columns:repeat(2,1fr)}.rv2-meili-info{grid-template-columns:1fr}}
+@media(max-width:480px){.rv2-meili-atlas{grid-template-columns:1fr}.rv2-meili-ghost{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.rv2-meili-photo img{transition:none}}
+</style>
+<div class="rv2-meili-wrap">
+ <div class="rv2-meili-kicker">Meili · Shangri-La → Yubeng · Route Explorer</div>
+ <h2>从月光城，一针一线缝到神瀑。</h2>
+ <p class="rv2-meili-sub">按攻略的后段动线走：独克宗古城适应海拔，沿 G214 经月亮湾、雾浓顶到飞来寺守日照金山，再进雨崩徒步到神瀑。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
+ <div class="rv2-meili-grid">
+  <div class="rv2-meili-card">
+   <div class="rv2-meili-map-head"><span>香格里拉 → 飞来寺 → 雨崩 · G214 + 徒步</span><span>示意 · 非导航</span></div>
+   <svg id="rv2-meili-svg" viewBox="0 0 640 460" role="img" aria-label="路线示意图：独克宗古城、金沙江月亮湾、雾浓顶迎宾台、飞来寺 · 日照金山、雨崩村、神瀑"><rect width="640" height="460" rx="12" fill="#0a2038"/><path d="M0 150 L90 40 L150 120 L215 25 L285 130 L345 55 L420 150 L640 150 L640 0 L0 0 Z" fill="#1d3a4a" opacity=".85"/><path d="M90 40 L118 78 L90 92 L64 74 Z M215 25 L248 66 L215 84 L186 62 Z M345 55 L370 88 L345 100 L322 84 Z" fill="#f6ecd9" opacity=".9"/><path d="M0 400 C140 350 210 430 340 385 C470 340 540 405 640 360 L640 460 L0 460 Z" fill="#17352e"/><path d="M40 425 C180 380 300 440 470 395 C545 375 600 395 640 380" fill="none" stroke="#5b8fa8" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="24" y="34" fill="#9db4cc" font-size="13">梅里十三峰（示意）</text><text x="470" y="438" fill="#9db4cc" font-size="12">金沙江方向（示意）</text></svg>
+   <div class="rv2-meili-legend"><span>— 已缝好的路（橙）</span><span>┄ 还没缝的路（灰）</span><span>点地图上的号码也能跳站</span></div>
+  </div>
+  <div class="rv2-meili-card">
+   <div class="rv2-meili-photo"><img id="rv2-meili-photo" src="assets/dukezong.jpg" alt="独克宗古城"><span class="rv2-meili-ghost" id="rv2-meili-ghost">001</span>
+    <div class="rv2-meili-cap"><div class="rv2-meili-roman" id="rv2-meili-roman"></div><div class="rv2-meili-name" id="rv2-meili-name"></div><div class="rv2-meili-credit" id="rv2-meili-credit"></div></div></div>
+   <p class="rv2-meili-story" id="rv2-meili-story"></p>
+   <dl class="rv2-meili-info" id="rv2-meili-info"></dl>
+   <div class="rv2-meili-tags" id="rv2-meili-tags"></div>
+   <p class="rv2-meili-advice" id="rv2-meili-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-meili-controls">
+  <button class="rv2-meili-btn rv2-meili-btn-ghost" id="rv2-meili-prev" type="button">← 上一站</button>
+  <input class="rv2-meili-slider" id="rv2-meili-slider" type="range" min="0" max="500" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-meili-progress" id="rv2-meili-progress">001 / 006</span>
+  <button class="rv2-meili-btn" id="rv2-meili-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-meili-atlas" id="rv2-meili-atlas" aria-label="沿线图鉴"></div>
+ <p class="rv2-meili-note">停留 / 时间为攻略行程参考（7 天 6 晚完整版），票价与越野车价格以现场及下方完整攻略为准。路线为示意，不能代替导航。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var P="rv2-meili",PTS=[[520, 360], [430, 300], [350, 235], [285, 195], [185, 150], [120, 105]],LAB=[[-18, 4, "end"], [18, 4, "start"], [18, 4, "start"], [18, -8, "start"], [0, -22, "middle"], [0, -22, "middle"]],STATIONS=[{"name": "独克宗古城", "roman": "DUKEZONG · 香格里拉", "photo": "assets/dukezong.jpg", "credit": "攻略配图 · 独克宗古城", "story": "藏语意为「月光城」。先在这里宿下适应约 3300 m，傍晚登龟山公园，和众人合力转动巨型转经筒，看古城灯火。", "stay": "Day 1 宿古城 · 前段适应 2–3 天", "best": "傍晚登龟山公园", "trans": "动车至香格里拉站 / 飞迪庆机场（距市区约 5 km）", "tags": ["月光城", "转经筒", "适应海拔"], "advice": "抵达首日不饮酒、不剧烈运动、谨慎洗头洗澡，让身体先适应 3300 m（攻略 Day 1）。"}, {"name": "金沙江月亮湾", "roman": "MOON BEND", "photo": "assets/yueliangwan.jpg", "credit": "攻略配图 · 金沙江月亮湾", "story": "江水在峡谷中画出完美的 Ω 形大拐弯，是进德钦路上第一处震撼。海拔也在这里下到江边约 2000 m。", "stay": "Day 4 进山途中停留（时长见攻略）", "best": "见攻略（进德钦路上）", "trans": "G214 香格里拉→德钦约 180 km / 4 小时途经", "tags": ["Ω 形江湾", "金沙江", "进山第一震撼"], "advice": "这是翻山到德钦的一站，之后经白马雪山垭口、雾浓顶，傍晚抵飞来寺（攻略 Day 4）。"}, {"name": "雾浓顶迎宾台", "roman": "WUNONGDING", "photo": "assets/wunongding.jpg", "credit": "攻略配图 · 雾浓顶十三白塔", "story": "十三座白塔对应梅里十三峰，视野无遮挡，是白天拍群峰全景的最佳机位之一。", "stay": "Day 4 途经（时长见攻略）", "best": "白天拍群峰全景", "trans": "G214 途经 · 月亮湾之后、飞来寺之前", "tags": ["十三白塔", "梅里十三峰", "群峰全景"], "advice": "与十三白塔、梅里十三峰合影后再去飞来寺入住；务必住飞来寺而非德钦县城，方便次日看日出。"}, {"name": "飞来寺 · 日照金山", "roman": "FEILAI TEMPLE", "photo": "assets/jinshan.jpg", "credit": "攻略配图 · 日照金山", "story": "观赏梅里十三峰日照金山的 C 位。日出前约 40 分钟到观景台，看金光逐一点亮卡瓦格博与缅茨姆——成败由晴天概率决定。", "stay": "Day 4 宿飞来寺 · Day 5 清晨守候", "best": "日出前约 40 分钟到观景台", "trans": "G214 抵达 · 次日赴西当进雨崩", "tags": ["日照金山", "卡瓦格博 6740 m", "C 位观景台"], "advice": "10 月是日照金山成功率最高的月份；最佳窗口 10 月中旬–11 月中旬（攻略最佳时间章）。"}, {"name": "雨崩村", "roman": "YUBENG", "photo": "assets/yubeng-village.jpg", "credit": "攻略配图 · 雨崩上下村", "story": "木屋、青稞架与草甸铺在雪山脚下：上村（约 3150 m）离冰湖近、下村（约 3050 m）离神瀑近，夜晚银河清晰。", "stay": "徒步 2–3 天 · Day 5 宿上雨崩", "best": "10 月中旬–11 月中旬（全线窗口）", "trans": "西当换越野车约 40 分钟翻南宗垭口，或徒步约 12 km 进村", "tags": ["徒步者的天堂", "上村 / 下村", "银河"], "advice": "私家车停西当温泉停车场；越野车上雨崩约 200 元/人、下雨崩约 260 元/人（参考价，以现场为准）。"}, {"name": "神瀑", "roman": "SHENPU · 神瀑线", "photo": "assets/shenpu.jpg", "credit": "攻略配图 · 雨崩神瀑", "story": "新手友好的朝圣线：下雨崩出发，穿原始森林与玛尼堆经幡通道到神瀑，当地人顺时针绕瀑三圈、让瀑水淋身祈福。", "stay": "往返约 11–12 km · 4–6 小时", "best": "晴天 10 点–14 点常挂彩虹", "trans": "下雨崩徒步往返 · 最高约 3650 m", "tags": ["朝圣水幕", "经幡通道", "彩虹同框"], "advice": "进阶可另走冰湖线（往返约 14–16 km、7–10 小时）；出村走尼农峡谷约 13 km 下坡，雨季（7–8 月）不建议走尼农线。"}];
+var cur=0,prog=0,anim=0,maxP=(STATIONS.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var svg=$(P+"-svg"),NS="http://www.w3.org/2000/svg";
+function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+var mask=el("mask",{id:P+"-mask"});
+var reveal=el("path",{d:"M520 360 C490 335 460 318 430 300 C400 282 375 258 350 235 C328 215 306 205 285 195 C250 178 215 162 185 150 C162 141 140 122 120 105",fill:"none",stroke:"#fff","stroke-width":14,"stroke-linecap":"round",pathLength:1000,"stroke-dasharray":"0 1000"});
+mask.appendChild(reveal);svg.appendChild(mask);
+svg.appendChild(el("path",{d:"M520 360 C490 335 460 318 430 300 C400 282 375 258 350 235 C328 215 306 205 285 195 C250 178 215 162 185 150 C162 141 140 122 120 105",fill:"none",stroke:"rgba(157,180,204,.65)","stroke-width":3,"stroke-dasharray":"2 6","stroke-linecap":"round"}));
+var done=el("path",{d:"M520 360 C490 335 460 318 430 300 C400 282 375 258 350 235 C328 215 306 205 285 195 C250 178 215 162 185 150 C162 141 140 122 120 105",fill:"none",stroke:"#f2762e","stroke-width":3.5,"stroke-dasharray":"9 6","stroke-linecap":"round",mask:"url(#"+P+"-mask)"});
+svg.appendChild(done);
+var needle=el("circle",{r:6,fill:"#fff",stroke:"#f2762e","stroke-width":3});
+svg.appendChild(needle);
+var north=el("g",{});
+var nt=el("text",{x:606,y:34,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#f6ecd9"});nt.textContent="N";north.appendChild(nt);
+north.appendChild(el("path",{d:"M606 40 L600 62 L606 55 L612 62 Z",fill:"#f2762e"}));
+svg.appendChild(north);
+var disc=el("text",{x:624,y:444,"text-anchor":"end","font-size":12,fill:"#9db4cc"});disc.textContent="示意 · 非导航";svg.appendChild(disc);
+STATIONS.forEach(function(s,i){
+  var g=el("g",{cursor:"pointer",tabindex:0,role:"button","aria-label":"跳到第 "+(i+1)+" 站 "+s.name});
+  g.appendChild(el("circle",{cx:PTS[i][0],cy:PTS[i][1],r:15,fill:"#f6ecd9",stroke:"#f2762e","stroke-width":2}));
+  var t=el("text",{x:PTS[i][0],y:PTS[i][1]+4,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#0a2038"});
+  t.textContent=i+1;g.appendChild(t);
+  var lab=el("text",{x:PTS[i][0]+LAB[i][0],y:PTS[i][1]+LAB[i][1],"text-anchor":LAB[i][2],"font-size":13,fill:"#f6ecd9"});
+  lab.textContent=s.name;g.appendChild(lab);
+  g.addEventListener("click",function(){go(i);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i);}});
+  svg.appendChild(g);
+});
+var total=done.getTotalLength();
+function pad(n){return ("00"+n).slice(-3);}
+function render(){
+  var s=STATIONS[cur],img=$(P+"-photo");
+  img.style.opacity=0;
+  setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  $(P+"-ghost").textContent=pad(cur+1);
+  $(P+"-roman").textContent=pad(cur+1)+" · "+s.roman;
+  $(P+"-name").textContent=s.name;
+  $(P+"-credit").textContent=s.credit;
+  $(P+"-story").textContent=s.story;
+  $(P+"-info").innerHTML="<div><dt>停留</dt><dd>"+s.stay+"</dd></div><div><dt>最佳时间</dt><dd>"+s.best+"</dd></div><div><dt>交通</dt><dd>"+s.trans+"</dd></div>";
+  $(P+"-tags").innerHTML=s.tags.map(function(t){return "<span>"+t+"</span>";}).join("");
+  $(P+"-advice").textContent="提醒："+s.advice;
+  $(P+"-progress").textContent=pad(cur+1)+" / "+pad(STATIONS.length)+" · "+s.name;
+  $(P+"-prev").disabled=cur===0;$(P+"-next").disabled=cur===STATIONS.length-1;
+  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);});
+}
+function paint(p){
+  prog=p;
+  var f=maxP?Math.min(1,p/maxP):0;
+  reveal.setAttribute("stroke-dasharray",(f*1000)+" 1000");
+  var pt=done.getPointAtLength(total*f);
+  needle.setAttribute("cx",pt.x);needle.setAttribute("cy",pt.y);
+  $(P+"-slider").value=Math.round(p);
+}
+function go(i){
+  cur=Math.max(0,Math.min(STATIONS.length-1,i));render();
+  cancelAnimationFrame(anim);
+  var from=prog,to=cur*100,t0=performance.now();
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){paint(to);return;}
+  (function step(now){var t=Math.min(1,(now-t0)/650);var e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$(P+"-prev").addEventListener("click",function(){go(cur-1);});
+$(P+"-next").addEventListener("click",function(){go(cur+1);});
+$(P+"-slider").addEventListener("input",function(){
+  cancelAnimationFrame(anim);paint(parseFloat(this.value));
+  var i=Math.round(parseFloat(this.value)/100);
+  if(i!==cur){cur=i;render();}
+});
+$(P+"-slider").addEventListener("change",function(){go(Math.round(parseFloat(this.value)/100));});
+var atlas=$(P+"-atlas");
+STATIONS.forEach(function(s,i){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="'+P+'-atlas-body"><span class="'+P+'-atlas-no">'+pad(i+1)+" · "+s.roman+'</span><span class="'+P+'-atlas-nm">'+s.name+'</span><span class="'+P+'-atlas-ln">停留 '+s.stay+" · "+s.tags.slice(0,2).join(" / ")+"</span></span>";
+  b.addEventListener("click",function(){go(i);document.getElementById("route-v2").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+  atlas.appendChild(b);
+});
+render();paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="3"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">05 / 雪山档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#sl-overview">概览</a> · <a href="#sl-route">行程</a> · <a href="#sl-gallery">沿途图鉴</a> · <a href="#sl-trek">雨崩徒步</a> · <a href="#sl-seasons">四季</a> · <a href="#sl-best">最佳时间</a> · <a href="#sl-tips">贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>概览</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>行程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>沿途图鉴</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="true"><span class="j-mono">04</span><span>雨崩徒步</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="6" aria-pressed="false"><span class="j-mono">07</span><span>贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/shenpu.jpg" alt="雨崩神瀑悬崖水幕与下方五彩经幡，水雾中彩虹" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>雨崩徒步</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>两条经典徒步线，新手与进阶各得其所</h3><p>把这一段作为单独的行程来读，先看条件，再决定是否出发。</p></div><a href="#sl-trek">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#sl-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>梅里雪山 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "梅里雪山", "chapters": [{"id": "sl-overview", "label": "概览", "title": "从月光之城，到神山脚下与世隔绝的雨崩", "src": "assets/overview.jpg", "alt": "雨崩村清晨全景，雪山环抱、炊烟晨雾中的藏式村庄", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "sl-route", "label": "行程", "title": "先到香格里拉适应海拔，再沿澜沧江深入梅里", "src": "assets/songzanlin.jpg", "alt": "松赞林寺金顶红墙依山而建，湖面倒影", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "sl-gallery", "label": "沿途图鉴", "title": "从月光古城到冰川脚下，一路都是画面", "src": "assets/dukezong.jpg", "alt": "独克宗古城夜景，龟山公园金色大转经筒灯火辉煌", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "sl-trek", "label": "雨崩徒步", "title": "两条经典徒步线，新手与进阶各得其所", "src": "assets/shenpu.jpg", "alt": "雨崩神瀑悬崖水幕与下方五彩经幡，水雾中彩虹", "desc": "把这一段作为单独的行程来读，先看条件，再决定是否出发。"}, {"id": "sl-seasons", "label": "四季", "title": "能不能看到日照金山，季节要负七成责任", "src": "assets/spring.jpg", "alt": "春季梅里雪山脚下高山杜鹃花海与雪峰", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "sl-best", "label": "最佳时间", "title": "最佳时间 · 逐月推荐", "src": "assets/best-autumn.jpg", "alt": "十月金秋雨崩俯瞰，金色彩林山谷、翡翠河流与卡瓦格博雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "sl-tips", "label": "贴士", "title": "门票交通、高原反应与徒步装备", "src": "../assets/atlas/stills/05.webp", "alt": "梅里雪山卡瓦格博峰清晨日照金山全景，云海与经幡剪影", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/best-autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 
 <div class="wrap dossier-wrap reveal">

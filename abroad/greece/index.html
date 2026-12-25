@@ -27,6 +27,167 @@
 <!-- ===== 横幅 ===== -->
 <main id="main">
 <header class="journey-cover"><div class="j-shell cover-spread"><div class="cover-copy"><div class="j-mono">行程档案 / 13　海岸</div><h1>希腊</h1><div class="j-en">Greece</div><p>从古城一路到爱琴海。</p><div class="cover-actions"><a class="j-primary" href="#gr-route">看希腊路线 ↘</a><a class="j-secondary" href="#chapter-desk">翻开攻略目录 ↘</a></div></div><figure class="cover-image" style="view-transition-name:field-greece"><img src="assets/gr-oia.jpg" alt="圣托里尼伊亚日落" fetchpriority="high"><figcaption><span>欧洲 / 海岸</span><span class="j-mono">13 / 13</span></figcaption></figure></div><nav class="cover-index j-shell" aria-label="从封面跳到攻略章节"><a href="#gr-places"><span>01</span>地点</a><a href="#gr-route"><span>02</span>路线</a><a href="#gr-plan"><span>03</span>费用住宿</a><a href="#gr-seasons"><span>04</span>四季</a><a href="#gr-best"><span>05</span>最佳月份</a><a href="#gr-tips"><span>06</span>实用贴士</a></nav></header>
+<!-- ===== 路线探索 route-v2（gr，自包含，勿删原内容） ===== -->
+<section class="rv2-gr" id="route-v2" aria-label="路线探索">
+<style>
+.rv2-gr{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#071c33,#0a2a4a);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
+.rv2-gr *{box-sizing:border-box}
+.rv2-gr-wrap{max-width:1180px;margin:0 auto}
+.rv2-gr-kicker{letter-spacing:.28em;font-size:11px;color:var(--orange);text-transform:uppercase}
+.rv2-gr h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,44px);margin:10px 0 8px;line-height:1.25}
+.rv2-gr-sub{color:var(--muted);line-height:1.8;max-width:720px;margin:0 0 28px}
+.rv2-gr-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.rv2-gr-card{background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:18px;padding:16px}
+.rv2-gr-map-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.rv2-gr svg{width:100%;height:auto;display:block}
+.rv2-gr-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.rv2-gr-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#123}
+.rv2-gr-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.rv2-gr-ghost{position:absolute;right:14px;top:6px;font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;color:rgba(246,236,217,.35)}
+.rv2-gr-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,14,26,.88))}
+.rv2-gr-roman{letter-spacing:.3em;font-size:11px;color:#ffd9bd}
+.rv2-gr-name{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900}
+.rv2-gr-credit{font-size:11px;color:var(--muted)}
+.rv2-gr-story{line-height:1.85;color:#e8dfca}
+.rv2-gr-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rv2-gr-info div{border:1px dashed rgba(246,236,217,.3);border-radius:12px;padding:10px}
+.rv2-gr-info dt{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.rv2-gr-info dd{margin:4px 0 0;font-size:14px;line-height:1.6}
+.rv2-gr-tags span{display:inline-block;border:1px solid rgba(242,118,46,.55);color:#ffd9bd;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0}
+.rv2-gr-advice{color:var(--muted);font-size:13px;line-height:1.75;border-left:3px solid var(--orange);padding-left:12px}
+.rv2-gr-controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rv2-gr-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer}
+.rv2-gr-btn.ghost{background:transparent;border:1px solid rgba(246,236,217,.4);color:var(--cream)}
+.rv2-gr-btn:disabled{opacity:.4;cursor:default}
+.rv2-gr-slider{flex:1;min-width:180px;accent-color:var(--orange);height:28px}
+.rv2-gr-progress{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px}
+.rv2-gr-atlas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.rv2-gr-atlas button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(246,236,217,.16);border-radius:14px;color:var(--cream);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.rv2-gr-atlas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rv2-gr-atlas-body{display:block;padding:12px 14px}
+.rv2-gr-atlas .no{color:var(--orange);letter-spacing:.24em;font-size:11px}
+.rv2-gr-atlas .nm{display:block;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;margin:4px 0}
+.rv2-gr-atlas .ln{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.rv2-gr-atlas button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.rv2-gr-pin{cursor:pointer}
+.rv2-gr-pin:focus{outline:none}
+.rv2-gr-pin:focus circle{stroke:#fff;stroke-width:3}
+.rv2-gr-note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+@media(max-width:820px){.rv2-gr-grid{grid-template-columns:1fr}.rv2-gr-atlas{grid-template-columns:repeat(2,1fr)}.rv2-gr-info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv2-gr-photo img{transition:none}}
+</style>
+<div class="rv2-gr-wrap">
+ <div class="rv2-gr-kicker">Greece / Grand Route · Route Explorer</div>
+ <h2>从古城出发，把大陆与爱琴海缝成一线。</h2>
+ <p class="rv2-gr-sub">按攻略「12 天 · 全景深度（大陆 + 伯罗奔尼撒 + 圣岛）」的顺序走：雅典 → 德尔斐 → 梅黛奥拉 → 纳夫普利奥 → 圣托里尼。8 天经典双岛线（含米克诺斯）见下方攻略。</p>
+ <div class="rv2-gr-grid">
+  <div class="rv2-gr-card">
+   <div class="rv2-gr-map-head"><span>全景深度线 · 雅典 → 圣托里尼</span><span>希腊大陆与爱琴海为简化轮廓 · 示意 · 非导航</span></div>
+   <svg viewBox="0 0 640 460" role="img" aria-label="路线示意图：雅典、德尔斐、梅黛奥拉、纳夫普利奥、圣托里尼">
+    <defs><mask id="rv2-gr-mask"><path id="rv2-gr-reveal" d="M362 252 C340 238 318 222 300 208 C292 180 286 150 282 122 C300 175 340 225 352 262 C345 292 332 314 322 332 C370 362 425 385 472 398" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></mask></defs>
+    <rect width="640" height="460" rx="12" fill="#0a2a4a"/>
+    <path d="M215 55 L330 40 L395 95 L380 175 L415 215 L385 275 L340 300 L355 375 L300 420 L255 360 L215 385 L185 300 L225 235 L195 150 Z" fill="#27506b" stroke="rgba(246,236,217,.35)"/>
+<path d="M255 360 L300 420 L330 385 L355 375 L340 300 L300 315 L270 320 Z" fill="rgba(246,236,217,.08)"/>
+<circle cx="455" cy="300" r="9" fill="#27506b" stroke="rgba(246,236,217,.4)"/><circle cx="500" cy="335" r="7" fill="#27506b" stroke="rgba(246,236,217,.4)"/>
+<circle cx="430" cy="360" r="6" fill="#27506b" stroke="rgba(246,236,217,.4)"/><circle cx="545" cy="290" r="8" fill="#27506b" stroke="rgba(246,236,217,.4)"/>
+<text x="455" y="180" font-size="13" fill="#9db4cc" letter-spacing="6">爱 琴 海</text>
+<text x="215" y="440" font-size="12" fill="#9db4cc">伯罗奔尼撒半岛</text><text x="430" y="282" font-size="11" fill="#9db4cc">基克拉泽斯群岛</text>
+    <path d="M362 252 C340 238 318 222 300 208 C292 180 286 150 282 122 C300 175 340 225 352 262 C345 292 332 314 322 332 C370 362 425 385 472 398" fill="none" stroke="rgba(157,180,204,.75)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <g mask="url(#rv2-gr-mask)">
+      <path id="rv2-gr-done" d="M362 252 C340 238 318 222 300 208 C292 180 286 150 282 122 C300 175 340 225 352 262 C345 292 332 314 322 332 C370 362 425 385 472 398" fill="none" stroke="#f2762e" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M362 252 C340 238 318 222 300 208 C292 180 286 150 282 122 C300 175 340 225 352 262 C345 292 332 314 322 332 C370 362 425 385 472 398" fill="none" stroke="#ffd9bd" stroke-width="1.6" stroke-dasharray="9 7" stroke-linecap="round"/>
+    </g>
+    <circle id="rv2-gr-needle" r="6" fill="#fff" stroke="#f2762e" stroke-width="3"/>
+    <g class="rv2-gr-pin" data-i="0" tabindex="0" role="button" aria-label="跳到第 1 站 雅典"><circle cx="362" cy="252" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="362" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">1</text><text x="380" y="256" font-size="13" fill="#f6ecd9">雅典</text></g><g class="rv2-gr-pin" data-i="1" tabindex="0" role="button" aria-label="跳到第 2 站 德尔斐"><circle cx="300" cy="208" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="300" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">2</text><text x="214" y="202" font-size="13" fill="#f6ecd9">德尔斐</text></g><g class="rv2-gr-pin" data-i="2" tabindex="0" role="button" aria-label="跳到第 3 站 梅黛奥拉"><circle cx="282" cy="122" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="282" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">3</text><text x="300" y="126" font-size="13" fill="#f6ecd9">梅黛奥拉</text></g><g class="rv2-gr-pin" data-i="3" tabindex="0" role="button" aria-label="跳到第 4 站 纳夫普利奥"><circle cx="322" cy="332" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="322" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">4</text><text x="340" y="336" font-size="13" fill="#f6ecd9">纳夫普利奥</text></g><g class="rv2-gr-pin" data-i="4" tabindex="0" role="button" aria-label="跳到第 5 站 圣托里尼"><circle cx="472" cy="398" r="15" fill="#f6ecd9" stroke="#f2762e" stroke-width="2"/><text x="472" y="402" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2038">5</text><text x="380" y="424" font-size="13" fill="#f6ecd9">圣托里尼</text></g>
+    <g font-size="12" fill="#f6ecd9"><path d="M604 52 L612 26 L620 52 L612 44 Z" fill="#f2762e"/><text x="606" y="68">N ↑</text></g>
+    <g stroke="#9db4cc" stroke-width="2"><path d="M36 428 H116"/><path d="M36 422 V434 M76 422 V434 M116 422 V434"/></g>
+    <text x="36" y="446" font-size="11" fill="#9db4cc">比例示意 · 示意 · 非导航</text>
+   </svg>
+   <div class="rv2-gr-legend"><span>— 已缝好的路（橙实线带针脚）</span><span>┄ 还没缝的路（灰虚线）</span><span>点地图上的号码也能跳站</span></div>
+  </div>
+  <div class="rv2-gr-card">
+   <div class="rv2-gr-photo"><img id="rv2-gr-photo" src="assets/gr-athens.jpg" alt="雅典"><span class="rv2-gr-ghost" id="rv2-gr-ghost">001</span>
+    <div class="rv2-gr-cap"><div class="rv2-gr-roman" id="rv2-gr-roman"></div><div class="rv2-gr-name" id="rv2-gr-name"></div><div class="rv2-gr-credit" id="rv2-gr-credit"></div></div></div>
+   <p class="rv2-gr-story" id="rv2-gr-story"></p>
+   <dl class="rv2-gr-info" id="rv2-gr-info"></dl>
+   <div class="rv2-gr-tags" id="rv2-gr-tags"></div>
+   <p class="rv2-gr-advice" id="rv2-gr-advice"></p>
+  </div>
+ </div>
+ <div class="rv2-gr-controls">
+  <button class="rv2-gr-btn ghost" id="rv2-gr-prev" type="button">← 上一站</button>
+  <input class="rv2-gr-slider" id="rv2-gr-slider" type="range" min="0" max="400" step="1" value="0" aria-label="拖动路线进度，照片、站名与地图同步切换">
+  <span class="rv2-gr-progress" id="rv2-gr-progress">001 / 005</span>
+  <button class="rv2-gr-btn" id="rv2-gr-next" type="button">下一站 →</button>
+ </div>
+ <div class="rv2-gr-atlas" id="rv2-gr-atlas" aria-label="沿线图鉴"></div>
+ <p class="rv2-gr-note">停留与车程取自下方攻略的 12 天全景线；梅黛奥拉回雅典、纳夫普利奥回雅典再飞圣岛的折返已按攻略顺序画出。路线为示意，不能代替导航。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var STATIONS=[{"name": "雅典", "roman": "ATHENS", "photo": "assets/gr-athens.jpg", "credit": "攻略配图", "story": "西方文明的起点，卫城与帕特农神庙立于城中巨石之上；既是进出门户，也是跳岛前后各留一两天的文化基地。", "stay": "2 晚（Day 1–2 宿普拉卡 / 宪法广场一带）", "best": "清晨上卫城（攻略 Day 2 08:00）", "transport": "机场地铁 / 大巴约 40–60 分钟进城", "tags": ["卫城", "帕特农神庙", "普拉卡老城", "宪法广场换岗"], "advice": "暑期雅典常 35℃ 以上、热浪可达 40℃，把卫城安排在开门或傍晚、避开正午；地铁、景区扒手较多，护照财物分开。"}, {"name": "德尔斐", "roman": "DELPHI", "photo": "assets/gr-delphi.jpg", "credit": "攻略配图", "story": "古希腊人心中的「世界中心」，阿波罗神谕在此影响整个城邦的命运；遗址依山而建，俯瞰橄榄海。", "stay": "1 晚（Day 3 宿德尔斐 / 阿拉霍瓦）", "best": "上午光线与温度更宜（攻略提示）", "transport": "自驾 / 巴士约 2.5 小时", "tags": ["阿波罗神庙", "古剧场", "御车者铜像"], "advice": "遗址一路上坡、费脚，穿舒适鞋、带水。常与梅黛奥拉串成 2–3 天的大陆线。"}, {"name": "梅黛奥拉", "roman": "METEORA", "photo": "assets/gr-meteora.jpg", "credit": "攻略配图", "story": "「悬浮在空中」的修道院——数十座数百米高的砂岩柱顶上，东正教修道院已伫立数百年，晨雾中最神圣。", "stay": "1 晚（Day 4 宿卡兰巴卡；攻略建议至少 1.5 天）", "best": "日落观景台 / 晨雾（见攻略）", "transport": "车程约 3 小时（Day 4）", "tags": ["空中修道院", "岩柱", "UNESCO 双遗产"], "advice": "各修道院轮休、每天有一两座关闭，出发前查开放日；着装需遮肩膝。Day 5 上午参观后车程约 4 小时返回雅典。"}, {"name": "纳夫普利奥", "roman": "NAFPLIO", "photo": "assets/gr-nafplio.jpg", "credit": "攻略配图", "story": "现代希腊的第一个首都，被视为希腊最美小镇之一：彩色新古典建筑环抱港湾，山顶要塞与海上城堡遥相呼应。", "stay": "2 晚（Day 6–7 宿老城）", "best": "登城堡安排早晚（避正午暴晒）", "transport": "自雅典车程约 1.5–2 小时", "tags": ["帕拉米迪城堡", "Bourtzi 海上城堡", "迈锡尼", "埃皮达鲁斯"], "advice": "帕拉米迪城堡约 900 级台阶登顶俯瞰全城；埃皮达鲁斯剧场夏季有露天演出、可提前购票。"}, {"name": "圣托里尼", "roman": "SANTORINI", "photo": "assets/gr-oia.jpg", "credit": "攻略配图", "story": "火山口悬崖上的蓝白梦境，伊亚日落、蓝顶教堂与悬崖酒店是希腊的头号名片，也是这条全景线的高潮与收尾。", "stay": "3 晚（Day 8–10 宿费拉 / 伊莫罗林）", "best": "伊亚日落（提前一两小时占位）", "transport": "回雅典约 2 小时 + 飞圣岛约 50 分钟", "tags": ["伊亚日落", "蓝顶教堂", "火山温泉", "悬崖步道"], "advice": "7–8 月伊亚人爆满、住宿天价，9 月体感与价格都更友好；费拉—伊亚悬崖步道约 10km、防晒带水。Day 11 飞回雅典。"}];
+var cur=0,prog=0,anim=0,MAX=(STATIONS.length-1)*100;
+var $=function(id){return document.getElementById(id);};
+var P="rv2-gr";
+var done=$(P+"-done"),reveal=$(P+"-reveal"),needle=$(P+"-needle"),slider=$(P+"-slider");
+var total=done.getTotalLength();
+function pad(n){return ("00"+n).slice(-3);}
+function render(){
+  var s=STATIONS[cur];
+  var img=$(P+"-photo");img.style.opacity=0;
+  setTimeout(function(){img.src=s.photo;img.alt=s.name;img.onload=function(){img.style.opacity=1;};img.style.opacity=1;},120);
+  $(P+"-ghost").textContent=pad(cur+1);
+  $(P+"-roman").textContent=pad(cur+1)+" \u00b7 "+s.roman;
+  $(P+"-name").textContent=s.name;
+  $(P+"-credit").textContent=s.credit;
+  $(P+"-story").textContent=s.story;
+  $(P+"-info").innerHTML="<div><dt>停留</dt><dd>"+s.stay+"</dd></div><div><dt>最佳时间</dt><dd>"+s.best+"</dd></div><div><dt>交通</dt><dd>"+s.transport+"</dd></div>";
+  $(P+"-tags").innerHTML=s.tags.map(function(t){return "<span>"+t+"</span>";}).join("");
+  $(P+"-advice").textContent=s.advice;
+  $(P+"-progress").textContent=pad(cur+1)+" / "+pad(STATIONS.length)+" \u00b7 "+s.name;
+  $(P+"-prev").disabled=cur===0;$(P+"-next").disabled=cur===STATIONS.length-1;
+  document.querySelectorAll("#"+P+"-atlas button").forEach(function(b,j){b.classList.toggle("on",j===cur);});
+  document.querySelectorAll("#route-v2 ."+P+"-pin circle").forEach(function(c,j){c.setAttribute("fill",j===cur?"#f2762e":"#f6ecd9");});
+}
+function paint(p){
+  prog=p;var frac=MAX?Math.min(1,p/MAX):0;
+  reveal.setAttribute("stroke-dashoffset",String(1000*(1-frac)));
+  var pt=done.getPointAtLength(total*frac);
+  needle.setAttribute("cx",pt.x);needle.setAttribute("cy",pt.y);
+  slider.value=Math.round(p);
+}
+function go(i){
+  cur=Math.max(0,Math.min(STATIONS.length-1,i));render();
+  cancelAnimationFrame(anim);
+  var from=prog,to=cur*100,t0=performance.now();
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){paint(to);return;}
+  (function step(now){var t=Math.min(1,(now-t0)/650);var e=1-Math.pow(1-t,3);paint(from+(to-from)*e);if(t<1)anim=requestAnimationFrame(step);})(t0);
+}
+$(P+"-prev").addEventListener("click",function(){go(cur-1);});
+$(P+"-next").addEventListener("click",function(){go(cur+1);});
+slider.addEventListener("input",function(){
+  cancelAnimationFrame(anim);paint(parseFloat(this.value));
+  var i=Math.round(parseFloat(this.value)/100);
+  if(i!==cur){cur=i;render();}
+});
+slider.addEventListener("change",function(){go(Math.round(parseFloat(this.value)/100));});
+document.querySelectorAll("#route-v2 ."+P+"-pin").forEach(function(g){
+  var i=parseInt(g.getAttribute("data-i"),10);
+  g.addEventListener("click",function(){go(i);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i);}});
+});
+var atlas=$(P+"-atlas");
+STATIONS.forEach(function(s,i){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML='<img src="'+s.photo+'" alt="'+s.name+'" loading="lazy"><span class="'+P+'-atlas-body"><span class="no">'+pad(i+1)+" \u00b7 "+s.roman+'</span><span class="nm">'+s.name+'</span><span class="ln">停留 '+s.stay+" \u00b7 "+s.tags.slice(0,2).join(" / ")+"</span></span>";
+  b.addEventListener("click",function(){go(i);document.getElementById("route-v2").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+  atlas.appendChild(b);
+});
+render();paint(0);
+})();
+</script>
+</section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="1"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">13 / 海岸档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#gr-places">地点</a> · <a href="#gr-route">路线</a> · <a href="#gr-plan">费用住宿</a> · <a href="#gr-seasons">四季</a> · <a href="#gr-best">最佳月份</a> · <a href="#gr-tips">实用贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>地点</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="true"><span class="j-mono">02</span><span>路线</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>费用住宿</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>最佳月份</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>实用贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="../../assets/atlas/stills/13.webp" alt="圣托里尼伊亚日落" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>路线</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>推荐路线</h3><p>先看该从哪里进、沿途怎么安排，再决定走哪一段。</p></div><a href="#gr-route">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#gr-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/gr-spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>希腊 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "希腊", "chapters": [{"id": "gr-places", "label": "地点", "title": "必到地点", "src": "assets/gr-athens.jpg", "alt": "雅典卫城帕特农神庙", "desc": "西方文明的起点，卫城与帕特农神庙立于城中巨石之上；既是进出门户，也是跳岛前后各留一两天的文化基地。"}, {"id": "gr-route", "label": "路线", "title": "推荐路线", "src": "../../assets/atlas/stills/13.webp", "alt": "圣托里尼伊亚日落", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "gr-plan", "label": "费用住宿", "title": "费用 · 交通 · 住宿", "src": "../../assets/atlas/stills/13.webp", "alt": "圣托里尼伊亚日落", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}, {"id": "gr-seasons", "label": "四季", "title": "四季景色", "src": "assets/gr-spring.jpg", "alt": "希腊春季野花与白教堂", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "gr-best", "label": "最佳月份", "title": "最佳月份", "src": "../../assets/atlas/stills/13.webp", "alt": "圣托里尼伊亚日落", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "gr-tips", "label": "实用贴士", "title": "实用贴士", "src": "../../assets/atlas/stills/13.webp", "alt": "圣托里尼伊亚日落", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/gr-spring.jpg"], ["夏", "assets/gr-summer.jpg"], ["秋", "assets/gr-autumn.jpg"], ["冬", "assets/gr-winter.jpg"]]}</script></div></section>
 
 <!-- ===== 国家档案 ===== -->
