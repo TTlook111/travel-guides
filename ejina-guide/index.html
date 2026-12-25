@@ -193,12 +193,16 @@ var nt=el("text",{x:606,y:34,"text-anchor":"middle","font-size":14,"font-weight"
 north.appendChild(el("path",{d:"M606 40 L600 62 L606 55 L612 62 Z",fill:"#f2762e"}));
 svg.appendChild(north);
 var disc=el("text",{x:624,y:444,"text-anchor":"end","font-size":12,fill:"#9db4cc"});disc.textContent="示意 · 非导航";svg.appendChild(disc);
+var OFF=[[0,0],[0,0],[10,-24],[-18,-15],[-23,-6],[-11,14]];
 STATIONS.forEach(function(s,i){
+  var vx=PTS[i][0]+OFF[i][0],vy=PTS[i][1]+OFF[i][1];
   var g=el("g",{cursor:"pointer",tabindex:0,role:"button","aria-label":"跳到第 "+(i+1)+" 站 "+s.name});
-  g.appendChild(el("circle",{cx:PTS[i][0],cy:PTS[i][1],r:9.5,fill:"#f6ecd9",stroke:"#f2762e","stroke-width":2}));
-  var t=el("text",{x:PTS[i][0],y:PTS[i][1]+4,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#0a2038"});
+  g.appendChild(el("circle",{class:"rv2-hit",cx:vx,cy:vy,r:22,fill:"transparent",stroke:"none"}));
+  if(OFF[i][0]||OFF[i][1]){g.appendChild(el("line",{x1:vx,y1:vy,x2:PTS[i][0],y2:PTS[i][1],class:"rv2-leader"}));g.appendChild(el("circle",{class:"rv2-true-dot",cx:PTS[i][0],cy:PTS[i][1],r:3.5}));}
+  g.appendChild(el("circle",{cx:vx,cy:vy,r:10,fill:"#f6ecd9",stroke:"#f2762e","stroke-width":2}));
+  var t=el("text",{x:vx,y:vy+4,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#0a2038"});
   t.textContent=i+1;g.appendChild(t);
-  var lab=el("text",{x:PTS[i][0]+LAB[i][0],y:PTS[i][1]+LAB[i][1],"text-anchor":LAB[i][2],"font-size":13,fill:"#f6ecd9"});
+  var lab=el("text",{x:vx+LAB[i][0],y:vy+LAB[i][1],"text-anchor":LAB[i][2],"font-size":13,fill:"#f6ecd9"});
   lab.textContent=s.name;g.appendChild(lab);
   g.addEventListener("click",function(){go(i);});
   g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i);}});
@@ -715,17 +719,19 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 
 <!-- rv2-anim-fix: pins/progress/entrance animation (2026-12-25) -->
 <style>
-#route-v2 svg g[role="button"]>circle:not(.rv2-halo),#route-v2 svg g[role="button"]>text[font-weight="700"],#lofoten-route-v2 svg g[role="button"]>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]>text[font-weight="700"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#route-v2 svg g[role="button"]>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#route-v2 svg g[role="button"]>text[font-weight="700"],#lofoten-route-v2 svg g[role="button"]>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#lofoten-route-v2 svg g[role="button"]>text[font-weight="700"]{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
 #route-v2 svg g[role="button"]:focus,#lofoten-route-v2 svg g[role="button"]:focus{outline:none}
-#route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo){stroke:#fff!important;stroke-width:3.5}
+#route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#lofoten-route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot){stroke:#fff!important;stroke-width:3.5}
 #route-v2 button:focus-visible,#route-v2 input[type=range]:focus-visible,#route-v2 a:focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
 #route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-on>text[font-weight="700"],#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>text[font-weight="700"]{transform:scale(1.12)}
-#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#route-v2 svg g.rv2-pin-on>text[font-weight="700"],#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#lofoten-route-v2 svg g.rv2-pin-on>text[font-weight="700"]{transform:scale(1.12)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
 #route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
+#route-v2 svg .rv2-leader{stroke:rgba(246,236,217,.75);stroke-width:1.4;stroke-dasharray:3 3;pointer-events:none}
+#route-v2 svg .rv2-true-dot{fill:#f2762e;stroke:#fff;stroke-width:1.6;pointer-events:none}
 #route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
 @keyframes rv2Pulse{0%{opacity:.85;r:16}70%{opacity:0;r:30}100%{opacity:0;r:30}}
-#route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-pop>text{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards;animation-delay:var(--rv2-pop-delay,0ms)}
+#route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#route-v2 svg g.rv2-pin-pop>text,#lofoten-route-v2 svg g.rv2-pin-pop>circle:not(.rv2-halo):not(.rv2-hit):not(.rv2-true-dot),#lofoten-route-v2 svg g.rv2-pin-pop>text{animation:rv2Pop .55s cubic-bezier(.2,.9,.3,1.5) backwards;animation-delay:var(--rv2-pop-delay,0ms)}
 @keyframes rv2Pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 #route-v2 input[type=range],#lofoten-route-v2 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
 #route-v2 input[type=range]::-webkit-slider-runnable-track,#lofoten-route-v2 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2762e var(--rv2-fill,0%),rgba(157,180,204,.35) var(--rv2-fill,0%))}

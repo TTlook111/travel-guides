@@ -193,8 +193,8 @@ var pins=STATIONS.map(function(s,i){
   g.appendChild(el('circle',{class:'rv2-hit',cx:ROUTE_PTS[i][0],cy:ROUTE_PTS[i][1],r:17,fill:'transparent',stroke:'none'}));
   var LAB0=[[24,-16],[-24,26],[22,5],[22,20]][i];
   g.appendChild(el('line',{x1:ROUTE_PTS[i][0],y1:ROUTE_PTS[i][1],x2:ROUTE_PTS[i][0]+LAB0[0]*0.82,y2:ROUTE_PTS[i][1]+LAB0[1]*0.82-3,stroke:'rgba(246,236,217,.55)','stroke-width':1}));
-  g.appendChild(el('circle',{cx:ROUTE_PTS[i][0],cy:ROUTE_PTS[i][1],r:8.5,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
-  var t=el('text',{x:ROUTE_PTS[i][0],y:ROUTE_PTS[i][1]+3.5,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#0a2038'});
+  g.appendChild(el('circle',{cx:ROUTE_PTS[i][0],cy:ROUTE_PTS[i][1],r:6.5,fill:'#f6ecd9',stroke:'#f2762e','stroke-width':2}));
+  var t=el('text',{x:ROUTE_PTS[i][0],y:ROUTE_PTS[i][1]+3.5,'text-anchor':'middle','font-size':9.5,'font-weight':700,fill:'#0a2038'});
   t.textContent=i+1; g.appendChild(t);
   var LAB=[[24,-16,'start'],[-24,26,'end'],[22,5,'start'],[22,20,'start']][i];
   var lab=el('text',{x:ROUTE_PTS[i][0]+LAB[0],y:ROUTE_PTS[i][1]+LAB[1],'text-anchor':LAB[2],'font-size':13,'font-weight':600,fill:'#f6ecd9',stroke:'#0a2038','stroke-width':3.5,'paint-order':'stroke','stroke-linejoin':'round'});
