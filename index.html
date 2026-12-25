@@ -46,7 +46,6 @@
   .btn-ghost:hover{border-color:var(--orange2);color:var(--orange2)}
 
   .view{min-height:100dvh}
-  .view-pad{padding:76px 20px calc(28px + var(--bottom-pad));max-width:1240px;margin:0 auto}
 
   /* ---------- globe / chart ---------- */
   #view-globe{position:relative;height:100dvh;min-height:560px;overflow:hidden;
@@ -206,113 +205,8 @@
     background:none;border:1px solid var(--line);color:var(--cream);font-size:15px}
   .flight .fl-skip:hover{border-color:var(--orange2);color:var(--orange2)}
 
-  /* ---------- breadcrumb / overview / route / guide ---------- */
-  .crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-bottom:18px}
-  .crumbs button{background:none;border:0;color:var(--muted);font-size:13.5px;padding:6px 2px;min-height:36px}
-  .crumbs button:hover{color:var(--orange2)}
-  .crumbs .here{color:var(--cream);font-weight:700}
-  .crumbs .sep{color:var(--faint)}
-
-  .ov-hero{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end}
-  .ov-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .ov-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,31,.18),transparent 40%,rgba(6,18,31,.88) 88%)}
-  .ov-hero .ov-cap{position:relative;z-index:2;padding:26px 28px;width:100%}
-  .ov-hero .ov-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;color:#ffb37a;text-shadow:0 1px 8px rgba(3,10,18,.9)}
-  .ov-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(36px,6vw,58px);margin:8px 0 6px;color:#fff;line-height:1.12;text-shadow:0 3px 20px rgba(0,0,0,.55)}
-  .ov-hero .ov-sub{color:#e6edf4;font-size:15.5px;line-height:1.75;max-width:640px;margin:0}
-  .ov-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
-  .ov-stats .stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:16px}
-  .ov-stats .stat dt{font-size:11px;color:var(--faint);letter-spacing:.2em;margin-bottom:6px}
-  .ov-stats .stat dd{margin:0;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--cream);line-height:1.4}
-  .ov-stats .stat dd small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.55}
-  .ov-actions{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 26px}
-  .btn-primary{min-height:52px;padding:12px 28px;border:0;border-radius:14px;background:var(--orange);color:#fff;font-size:16px;font-weight:700}
-  .btn-primary:hover{background:#ff8438}
   .btn-secondary{min-height:52px;padding:12px 24px;border-radius:14px;background:none;border:1px solid var(--line);color:var(--cream);font-size:15px}
   .btn-secondary:hover{border-color:var(--cream-dim)}
-
-  .station-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .station-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);
-    background:var(--panel);padding:0;text-align:left;color:var(--text)}
-  .station-card img{width:100%;height:128px;object-fit:cover;display:block}
-  .station-card .sc-body{padding:12px 14px 14px}
-  .station-card .sc-no{font-family:var(--mono);font-size:11px;color:var(--orange2);letter-spacing:.2em}
-  .station-card .sc-name{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--cream);margin:3px 0 4px}
-  .station-card .sc-line{font-size:12.5px;color:var(--muted);line-height:1.6}
-  .station-card:hover{border-color:rgba(242,118,46,.6)}
-  .section-title{font-family:var(--serif);font-size:24px;color:var(--cream);margin:30px 0 6px;letter-spacing:.04em}
-  .section-sub{color:var(--muted);font-size:13.5px;margin:0 0 16px;line-height:1.7}
-
-  .chapter-list{list-style:none;margin:0;padding:0;border:1px solid var(--line-soft);border-radius:16px;overflow:hidden}
-  .chapter-list li+li{border-top:1px solid var(--line-soft)}
-  .chapter-list button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 18px;
-    background:var(--panel);border:0;color:var(--text);text-align:left;font-size:15.5px}
-  .chapter-list button:hover{background:var(--panel2)}
-  .chapter-list .ch-no{font-family:var(--mono);font-size:12px;color:var(--orange2);letter-spacing:.14em}
-  .chapter-list .ch-arrow{margin-left:auto;color:var(--faint)}
-  .chapter-list li.is-current button{background:rgba(242,118,46,.13)}
-  .chapter-list li.is-current .ch-tag{font-size:11px;color:#fff;background:var(--orange);border-radius:999px;padding:2px 9px}
-
-  /* route page */
-  .route-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch}
-  .route-map-card{background:linear-gradient(160deg,#0d2440,#081a2e);border:1px solid var(--line-soft);
-    border-radius:20px;padding:16px 16px 10px;display:flex;flex-direction:column}
-  .route-map-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 4px 8px}
-  .route-map-head .rm-title{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:17px;letter-spacing:.05em}
-  .route-map-head .rm-note{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.14em;text-align:right}
-  #route-svg{width:100%;height:auto;flex:1}
-  .route-legend{display:flex;gap:18px;flex-wrap:wrap;padding:8px 4px 6px;font-size:12px;color:var(--muted)}
-  .route-legend .sw{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px}
-  .station-photo{position:relative;border-radius:20px;overflow:hidden;min-height:300px}
-  .station-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .station-photo::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(6,18,31,.34),transparent 32%,transparent 52%,rgba(6,18,31,.86) 92%)}
-  .station-photo .sp-seq{position:absolute;top:16px;left:18px;z-index:2;font-family:var(--mono);
-    font-size:12px;letter-spacing:.26em;color:#fff;background:rgba(6,18,31,.55);padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
-  .station-photo .sp-cap{position:absolute;left:20px;right:20px;bottom:16px;z-index:2}
-  .station-photo .sp-roman{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--orange2)}
-  .station-photo .sp-name{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.6vw,48px);color:#fff;line-height:1.12;text-shadow:0 3px 18px rgba(0,0,0,.65)}
-  .station-photo .sp-credit{font-size:11px;color:rgba(255,255,255,.75);margin-top:5px}
-  .station-body{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:20px 22px;margin-top:18px}
-  .station-body .sb-story{font-size:16px;line-height:1.85;margin:0;color:var(--text)}
-  .station-body .sb-advice{margin:14px 0 0;padding:12px 16px;background:rgba(242,118,46,.1);
-    border:1px solid rgba(242,118,46,.35);border-radius:12px;font-size:13.5px;line-height:1.7;color:#ffd9bd}
-  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-  .info-grid .info{background:var(--bg2);border:1px solid var(--line-soft);border-radius:14px;padding:13px 14px}
-  .info-grid .info dt{font-size:11px;color:var(--faint);letter-spacing:.18em;margin-bottom:6px}
-  .info-grid .info dd{margin:0;font-size:14px;line-height:1.6;color:var(--cream);font-weight:500}
-  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  .tag{font-size:12.5px;color:var(--cream-dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
-
-  .route-controls{margin-top:20px;background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:18px 20px}
-  .rc-top{display:flex;align-items:center;gap:12px}
-  .rc-btn{min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);
-    background:var(--bg2);color:var(--cream);font-size:14.5px;white-space:nowrap}
-  .rc-btn:hover:not(:disabled){border-color:var(--orange2);color:var(--orange2)}
-  .rc-btn:disabled{opacity:.35;cursor:default}
-  .rc-progress{flex:1;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.14em;white-space:nowrap}
-  .rc-progress b{color:var(--orange2);font-size:17px}
-  .slider-wrap{margin:20px 6px 4px;position:relative}
-  input[type=range].route-slider{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
-  input[type=range].route-slider::-webkit-slider-runnable-track{height:6px;border-radius:3px;
-    background:linear-gradient(90deg,var(--orange) var(--fill,0%),var(--grey-route) var(--fill,0%))}
-  input[type=range].route-slider::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
-    background:var(--cream);border:4px solid var(--orange);margin-top:-12px;box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:grab}
-  input[type=range].route-slider::-moz-range-track{height:6px;border-radius:3px;background:var(--grey-route)}
-  input[type=range].route-slider::-moz-range-progress{height:6px;border-radius:3px;background:var(--orange)}
-  input[type=range].route-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;
-    background:var(--cream);border:4px solid var(--orange);cursor:grab}
-  .slider-stops{display:flex;justify-content:space-between;margin-top:2px}
-  .slider-stops button{background:none;border:0;color:var(--muted);font-size:13px;padding:8px 4px;min-height:40px;text-align:center}
-  .slider-stops button .ss-no{display:block;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.16em;margin-bottom:2px}
-  .slider-stops button[aria-pressed="true"]{color:var(--cream);font-weight:700}
-  .slider-stops button[aria-pressed="true"] .ss-no{color:var(--orange2)}
-  .rc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
-
-  .guide-note{background:rgba(242,118,46,.1);border:1px solid rgba(242,118,46,.35);border-radius:14px;
-    padding:14px 18px;font-size:14px;line-height:1.75;color:#ffd9bd;margin-bottom:20px}
-  .footer-note{margin-top:36px;padding-top:18px;border-top:1px solid var(--line-soft);
-    font-size:12px;color:var(--faint);line-height:1.8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .toast{position:fixed;left:50%;bottom:calc(86px + var(--bottom-pad));transform:translate(-50%,16px);z-index:110;
     background:var(--cream);color:var(--ink);font-size:14px;font-weight:500;border-radius:999px;
     padding:11px 20px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.5);
@@ -440,70 +334,6 @@
   .flight .fl-route{stroke:rgba(157,180,204,.55);stroke-dasharray:2 8}
   .flight .fl-done{stroke-dasharray:9 7;stroke-linecap:round}
 
-  /* --- pages grow out of the marker --- */
-  .view-enter .ov-hero{animation:hero-grow .85s var(--ease) both}
-  .view-enter .ov-hero img{animation:hero-img 1.4s var(--ease) both}
-  @keyframes hero-grow{from{clip-path:inset(38% 30% 38% 30% round 22px);opacity:.4}to{clip-path:inset(0 0 0 0 round 22px);opacity:1}}
-  @keyframes hero-img{from{transform:scale(1.22)}to{transform:scale(1.04)}}
-  .ov-hero img{transform:scale(1.04) translateY(var(--hero-par,0px));will-change:transform}
-  .view-enter .ov-stats .stat,.view-enter .station-card,.view-enter .chapter-list li{
-    animation:fade-rise .7s var(--ease) both;animation-delay:calc(180ms + var(--i,0)*80ms)}
-  .ov-stats .stat{border-top:2px dashed rgba(242,118,46,.55)}
-  .station-card{transition:transform .4s var(--spring),border-color .25s}
-  .station-card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:rgba(242,118,46,.65)}
-  .station-card img{transition:transform .8s var(--ease)}
-  .station-card:hover img{transform:scale(1.07)}
-  .crumbs .sep{color:var(--orange)}
-
-  /* --- route: the line is sewn, station by station --- */
-  .station-photo .sp-ghost{position:absolute;right:10px;top:2px;z-index:1;font-family:var(--mono);
-    font-weight:700;font-size:96px;line-height:1;color:rgba(255,246,227,.16);letter-spacing:-.04em;pointer-events:none}
-  .station-photo img{transform:scale(1.09) translateY(var(--photo-par,0px));will-change:transform,opacity}
-  .station-photo img.next{opacity:0;z-index:1}
-  .station-photo .sp-cap{z-index:3}
-  .station-photo .sp-seq{z-index:3}
-  .sp-swap{animation:sp-swap .55s var(--ease) both}
-  @keyframes sp-swap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  .route-stop .stop-halo{transform-box:fill-box;transform-origin:center}
-  .route-stop.is-current .stop-halo{animation:halo-breathe 2.2s ease-in-out infinite}
-  @keyframes halo-breathe{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.18);opacity:1}}
-  .route-stop{transition:opacity .3s}
-  .route-stop:hover .stop-dot{stroke:var(--orange2)}
-  input[type=range].route-slider::-webkit-slider-thumb{transition:transform .3s var(--spring)}
-  input[type=range].route-slider:active::-webkit-slider-thumb{transform:scale(1.28)}
-  .slider-stops button{transition:color .25s,transform .3s var(--spring)}
-  .slider-stops button[aria-pressed="true"]{transform:translateY(-3px)}
-  .tag{border-style:dashed}
-  .station-body{border-top:2px dashed rgba(242,118,46,.5)}
-
-  /* atlas long-scroll: chapters sewn in as you scroll */
-  .atlas{margin-top:44px}
-  .atlas-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-  .atlas-head h2{font-family:var(--serif);font-size:28px;color:var(--cream);margin:0;letter-spacing:.04em}
-  .atlas-head .hand{font-size:21px;color:var(--orange2)}
-  .atlas-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;width:100%;
-    text-align:left;background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;
-    overflow:hidden;padding:0;margin-top:18px;color:var(--text);
-    transition:transform .45s var(--spring),border-color .3s}
-  .atlas-card:hover{transform:translateY(-4px);border-color:rgba(242,118,46,.6)}
-  .atlas-card .ac-photo{position:relative;min-height:230px;overflow:hidden}
-  .atlas-card .ac-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
-  .atlas-card .ac-no{position:absolute;left:16px;top:12px;z-index:2;font-family:var(--mono);font-weight:700;
-    font-size:15px;letter-spacing:.3em;color:#fff;background:rgba(6,18,31,.55);padding:5px 12px;border-radius:999px}
-  .atlas-card .ac-body{padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
-  .atlas-card .ac-roman{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--orange2)}
-  .atlas-card .ac-name{font-family:var(--serif);font-weight:900;font-size:32px;color:var(--cream);margin:6px 0 8px}
-  .atlas-card .ac-line{color:var(--muted);font-size:14.5px;line-height:1.8;margin:0}
-  .atlas-card .ac-meta{margin-top:14px;font-size:12.5px;color:var(--faint);display:flex;gap:16px;flex-wrap:wrap}
-  .atlas-card .ac-go{margin-top:16px;color:var(--orange2);font-weight:700;font-size:14px}
-  .atlas-card:nth-child(even of .atlas-card) .ac-photo{order:2}
-  @supports (animation-timeline:view()){
-    .atlas-card{animation:atlas-rise linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
-    .atlas-card .ac-photo img{animation:atlas-par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    @keyframes atlas-rise{from{opacity:0;transform:translateY(54px) rotate(.6deg)}to{opacity:1;transform:none}}
-    @keyframes atlas-par{from{transform:scale(1.14) translateY(-4%)}to{transform:scale(1.14) translateY(4%)}}
-  }
-
   /* drawer items arrive in sequence */
   .dest-item{transition:background .2s,transform .3s var(--spring)}
   .dest-item:hover{transform:translateX(4px)}
@@ -557,8 +387,6 @@
   .sign .dot{z-index:1}
   .globe-credit{position:absolute;right:14px;bottom:12px;z-index:4;pointer-events:none;
     font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(157,180,204,.6)}
-  #route-svg text{paint-order:stroke;stroke:rgba(6,18,31,.6);stroke-width:3px;stroke-linejoin:round}
-  #route-svg .stop-num{stroke:none}
   @media (max-width:640px){
     .ml-continent{font-size:12.5px}
     .ml-ocean{font-size:12.5px}
@@ -577,10 +405,6 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:900px){
-    .route-grid{grid-template-columns:1fr}
-    .info-grid{grid-template-columns:1fr 1fr}
-    .ov-stats{grid-template-columns:1fr 1fr}
-    .station-strip{grid-template-columns:1fr 1fr}
     .globe-head{max-width:260px}
   }
   @media (max-width:640px){
@@ -589,7 +413,6 @@
     .brand .name{font-size:17px}
     .btn-list{padding:8px 11px;font-size:12.5px;white-space:nowrap}
     .topbar{gap:8px;padding:10px 12px;flex-wrap:nowrap}
-    .topbar:has(#btn-home:not([hidden])) .proto-badge{display:none}
     .btn-ghost{padding:8px 11px;font-size:13px}
     .globe-head{left:4px;top:60px;max-width:250px;padding:12px 14px 14px}
     .globe-head p{font-size:13px}
@@ -605,35 +428,11 @@
     .preview.on{transform:translateY(0)}
     .preview .pv-photo{height:168px}
     .drawer{width:min(380px,92vw)}
-    .view-pad{padding:70px 14px calc(20px + var(--bottom-pad))}
-    .station-photo{min-height:240px}
-    .route-controls{background:none;border:0;padding:0}
-    .rc-sticky{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--bottom-pad));z-index:40;
-      background:rgba(12,33,56,.96);border:1px solid var(--line);border-radius:20px;padding:10px 14px 2px;
-      box-shadow:0 18px 44px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
-    #view-route .view-pad{padding-bottom:calc(196px + var(--bottom-pad))}
-    .slider-wrap{margin:8px 4px 0}
-    input[type=range].route-slider{height:38px}
-    .slider-stops button{min-height:36px;padding:4px 2px}
-    .rc-actions{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:16px;margin-top:14px}
-    .route-map-head .rm-title{font-size:15.5px;white-space:nowrap}
-    .route-map-head .rm-note{white-space:nowrap}
-    .rc-progress{font-size:12px}
-    .rc-progress .rc-name{display:none}
-    .rc-btn{font-size:13px;padding:10px 11px}
-    .rc-btn{padding:10px 12px;font-size:13.5px}
-    .slider-stops button{font-size:12px}
-    .ov-hero{min-height:290px}
-    .ov-hero .ov-cap{padding:20px}
     .btn-sound{padding:8px 9px;font-size:9.5px}
     .proto-badge{display:none}
     .compass,.globe-side,.cursor-hint{display:none}
     .preview{transform:translateY(105%) rotate(0)}
     .preview.on{transform:translateY(0) rotate(0)}
-    .atlas-card{grid-template-columns:1fr}
-    .atlas-card:nth-child(even of .atlas-card) .ac-photo{order:0}
-    .atlas-card .ac-photo{min-height:190px}
-    .station-photo .sp-ghost{font-size:64px}
     .flight{padding-bottom:calc(40px + var(--bottom-pad))}
     .globe-head{max-width:236px}
     .globe-head h1{font-size:42px}
@@ -646,9 +445,6 @@
     .btn-sound{padding:8px 7px;font-size:9px;letter-spacing:.1em}
     .btn-ghost{padding:8px 9px;font-size:12px}
     .btn-list{padding:8px 9px;font-size:11.5px}
-    .rc-top{gap:8px}
-    .rc-btn{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
-    .rc-progress{flex:none}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important}
@@ -659,12 +455,12 @@
 <header class="topbar">
   <div class="brand"><span class="name">地形之外</span><span class="en">BEYOND TERRAIN · FIELD ATLAS</span></div>
   <div class="spacer"></div>
-  <button class="btn-ghost" id="btn-home" hidden>← 返回地球</button>
   <button class="btn-list" id="btn-open-list" aria-haspopup="dialog">☰ 全部目的地 · 13</button>
 </header>
 
 <!-- ============ GLOBE ============ -->
 <main class="view" id="view-globe">
+  <span id="place-yading" hidden></span><span id="place-mohe" hidden></span><span id="place-xinjiang" hidden></span><span id="place-jiuzhaigou" hidden></span><span id="place-meili" hidden></span><span id="place-ejina" hidden></span><span id="place-ali" hidden></span><span id="place-linzhi" hidden></span><span id="place-yili" hidden></span><span id="place-yuanyang" hidden></span><span id="place-switzerland" hidden></span><span id="place-norway" hidden></span><span id="place-greece" hidden></span>
   <canvas class="stars" id="stars" aria-hidden="true"></canvas>
   <div class="globe-head">
     <div class="vol">VOL. 01 · 世界地球</div>
@@ -688,109 +484,9 @@
   <div class="cursor-hint" id="cursor-hint" aria-hidden="true">拖动旋转地球</div>
   <div class="model-bar" role="note">
     <span><b>点路牌</b> 先预览</span><span class="sep">→</span>
-    <span><b>点飞往</b> 才起飞</span><span class="sep">→</span>
-    <span><b>直接读</b> 跳过转场</span>
+    <span><b>点飞往</b> 落攻略开篇走线</span><span class="sep">→</span>
+    <span><b>直接读</b> 从页首读起</span>
     <span class="count">13 站 · 上下拖动可到南北极</span>
-  </div>
-</main>
-
-<!-- ============ OVERVIEW ============ -->
-<main class="view" id="view-overview" hidden>
-  <div class="view-pad">
-    <nav class="crumbs" id="ov-crumbs" aria-label="面包屑"></nav>
-    <section class="ov-hero">
-      <img id="ov-photo" src="assets/atlas/stills/12.webp" alt="">
-      <div class="ov-cap">
-        <div class="ov-kicker" id="ov-kicker"></div>
-        <h1 id="ov-title"></h1>
-        <p class="ov-sub" id="ov-sub"></p>
-      </div>
-    </section>
-    <dl class="ov-stats" id="ov-stats"></dl>
-    <div class="ov-actions" id="ov-actions"></div>
-    <div id="ov-extra"></div>
-    <div class="footer-note">
-      <span>地形之外 · 世界航图</span>
-      <span>季节 / 交通 / 天数为概览参考，具体以各目的地攻略为准</span>
-    </div>
-  </div>
-</main>
-
-<!-- ============ ROUTE (Lofoten) ============ -->
-<main class="view" id="view-route" hidden>
-  <div class="view-pad">
-    <nav class="crumbs" aria-label="面包屑">
-      <button data-nav="globe">地球</button><span class="sep">/</span>
-      <button data-nav="overview">挪威</button><span class="sep">/</span>
-      <button data-nav="overview">罗弗敦</button><span class="sep">/</span>
-      <span class="here" id="route-crumb-here">哈姆诺伊</span>
-    </nav>
-    <div class="route-grid">
-      <section class="route-map-card" aria-label="罗弗敦 E10 路线地图">
-        <div class="route-map-head">
-          <span class="rm-title">E10 海岸公路 · 罗弗敦南段</span>
-          <span class="rm-note">海岸线 Natural Earth<br>示意 · 非导航</span>
-        </div>
-        <svg id="route-svg" viewBox="0 0 640 460" role="img" aria-label="E10 路线示意图：哈姆诺伊、萨克里索伊、雷讷、奥镇四站"></svg>
-        <div class="route-legend">
-          <span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--orange) 0 6px,#ffd9bd 6px 9px)"></span>已缝好的路</span>
-          <span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--grey-route) 0 3px,transparent 3px 8px)"></span>还没缝的路</span>
-          <span>点地图上的号码也能跳站</span>
-        </div>
-      </section>
-      <section aria-label="当前停靠站">
-        <div class="station-photo" id="station-photo">
-          <img id="st-photo" src="assets/e10/hamnoy-hd.webp" alt="">
-          <img id="st-photo-next" class="next" src="abroad/norway/assets/no-atlantic.jpg" alt="" aria-hidden="true">
-          <span class="sp-ghost" id="st-ghost" aria-hidden="true">001</span>
-          <span class="sp-seq" id="st-seq"></span>
-          <div class="sp-cap">
-            <div class="sp-roman" id="st-roman"></div>
-            <div class="sp-name" id="st-name"></div>
-            <div class="sp-credit" id="st-credit"></div>
-          </div>
-        </div>
-        <div class="station-body">
-          <p class="sb-story" id="st-story"></p>
-          <dl class="info-grid" id="st-info"></dl>
-          <div class="tag-row" id="st-tags"></div>
-          <p class="sb-advice" id="st-advice"></p>
-        </div>
-      </section>
-    </div>
-
-    <section class="route-controls" aria-label="路线进度控制">
-     <div class="rc-sticky">
-      <div class="rc-top">
-        <button class="rc-btn" id="btn-prev-station"></button>
-        <div class="rc-progress" id="rc-progress"></div>
-        <button class="rc-btn" id="btn-next-station"></button>
-      </div>
-      <div class="slider-wrap">
-        <input type="range" class="route-slider" id="route-slider" min="0" max="300" step="1" value="0"
-               aria-label="拖动路线进度，照片、站名与地图同步切换">
-        <div class="slider-stops" id="slider-stops"></div>
-      </div>
-     </div>
-      <div class="rc-actions">
-        <button class="btn-primary" id="btn-full-guide">读完整攻略（定位到本站）→</button>
-        <button class="btn-secondary" data-nav="overview">返回罗弗敦总览</button>
-        <button class="btn-secondary" data-nav="globe">返回地球</button>
-      </div>
-    </section>
-
-    <section class="atlas" aria-label="沿线图鉴">
-      <div class="atlas-head">
-        <h2>沿线图鉴</h2>
-        <span class="hand">往下滚，把四站一针一线缝完 ↓</span>
-      </div>
-      <p class="section-sub">不想拖滑杆，就顺着页面往下走：001 → 004，照片和编号逐张浮现。点任意一卡，回到上方那一站。</p>
-      <div id="atlas-cards"></div>
-    </section>
-    <div class="footer-note">
-      <span>地形之外 · 世界航图</span>
-      <span>海岸线取自 Natural Earth（简化）；路线为示意，不能代替导航；停留时长为参考，以攻略为准</span>
-    </div>
   </div>
 </main>
 
@@ -843,7 +539,7 @@
       <button class="btn-fly" id="pv-fly"><span class="hold-fill" aria-hidden="true"></span><span id="pv-fly-label">✈ 飞往此站</span><span class="hold-ring" aria-hidden="true"></span></button>
       <button class="btn-read" id="pv-read">直接读攻略</button>
     </div>
-    <p class="pv-note">预览不会起飞——<b>点按或长按蓄力</b>飞往，镜头会推近这一站；<b>直读</b>直接落地。</p>
+    <p class="pv-note">预览不会起飞——<b>点按或长按蓄力</b>飞往，镜头推近后直达攻略开篇，先沿路线走一遍；<b>直接读攻略</b>跳过转场，从攻略页首读起。</p>
   </div>
 </section>
 
@@ -887,100 +583,58 @@ var DESTS = [
  {id:'yading',url:'daocheng-yading/index.html',no:'01',name:'稻城亚丁',region:'四川 · 稻城',area:'china',lat:28.53960,lon:100.31543,anchor:'稻城亚丁游客中心',
   photo:'assets/atlas/stills/01.webp',credit:'央迈勇 · Darren Peets',summary:'雪山、海子与秋色',
   postcard:'顺着草甸走向央迈勇，在山脚下看雪峰和海子。',
-  season:'9–10 月秋色',seasons:['autumn'],transport:'飞稻城亚丁机场 + 景区车',days:'2–3 天',
-  chapters:['冲古寺·冲古草甸', '珍珠海', '洛绒牛场', '长线垭口', '牛奶海·五色海'],cluster:true},
+  season:'9–10 月秋色',seasons:['autumn'],transport:'飞稻城亚丁机场 + 景区车',days:'2–3 天',cluster:true},
  {id:'mohe',url:'mohe-travel/index.html',no:'02',name:'漠河',region:'黑龙江 · 大兴安岭',area:'china',lat:52.97097,lon:122.53052,anchor:'漠河城区',
   photo:'assets/atlas/stills/02.webp',credit:'攻略配图',summary:'大兴安岭的森林与雪夜',
   postcard:'木屋、白桦林和雪夜，一路往北看冬天的颜色。',
-  season:'12–2 月雪夜',seasons:['winter'],transport:'哈尔滨飞漠河 / 火车 + 包车',days:'3 天',
-  chapters:['漠河市区·松苑公园', '北极村', '北红村', '龙江第一湾', '九曲十八弯'],sign:true,dx:36,dy:-14},
+  season:'12–2 月雪夜',seasons:['winter'],transport:'哈尔滨飞漠河 / 火车 + 包车',days:'3 天',sign:true,dx:36,dy:-14},
  {id:'xinjiang',url:'xinjiang-travel/index.html',no:'03',name:'新疆',region:'新疆 · 喀什标注',area:'china',lat:39.46718,lon:75.98675,anchor:'喀什城区',
   photo:'assets/atlas/stills/03.webp',credit:'攻略配图',summary:'从赛里木湖到南疆古城',
   postcard:'从湖畔草原到老城街巷，一篇攻略看懂南北疆怎么选。',
-  season:'6–9 月北疆 / 9–10 月南疆',seasons:['summer','autumn'],transport:'飞乌鲁木齐或喀什 + 自驾',days:'7–10 天',
-  chapters:['赛里木湖', '霍尔果斯·霍城薰衣草', '那拉提', '巴音布鲁克', '独库公路南段→库车'],sign:true,dx:-80,dy:2},
+  season:'6–9 月北疆 / 9–10 月南疆',seasons:['summer','autumn'],transport:'飞乌鲁木齐或喀什 + 自驾',days:'7–10 天',sign:true,dx:-80,dy:2},
  {id:'jiuzhaigou',url:'jiuzhaigou-guide/index.html',no:'04',name:'九寨沟',region:'四川 · 阿坝',area:'china',lat:33.26895,lon:103.91677,anchor:'九寨沟沟口游客中心',
   photo:'assets/atlas/stills/04.webp',credit:'攻略配图',summary:'彩林倒映在高山海子之间',
   postcard:'沿三条沟走，看看彩林怎样倒映进一片片海子。',
-  season:'10 月中–11 月彩林',seasons:['autumn'],transport:'飞九黄机场 / 高铁 + 大巴',days:'2 天',
-  chapters:['五花海', '珍珠滩瀑布', '镜海', '长海', '五彩池', '诺日朗瀑布'],cluster:true},
+  season:'10 月中–11 月彩林',seasons:['autumn'],transport:'飞九黄机场 / 高铁 + 大巴',days:'2 天',cluster:true},
  {id:'meili',url:'shangri-la-meili-guide/index.html',no:'05',name:'梅里雪山',region:'云南 · 德钦',area:'china',lat:28.43940,lon:98.68438,anchor:'卡瓦格博峰',
   photo:'assets/atlas/stills/05.webp',credit:'攻略配图',summary:'香格里拉、梅里与雨崩',
   postcard:'天亮前看梅里雪峰，再决定要不要进雨崩走一段。',
-  season:'10–12 月看雪峰',seasons:['autumn','winter'],transport:'飞香格里拉 + 包车北上',days:'3–5 天',
-  chapters:['独克宗古城', '金沙江月亮湾', '雾浓顶', '飞来寺日照金山', '雨崩村', '神瀑'],cluster:true},
+  season:'10–12 月看雪峰',seasons:['autumn','winter'],transport:'飞香格里拉 + 包车北上',days:'3–5 天',cluster:true},
  {id:'ejina',url:'ejina-guide/index.html',no:'06',name:'额济纳',region:'内蒙古 · 阿拉善',area:'china',lat:41.96981,lon:101.05969,anchor:'达来呼布镇',
   photo:'assets/atlas/stills/06.webp',credit:'攻略配图',summary:'金色胡杨与戈壁大漠',
   postcard:'去戈壁边缘看胡杨，计划一个金色的秋日。',
-  season:'9 月底–10 月中胡杨',seasons:['autumn'],transport:'飞嘉峪关 / 酒泉 + 包车',days:'3 天',
-  chapters:['居延海日出', '黑城·怪树林', '二道桥倒影林', '四道桥英雄林', '七道桥梦境林', '八道桥沙海'],sign:true,dx:38,dy:-6},
+  season:'9 月底–10 月中胡杨',seasons:['autumn'],transport:'飞嘉峪关 / 酒泉 + 包车',days:'3 天',sign:true,dx:38,dy:-6},
  {id:'ali',url:'tibet-ali-guide/index.html',no:'07',name:'西藏阿里',region:'西藏 · 阿里',area:'china',lat:31.06784,lon:81.31193,anchor:'冈仁波齐峰',
   photo:'assets/atlas/stills/07.webp',credit:'攻略配图',summary:'从珠峰公路到冈仁波齐',
   postcard:'沿高原公路看雪山与圣湖，先决定走哪条进藏路线。',
-  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'拉萨出发自驾环线',days:'10–13 天',
-  chapters:['羊卓雍错', '加乌拉·绒布寺望珠峰', '玛旁雍错', '冈仁波齐转山', '札达土林', '古格王朝'],sign:true,minor:true,dx:-8,dy:-32},
+  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'拉萨出发自驾环线',days:'10–13 天',sign:true,minor:true,dx:-8,dy:-32},
  {id:'linzhi',url:'linzhi-peach-guide/index.html',no:'08',name:'林芝',region:'西藏 · 林芝',area:'china',lat:29.64890,lon:94.35510,anchor:'林芝城区',
   photo:'assets/atlas/stills/08.webp',credit:'攻略配图',summary:'雪峰之下的桃花谷',
   postcard:'在雪山下追春天，沿着花期从河谷往高处走。',
-  season:'3 月底–4 月桃花',seasons:['spring'],transport:'飞林芝米林机场 + 包车',days:'4–6 天',
-  chapters:['嘎拉桃花村', '索松村·大峡谷', '波密桃花沟', '巴松措·工布江达', '拉萨/返程'],sign:true,minor:true,dx:-18,dy:46},
+  season:'3 月底–4 月桃花',seasons:['spring'],transport:'飞林芝米林机场 + 包车',days:'4–6 天',sign:true,minor:true,dx:-18,dy:46},
  {id:'yili',url:'yili-guide/index.html',no:'09',name:'伊犁',region:'新疆 · 伊犁',area:'china',lat:43.91515,lon:81.32151,anchor:'伊宁市',
   photo:'assets/atlas/stills/09.webp',credit:'攻略配图',summary:'草原、花海与山间公路',
   postcard:'把湖面、雪山和草原连成一段天山脚下的公路。',
-  season:'5–6 月花海 / 7–8 月草原',seasons:['spring','summer'],transport:'飞伊宁 + 自驾环线',days:'5–7 天',
-  chapters:['伊宁', '赛里木湖·果子沟', '霍城薰衣草→昭苏', '夏塔古道', '喀拉峻→特克斯', '那拉提→伊宁返程'],sign:true,dx:-20,dy:0},
+  season:'5–6 月花海 / 7–8 月草原',seasons:['spring','summer'],transport:'飞伊宁 + 自驾环线',days:'5–7 天',sign:true,dx:-20,dy:0},
  {id:'yuanyang',url:'yuanyang-terraces-guide/index.html',no:'10',name:'元阳梯田',region:'云南 · 红河',area:'china',lat:23.09192,lon:102.79474,anchor:'多依树观景台',
   photo:'assets/atlas/stills/10.webp',credit:'攻略配图',summary:'云海与层叠的田埂',
   postcard:'在日出和日落之间，看梯田一层一层接住天光。',
-  season:'11–3 月水镜梯田',seasons:['winter','spring'],transport:'昆明高铁建水 + 包车',days:'2–3 天',
-  chapters:['建水古城', '坝达日落', '多依树日出', '爱春蓝梯田→阿者科', '龙树坝→全福庄晨雾'],sign:true,minor:true,dx:44,dy:22},
+  season:'11–3 月水镜梯田',seasons:['winter','spring'],transport:'昆明高铁建水 + 包车',days:'2–3 天',sign:true,minor:true,dx:44,dy:22},
  {id:'switzerland',url:'abroad/switzerland/index.html',no:'11',name:'瑞士',region:'瑞士 · 因特拉肯标注',area:'europe',lat:46.68387,lon:7.86638,anchor:'因特拉肯',
   photo:'assets/atlas/stills/11.webp',credit:'攻略配图',summary:'雪山、湖泊与红色列车',
   postcard:'从湖边上火车，在雪峰和山谷小镇之间换站。',
-  season:'6–9 月徒步 / 12–2 月滑雪',seasons:['summer','winter'],transport:'飞苏黎世 + 铁路通票',days:'6–9 天',
-  chapters:['卢塞恩', '龙疆湖', '因特拉肯与两湖', '少女峰地区', '采尔马特', '蒙特勒与拉沃'],sign:true,dx:-56,dy:0},
+  season:'6–9 月徒步 / 12–2 月滑雪',seasons:['summer','winter'],transport:'飞苏黎世 + 铁路通票',days:'6–9 天',sign:true,dx:-56,dy:0},
  {id:'norway',url:'abroad/norway/index.html',no:'12',name:'罗弗敦',region:'挪威 · 罗弗敦',area:'europe',lat:67.93241,lon:13.08874,anchor:'雷讷村',
   photo:'assets/atlas/stills/12.webp',credit:'雷讷湾 · Siegfried Rabanser',summary:'罗弗敦、海上渔村与峡湾',
   postcard:'沿着峡湾开到公路尽头。下一站，是海边渔村。',
-  season:'9–3 月极光 / 6–8 月午夜太阳',seasons:['winter','summer'],transport:'奥斯陆转机博德 + 渡轮 / E10 自驾',days:'E10 南段 2–3 天',
-  chapters:['挪威全国行程','交通与住宿','E10 四站专题'],sign:true,dx:-8,dy:-12},
+  season:'9–3 月极光 / 6–8 月午夜太阳',seasons:['winter','summer'],transport:'奥斯陆转机博德 + 渡轮 / E10 自驾',days:'E10 南段 2–3 天',sign:true,dx:-8,dy:-12},
  {id:'greece',url:'abroad/greece/index.html',no:'13',name:'希腊',region:'希腊 · 雅典标注',area:'europe',lat:37.98376,lon:23.72784,anchor:'雅典',
   photo:'assets/atlas/stills/13.webp',credit:'攻略配图',summary:'爱琴海、白色岛屿与古城',
   postcard:'从雅典出发，在白色岛屿之间挑一站看日落。',
-  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'飞雅典 + 渡轮跳岛',days:'7–10 天',
-  chapters:['雅典', '德尔斐', '梅黛奥拉', '纳夫普利奥', '圣托里尼'],sign:true,dx:58,dy:-8}
+  season:'5–6 月 / 9–10 月',seasons:['spring','autumn'],transport:'飞雅典 + 渡轮跳岛',days:'7–10 天',sign:true,dx:58,dy:-8}
 ];
 var byId = {};
 DESTS.forEach(function(d){ byId[d.id]=d; });
-
-/* Lofoten E10 stations: names / story / advice / credits from the original project;
-   stay / photo-time / transfer are planning references */
-var STATIONS = [
- {id:'hamnoy',name:'哈姆诺伊',roman:'HAMNØY',photo:'assets/e10/hamnoy-hd.webp',credit:'实拍 · Henrique Pinto',
-  alt:'哈姆诺伊渔村与海峡',
-  story:'公路过桥，红色渔屋沿岸排开。这一站先找到海与山之间那条窄窄的通道——先看海峡、桥和渔村的关系，再沿 E10 向雷讷方向走。',
-  advice:'拍桥和渔村时使用合法停车处，不在桥面或窄路停车。冬季先核对道路和停车条件，尽量在有日光时到达。',
-  stay:'1–2 小时',photoTime:'日出前后 · 蓝调时刻',transfer:'E10 自驾 / 300 路公交',leg:'起点',
-  tags:['红渔屋','跨海桥','海峡','经典机位']},
- {id:'sakrisoy',name:'萨克里索伊',roman:'SAKRISØY',photo:'abroad/norway/assets/no-atlantic.jpg',credit:'实拍 · Svein-Magne Tunli',
-  alt:'萨克里索伊岸边的黄色渔屋',
-  story:'下一段还是渔村，但房子的颜色变了。沿岸公共通道可以把金色渔屋和峭壁放在同一眼里。',
-  advice:'在公共通道看风景，不进入私人码头或住宅。',
-  stay:'45 分钟–1 小时',photoTime:'上午顺光',transfer:'距哈姆诺伊约 5 分钟车程',leg:'约 3 km',
-  tags:['黄渔屋','峭壁','鳕鱼干架']},
- {id:'reine',name:'雷讷',roman:'REINE',photo:'abroad/norway/assets/no-reine.jpg',credit:'实拍 · Siegfried Rabanser',
-  alt:'从高处望向雷讷湾',
-  story:'山挡住了外海，渔港藏在湾里。先认清海岸和车道，再考虑是不是要安排徒步——这里是南段的补给和住宿中心。',
-  advice:'冬季不走雷讷布林根；可按当天路况考虑公路旁的 Reinehalsen 观景点。',
-  stay:'半天（可住宿）',photoTime:'清晨 / 极光夜',transfer:'距萨克里索伊约 5 分钟车程',leg:'约 2 km',
-  tags:['渔港','雷讷湾','补给中心','极光']},
- {id:'a',name:'奥镇 Å',roman:'Å I LOFOTEN',photo:'abroad/norway/assets/no-aurora.jpg',credit:'实拍 · Robert Anders',
-  alt:'奥镇 Å 的沿岸建筑和山海',
-  story:'在 E10 西端，让这段公路停下来。渔村建筑与岸线，就是最后一站——名字只有一个字母的村子。',
-  advice:'核对开放、停车和返程条件，再安排村里的步行。',
-  stay:'1–2 小时',photoTime:'日落方向',transfer:'距雷讷约 10 分钟车程 · 公路尽头',leg:'约 5 km',
-  tags:['公路尽头','渔业博物馆','单字母地名']}
-];
 
 /* chart window: lon -22..152, lat 11..79 (signs project into %) */
 function coordText(d){
@@ -994,7 +648,7 @@ function haversineKm(aLat,aLon,bLat,bLon){
 }
 
 /* ---------- state ---------- */
-var state = { view:'globe', dest:null, station:0, zoom:1,
+var state = { view:'globe', dest:null, zoom:1,
               region:'all', season:'all', query:'', sound:false, flights:0 };
 var HOME = { name:'上海', lat:31.2304, lon:121.4737 };
 
@@ -1534,7 +1188,7 @@ function openPreview(id){
   p.hidden = false;
   requestAnimationFrame(function(){ p.classList.add('on'); });
   markActiveSign(id);
-  announce('已打开'+d.name+'预览。点飞往才起飞，点直接读攻略跳过转场。');
+  announce('已打开'+d.name+'预览。点飞往直达攻略开篇走线，点直接读攻略从页首读起。');
   globe.lastInteract = performance.now();
   var mobile = window.innerWidth <= 640;
   animateGlobe({ rotLon:d.lon + (mobile ? 0 : 17), rotLat:d.lat + (mobile ? -15 : -5),
@@ -1624,7 +1278,6 @@ function destItemEl(d, onClick){
     '<span class="di-meta">'+d.region.split(' ·')[0]+'<br>'+d.days+'</span>';
   b.addEventListener('click', onClick || function(){
     closeDrawer();
-    if (state.view !== 'globe') showGlobe();
     openPreview(d.id);
   });
   return b;
@@ -1707,16 +1360,11 @@ $('#drawer-close').addEventListener('click', closeDrawer);
 $('#scrim').addEventListener('click', function(){ closeDrawer(); closeCluster(); });
 $('#dest-search').addEventListener('input', function(e){ state.query = e.target.value; renderList(); });
 
-/* ---------- view switching ---------- */
+/* ---------- view switching (globe is the only view now) ---------- */
 function showView(name){
   state.view = name;
-  ['globe','overview','route'].forEach(function(v){
-    var el = $('#view-'+v);
-    if (!el) return;
-    el.hidden = v !== name;
-    el.classList.toggle('view-enter', v === name);
-  });
-  $('#btn-home').hidden = name === 'globe';
+  var el = $('#view-globe');
+  if (el){ el.hidden = name !== 'globe'; el.classList.toggle('view-enter', name === 'globe'); }
   window.scrollTo(0,0);
   if (name === 'globe'){ drawStars(); resizeGlobe(); requestGlobe(); }
 }
@@ -1725,7 +1373,6 @@ function resetGlobeView(dur){
   globe.lastInteract = performance.now();
   animateGlobe({ rotLon:GLOBE_HOME.rotLon, rotLat:GLOBE_HOME.rotLat, zoom:GLOBE_HOME.zoom },
     dur, function(){
-      /* land exactly on the initial view, whatever the flight left behind */
       globe.rotLon = GLOBE_HOME.rotLon; globe.rotLat = GLOBE_HOME.rotLat;
       globe.zoom = GLOBE_HOME.zoom; state.zoom = GLOBE_HOME.zoom;
       globe.velLon = 0; globe.velLat = 0; requestGlobe();
@@ -1737,19 +1384,11 @@ function showGlobe(){
   showView('globe'); announce('回到世界地球，已复位到初始视角');
   resetGlobeView(reduced.matches ? 0 : 840);
 }
-$('#btn-home').addEventListener('click', showGlobe);
-document.querySelectorAll('[data-nav]').forEach(function(b){
-  b.addEventListener('click', function(){
-    var t = b.dataset.nav;
-    if (t === 'globe') showGlobe();
-    else if (t === 'overview') showOverview(state.dest || 'norway');
-  });
-});
 
 /* ---------- dolly-in transition (only from the Fly button) ----------
    Vibe2Vibe lesson: never hard-cut. The camera pushes from the whole
-   chart into the marker, the stitched line draws itself, and the
-   overview grows out of that spot. Skippable; repeats run faster. */
+   chart into the marker, the stitched line draws itself, then we land
+   on the guide page's opening route explorer. Skippable; repeats faster. */
 var flightTimer = 0, flightRaf = 0, flightDest = null;
 function startFlight(id){
   var d = byId[id]; if (!d) return;
@@ -1800,7 +1439,7 @@ function finishFlight(){
   $('#flight').hidden = true;
   $('#view-globe').classList.remove('dollying');
   hideCursorHint();
-  if (flightDest) landAt(flightDest); /* showOverview announces the landing */
+  if (flightDest) landAt(flightDest);
   flightDest = null;
   /* drop stale transition copy so nothing outdated lingers in the DOM */
   $('#fl-title').textContent = ''; $('#fl-dist').textContent = '';
@@ -1808,465 +1447,13 @@ function finishFlight(){
   $('#fl-coord').textContent = '';
 }
 $('#fl-skip').addEventListener('click', finishFlight);
+function guideAnchor(d){ return d.id === 'norway' ? '#lofoten-route-v2' : '#route-v2'; }
 function landAt(id){
-  showOverview(id);
-  toast('已落地「'+byId[id].name+'」——先看总览，再逐站走');
-}
-
-/* ---------- overview (flight always lands here, never mid-route) ---------- */
-function crumbsEl(parts){
-  parts = parts.filter(function(part, i){
-    return i === parts.length - 1 || part.label !== parts[i+1].label;
-  });
-  var nav = $('#ov-crumbs'); nav.innerHTML = '';
-  parts.forEach(function(part, i){
-    if (i > 0){
-      var sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = '/';
-      nav.appendChild(sep);
-    }
-    if (part.action){
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = part.label;
-      b.addEventListener('click', part.action);
-      nav.appendChild(b);
-    } else {
-      var s = document.createElement('span'); s.className = 'here'; s.textContent = part.label;
-      nav.appendChild(s);
-    }
-  });
-}
-function statEl(label, value, sub){
-  return '<div class="stat"><dt>'+label+'</dt><dd>'+value+(sub ? '<small>'+sub+'</small>' : '')+'</dd></div>';
-}
-function showOverview(id){
   var d = byId[id]; if (!d) return;
   state.dest = id;
-  var isLofoten = id === 'norway';
-  crumbsEl([
-    { label:'地球', action:showGlobe },
-    { label: isLofoten ? '挪威' : d.region.split(' ·')[0], action:function(){ showOverview(id); } },
-    { label: d.name }
-  ]);
-  $('#ov-photo').src = d.photo;
-  $('#ov-photo').alt = d.name+' · '+d.summary;
-  $('#ov-kicker').textContent = (isLofoten ? 'LOFOTEN / NORWAY · E10 海岸公路' : d.no+' / 13 · '+coordText(d));
-  $('#ov-title').textContent = isLofoten ? '罗弗敦 · 沿海而行' : d.name;
-  $('#ov-sub').textContent = isLofoten
-    ? '落地先看全貌：E10 南段 4 个停靠站，从哈姆诺伊一路开到公路尽头的奥镇。看清站序和节奏，再逐站探索。'
-    : d.postcard+' 先看总览，再进完整攻略读路线、季节与行前准备。';
-  $('#ov-stats').innerHTML =
-    statEl('路线规模', isLofoten ? '4 站' : d.chapters.length+' 站', isLofoten ? '哈姆诺伊 → 奥镇 Å' : d.chapters.join(' · ')) +
-    statEl('建议天数', d.days, isLofoten ? '南段慢走，别赶夜路' : '以攻略为准') +
-    statEl('最佳季节', d.season, '以攻略为准') +
-    statEl('怎么去', d.transport, '标注：'+d.anchor);
-  var actions = $('#ov-actions'); actions.innerHTML = '';
-  var extra = $('#ov-extra'); extra.innerHTML = '';
-  if (isLofoten){
-    var go = document.createElement('button');
-    go.className = 'btn-primary'; go.textContent = '开始逐站探索 →';
-    go.addEventListener('click', function(){ showRoute(0); });
-    var guide = document.createElement('button');
-    guide.className = 'btn-secondary'; guide.textContent = '读挪威完整攻略';
-    guide.addEventListener('click', function(){ window.location.href = 'abroad/norway/index.html#lofoten-route-v2'; });
-    var back = document.createElement('button');
-    back.className = 'btn-secondary'; back.textContent = '返回地球';
-    back.addEventListener('click', showGlobe);
-    actions.append(go, guide, back);
-
-    var h = document.createElement('h2'); h.className = 'section-title'; h.textContent = '四站一览';
-    var sub = document.createElement('p'); sub.className = 'section-sub';
-    sub.textContent = '点任意一站直接跳到那一站；或者从第 01 站开始，拖着滑杆走完全程。';
-    var strip = document.createElement('div'); strip.className = 'station-strip';
-    STATIONS.forEach(function(s, i){
-      var card = document.createElement('button');
-      card.style.setProperty('--i', i);
-      card.type = 'button'; card.className = 'station-card';
-      card.innerHTML = '<img src="'+s.photo+'" alt="'+s.alt+'" loading="lazy">' +
-        '<span class="sc-body" style="display:block"><span class="sc-no">00'+(i+1)+' · '+s.roman+'</span>' +
-        '<span class="sc-name" style="display:block">'+s.name+'</span>' +
-        '<span class="sc-line" style="display:block">停留 '+s.stay+' · '+s.tags.slice(0,2).join(' / ')+'</span></span>';
-      card.addEventListener('click', function(){ showRoute(i); });
-      strip.appendChild(card);
-    });
-    extra.append(h, sub, strip);
-  } else {
-    var readG = document.createElement('a');
-    readG.className = 'btn-primary'; readG.textContent = '进入路线探索 →'; readG.href = d.url+'#route-v2';
-    readG.style.textDecoration = 'none'; readG.style.display = 'inline-flex'; readG.style.alignItems = 'center';
-    var backG = document.createElement('button');
-    backG.className = 'btn-secondary'; backG.textContent = '← 返回地球挑下一站';
-    backG.addEventListener('click', showGlobe);
-    var listBtn = document.createElement('button');
-    listBtn.className = 'btn-secondary'; listBtn.textContent = '打开全部目的地列表';
-    listBtn.addEventListener('click', openDrawer);
-    actions.append(readG, backG, listBtn);
-    var h2 = document.createElement('h2'); h2.className = 'section-title'; h2.textContent = '路线站点';
-    var sub2 = document.createElement('p'); sub2.className = 'section-sub';
-    sub2.textContent = '点任意一站进入攻略页的路线探索，拖滑杆逐站走；完整攻略在同一页下方。';
-    var ul = document.createElement('ul'); ul.className = 'chapter-list';
-    d.chapters.forEach(function(ch, i){
-      var li = document.createElement('li');
-      var b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = '<span class="ch-no">0'+(i+1)+'</span><span>'+ch+'</span><span class="ch-arrow">→</span>';
-      b.addEventListener('click', function(){ window.location.href = d.url+'#route-v2'; });
-      li.appendChild(b); ul.appendChild(li);
-    });
-    extra.append(h2, sub2, ul);
-  }
-  hideCursorHint();
-  showView('overview');
-  announce('已到达'+d.name+'总览');
+  announce('已落地「'+d.name+'」攻略开篇，先沿路线走一遍');
+  window.location.href = d.url + guideAnchor(d);
 }
-
-/* ---------- route page ---------- */
-/* Real Lofoten coastline (Natural Earth land-10m, simplified):
-   window lon 12.35..13.85 / lat 67.74..68.14 on a 640x460 canvas.
-   All four stations sit on Moskenesoya; E10 hugs its east coast.
-   Reine peninsula + Mosken islet hand-restored (lost in simplification). */
-var LOFOTEN_PATH = 'M634.1 3.0L635.4 5.1L636.5 7.4L637.4 10.1L638.0 13.2L638.4 16.6L638.5 19.7L638.3 22.7L637.8 25.3L637.0 27.8L636.1 30.1L634.9 32.2L633.6 34.3L632.0 36.3L629.5 38.0L626.1 39.4L621.7 40.6L616.3 41.6L611.9 42.2L608.4 42.4L605.9 42.3L604.4 41.8L603.0 41.1L601.9 40.1L600.9 38.9L600.2 37.5L599.5 35.4L598.9 32.7L598.4 29.5L598.1 25.6L597.6 22.4L597.0 20.0L596.3 18.3L595.6 17.3L594.4 16.8L592.9 16.8L590.9 17.3L588.6 18.3L586.7 19.5L585.2 21.0L584.0 22.7L583.3 24.6L582.5 26.8L581.7 29.2L581.0 31.9L580.2 34.8L579.4 37.6L578.7 40.3L577.9 42.8L577.1 45.2L576.8 48.3L577.0 51.9L577.7 56.2L578.9 61.0L579.9 64.9L580.9 67.8L581.7 69.7L582.5 70.7L582.6 71.9L582.0 73.4L580.8 75.1L578.9 77.0L576.9 78.5L575.0 79.5L573.1 79.9L571.2 79.9L569.3 79.8L567.3 79.6L565.4 79.2L563.5 78.7L561.5 78.5L559.4 78.5L557.2 78.7L554.9 79.2L553.3 79.1L552.5 78.4L552.5 77.0L553.3 75.1L553.7 73.5L553.7 72.3L553.3 71.4L552.5 71.0L551.7 70.2L550.7 69.3L549.7 68.0L548.5 66.6L547.5 65.4L546.5 64.4L545.6 63.7L544.9 63.2L544.3 61.3L543.9 57.9L543.7 53.0L543.7 46.7L542.9 41.0L541.4 35.9L539.1 31.4L536.0 27.5L532.8 24.7L529.3 23.0L525.7 22.4L521.8 22.9L518.5 24.6L515.6 27.5L513.2 31.6L511.3 37.0L509.8 41.3L508.9 44.7L508.4 47.2L508.4 48.6L508.7 50.3L509.3 52.3L510.1 54.5L511.3 56.9L512.3 58.8L513.3 60.3L514.1 61.3L514.9 61.7L515.6 62.3L516.2 63.1L516.6 63.9L517.0 64.9L517.2 66.1L517.2 67.6L517.0 69.3L516.6 71.2L516.1 73.0L515.3 74.7L514.3 76.3L513.2 77.8L512.0 79.9L510.9 82.9L509.7 86.5L508.6 90.9L507.4 95.0L506.3 98.9L505.1 102.5L504.0 105.9L502.7 108.7L501.4 110.9L499.9 112.5L498.4 113.4L495.7 112.0L491.9 108.1L486.9 101.8L480.7 93.1L476.9 83.8L475.4 74.1L476.1 63.9L479.2 53.2L483.2 42.9L488.2 32.9L494.1 23.3L501.0 14.0L505.3 7.0L507.0 2.3L506.2 0.0L502.7 0.0L499.9 0.3L497.8 0.8L496.4 1.6L495.7 2.6L494.3 3.7L492.4 4.7L490.0 5.7L486.9 6.6L484.6 6.9L483.0 6.4L482.3 5.2L482.3 3.2L491.6 1.8L510.4 0.8L538.5 0.2L575.9 0.1L604.3 0.6L623.7 1.5ZM301.0 46.0L301.0 44.0L301.7 42.6L303.0 41.6L305.1 41.1L307.7 41.1L311.8 42.4L317.2 45.1L323.9 49.1L331.9 54.5L338.0 59.1L342.0 63.0L344.0 66.1L344.0 68.5L343.7 70.4L342.9 71.6L341.7 72.2L340.2 72.2L338.9 72.8L337.7 74.0L336.7 75.8L336.0 78.2L335.0 80.6L333.9 82.7L332.5 84.8L331.0 86.7L329.5 88.4L328.2 89.9L326.9 91.1L325.8 92.1L324.5 92.9L323.2 93.7L321.8 94.3L320.2 94.8L319.1 95.6L318.3 96.8L317.9 98.4L317.9 100.3L319.1 101.8L321.4 102.8L324.8 103.2L329.4 103.2L332.4 104.1L333.8 105.8L333.5 108.3L331.6 111.7L329.6 114.4L327.7 116.4L325.8 117.6L323.9 118.1L321.9 118.4L319.7 118.7L317.5 118.8L315.2 118.8L313.0 119.0L310.9 119.5L308.9 120.2L307.0 121.2L305.3 122.5L303.7 124.2L302.4 126.3L301.2 128.7L300.4 131.2L299.8 133.6L299.5 136.0L299.5 138.4L299.7 140.6L300.1 142.6L300.6 144.3L301.4 145.7L302.4 146.9L303.5 147.9L304.9 148.6L306.4 149.1L307.9 149.1L309.5 148.6L311.0 147.7L312.5 146.2L314.0 144.4L315.3 142.2L316.6 139.7L317.7 136.7L318.9 134.3L320.0 132.4L321.2 130.9L322.3 129.9L323.4 130.9L324.4 133.8L325.2 138.7L326.0 145.5L326.9 151.8L327.8 157.6L328.9 163.0L330.0 167.8L331.0 173.2L331.7 179.0L332.3 185.3L332.7 192.1L333.0 198.0L333.2 203.1L333.3 207.4L333.3 210.8L333.1 213.9L332.7 216.8L332.1 219.5L331.4 221.9L330.3 224.0L329.0 225.7L327.3 227.0L325.4 228.0L322.6 228.9L319.0 229.6L314.5 230.2L309.1 230.7L304.7 230.9L301.2 230.9L298.7 230.7L297.2 230.2L294.8 228.1L291.5 224.5L287.4 219.3L282.4 212.5L278.2 207.0L274.7 202.9L272.0 200.1L270.1 198.6L269.0 199.1L268.6 201.6L269.0 205.9L270.1 212.2L270.5 216.8L270.1 219.8L269.0 221.0L267.0 220.5L265.4 220.2L264.1 220.2L263.0 220.5L262.2 221.0L261.7 221.8L261.3 223.0L261.1 224.6L261.1 226.6L261.4 228.5L262.0 230.4L262.8 232.4L264.0 234.3L265.3 236.0L266.9 237.5L268.6 238.7L270.5 239.7L272.8 240.5L275.5 241.2L278.6 241.8L282.0 242.3L285.1 243.1L287.8 244.0L290.1 245.2L292.0 246.7L293.6 248.4L295.0 250.3L296.0 252.5L296.8 255.0L297.2 257.5L297.2 260.2L296.8 263.0L296.0 265.9L295.3 268.7L294.5 271.3L293.7 273.9L293.0 276.3L292.0 278.5L290.9 280.4L289.5 282.1L288.0 283.6L286.7 285.1L285.8 286.5L285.1 288.0L284.7 289.4L284.4 290.9L284.2 292.3L284.1 293.8L284.1 295.2L283.6 296.9L282.4 298.9L280.7 301.1L278.4 303.5L274.1 306.5L267.7 310.2L259.4 314.4L249.0 319.3L240.8 324.0L234.9 328.6L231.1 333.1L229.6 337.5L228.2 341.9L226.8 346.2L225.6 350.6L224.4 355.0L222.8 359.0L220.7 362.6L218.1 365.9L215.0 368.8L211.2 371.3L206.6 373.5L201.2 375.3L195.0 376.8L190.6 377.2L187.9 376.4L187.0 374.6L187.7 371.7L189.4 367.7L191.9 362.6L195.2 356.4L199.5 349.1L203.0 343.2L205.9 338.6L208.1 335.3L209.6 333.4L210.8 331.3L211.6 329.1L211.9 326.8L211.9 324.4L211.8 321.6L211.6 318.4L211.4 314.9L211.0 311.0L210.7 307.7L210.5 305.1L210.4 303.0L210.4 301.6L210.6 299.7L211.0 297.6L211.6 295.0L212.3 292.1L213.1 289.3L213.9 286.6L214.6 284.1L215.4 281.7L216.5 278.5L218.1 274.6L220.0 270.0L222.3 264.7L224.3 259.8L226.0 255.4L227.5 251.6L228.6 248.2L229.6 244.2L230.4 239.5L230.9 234.3L231.3 228.5L231.8 223.5L232.4 219.4L233.1 216.1L233.8 213.7L234.6 211.6L235.4 209.9L236.1 208.6L236.9 207.6L237.9 206.9L239.0 206.4L240.4 206.2L241.9 206.2L243.2 205.9L244.4 205.4L245.3 204.7L246.1 203.7L246.7 201.2L247.1 197.1L247.3 191.4L247.3 184.1L248.6 175.2L251.3 164.8L255.3 152.8L260.7 139.2L265.0 128.4L268.3 120.4L270.5 115.1L271.7 112.7L273.1 110.0L274.8 107.1L276.8 104.0L279.1 100.6L281.8 97.4L284.9 94.5L288.4 91.8L292.2 89.4L295.5 87.2L298.1 85.3L300.3 83.6L301.8 82.1L303.2 79.9L304.6 77.0L305.8 73.4L307.0 69.0L307.7 65.5L308.1 62.8L308.1 61.0L307.7 60.0L307.1 58.7L306.1 57.0L304.9 54.9L303.3 52.5L302.2 50.2L301.4 48.0ZM397.6 7.5L398.5 4.5L402.6 2.2L409.7 0.7L419.9 0.0L433.3 0.0L443.7 0.7L451.1 2.2L455.5 4.5L457.0 7.5L458.4 10.0L459.7 12.0L461.0 13.4L462.1 14.4L462.4 18.3L461.8 25.1L460.4 34.8L458.1 47.4L455.9 58.5L453.8 67.9L451.7 75.8L449.8 82.1L447.9 87.6L446.0 92.2L444.1 96.0L442.1 98.9L440.7 101.4L439.7 103.6L439.3 105.4L439.3 106.9L439.1 109.7L438.7 113.8L438.1 119.3L437.3 126.1L436.6 131.8L435.8 136.4L435.0 139.9L434.3 142.3L433.5 144.3L432.7 145.7L432.0 146.7L431.2 147.2L430.0 146.5L428.2 144.5L426.0 141.4L423.3 137.0L421.0 133.5L419.1 130.8L417.6 129.0L416.4 128.0L414.1 129.6L410.7 133.7L406.1 140.4L400.3 149.6L395.2 157.4L390.8 163.7L387.0 168.5L384.0 171.9L381.3 173.5L379.0 173.3L377.1 171.2L375.5 167.3L374.4 162.8L373.6 157.7L373.2 152.0L373.2 145.7L373.1 140.3L372.9 135.7L372.6 131.9L372.3 129.0L371.8 126.4L371.2 124.2L370.5 122.4L369.8 121.0L368.7 120.1L367.4 119.9L365.7 120.2L363.8 121.2L362.3 122.4L361.1 123.9L360.4 125.6L360.0 127.5L359.7 129.7L359.5 132.1L359.4 134.8L359.4 137.7L359.2 140.4L358.8 142.8L358.2 145.0L357.5 146.9L356.6 148.4L355.7 149.4L354.6 149.9L353.4 149.9L352.4 149.5L351.4 148.8L350.6 147.7L349.8 146.2L349.1 144.4L348.5 142.2L348.1 139.7L347.7 136.7L347.4 133.7L347.2 130.6L347.1 127.3L347.1 123.9L347.2 120.4L347.4 116.7L347.7 113.0L348.1 109.1L348.6 105.6L349.4 102.4L350.4 99.6L351.5 97.2L354.0 92.9L357.9 86.9L363.0 79.0L369.6 69.3L374.9 61.7L379.2 56.4L382.2 53.2L384.2 52.3L386.1 52.2L388.0 52.9L389.9 54.5L391.8 56.9L393.9 60.3L396.0 64.7L398.2 70.0L400.5 76.3L402.6 81.5L404.5 85.6L406.2 88.7L407.8 90.6L409.4 91.7L411.1 92.0L413.0 91.4L414.9 89.9L416.6 87.2L418.1 83.3L419.5 78.2L420.6 71.9L421.0 65.9L420.6 60.0L419.5 54.5L417.6 49.1L415.4 44.1L412.9 39.5L410.1 35.3L407.0 31.4L404.3 27.6L402.0 24.0L400.1 20.5L398.6 17.1L397.6 13.8L397.3 10.6Z' + 'M279.5 257.6C282.2 257.0 291.8 256.2 296.5 254.2C301.3 252.1 305.7 247.9 309.3 244.9C313.0 242.0 317.4 238.5 319.1 235.7C320.9 233.0 321.5 229.9 320.4 227.7C319.4 225.5 315.8 221.8 312.7 221.9C309.7 222.1 304.8 226.1 301.2 228.8C297.7 231.6 293.5 236.3 290.6 239.2C287.6 242.1 284.7 244.3 282.9 247.3C281.1 250.2 280.0 255.9 279.5 257.6Z' + 'M164.3 387.6C165.4 386.3 169.1 380.1 171.5 379.5C173.9 378.9 177.8 381.5 179.2 384.1C180.6 386.7 181.1 392.8 180.1 395.6C179.0 398.4 175.1 401.2 172.8 401.4C170.5 401.5 166.9 399.0 165.5 396.7C164.2 394.5 164.5 389.0 164.3 387.6Z';
-var INSET_PATH = 'M178.4 118.0L155.2 118.0L144.5 117.0L146.3 115.1L147.1 113.9L146.9 113.7L146.4 113.6L145.6 113.7L145.2 113.6L145.2 113.2L145.8 112.8L147.0 112.4L147.6 111.8L147.7 111.1L148.2 110.6L149.1 110.3L151.5 110.2L155.5 110.5L157.8 111.0L158.4 111.8L158.3 112.7L157.5 113.9L157.5 114.6L158.3 114.9L159.5 114.4L161.2 113.0L163.3 111.9L166.0 110.9L168.2 109.8L170.1 108.6L169.5 108.2L166.5 108.5L163.4 108.5L160.2 108.2L158.9 107.7L159.4 107.0L159.4 106.5L158.9 106.2L158.1 106.2L157.1 106.4L156.3 106.3L155.9 106.1L155.9 105.8L156.2 105.4L156.2 105.1L155.9 104.7L155.2 104.4L154.0 104.0L153.6 103.5L154.0 102.8L154.9 101.9L156.4 100.6L159.8 98.9L165.0 96.5L168.6 95.2L170.5 94.8L171.7 94.8L172.4 94.9L173.6 95.6L175.2 96.8L176.3 97.8L176.7 98.6L176.0 99.1L174.4 99.3L172.6 98.6L170.8 97.1L169.5 96.3L168.9 96.1L168.4 96.4L167.8 97.2L168.2 98.4L169.5 99.9L170.5 100.8L170.9 100.9L170.6 101.7L169.4 103.2L167.1 104.0L163.7 104.0L161.3 104.3L159.8 104.9L159.4 105.4L160.1 105.6L162.6 105.8L167.0 105.8L170.1 105.1L171.7 103.7L173.2 102.9L174.5 102.6L175.8 101.9L177.2 100.9L178.1 100.5L178.6 100.8L178.7 101.1L178.5 101.6L178.5 101.9L178.6 102.3L178.9 102.6L179.5 103.0L179.8 103.3L179.8 103.7L179.0 104.0L177.3 104.4L176.5 104.7L176.5 105.1L176.8 105.4L177.3 105.8L177.3 106.7L176.5 108.3L176.0 109.5L175.8 110.3L176.8 110.0L178.9 108.6L180.2 107.1L180.6 105.8L180.9 105.0L181.2 104.8L183.5 104.6L187.8 104.3L190.0 103.3L190.0 101.7L187.8 100.6L183.5 100.0L181.2 99.4L180.8 98.8L180.7 97.8L180.9 96.4L181.4 95.4L182.1 94.9L182.2 94.5L181.6 94.1L181.8 93.7L182.8 93.2L185.0 93.2L188.3 93.7L190.0 92.7L190.0 90.3L189.6 89.2L188.8 89.6L188.6 90.1L189.0 90.7L188.8 91.2L188.1 91.7L186.6 91.4L184.3 90.3L182.4 90.2L181.1 90.9L180.0 91.2L179.2 91.3L178.6 91.2L178.2 90.7L178.3 89.8L178.8 88.4L180.9 86.7L184.7 84.5L185.8 83.2L184.0 82.9L183.5 82.0L184.3 80.6L185.1 79.9L185.9 79.9L186.8 80.2L187.9 80.7L188.8 81.4L189.6 82.1L190.0 79.1L190.0 72.3L189.8 68.2L189.4 66.8L189.0 65.9L188.6 65.4L188.2 65.6L187.8 66.2L188.0 67.8L188.8 70.2L187.5 72.7L184.2 75.3L182.0 76.9L180.9 77.4L179.8 78.4L178.8 79.9L174.6 82.2L167.4 85.4L162.7 87.3L160.5 87.7L158.3 87.8L155.9 87.5L154.4 87.1L153.8 86.5L155.5 85.1L159.6 83.1L161.6 81.8L161.6 81.5L160.3 81.2L157.7 80.8L156.5 80.2L156.9 79.5L158.0 79.2L159.6 79.5L160.7 79.4L161.3 79.1L164.9 78.6L171.4 78.1L174.3 77.7L173.4 77.3L172.0 77.2L170.0 77.3L168.7 76.7L168.2 75.5L168.5 74.6L169.6 73.9L168.1 73.8L163.8 74.3L161.0 74.8L159.7 75.3L159.3 75.4L159.7 75.1L159.7 74.7L159.3 74.4L159.1 73.8L159.1 73.1L158.9 72.5L158.6 72.3L158.1 72.5L157.2 73.2L156.5 73.4L156.0 73.0L155.6 72.5L155.2 71.8L155.2 71.1L155.7 70.5L156.4 70.0L157.4 69.5L158.8 69.3L160.5 69.5L162.6 69.2L164.9 68.4L167.5 67.9L170.4 67.9L172.3 67.5L173.4 66.9L173.5 66.3L172.8 65.8L169.3 66.0L163.1 66.9L160.1 67.1L160.1 66.8L160.5 66.4L161.5 66.1L162.2 65.5L162.6 64.7L164.2 63.8L166.9 62.7L170.9 62.3L176.0 62.7L179.2 63.3L180.4 64.0L180.5 64.7L179.6 65.4L179.1 66.0L178.9 66.6L178.9 67.4L179.0 68.2L180.4 67.2L183.3 64.1L185.2 62.4L186.1 61.8L186.6 61.8L186.6 62.2L186.9 62.4L187.5 62.4L188.4 62.2L189.5 61.8L190.0 58.3L190.0 51.7L189.8 48.6L189.4 48.8L189.3 49.2L189.5 49.8L189.7 50.2L189.9 50.2L190.0 50.6L190.0 51.4L189.4 51.8L188.2 51.7L187.1 51.3L186.0 50.7L185.0 49.6L184.0 48.2L183.9 47.1L184.7 46.4L185.5 45.8L186.4 45.6L187.0 44.9L187.4 43.6L188.2 42.5L189.4 41.3L190.0 60.1L190.0 98.7ZM116.3 23.8L118.0 22.8L119.3 22.5L120.3 22.9L121.2 23.6L122.1 24.7L121.9 26.4L120.6 28.8L119.4 30.2L118.1 30.6L117.1 31.3L116.3 32.3L114.7 32.9L112.4 33.1L110.7 33.4L109.6 33.8L108.6 33.7L107.7 33.1L107.0 33.2L106.4 34.1L105.9 34.6L105.5 34.8L104.5 34.9L102.7 34.9L102.0 35.2L102.3 35.9L102.9 36.4L104.0 36.5L104.8 36.9L105.3 37.4L105.6 38.0L105.7 38.6L105.4 39.3L104.8 40.0L103.7 40.5L101.9 40.6L100.9 40.1L100.6 39.2L100.1 38.7L99.3 38.7L98.6 39.4L98.0 40.7L98.0 41.8L98.4 42.9L98.4 43.6L98.0 43.9L96.9 44.1L95.4 44.1L94.7 43.9L94.9 43.6L94.6 43.2L93.9 42.7L93.6 41.9L93.6 40.8L93.2 39.9L92.4 39.2L91.6 38.9L90.6 39.0L89.8 39.7L89.4 40.9L89.4 41.8L90.0 42.5L89.8 43.9L88.8 45.8L88.1 46.9L87.7 47.1L86.8 46.4L85.2 44.9L84.8 43.1L85.6 41.2L87.4 38.9L90.2 36.2L91.3 34.8L90.6 34.5L89.6 35.1L88.1 36.6L87.0 37.4L86.2 37.6L85.8 37.5L85.8 37.1L86.2 36.7L87.0 36.2L87.4 35.7L87.5 35.1L87.1 34.7L86.2 34.4L86.4 34.0L87.7 33.7L87.7 33.2L86.4 32.5L86.3 31.6L87.3 30.4L89.1 29.4L91.8 28.6L92.7 27.9L91.8 27.4L90.1 26.9L87.9 26.6L88.6 25.1L92.3 22.4L94.9 21.2L96.2 21.5L97.3 22.1L98.1 22.8L99.0 22.9L100.0 22.5L100.7 22.3L101.3 22.5L101.9 22.9L102.4 23.5L102.7 23.8L103.0 23.7L103.4 23.2L103.9 22.2L104.6 21.4L105.3 20.7L106.1 19.7L106.7 18.5L107.7 17.5L109.0 16.7L110.5 16.4L112.3 16.6L113.5 17.8L114.2 19.9L113.9 21.7L112.8 23.0L112.6 23.9L113.3 24.5L114.2 24.7L115.1 24.5ZM62.7 41.1L62.7 40.8L63.1 40.6L63.8 40.6L65.1 41.1L67.2 42.0L68.2 42.7L68.2 43.2L68.0 43.4L67.6 43.4L67.1 43.8L66.5 44.5L65.9 45.1L65.2 45.3L64.9 45.6L64.9 46.0L65.5 46.2L66.6 46.2L67.0 46.5L66.5 47.1L65.5 47.5L63.9 47.8L63.0 48.1L62.7 48.5L62.5 49.0L62.5 49.4L62.8 49.8L63.4 50.1L64.2 49.8L65.2 48.9L65.9 49.4L66.4 51.5L66.7 53.5L66.8 55.3L66.7 56.4L66.5 56.9L65.3 57.2L63.1 57.3L61.1 56.7L59.3 55.2L58.6 55.0L58.9 56.2L58.7 56.7L58.0 56.7L57.6 56.9L57.6 57.2L57.8 57.6L58.1 57.9L59.2 58.4L61.0 58.9L62.0 59.4L62.2 59.8L62.1 60.5L61.8 61.4L61.4 62.0L61.0 62.3L60.7 62.7L60.6 63.2L59.0 64.1L55.7 65.4L53.8 66.9L53.1 68.4L52.4 69.5L51.6 70.0L50.4 70.4L48.9 70.6L48.2 70.5L48.4 70.0L49.2 68.9L50.7 67.2L51.3 65.7L51.2 64.3L51.8 62.4L53.1 59.9L53.9 57.9L54.2 56.4L54.7 55.5L55.5 55.2L55.9 54.3L55.9 53.0L56.7 51.0L58.4 48.1L60.2 46.0L62.1 44.7L63.3 43.7L63.6 42.9L63.5 42.2L63.0 41.6ZM75.1 37.4L75.6 36.3L76.3 35.7L77.1 35.5L78.6 35.6L80.5 36.1L82.0 36.8L83.0 37.8L83.2 39.5L82.6 41.7L82.0 43.4L81.5 44.5L81.1 45.4L80.6 45.9L80.1 47.1L79.7 49.0L79.4 50.0L79.2 50.1L78.7 49.7L77.7 48.7L76.1 49.4L73.8 51.6L72.5 52.4L72.1 51.7L71.9 50.8L71.9 49.7L71.8 48.7L71.5 47.9L71.1 47.6L70.6 47.8L70.2 48.5L69.9 49.7L69.5 50.2L69.0 49.9L68.8 48.9L68.8 47.1L69.8 45.1L71.7 42.9L72.9 41.7L73.4 41.6L74.4 42.4L75.9 44.3L76.8 45.2L77.3 44.9L77.7 44.2L78.0 43.1L77.9 42.0L77.4 41.1L76.6 40.0L75.4 38.7ZM125.4 19.0L126.5 19.1L127.4 19.9L128.2 21.5L128.2 22.9L127.6 24.3L126.6 25.2L125.5 25.5L124.1 25.1L122.5 23.9L121.7 23.0L121.6 22.4L121.7 21.8L121.8 21.3L120.8 21.0L118.4 20.9L117.0 20.5L116.5 19.7L116.8 19.2L117.7 19.0L118.1 18.5L117.8 17.6L118.3 17.1L119.7 16.8L120.8 16.8L121.6 17.0L122.2 17.3L122.8 18.0L123.6 18.4L124.4 18.8ZM177.2 52.5L177.0 52.0L176.9 51.6L177.0 51.3L178.0 50.3L179.8 48.4L181.4 48.6L182.7 50.7L183.5 52.2L183.7 53.1L183.7 53.9L183.2 54.4L181.7 54.6L179.4 54.6L178.0 54.2L177.5 53.2ZM136.4 110.3L136.7 110.4L136.7 110.7L136.5 111.2L136.1 111.9L135.5 112.6L134.9 113.2L134.2 113.6L132.4 114.2L129.3 115.2L127.4 115.5L126.6 115.2L126.3 114.9L126.4 114.6L126.7 114.3L127.2 114.2L127.4 113.9L127.3 113.7L127.4 113.5L127.8 113.4L128.7 112.6L130.1 111.2L131.6 110.0L133.4 109.1L134.6 108.8L135.4 109.0L135.8 109.4L135.7 110.2L135.8 110.5L136.1 110.3ZM160.6 28.2L158.9 27.7L157.9 27.1L157.4 26.4L157.4 25.5L158.0 24.4L159.3 23.0L161.2 21.3L162.9 20.5L164.3 20.4L165.1 20.9L165.5 22.2L164.6 24.2L162.5 27.0ZM167.5 14.3L166.1 15.0L165.8 15.7L166.6 16.4L166.5 17.0L165.3 17.5L162.1 19.6L156.7 23.3L153.8 25.0L153.3 24.5L153.1 23.9L153.2 23.0L153.9 21.6L155.4 19.7L155.9 18.8L155.4 18.8L154.8 18.3L154.1 17.2L153.6 16.7L153.2 16.7L152.9 16.8L152.6 17.1L152.2 17.8L151.8 18.9L151.8 19.8L152.1 20.5L152.1 21.1L151.8 21.6L150.9 22.2L149.5 22.9L148.5 23.5L148.1 24.1L148.6 24.7L149.8 25.4L149.7 26.4L148.1 27.7L146.8 28.4L145.6 28.7L144.0 29.4L142.1 30.5L139.8 31.2L137.3 31.5L135.7 31.9L135.1 32.5L134.0 32.6L132.4 32.3L131.6 32.5L131.8 33.2L131.7 33.6L131.2 33.9L130.4 34.0L129.5 34.0L128.6 34.3L127.8 34.8L126.7 35.2L125.4 35.5L125.0 35.0L125.6 33.9L125.6 32.7L125.0 31.4L125.2 30.2L126.3 29.2L128.4 28.1L131.7 27.0L132.5 26.6L131.1 26.9L130.0 27.0L129.3 27.0L128.7 26.6L128.1 26.0L128.0 25.5L128.4 25.1L129.4 24.7L131.1 24.5L131.6 24.0L130.9 23.4L130.4 22.6L130.3 21.7L130.3 20.7L130.4 19.8L130.9 19.0L131.6 18.4L132.3 18.2L133.1 18.3L134.0 19.3L134.9 21.0L135.8 22.0L136.6 22.2L137.0 22.1L137.0 21.7L136.8 21.4L136.6 21.0L136.7 20.6L137.1 20.2L137.5 19.6L137.8 18.9L138.4 19.0L139.3 19.8L140.0 20.1L140.6 19.9L140.9 19.6L140.9 19.0L140.5 18.1L139.7 16.7L139.0 16.2L138.5 16.5L138.0 16.5L137.7 16.2L137.6 15.6L137.7 14.8L137.0 14.1L135.6 13.4L136.3 12.7L139.2 12.0L142.0 12.2L144.7 13.4L145.9 13.5L145.7 12.6L145.2 11.8L144.4 11.2L143.9 10.5L143.6 9.9L145.0 9.0L148.0 7.9L149.7 7.6L150.2 8.3L150.5 8.9L150.5 9.6L151.0 10.6L151.9 11.9L152.4 11.6L152.3 9.8L152.5 8.5L153.1 7.6L153.9 7.1L154.9 6.9L156.1 7.2L157.6 7.9L158.4 8.9L158.7 10.2L157.9 11.7L155.9 13.5L155.0 14.7L155.0 15.1L156.5 14.6L159.7 13.1L161.4 12.2L161.7 11.8L161.9 10.8L162.0 9.1L162.2 7.9L162.6 7.2L163.2 6.7L164.1 6.6L165.6 6.7L167.8 7.1L169.6 6.8L171.0 5.8L173.2 5.1L176.2 4.9L175.8 7.0L172.1 11.6L169.9 14.1L169.3 14.3L169.0 13.9L169.0 12.9L168.9 12.4L168.6 12.5L168.4 12.9L168.3 13.6ZM190.0 4.4L190.0 13.2L189.2 17.5L187.5 17.3L186.4 16.7L186.0 15.8L186.1 15.4L186.6 15.6L187.1 15.5L187.6 15.1L188.4 14.1L189.5 12.3L190.0 10.7L190.0 9.3L189.8 8.5L189.4 8.3L188.9 8.6L188.3 9.2L187.4 9.9L186.1 10.5L185.0 11.4L184.0 12.5L182.6 13.2L180.7 13.6L179.4 14.1L178.8 14.9L178.8 15.3L179.6 15.2L180.1 15.2L180.4 15.4L180.7 15.8L180.9 16.4L179.7 17.3L177.3 18.5L175.7 19.8L174.9 21.2L174.1 22.3L173.3 23.1L172.3 23.8L171.0 24.6L169.9 25.1L168.8 25.3L168.1 24.9L167.7 24.1L167.8 23.3L168.4 22.6L168.5 21.9L168.2 21.1L168.3 20.3L168.7 19.5L169.6 18.5L171.2 17.2L172.7 15.1L174.2 12.4L175.9 9.9L177.8 7.7L179.8 6.0L181.9 4.7L184.1 4.0L186.4 4.0L186.3 3.9L183.7 3.5L182.1 3.1L181.6 2.7L181.5 2.2L181.6 1.7L183.0 1.4L185.4 1.2L185.8 0.8L184.0 0.3L184.8 0.0L188.3 0.0ZM154.8 0.7L153.6 0.8L152.9 0.7L152.8 0.2L155.4 0.0L160.7 0.0L163.2 0.1L162.7 0.4L160.6 0.6L157.1 0.6ZM184.4 56.9L184.7 56.9L184.9 57.1L184.9 57.5L184.6 58.1L184.1 58.7L183.5 59.2L182.6 59.6L181.9 59.8L181.6 59.6L180.3 59.8L178.1 60.3L174.5 60.4L169.3 60.0L166.6 59.2L166.3 57.9L166.2 57.0L166.3 56.5L166.5 56.0L166.9 55.7L167.0 55.2L166.8 54.6L167.8 54.4L170.1 54.6L171.9 53.8L173.2 52.0L174.1 51.3L174.4 51.7L174.4 52.3L174.2 53.3L174.6 54.2L175.4 55.1L177.5 56.0L180.7 56.9L182.4 57.6L182.5 58.1L183.0 57.9L183.8 57.2Z';
-var ROUTE_PTS = [[333.7, 109.2], [317.0, 116.1], [315.3, 239.2], [270.1, 300.1]];
-var ROUTE_PATH = 'M333.7 109.2C331.0 110.4 317.0 116.1 317.0 116.1C317.0 116.1 334.9 108.7 333.7 109.2C332.4 109.8 314.1 114.6 309.3 119.6C304.6 124.6 302.4 133.3 303.8 140.3C305.2 147.3 314.0 154.8 317.9 163.3C321.7 171.8 326.7 184.4 327.7 193.2C328.7 202.0 326.2 211.1 324.3 218.5C322.3 225.9 319.4 233.7 315.3 239.2C311.2 244.7 303.2 247.7 298.7 253.0C294.1 258.3 289.8 267.0 286.7 272.5C283.6 278.1 282.1 283.1 279.5 287.5C276.8 291.9 271.6 298.1 270.1 300.1';
-var ROAD_PATH = 'M473.6 46.0C468.1 49.3 450.7 59.7 439.5 66.7C428.2 73.7 415.1 84.2 403.2 89.7C391.3 95.2 374.7 98.3 364.8 101.2C354.9 104.1 349.0 105.7 341.3 108.1C333.7 110.5 318.2 116.0 317.0 116.1C315.8 116.3 334.9 108.7 333.7 109.2C332.4 109.8 314.1 114.6 309.3 119.6C304.6 124.6 302.4 133.3 303.8 140.3C305.2 147.3 314.0 154.8 317.9 163.3C321.7 171.8 326.7 184.4 327.7 193.2C328.7 202.0 326.2 211.1 324.3 218.5C322.3 225.9 319.4 233.7 315.3 239.2C311.2 244.7 303.2 247.7 298.7 253.0C294.1 258.3 289.8 267.0 286.7 272.5C283.6 278.1 282.1 283.1 279.5 287.5C276.8 291.9 273.0 296.5 270.1 300.1C267.1 303.8 262.6 308.8 261.1 310.5';
-function buildRouteSvg(){
-  var svg = $('#route-svg');
-  var html = '';
-  html += '<defs>' +
-    '<radialGradient id="sea-grad" cx="62%" cy="30%" r="95%">' +
-      '<stop offset="0%" stop-color="#103252"/><stop offset="60%" stop-color="#0a2038"/>' +
-      '<stop offset="100%" stop-color="#07182b"/></radialGradient>' +
-    '<linearGradient id="lofo-land" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0%" stop-color="#356a5e"/><stop offset="50%" stop-color="#28544c"/>' +
-      '<stop offset="100%" stop-color="#1e4440"/></linearGradient>' +
-    '<radialGradient id="lofo-terrain" cx="50%" cy="50%" r="50%">' +
-      '<stop offset="0%" stop-color="rgba(242,224,186,0.22)"/>' +
-      '<stop offset="100%" stop-color="rgba(242,224,186,0)"/></radialGradient>' +
-    '<path id="lofo-shape" d="' + LOFOTEN_PATH + '"/>' +
-    '<path id="inset-shape" d="' + INSET_PATH + '"/>' +
-    '<clipPath id="lofo-clip"><use href="#lofo-shape"/></clipPath>' +
-    '<clipPath id="inset-clip"><rect x="0" y="0" width="190" height="118" rx="9"/></clipPath>' +
-    '<mask id="route-mask"><path id="route-mask-path" d="' + ROUTE_PATH + '" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"></path></mask>' +
-    '</defs>';
-  html += '<rect width="640" height="460" rx="12" fill="url(#sea-grad)"/>';
-  /* graticule + edge coordinates */
-  var lon, lat, x, y;
-  html += '<g stroke="rgba(120,160,200,0.12)" stroke-width="1">';
-  for (lon = 12.5; lon <= 13.76; lon += 0.25){ x = (lon - 12.35) / 1.5 * 640;
-    html += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="460"/>'; }
-  for (lat = 67.8; lat <= 68.11; lat += 0.1){ y = (68.14 - lat) / 0.4 * 460;
-    html += '<line x1="0" y1="' + y.toFixed(1) + '" x2="640" y2="' + y.toFixed(1) + '"/>'; }
-  html += '</g><g font-family="var(--mono)" font-size="9" fill="rgba(157,180,204,0.55)">';
-  for (lon = 12.5; lon <= 13.76; lon += 0.25){ x = (lon - 12.35) / 1.5 * 640;
-    html += '<text x="' + x.toFixed(1) + '" y="452" text-anchor="middle">' + lon.toFixed(2).replace(/0$/, '') + '°E</text>'; }
-  for (lat = 67.8; lat <= 68.11; lat += 0.1){ y = (68.14 - lat) / 0.4 * 460;
-    html += '<text x="7" y="' + (y - 4).toFixed(1) + '">' + lat.toFixed(1) + '°N</text>'; }
-  html += '</g>';
-  /* bathymetry rings around the islands */
-  [[38,0.08],[21,0.10],[10,0.14]].forEach(function(b){
-    html += '<use href="#lofo-shape" fill="none" stroke="rgba(96,150,200,' + b[1] + ')" stroke-width="' + b[0] + '" stroke-linejoin="round"/>';
-  });
-  html += '<use href="#lofo-shape" fill="url(#lofo-land)"/>';
-  /* mountain shading + inner contours, clipped to land */
-  html += '<g clip-path="url(#lofo-clip)">';
-  html += '<ellipse cx="282" cy="178" rx="92" ry="128" fill="url(#lofo-terrain)" transform="rotate(-30 282 178)"/>';
-  html += '<ellipse cx="458" cy="52" rx="112" ry="56" fill="url(#lofo-terrain)"/>';
-  html += '<ellipse cx="578" cy="24" rx="92" ry="46" fill="url(#lofo-terrain)"/>';
-  [[25,0.09],[12,0.11],[5,0.13]].forEach(function(b){
-    html += '<use href="#lofo-shape" fill="none" stroke="rgba(170,205,235,' + b[1] + ')" stroke-width="' + b[0] + '" stroke-linejoin="round"/>';
-  });
-  html += '</g>';
-  html += '<use href="#lofo-shape" fill="none" stroke="rgba(140,190,228,0.35)" stroke-width="3" stroke-linejoin="round"/>';
-  html += '<use href="#lofo-shape" fill="none" stroke="rgba(244,234,214,0.55)" stroke-width="1.4" stroke-linejoin="round"/>';
-  /* peaks */
-  var peaks = [
-    [286,167,'赫尔曼斯达尔峰 1029m',278,163,'end'],
-    [305,224,'雷讷布林根 448m',314,220,'start'],
-    [297,121,'奥尔斯峰 675m',284,117,'end']
-  ];
-  peaks.forEach(function(p){
-    html += '<path d="M' + p[0] + ' ' + (p[1] - 8) + ' L' + (p[0] + 6) + ' ' + (p[1] + 3) + ' L' + (p[0] - 6) + ' ' + (p[1] + 3) +
-            ' Z" fill="rgba(244,234,214,0.16)" stroke="rgba(244,234,214,0.75)" stroke-width="1.1" stroke-linejoin="round"/>';
-    html += '<text x="' + p[3] + '" y="' + p[4] + '" text-anchor="' + p[5] + '" font-size="10" fill="rgba(232,238,244,0.78)">' + p[2] + '</text>';
-  });
-  /* place + water names */
-  html += '<text x="250" y="240" text-anchor="middle" transform="rotate(-38 250 240)" font-family="var(--serif)" font-size="13" letter-spacing="5" fill="rgba(244,234,214,0.55)">莫斯克内斯岛</text>';
-  html += '<text x="462" y="40" text-anchor="middle" font-family="var(--serif)" font-size="11.5" letter-spacing="3" fill="rgba(244,234,214,0.5)">弗拉克斯塔岛</text>';
-  html += '<text x="86" y="422" font-family="var(--serif)" font-size="17" letter-spacing="10" fill="rgba(140,175,205,0.5)">挪威海</text>';
-  html += '<text x="588" y="300" text-anchor="middle" transform="rotate(90 588 300)" font-family="var(--serif)" font-size="14" letter-spacing="8" fill="rgba(140,175,205,0.5)">韦斯特峡湾</text>';
-  html += '<text x="352" y="206" font-family="var(--serif)" font-size="11" letter-spacing="3" fill="rgba(140,175,205,0.68)">雷讷峡湾</text>';
-  html += '<text x="628" y="74" text-anchor="end" font-family="var(--mono)" font-size="11.5" letter-spacing="1.5" fill="#9db4cc">E10 → 斯沃尔韦尔</text>';
-  html += '<text x="230" y="350" text-anchor="end" font-family="var(--mono)" font-size="10.5" letter-spacing="1.5" fill="#9db4cc">公路尽头</text>';
-  /* E10: full road underlay, then the sewn station-order line */
-  html += '<path d="' + ROAD_PATH + '" fill="none" stroke="rgba(244,234,214,0.14)" stroke-width="7.5" stroke-linecap="round"/>';
-  html += '<path d="' + ROAD_PATH + '" fill="none" stroke="#7d9ab5" stroke-width="3.6" stroke-linecap="round"/>';
-  html += '<path id="route-base" d="' + ROUTE_PATH + '" fill="none" stroke="#93aec6" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.9"></path>';
-  html += '<g mask="url(#route-mask)">';
-  html += '<path id="route-done" d="' + ROUTE_PATH + '" fill="none" stroke="#f2762e" stroke-width="5.5" stroke-linecap="round"></path>';
-  html += '<path id="route-stitch" d="' + ROUTE_PATH + '" fill="none" stroke="#ffe3c4" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 7"></path>';
-  html += '</g>';
-  html += '<g id="route-marker"><circle r="8" fill="#f4ead6" stroke="#f2762e" stroke-width="3.5"></circle>' +
-          '<path d="M0 -5.5 L2.6 3.4 L0 1.6 L-2.6 3.4 Z" fill="#f2762e"></path></g>';
-  /* stations with leader-line labels kept off the road */
-  var labelPos = [
-    { x:356, y:102, anchor:'start' }, { x:302, y:84, anchor:'end' },
-    { x:338, y:246, anchor:'start' }, { x:248, y:328, anchor:'end' }
-  ];
-  STATIONS.forEach(function(s, i){
-    var p = ROUTE_PTS[i], lp = labelPos[i];
-    var lx = lp.anchor === 'start' ? lp.x - 6 : lp.x + 6;
-    html += '<g class="route-stop" data-i="' + i + '" style="cursor:pointer" role="button" aria-label="跳到第' + (i + 1) + '站 ' + s.name + '">' +
-      '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + lx + '" y2="' + (lp.y - 5) + '" stroke="rgba(244,234,214,0.55)" stroke-width="1" stroke-dasharray="2 3"/>' +
-      '<circle class="stop-halo" cx="' + p[0] + '" cy="' + p[1] + '" r="17" fill="rgba(242,118,46,0.28)"></circle>' +
-      '<circle class="stop-dot" cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="#0c2138" stroke="#f4ead6" stroke-width="2"></circle>' +
-      '<text class="stop-num" x="' + p[0] + '" y="' + (p[1] + 4.5) + '" text-anchor="middle" fill="#f4ead6" font-size="11.5" font-weight="700" font-family="var(--mono)">' + (i + 1) + '</text>' +
-      '<text x="' + lp.x + '" y="' + lp.y + '" text-anchor="' + lp.anchor + '" fill="#f2f6fa" font-size="16" font-weight="700" letter-spacing="1" font-family="var(--serif)">' + s.name + '</text>' +
-      '</g>';
-  });
-  /* locator inset: the whole island chain, orange box = this map */
-  html += '<g transform="translate(16 14)">' +
-    '<rect width="190" height="118" rx="9" fill="rgba(8,26,44,0.9)" stroke="rgba(157,180,204,0.4)"/>' +
-    '<g clip-path="url(#inset-clip)">' +
-      '<rect width="190" height="118" fill="#0a2038"/>' +
-      '<use href="#inset-shape" fill="#28544c" stroke="rgba(244,234,214,0.45)" stroke-width="0.8" stroke-linejoin="round"/>' +
-      '<rect x="24.4" y="36.9" width="81.5" height="41.1" fill="rgba(242,118,46,0.13)" stroke="#f2762e" stroke-width="1.3" stroke-dasharray="4 3"/>' +
-      '<circle cx="64.5" cy="58.3" r="2.6" fill="#f2762e"/>' +
-      '<circle cx="144.9" cy="27.7" r="2.2" fill="#f4ead6"/>' +
-    '</g>' +
-    '<text x="9" y="17" font-family="var(--serif)" font-size="11.5" font-weight="700" letter-spacing="2" fill="#f4ead6">罗弗敦群岛</text>' +
-    '<text x="140" y="19" text-anchor="end" font-size="9.5" fill="rgba(205,220,235,0.85)">斯沃尔韦尔</text>' +
-    '<text x="9" y="110" font-size="9" fill="rgba(157,180,204,0.8)">橙框 = 本图范围 · 点为雷讷</text>' +
-    '</g>';
-  /* scale bar + north arrow */
-  html += '<g transform="translate(516 424)" font-family="var(--mono)" font-size="9.5" fill="rgba(205,220,235,0.8)">' +
-    '<text x="0" y="-5">0</text><text x="51" y="-5" text-anchor="end">5 km</text>' +
-    '<rect x="0" y="0" width="25.5" height="5" fill="rgba(244,234,214,0.85)"/>' +
-    '<rect x="25.5" y="0" width="25.5" height="5" fill="none" stroke="rgba(205,220,235,0.65)"/></g>';
-  html += '<g transform="translate(612 34)">' +
-    '<circle r="15" fill="rgba(8,26,44,0.62)" stroke="rgba(157,180,204,0.45)"/>' +
-    '<path d="M0 -11 L4.2 6.5 L0 2.4 L-4.2 6.5 Z" fill="#ffa25e"/>' +
-    '<text y="-20" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="#f4ead6">N</text></g>';
-  svg.innerHTML = html;
-  svg.querySelectorAll('.route-stop').forEach(function(g){
-    g.addEventListener('click', function(){ goStation(parseInt(g.dataset.i, 10), true); });
-  });
-}
-var routeLen = 0, stationDist = [];
-function measureRoute(){
-  var base = $('#route-base');
-  routeLen = base.getTotalLength();
-  stationDist = ROUTE_PTS.map(function(p){
-    var best = 0, bestErr = Infinity;
-    for (var i=0;i<=400;i++){
-      var pt = base.getPointAtLength(routeLen*i/400);
-      var err = (pt.x-p[0])*(pt.x-p[0]) + (pt.y-p[1])*(pt.y-p[1]);
-      if (err < bestErr){ bestErr = err; best = routeLen*i/400; }
-    }
-    return best;
-  });
-}
-function setRouteProgress(dist){
-  var mask = $('#route-mask-path'), marker = $('#route-marker'), base = $('#route-base');
-  var clamped = Math.max(0, Math.min(routeLen, dist));
-  mask.style.strokeDasharray = routeLen;
-  mask.style.strokeDashoffset = routeLen - clamped;
-  var p = base.getPointAtLength(clamped);
-  var p2 = base.getPointAtLength(Math.min(routeLen, clamped+2));
-  var ang = Math.atan2(p2.y-p.y, p2.x-p.x)*180/Math.PI + 90;
-  marker.setAttribute('transform', 'translate('+p.x+' '+p.y+') rotate('+ang+')');
-  document.querySelectorAll('.route-stop').forEach(function(g, i){
-    var current = i === state.station;
-    g.classList.toggle('is-current', current);
-    var halo = g.querySelector('.stop-halo'), dot = g.querySelector('.stop-dot');
-    halo.setAttribute('r', current ? 18 : 0);
-    dot.setAttribute('fill', current ? '#f2762e' : (i < state.station ? '#f2762e' : '#0c2138'));
-    dot.setAttribute('r', current ? 12.5 : 11);
-  });
-}
-var shownStation = -1;
-function renderStation(){
-  var i = state.station, s = STATIONS[i];
-  $('#route-crumb-here').textContent = s.name;
-  var main = $('#st-photo'), next = $('#st-photo-next');
-  if (shownStation !== i && !reduced.matches && shownStation >= 0){
-    var dir = i > shownStation ? 1 : -1;
-    next.src = s.photo;
-    next.style.transition = 'none';
-    next.style.opacity = '0';
-    next.style.transform = 'scale(1.14) translateX('+(dir*26)+'px)';
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      next.style.transition = 'opacity .65s var(--ease), transform .85s var(--ease)';
-      next.style.opacity = '1';
-      next.style.transform = 'scale(1.09) translateY(var(--photo-par,0px))';
-      setTimeout(function(){
-        main.src = s.photo;
-        next.style.transition = 'none'; next.style.opacity = '0';
-      }, 700);
-    }); });
-    var cap = document.querySelector('.station-photo .sp-cap');
-    cap.classList.remove('sp-swap'); void cap.offsetWidth; cap.classList.add('sp-swap');
-    var body = document.querySelector('.station-body');
-    body.classList.remove('sp-swap'); void body.offsetWidth; body.classList.add('sp-swap');
-  } else {
-    main.src = s.photo; next.src = s.photo;
-  }
-  shownStation = i;
-  main.alt = s.alt;
-  $('#st-ghost').textContent = '00'+(i+1);
-  $('#st-seq').textContent = '停靠站 00'+(i+1)+' / 004';
-  $('#st-roman').textContent = '00'+(i+1)+' / '+s.roman+' · '+s.leg;
-  $('#st-name').textContent = s.name;
-  $('#st-credit').textContent = s.credit;
-  $('#st-story').textContent = s.story;
-  $('#st-advice').textContent = '⚠ '+s.advice;
-  $('#st-info').innerHTML =
-    '<div class="info"><dt>停留时长</dt><dd>'+s.stay+'</dd></div>' +
-    '<div class="info"><dt>最佳拍摄</dt><dd>'+s.photoTime+'</dd></div>' +
-    '<div class="info"><dt>交通衔接</dt><dd>'+s.transfer+'</dd></div>' +
-    '<div class="info"><dt>这一段</dt><dd>'+(i===0 ? '南段起点' : '上一站 '+STATIONS[i-1].name+' → '+s.leg)+'</dd></div>';
-  $('#st-tags').innerHTML = s.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('');
-  var prev = $('#btn-prev-station'), next = $('#btn-next-station');
-  prev.disabled = i === 0;
-  next.disabled = i === STATIONS.length-1;
-  prev.textContent = i === 0 ? '已到首站' : '← '+STATIONS[i-1].name;
-  next.textContent = i === STATIONS.length-1 ? '已到终点' : '下一站：'+STATIONS[i+1].name+' →';
-  $('#rc-progress').innerHTML = '<b>00'+(i+1)+'</b> / 004<span class="rc-name"> · '+s.name+'</span>';
-  document.querySelectorAll('#slider-stops button').forEach(function(b, j){
-    b.setAttribute('aria-pressed', String(j === i));
-  });
-  /* preload neighbours so slider drags never flash */
-  [i-1, i+1].forEach(function(j){
-    if (STATIONS[j]){ var im = new Image(); im.src = STATIONS[j].photo; }
-  });
-}
-var driveRaf = 0, currentDist = 0;
-function animateDistTo(target){
-  cancelAnimationFrame(driveRaf);
-  if (reduced.matches){ currentDist = target; setRouteProgress(target); return; }
-  var from = currentDist, t0 = performance.now();
-  var dur = Math.max(480, Math.min(950, Math.abs(target-from)*1.15));
-  function step(now){
-    var t = Math.min(1, (now-t0)/dur);
-    var c = 1.15; /* gentle overshoot: the needle settles into the stitch */
-    var e = 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2);
-    currentDist = from + (target-from)*e;
-    setRouteProgress(currentDist);
-    if (t < 1) driveRaf = requestAnimationFrame(step);
-  }
-  driveRaf = requestAnimationFrame(step);
-}
-function syncSlider(){
-  var slider = $('#route-slider');
-  var v = state.station*100;
-  slider.value = v;
-  slider.style.setProperty('--fill', (v/3)+'%');
-}
-function goStation(i, animate){
-  i = Math.max(0, Math.min(STATIONS.length-1, i));
-  var changed = i !== state.station;
-  state.station = i;
-  renderStation();
-  syncSlider();
-  if (animate) animateDistTo(stationDist[i]);
-  else { currentDist = stationDist[i]; setRouteProgress(currentDist); }
-  if (changed) announce('罗弗敦 E10：第 '+(i+1)+' 站，'+STATIONS[i].name);
-}
-function showRoute(i){
-  hideCursorHint();
-  state.dest = 'norway';
-  showView('route');
-  if (!routeLen){ buildRouteSvg(); measureRoute(); }
-  goStation(typeof i === 'number' ? i : state.station, false);
-  announce('罗弗敦 E10 路线：第 '+(state.station+1)+' 站，'+STATIONS[state.station].name);
-}
-$('#btn-prev-station').addEventListener('click', function(){ goStation(state.station-1, true); });
-$('#btn-next-station').addEventListener('click', function(){ goStation(state.station+1, true); });
-(function(){
-  var stops = $('#slider-stops');
-  STATIONS.forEach(function(s, i){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-pressed', String(i === 0));
-    b.innerHTML = '<span class="ss-no">00'+(i+1)+'</span>'+s.name;
-    b.addEventListener('click', function(){ goStation(i, true); });
-    stops.appendChild(b);
-  });
-  var slider = $('#route-slider');
-  var sliderTarget = null;
-  slider.addEventListener('input', function(){
-    var v = parseFloat(slider.value);
-    /* magnetic ticks: the thumb leans toward a station when close */
-    var nearestTick = Math.round(v/100)*100;
-    if (Math.abs(v-nearestTick) < 9) v = v + (nearestTick-v)*0.55;
-    slider.style.setProperty('--fill', (v/3)+'%');
-    var seg = v/100, i0 = Math.floor(seg), frac = seg - i0;
-    var d0 = stationDist[Math.min(i0, 3)], d1 = stationDist[Math.min(i0+1, 3)];
-    sliderTarget = d0 + (d1-d0)*frac;
-    var nearest = Math.round(seg);
-    if (nearest !== state.station){
-      state.station = nearest;
-      renderStation();
-      announce('罗弗敦 E10：第 '+(nearest+1)+' 站，'+STATIONS[nearest].name);
-    }
-    /* damped follow: the sewn line trails the thumb with a little weight */
-    cancelAnimationFrame(driveRaf);
-    (function follow(){
-      currentDist += (sliderTarget-currentDist)*0.22;
-      setRouteProgress(currentDist);
-      if (Math.abs(sliderTarget-currentDist) > 0.4)
-        driveRaf = requestAnimationFrame(follow);
-    })();
-  });
-  slider.addEventListener('change', function(){ goStation(Math.round(parseFloat(slider.value)/100), true); });
-})();
-
-/* ---------- atlas long-scroll (scroll-sewn chapters) ---------- */
-(function(){
-  var host = $('#atlas-cards');
-  STATIONS.forEach(function(s, i){
-    var card = document.createElement('button');
-    card.type = 'button'; card.className = 'atlas-card';
-    card.setAttribute('aria-label', '回到第 '+(i+1)+' 站 '+s.name);
-    card.innerHTML =
-      '<span class="ac-photo"><img src="'+s.photo+'" alt="'+s.alt+'" loading="lazy">' +
-      '<span class="ac-no">00'+(i+1)+'</span></span>' +
-      '<span class="ac-body"><span class="ac-roman">'+s.roman+' · '+s.leg+'</span>' +
-      '<span class="ac-name">'+s.name+'</span>' +
-      '<span class="ac-line">'+s.story+'</span>' +
-      '<span class="ac-meta"><span>停留 '+s.stay+'</span><span>最佳拍摄 '+s.photoTime+'</span><span>'+s.tags.join(' / ')+'</span></span>' +
-      '<span class="ac-go">缝到这一站 ↑</span></span>';
-    card.addEventListener('click', function(){
-      goStation(i, true);
-      window.scrollTo({ top:0, behavior: reduced.matches ? 'auto' : 'smooth' });
-    });
-    host.appendChild(card);
-  });
-})();
-
-/* depth parallax for hero / station photos while scrolling */
-(function(){
-  var ticking = false;
-  function update(){
-    ticking = false;
-    if (reduced.matches) return;
-    if (state.view === 'overview'){
-      var hero = document.querySelector('.ov-hero');
-      if (hero) hero.style.setProperty('--hero-par', Math.min(46, window.scrollY*0.14)+'px');
-    }
-    if (state.view === 'route'){
-      var ph = $('#station-photo');
-      if (ph){
-        var r = ph.getBoundingClientRect();
-        var off = (r.top + r.height/2 - window.innerHeight/2) * -0.045;
-        ph.style.setProperty('--photo-par', Math.max(-26, Math.min(26, off))+'px');
-      }
-    }
-  }
-  window.addEventListener('scroll', function(){
-    if (!ticking){ ticking = true; requestAnimationFrame(update); }
-  }, { passive:true });
-})();
-
-/* ---------- guide (keeps context: lands on current station) ---------- */
-$('#btn-full-guide').addEventListener('click', function(){ window.location.href = 'abroad/norway/index.html#lofoten-route-v2'; });
 
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', function(e){
@@ -2274,10 +1461,6 @@ document.addEventListener('keydown', function(e){
     if (!$('#flight').hidden){ finishFlight(); return; }
     closePreview(); closeDrawer(); closeCluster();
     return;
-  }
-  if (state.view === 'route' && document.activeElement !== $('#route-slider')){
-    if (e.key === 'ArrowRight') goStation(state.station+1, true);
-    if (e.key === 'ArrowLeft') goStation(state.station-1, true);
   }
   if (state.view === 'globe'){
     globe.lastInteract = performance.now();
@@ -2293,6 +1476,10 @@ document.addEventListener('keydown', function(e){
 
 /* ---------- init ---------- */
 buildSigns();
+(function(){
+  var m = /^#place-([a-z]+)$/.exec(window.location.hash || '');
+  if (m && byId[m[1]]) setTimeout(function(){ openPreview(m[1]); }, 350);
+})();
 buildChips('#region-chips', REGION_CHIPS, 'region');
 buildChips('#season-chips', SEASON_CHIPS, 'season');
 drawStars();

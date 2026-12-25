@@ -46,6 +46,20 @@
 <!-- ===== 路线探索 v2（shangri-la-meili-guide） ===== -->
 <section class="rv2-meili" id="route-v2" aria-label="路线探索：独克宗古城、金沙江月亮湾、雾浓顶迎宾台、飞来寺 · 日照金山、雨崩村、神瀑">
 <style>
+/* merged IA: route explorer = guide opening */
+#route-v2,#lofoten-route-v2{scroll-margin-top:76px}
+#chapter-desk{scroll-margin-top:76px}
+.rv2-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#9db4cc;margin:0 0 18px}
+.rv2-crumbs a{color:#9db4cc;text-decoration:none;padding:6px 2px}
+.rv2-crumbs a:hover{color:#ffb37a}
+.rv2-crumbs .sep{color:#f2762e}
+.rv2-crumbs .here{color:#f6ecd9;font-weight:700}
+.rv2-next{display:flex;justify-content:center;margin-top:34px}
+.rv2-next a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(242,118,46,.55);color:#ffb37a;text-decoration:none;font-weight:700;background:rgba(242,118,46,.08)}
+.rv2-next a:hover{background:rgba(242,118,46,.16);color:#ffd9bd}
+</style>
+
+<style>
 .rv2-meili{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
 .rv2-meili *{box-sizing:border-box}
 .rv2-meili-wrap{max-width:1180px;margin:0 auto}
@@ -117,6 +131,7 @@
 #route-v2.rv2-meili svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-meili-wrap">
+ <nav class="rv2-crumbs" aria-label="面包屑"><a href="../index.html">地球</a><span class="sep">/</span><span>云南</span><span class="sep">/</span><span class="here">梅里雪山 · 攻略开篇 · 沿线走一遍</span></nav>
  <div class="rv2-meili-kicker">Meili · Shangri-La → Yubeng · Route Explorer</div>
  <h2>从月光城，一针一线缝到神瀑。</h2>
  <p class="rv2-meili-sub">按攻略的后段动线走：独克宗古城适应海拔，沿 G214 经月亮湾、雾浓顶到飞来寺守日照金山，再进雨崩徒步到神瀑。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
@@ -227,6 +242,8 @@ STATIONS.forEach(function(s,i){
 render();paint(0);
 })();
 </script>
+
+ <div class="rv2-next"><a href="#chapter-desk">沿线走完了？往下读完整攻略 ↓</a></div>
 </section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="3"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">05 / 雪山档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#sl-overview">概览</a> · <a href="#sl-route">行程</a> · <a href="#sl-gallery">沿途图鉴</a> · <a href="#sl-trek">雨崩徒步</a> · <a href="#sl-seasons">四季</a> · <a href="#sl-best">最佳时间</a> · <a href="#sl-tips">贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>概览</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>行程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>沿途图鉴</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="true"><span class="j-mono">04</span><span>雨崩徒步</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="6" aria-pressed="false"><span class="j-mono">07</span><span>贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/shenpu.jpg" alt="雨崩神瀑悬崖水幕与下方五彩经幡，水雾中彩虹" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>雨崩徒步</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>两条经典徒步线，新手与进阶各得其所</h3><p>把这一段作为单独的行程来读，先看条件，再决定是否出发。</p></div><a href="#sl-trek">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#sl-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>梅里雪山 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "梅里雪山", "chapters": [{"id": "sl-overview", "label": "概览", "title": "从月光之城，到神山脚下与世隔绝的雨崩", "src": "assets/overview.jpg", "alt": "雨崩村清晨全景，雪山环抱、炊烟晨雾中的藏式村庄", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "sl-route", "label": "行程", "title": "先到香格里拉适应海拔，再沿澜沧江深入梅里", "src": "assets/songzanlin.jpg", "alt": "松赞林寺金顶红墙依山而建，湖面倒影", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "sl-gallery", "label": "沿途图鉴", "title": "从月光古城到冰川脚下，一路都是画面", "src": "assets/dukezong.jpg", "alt": "独克宗古城夜景，龟山公园金色大转经筒灯火辉煌", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "sl-trek", "label": "雨崩徒步", "title": "两条经典徒步线，新手与进阶各得其所", "src": "assets/shenpu.jpg", "alt": "雨崩神瀑悬崖水幕与下方五彩经幡，水雾中彩虹", "desc": "把这一段作为单独的行程来读，先看条件，再决定是否出发。"}, {"id": "sl-seasons", "label": "四季", "title": "能不能看到日照金山，季节要负七成责任", "src": "assets/spring.jpg", "alt": "春季梅里雪山脚下高山杜鹃花海与雪峰", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "sl-best", "label": "最佳时间", "title": "最佳时间 · 逐月推荐", "src": "assets/best-autumn.jpg", "alt": "十月金秋雨崩俯瞰，金色彩林山谷、翡翠河流与卡瓦格博雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "sl-tips", "label": "贴士", "title": "门票交通、高原反应与徒步装备", "src": "../assets/atlas/stills/05.webp", "alt": "梅里雪山卡瓦格博峰清晨日照金山全景，云海与经幡剪影", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/best-autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 

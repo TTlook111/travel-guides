@@ -49,6 +49,20 @@
 <!-- ===== 路线探索 v2（linzhi-peach-guide，自包含插入，原内容零删除） ===== -->
 <section class="rv2-lz" id="route-v2" aria-label="林芝桃花线 · 嘎拉 → 索松 → 波密 → 巴松措 → 拉萨/返程">
 <style>
+/* merged IA: route explorer = guide opening */
+#route-v2,#lofoten-route-v2{scroll-margin-top:76px}
+#chapter-desk{scroll-margin-top:76px}
+.rv2-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#9db4cc;margin:0 0 18px}
+.rv2-crumbs a{color:#9db4cc;text-decoration:none;padding:6px 2px}
+.rv2-crumbs a:hover{color:#ffb37a}
+.rv2-crumbs .sep{color:#f2762e}
+.rv2-crumbs .here{color:#f6ecd9;font-weight:700}
+.rv2-next{display:flex;justify-content:center;margin-top:34px}
+.rv2-next a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(242,118,46,.55);color:#ffb37a;text-decoration:none;font-weight:700;background:rgba(242,118,46,.08)}
+.rv2-next a:hover{background:rgba(242,118,46,.16);color:#ffd9bd}
+</style>
+
+<style>
 .rv2-lz{--rv2-lz-ink:#10201c;--rv2-lz-cream:#f6ecd9;--rv2-lz-orange:#f2762e;--rv2-lz-muted:#9db4cc;background:linear-gradient(180deg,#10201c,#173129);color:var(--rv2-lz-cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
 .rv2-lz *{box-sizing:border-box}
 .rv2-lz-wrap{max-width:1180px;margin:0 auto}
@@ -119,6 +133,7 @@
 #route-v2.rv2-lz svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-lz-wrap">
+ <nav class="rv2-crumbs" aria-label="面包屑"><a href="../index.html">地球</a><span class="sep">/</span><span>西藏</span><span class="sep">/</span><span class="here">林芝 · 攻略开篇 · 沿线走一遍</span></nav>
  <div class="rv2-lz-kicker">Nyingchi / Peach Route · Route Explorer</div>
  <h2>追着海拔，把六天桃花一针一线缝完。</h2>
  <p class="rv2-lz-sub">按攻略「全程动线 · 五步」与 6 天 5 晚行程走：嘎拉村热身、索松村守雪山、波密桃花长廊，再经巴松措收尾到拉萨或返程。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
@@ -230,6 +245,8 @@ STATIONS.forEach(function(s,i){
 render(); paint(0);
 })();
 </script>
+
+ <div class="rv2-next"><a href="#chapter-desk">沿线走完了？往下读完整攻略 ↓</a></div>
 </section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="1"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">08 / 花野档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#ly-overview">概览</a> · <a href="#ly-route">花期与行程</a> · <a href="#ly-gallery">沿途图鉴</a> · <a href="#ly-extend">顺路延伸</a> · <a href="#ly-seasons">四季</a> · <a href="#ly-best">最佳时间</a> · <a href="#ly-tips">贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>概览</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="true"><span class="j-mono">02</span><span>花期与行程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>沿途图鉴</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>顺路延伸</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="6" aria-pressed="false"><span class="j-mono">07</span><span>贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/gala.jpg" alt="嘎拉桃花村百年野桃花与田间水影、远处雪山" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>花期与行程</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>追着海拔看花，再用六天走完藏地春天</h3><p>先看该从哪里进、沿途怎么安排，再决定走哪一段。</p></div><a href="#ly-route">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#ly-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>林芝 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "林芝", "chapters": [{"id": "ly-overview", "label": "概览", "title": "雪域江南，桃花是高原写给春天的情书", "src": "assets/overview.jpg", "alt": "林芝春日河谷高空俯瞰，尼洋河、桃花村落与雪山", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "ly-route", "label": "花期与行程", "title": "追着海拔看花，再用六天走完藏地春天", "src": "assets/gala.jpg", "alt": "嘎拉桃花村百年野桃花与田间水影、远处雪山", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "ly-gallery", "label": "沿途图鉴", "title": "粉色之外，林芝还给了这些画面", "src": "assets/bomi.jpg", "alt": "波密桃花沟公路两侧粉色桃花长廊与雪山", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "ly-extend", "label": "顺路延伸", "title": "桃花是序章，拉萨与圣湖才是西藏的正文", "src": "assets/peach-field.jpg", "alt": "桃花环绕青稞田、藏寨白塔与雪山", "desc": "把这一段作为单独的行程来读，先看条件，再决定是否出发。"}, {"id": "ly-seasons", "label": "四季", "title": "林芝的四季，春天是毫无悬念的主角", "src": "assets/spring.jpg", "alt": "春季漫野粉色桃花、嫩绿青稞田与雪山", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "ly-best", "label": "最佳时间", "title": "最佳时间 · 逐月推荐", "src": "assets/best-spring.jpg", "alt": "林芝桃花季巅峰高空全景，粉色桃花铺满河谷与雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "ly-tips", "label": "贴士", "title": "门票、高反与装备，出发前看这一屏", "src": "../assets/atlas/stills/08.webp", "alt": "林芝雪山下漫野粉色桃花，南迦巴瓦与尼洋河", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 

@@ -49,6 +49,20 @@
 <!-- ===== 路线探索 v2（yili-guide，自包含插入，原内容零删除） ===== -->
 <section class="rv2-yl" id="route-v2" aria-label="伊犁河谷环线 · 伊宁起止（逆时针，攻略推荐包车环线）">
 <style>
+/* merged IA: route explorer = guide opening */
+#route-v2,#lofoten-route-v2{scroll-margin-top:76px}
+#chapter-desk{scroll-margin-top:76px}
+.rv2-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#9db4cc;margin:0 0 18px}
+.rv2-crumbs a{color:#9db4cc;text-decoration:none;padding:6px 2px}
+.rv2-crumbs a:hover{color:#ffb37a}
+.rv2-crumbs .sep{color:#f2762e}
+.rv2-crumbs .here{color:#f6ecd9;font-weight:700}
+.rv2-next{display:flex;justify-content:center;margin-top:34px}
+.rv2-next a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(242,118,46,.55);color:#ffb37a;text-decoration:none;font-weight:700;background:rgba(242,118,46,.08)}
+.rv2-next a:hover{background:rgba(242,118,46,.16);color:#ffd9bd}
+</style>
+
+<style>
 .rv2-yl{--rv2-yl-ink:#0d1f33;--rv2-yl-cream:#f6ecd9;--rv2-yl-orange:#f2762e;--rv2-yl-muted:#9db4cc;background:linear-gradient(180deg,#0d1f33,#12304d);color:var(--rv2-yl-cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
 .rv2-yl *{box-sizing:border-box}
 .rv2-yl-wrap{max-width:1180px;margin:0 auto}
@@ -119,6 +133,7 @@
 #route-v2.rv2-yl svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-yl-wrap">
+ <nav class="rv2-crumbs" aria-label="面包屑"><a href="../index.html">地球</a><span class="sep">/</span><span>新疆</span><span class="sep">/</span><span class="here">伊犁 · 攻略开篇 · 沿线走一遍</span></nav>
  <div class="rv2-yl-kicker">Ili / Valley Loop · Route Explorer</div>
  <h2>以伊宁为针脚，缝完七天河谷环线。</h2>
  <p class="rv2-yl-sub">按攻略 7 天 6 晚经典环线走：伊宁集合、赛里木湖、霍城薰衣草南下昭苏、夏塔冰川、喀拉峻与特克斯，最后那拉提收官返伊宁。拖动滑杆或点地图号码，照片、站名与缝线一起走。</p>
@@ -232,6 +247,8 @@ STATIONS.forEach(function(s,i){
 render(); paint(0);
 })();
 </script>
+
+ <div class="rv2-next"><a href="#chapter-desk">沿线走完了？往下读完整攻略 ↓</a></div>
 </section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="3"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">09 / 花野档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#yl-overview">认识</a> · <a href="#yl-places">地点</a> · <a href="#yl-route">路线</a> · <a href="#yl-seasons">四季</a> · <a href="#yl-best">最佳时间</a> · <a href="#yl-tips">实用贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>认识</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>地点</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>路线</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="true"><span class="j-mono">04</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>实用贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/spring.jpg" alt="伊犁春季草原新绿与杏花" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>四季</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>伊犁的四季，各有各的模样</h3><p>来之前先对照这一章，看看四季的景色与出行差别。</p></div><a href="#yl-seasons">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#yl-seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>伊犁 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "伊犁", "chapters": [{"id": "yl-overview", "label": "认识", "title": "天山北麓的「塞外江南」", "src": "assets/overview.jpg", "alt": "伊犁河谷航拍，河流穿过翠绿草原与紫色、金黄花田", "desc": "伊犁位于新疆西部、天山山脉西段的河谷地带，雨水丰沛、土地肥沃，草原、森林、雪山、河流与花海在此齐聚。它不是一个单点景区，而是一条以伊宁市为中心、沿河谷展开的风景环线。"}, {"id": "yl-places", "label": "地点", "title": "环线上八处不可错过的风景", "src": "assets/narati.jpg", "alt": "那拉提空中草原", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "yl-route", "label": "路线", "title": "什么时候到，决定了你看见什么花", "src": "assets/lavender.jpg", "alt": "霍城薰衣草花田与雪山", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "yl-seasons", "label": "四季", "title": "伊犁的四季，各有各的模样", "src": "assets/spring.jpg", "alt": "伊犁春季草原新绿与杏花", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "yl-best", "label": "最佳时间", "title": "最佳时间", "src": "assets/best-summer.jpg", "alt": "伊犁夏日巅峰航拍，薰衣草、草原、油菜花田与雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "yl-tips", "label": "实用贴士", "title": "出发前把这些准备好", "src": "../assets/atlas/stills/09.webp", "alt": "伊犁薰衣草、草原与天山雪山夏日全景", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 

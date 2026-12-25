@@ -58,6 +58,20 @@
 <!-- ===== 路线探索 route-v2（yd，自包含，勿删原内容） ===== -->
 <section class="rv2-yd" id="route-v2" aria-label="路线探索">
 <style>
+/* merged IA: route explorer = guide opening */
+#route-v2,#lofoten-route-v2{scroll-margin-top:76px}
+#chapter-desk{scroll-margin-top:76px}
+.rv2-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#9db4cc;margin:0 0 18px}
+.rv2-crumbs a{color:#9db4cc;text-decoration:none;padding:6px 2px}
+.rv2-crumbs a:hover{color:#ffb37a}
+.rv2-crumbs .sep{color:#f2762e}
+.rv2-crumbs .here{color:#f6ecd9;font-weight:700}
+.rv2-next{display:flex;justify-content:center;margin-top:34px}
+.rv2-next a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(242,118,46,.55);color:#ffb37a;text-decoration:none;font-weight:700;background:rgba(242,118,46,.08)}
+.rv2-next a:hover{background:rgba(242,118,46,.16);color:#ffd9bd}
+</style>
+
+<style>
 .rv2-yd{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#14201c,#1c2f28);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
 .rv2-yd *{box-sizing:border-box}
 .rv2-yd-wrap{max-width:1180px;margin:0 auto}
@@ -131,6 +145,7 @@
 #route-v2.rv2-yd svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-yd-wrap">
+ <nav class="rv2-crumbs" aria-label="面包屑"><a href="../index.html">地球</a><span class="sep">/</span><span>四川</span><span class="sep">/</span><span class="here">稻城亚丁 · 攻略开篇 · 沿线走一遍</span></nav>
  <div class="rv2-yd-kicker">Yading / Two Trails · Route Explorer</div>
  <h2>在冲古分岔，一针短线、一针长线。</h2>
  <p class="rv2-yd-sub">按攻略 Day 3 短线、Day 4 长线的顺序走：冲古寺 → 珍珠海（短线终点）→ 次日洛绒牛场 → 长线垭口 → 牛奶海 · 五色海。珍珠海与洛绒牛场是两天的分岔，不是同日直达。</p>
@@ -241,6 +256,8 @@ STATIONS.forEach(function(s,i){
 render();paint(0);
 })();
 </script>
+
+ <div class="rv2-next"><a href="#chapter-desk">沿线走完了？往下读完整攻略 ↓</a></div>
 </section>
 <section class="ya-profile exp-shell" id="chapter-desk" aria-labelledby="chapter-title" data-alpine>
   <header class="exp-heading"><div><span class="exp-coordinate">01 / 海拔剖面</span><h2 id="chapter-title">同一个起点。<br>两种走法。</h2></div><p>先比较海拔和体力，再决定去哪。切换路线时，剖面、途中照片和行程要点一起变。</p></header>

@@ -60,6 +60,20 @@ body.expedition-norway .subnav a.active{color:#fff!important;font-weight:700}
 <!-- ===== 罗弗敦路线探索 v2（球形地球首页同款：真实海岸线 + 缝线路线） ===== -->
 <section class="lv2" id="lofoten-route-v2" aria-label="罗弗敦 E10 路线探索">
 <style>
+/* merged IA: route explorer = guide opening */
+#route-v2,#lofoten-route-v2{scroll-margin-top:76px}
+#chapter-desk{scroll-margin-top:76px}
+.rv2-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#9db4cc;margin:0 0 18px}
+.rv2-crumbs a{color:#9db4cc;text-decoration:none;padding:6px 2px}
+.rv2-crumbs a:hover{color:#ffb37a}
+.rv2-crumbs .sep{color:#f2762e}
+.rv2-crumbs .here{color:#f6ecd9;font-weight:700}
+.rv2-next{display:flex;justify-content:center;margin-top:34px}
+.rv2-next a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(242,118,46,.55);color:#ffb37a;text-decoration:none;font-weight:700;background:rgba(242,118,46,.08)}
+.rv2-next a:hover{background:rgba(242,118,46,.16);color:#ffd9bd}
+</style>
+
+<style>
 .lv2{--lv2-ink:#0a2038;--lv2-cream:#f6ecd9;--lv2-orange:#f2762e;--lv2-muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--lv2-cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
 .lv2 *{box-sizing:border-box}
 .lv2-wrap{max-width:1180px;margin:0 auto}
@@ -104,6 +118,7 @@ body.expedition-norway .subnav a.active{color:#fff!important;font-weight:700}
 @media(prefers-reduced-motion:reduce){.lv2-photo img{transition:none}}
 </style>
 <div class="lv2-wrap">
+ <nav class="rv2-crumbs" aria-label="面包屑"><a href="../../index.html">地球</a><span class="sep">/</span><span>挪威</span><span class="sep">/</span><span class="here">罗弗敦 · 攻略开篇 · 沿线走一遍</span></nav>
  <div class="lv2-kicker">Lofoten / E10 · Route Explorer</div>
  <h2>沿 E10，把四站一针一线缝完。</h2>
  <p class="lv2-sub">真实海岸线上的南段路线：拖动滑杆或点地图号码，照片、站名与缝线一起走。001 哈姆诺伊 → 004 奥镇 Å，走到公路尽头。</p>
@@ -235,6 +250,8 @@ STATIONS.forEach(function(s,i){
 render(); paint(0);
 })();
 </script>
+
+ <div class="rv2-next"><a href="#chapter-desk">沿线走完了？往下读完整攻略 ↓</a></div>
 </section>
 <section class="sea-room exp-shell" id="chapter-desk" aria-labelledby="chapter-title">
 <header class="exp-heading"><div><span class="exp-coordinate">02 / 四站，走到西端</span><h2 id="chapter-title">开到路的尽头。</h2></div><p>拖动路线或点选一站。地形上会走到同一个位置，画面和停靠提示一起换。路线探索已统一在上方<a href="#lofoten-route-v2">「沿 E10，把四站一针一线缝完」</a>一处，本节保留四站的停靠说明。</p></header>

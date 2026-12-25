@@ -48,6 +48,20 @@
 <!-- ===== 路线探索 v2（自包含 section，模式参考罗弗敦 lv2） ===== -->
 <section class="rv2-xj" id="route-v2" aria-label="沿伊犁环线，把五站一针一线缝完。">
 <style>
+/* merged IA: route explorer = guide opening */
+#route-v2,#lofoten-route-v2{scroll-margin-top:76px}
+#chapter-desk{scroll-margin-top:76px}
+.rv2-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#9db4cc;margin:0 0 18px}
+.rv2-crumbs a{color:#9db4cc;text-decoration:none;padding:6px 2px}
+.rv2-crumbs a:hover{color:#ffb37a}
+.rv2-crumbs .sep{color:#f2762e}
+.rv2-crumbs .here{color:#f6ecd9;font-weight:700}
+.rv2-next{display:flex;justify-content:center;margin-top:34px}
+.rv2-next a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(242,118,46,.55);color:#ffb37a;text-decoration:none;font-weight:700;background:rgba(242,118,46,.08)}
+.rv2-next a:hover{background:rgba(242,118,46,.16);color:#ffd9bd}
+</style>
+
+<style>
 .rv2-xj{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
 .rv2-xj *{box-sizing:border-box}
 .rv2-xj-wrap{max-width:1180px;margin:0 auto}
@@ -118,6 +132,7 @@
 #route-v2.rv2-xj svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-xj-wrap">
+ <nav class="rv2-crumbs" aria-label="面包屑"><a href="../index.html">地球</a><span class="sep">/</span><span class="here">新疆 · 攻略开篇 · 沿线走一遍</span></nav>
  <div class="rv2-xj-kicker">Xinjiang / 伊犁环线 · Route Explorer</div>
  <h2>沿伊犁环线，把五站一针一线缝完。</h2>
  <p class="rv2-xj-sub">攻略「三条经典环线」中的伊犁环线（夏季首选）：Day 1 乌鲁木齐集合后，赛里木湖 → 霍尔果斯 → 那拉提 → 巴音布鲁克 → 独库公路南下库车，Day 7 返回乌鲁木齐。拖动滑杆或点地图号码一起走。</p>
@@ -223,6 +238,8 @@ ST.forEach(function(s,i){
 render();paint(0);
 })();
 </script>
+
+ <div class="rv2-next"><a href="#chapter-desk">沿线走完了？往下读完整攻略 ↓</a></div>
 </section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="0"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">03 / 公路档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#flow">流程</a> · <a href="#region">区域</a> · <a href="#season">四季</a> · <a href="#calendar">月历</a> · <a href="#route">路线</a> · <a href="#final">结论</a> · <a href="#tips">贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="true"><span class="j-mono">01</span><span>流程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="false"><span class="j-mono">02</span><span>区域</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>四季</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>月历</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>路线</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>结论</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="6" aria-pressed="false"><span class="j-mono">07</span><span>贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/summer-grassland.jpg" alt="夏季伊犁那拉提翠绿空中草原" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>流程</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>第一次去新疆，按这六步走</h3><p>新疆太大了，一次玩不完。第一次去，先把「北疆环线」走明白，再考虑南疆。</p></div><a href="#flow">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#season">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring-apricot.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>新疆 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "新疆", "chapters": [{"id": "flow", "label": "流程", "title": "第一次去新疆，按这六步走", "src": "assets/summer-grassland.jpg", "alt": "夏季伊犁那拉提翠绿空中草原", "desc": "新疆太大了，一次玩不完。第一次去，先把「北疆环线」走明白，再考虑南疆。"}, {"id": "region", "label": "区域", "title": "北疆看风景，南疆看人文", "src": "assets/nalati-grassland.jpg", "alt": "北疆那拉提空中草原与雪山", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "season", "label": "四季", "title": "十二个月，四个完全不同的新疆", "src": "assets/spring-apricot.jpg", "alt": "春季伊犁杏花沟粉白杏花山谷", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "calendar", "label": "月历", "title": "十二个月，哪个月最值得？", "src": "../assets/atlas/stills/03.webp", "alt": "赛里木湖碧蓝湖面与远处雪山", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "route", "label": "路线", "title": "三条经典环线，对号入座", "src": "assets/kanas-lake.jpg", "alt": "喀纳斯湖碧蓝湖水与秋日白桦林", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "final", "label": "结论", "title": "如果只能选一个时间：9 月", "src": "assets/autumn-mist-bay.jpg", "alt": "秋季禾木晨雾炊烟与金黄白桦林", "desc": "先弄清这个地方的范围，再往下看路线与沿途停靠点。"}, {"id": "tips", "label": "贴士", "title": "出发前记住这几件事", "src": "../assets/atlas/stills/03.webp", "alt": "赛里木湖碧蓝湖面与远处雪山", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring-apricot.jpg"], ["夏", "assets/summer-grassland.jpg"], ["秋", "assets/autumn-kanas.jpg"], ["冬", "assets/winter-hemu.jpg"]]}</script></div></section>
 

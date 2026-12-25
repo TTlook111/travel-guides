@@ -48,6 +48,20 @@
 <!-- ===== 路线探索 v2（自包含 section，模式参考罗弗敦 lv2） ===== -->
 <section class="rv2-jz" id="route-v2" aria-label="沿 Y 字先上后下，把六站一针一线缝完。">
 <style>
+/* merged IA: route explorer = guide opening */
+#route-v2,#lofoten-route-v2{scroll-margin-top:76px}
+#chapter-desk{scroll-margin-top:76px}
+.rv2-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#9db4cc;margin:0 0 18px}
+.rv2-crumbs a{color:#9db4cc;text-decoration:none;padding:6px 2px}
+.rv2-crumbs a:hover{color:#ffb37a}
+.rv2-crumbs .sep{color:#f2762e}
+.rv2-crumbs .here{color:#f6ecd9;font-weight:700}
+.rv2-next{display:flex;justify-content:center;margin-top:34px}
+.rv2-next a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(242,118,46,.55);color:#ffb37a;text-decoration:none;font-weight:700;background:rgba(242,118,46,.08)}
+.rv2-next a:hover{background:rgba(242,118,46,.16);color:#ffd9bd}
+</style>
+
+<style>
 .rv2-jz{--ink:#0a2038;--cream:#f6ecd9;--orange:#f2762e;--muted:#9db4cc;background:linear-gradient(180deg,#07182b,#0a2038);color:var(--cream);padding:56px 20px 64px;font-family:"Noto Sans SC",system-ui,sans-serif}
 .rv2-jz *{box-sizing:border-box}
 .rv2-jz-wrap{max-width:1180px;margin:0 auto}
@@ -118,6 +132,7 @@
 #route-v2.rv2-jz svg g[role="button"] text[font-weight="700"]{fill:#0a2038!important;stroke:none}
 </style>
 <div class="rv2-jz-wrap">
+ <nav class="rv2-crumbs" aria-label="面包屑"><a href="../index.html">地球</a><span class="sep">/</span><span>四川</span><span class="sep">/</span><span class="here">九寨沟 · 攻略开篇 · 沿线走一遍</span></nav>
  <div class="rv2-jz-kicker">Jiuzhaigou / Y 字三沟 · Route Explorer</div>
  <h2>沿 Y 字先上后下，把六站一针一线缝完。</h2>
  <p class="rv2-jz-sub">攻略 Day 2 全天进沟的真实动线：观光车直上日则沟，由高到低走五花海、珍珠滩、镜海；中午诺日朗补给，下午乘车游则查洼沟的长海、五彩池，再沿树正沟看诺日朗瀑布出沟。</p>
@@ -222,6 +237,8 @@ ST.forEach(function(s,i){
 render();paint(0);
 })();
 </script>
+
+ <div class="rv2-next"><a href="#chapter-desk">沿线走完了？往下读完整攻略 ↓</a></div>
 </section>
 <section class="chapter-desk" id="chapter-desk" aria-labelledby="chapter-title" data-initial="1"><div class="j-shell"><div class="desk-head"><div><div class="j-mono">04 / 湖泊档案</div><h2 id="chapter-title">翻开这本攻略。</h2></div><p>先选想看的章节。若已在安排行程，直接从封面跳到路线。</p></div><div class="desk-grid"><noscript><div class="j-static"><a href="#overview">认识九寨</a> · <a href="#route">游玩流程</a> · <a href="#gallery">沿线风景</a> · <a href="#seasons">四季指南</a> · <a href="#best">最佳时间</a> · <a href="#tips">实用贴士</a></div></noscript><div class="desk-buttons" aria-label="选择攻略章节"><button type="button" data-chapter="0" aria-pressed="false"><span class="j-mono">01</span><span>认识九寨</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="1" aria-pressed="true"><span class="j-mono">02</span><span>游玩流程</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="2" aria-pressed="false"><span class="j-mono">03</span><span>沿线风景</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="3" aria-pressed="false"><span class="j-mono">04</span><span>四季指南</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="4" aria-pressed="false"><span class="j-mono">05</span><span>最佳时间</span><span class="chapter-mark" aria-hidden="true">↗</span></button><button type="button" data-chapter="5" aria-pressed="false"><span class="j-mono">06</span><span>实用贴士</span><span class="chapter-mark" aria-hidden="true">↗</span></button></div><div class="chapter-show"><figure class="j-photo chapter-photo"><img src="assets/wuhuahai.jpg" alt="五花海碧蓝翠绿多色湖水与秋日彩林" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>游玩流程</figcaption></figure><div class="chapter-info" aria-live="polite"><div><h3>先到沟口，再乘观光车沿「Y」字先上后下</h3><p>先看该从哪里进、沿途怎么安排，再决定走哪一段。</p></div><a href="#route">打开此章 ↘</a></div></div></div><section class="season-desk" aria-label="同一地点的季节图鉴"><div><div class="j-mono">SEASON STUDY / 季节图鉴</div><h2>换个季节看。</h2><p>点选季节对照风景。图片仅供参考，花期、开路与开放日期以当地信息为准。</p><div class="season-picks" aria-label="季节"><button type="button" data-season-preview="0" aria-pressed="true">春</button><button type="button" data-season-preview="1" aria-pressed="false">夏</button><button type="button" data-season-preview="2" aria-pressed="false">秋</button><button type="button" data-season-preview="3" aria-pressed="false">冬</button></div><a href="#seasons">读完整四季指南 ↘</a></div><figure class="j-photo season-photo"><img src="assets/spring.jpg" alt="" loading="lazy"><img class="queued" alt="" aria-hidden="true"><figcaption>九寨沟 · 春季</figcaption></figure></section><script type="application/json" id="journey-guide-data">{"name": "九寨沟", "chapters": [{"id": "overview", "label": "认识九寨", "title": "一百零八个海子，铺展在「Y」字形的三条沟里", "src": "assets/overview.jpg", "alt": "九寨沟Y字形山谷与层叠海子航拍", "desc": "九寨沟位于四川省阿坝藏族羌族自治州九寨沟县，因沟内九个藏族村寨而得名，是世界自然遗产、世界生物圈保护区与国家 5A 级景区。翠海、叠瀑、彩林、雪峰、藏情、蓝冰并称「九寨六绝」，而水，是…"}, {"id": "route", "label": "游玩流程", "title": "先到沟口，再乘观光车沿「Y」字先上后下", "src": "assets/wuhuahai.jpg", "alt": "五花海碧蓝翠绿多色湖水与秋日彩林", "desc": "先看该从哪里进、沿途怎么安排，再决定走哪一段。"}, {"id": "gallery", "label": "沿线风景", "title": "除了五花海，沟里还藏着这些不容错过的画面", "src": "assets/nuorilang.jpg", "alt": "诺日朗瀑布秋季宽阔水帘与彩林", "desc": "把图里的地点和攻略正文对照起来，挑几个值得停的地方。"}, {"id": "seasons", "label": "四季指南", "title": "四季皆景，但水色与山林完全不同", "src": "assets/spring.jpg", "alt": "春季野桃花映碧蓝海子与残雪", "desc": "来之前先对照这一章，看看四季的景色与出行差别。"}, {"id": "best", "label": "最佳时间", "title": "最佳时间", "src": "assets/best-autumn.jpg", "alt": "秋季九寨沟彩林倒映在碧蓝平静海子中", "desc": "在正文对照季节、月份和天气，再决定什么时候出发。"}, {"id": "tips", "label": "实用贴士", "title": "门票预约、高原反应与装备清单", "src": "../assets/atlas/stills/04.webp", "alt": "九寨沟秋季五花海，碧蓝梯湖与金秋彩林雪山", "desc": "先核对交通、住宿与行前准备，再确定自己的预订安排。"}], "seasons": [["春", "assets/spring.jpg"], ["夏", "assets/summer.jpg"], ["秋", "assets/best-autumn.jpg"], ["冬", "assets/winter.jpg"]]}</script></div></section>
 
