@@ -197,7 +197,7 @@ if(!done||!reveal||!needle||!slider||!$(P+"-photo"))return;
 var PTS=[[258.1,174.5],[280.7,158.3],[324.8,211.1],[334.3,267.9],[347.4,300.4]];
 var total=done.getTotalLength();
 /* station arc-lengths along the drawn route (sequential nearest sample; routes revisit points) */
-var ARC=(function(){var N=Math.max(1,Math.ceil(total/2)),samples=[],a=[];for(var k=0;k<=N;k++){var l=total*k/N;samples.push([l,done.getPointAtLength(l)]);}var start=0;PTS.forEach(function(p){var best=1e9,bi=start;for(var k=start;k<samples.length;k++){var dx=samples[k][1].x-p[0],dy=samples[k][1].y-p[1],dd=Math.sqrt(dx*dx+dy*dy);if(dd<best){best=dd;bi=k;}else if(best<10&&dd>best+36)break;}a.push(samples[bi][0]);start=bi;});return a;})();
+var ARC=(function(){var N=Math.max(1,Math.ceil(total/2)),samples=[],a=[];for(var k=0;k<=N;k++){var l=total*k/N;samples.push([l,done.getPointAtLength(l)]);}var start=0;PTS.forEach(function(p){var best=1e9,bi=start;for(var k=start;k<samples.length;k++){var dx=samples[k][1].x-p[0],dy=samples[k][1].y-p[1],dd=Math.sqrt(dx*dx+dy*dy);if(dd<best-0.5){best=dd;bi=k;}else if(best<10&&dd>best+18)break;}a.push(samples[bi][0]);start=bi;});return a;})();
 function arcAt(p){p=Math.max(0,Math.min(MAX,p));var seg=Math.min(ARC.length-2,Math.max(0,Math.floor(p/100))),fr=Math.min(1,Math.max(0,p/100-seg));return ARC[seg]+(ARC[seg+1]-ARC[seg])*fr;}
 function pad(n){return ("00"+n).slice(-3);}
 function render(){
@@ -755,7 +755,7 @@ var FF="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
 #route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo),#lofoten-route-v2 svg g[role="button"]:focus-visible>circle:not(.rv2-halo){stroke:#fff!important;stroke-width:3.5}
 #route-v2 button:focus-visible,#route-v2 input[type=range]:focus-visible,#route-v2 a:focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
 #route-v2 svg g[role="button"] circle,#lofoten-route-v2 svg g[role="button"] circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-on>text[font-weight="700"],#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>text[font-weight="700"]{transform:scale(1.18)}
+#route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#route-v2 svg g.rv2-pin-on>text[font-weight="700"],#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>text[font-weight="700"]{transform:scale(1.12)}
 #route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo),#lofoten-route-v2 svg g.rv2-pin-on>circle:not(.rv2-halo){fill:#f2762e!important;stroke:#fff!important;stroke-width:2.5}
 #route-v2 svg .rv2-halo,#lofoten-route-v2 svg .rv2-halo{fill:none;stroke:#f2762e;stroke-width:2;opacity:0;pointer-events:none}
 #route-v2 svg g.rv2-pin-on .rv2-halo,#lofoten-route-v2 svg g.rv2-pin-on .rv2-halo{animation:rv2Pulse 1.8s ease-out infinite}
@@ -820,26 +820,13 @@ function tick(){sync();if(rafOn)requestAnimationFrame(tick);}
 /* entrance: pins pop in stagger, seam draws across then settles back to current station */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var played=false,introAnim=0,userTouched=false,introActive=false;
-function interruptIntro(){if(userTouched)return;userTouched=true;cancelAnimationFrame(introAnim);if(introActive){introActive=false;slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}}
+function interruptIntro(){if(userTouched)return;userTouched=true;cancelAnimationFrame(introAnim);introActive=false;sync();}
 sec.addEventListener('pointerdown',interruptIntro,true);
 sec.addEventListener('keydown',interruptIntro,true);
 function setSlider(v){slider.value=Math.round(v);slider.dispatchEvent(new Event('input',{bubbles:true}));sync();}
 function intro(){
   if(played||reduced||userTouched)return;played=true;
   pins.forEach(function(g,j){g.style.setProperty('--rv2-pop-delay',(j*90)+'ms');g.classList.add('rv2-pin-pop');});
-  var max=parseFloat(slider.max)||0,home=parseFloat(slider.value)||0;
-  if(max<=0)return;
-  var t0=performance.now(),DUR=1250;introActive=true;
-  (function step(now){
-    if(userTouched)return;
-    var t=Math.min(1,(now-t0)/DUR);
-    var v;
-    if(t<0.72){var e=1-Math.pow(1-t/0.72,3);v=max*e;}
-    else{var e2=1-Math.pow(1-(t-0.72)/0.28,3);v=max+(home-max)*e2;}
-    setSlider(v);
-    if(t<1)introAnim=requestAnimationFrame(step);
-    else{introActive=false;setSlider(home);slider.dispatchEvent(new Event('change',{bubbles:true}));sync();}
-  })(t0);
 }
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){
@@ -850,5 +837,83 @@ if('IntersectionObserver' in window){
 })();
 </script>
 
+<!-- rv2-seam-fix: orange seam endpoint snapped to station pin (2026-12-25) -->
+<script>
+(function(){
+"use strict";
+var sec=document.getElementById('route-v2')||document.getElementById('lofoten-route-v2');
+if(!sec)return;
+var svg=sec.querySelector('svg'),slider=sec.querySelector('input[type=range]');
+if(!svg||!slider)return;
+var NS='http://www.w3.org/2000/svg';
+var pins=[].slice.call(svg.querySelectorAll('g[role="button"]')).map(function(g){
+  var c=g.querySelector('circle:not(.rv2-halo)');
+  return c?{g:g,x:parseFloat(c.getAttribute('cx')),y:parseFloat(c.getAttribute('cy'))}:null;
+}).filter(Boolean);
+if(pins.length<2)return;
+/* full route = longest non-mask path; hide original orange seam + needle */
+var route=null,bestLen=-1,bestScore=1e18;
+[].slice.call(svg.querySelectorAll('path')).forEach(function(p){
+  if(p.closest('defs')||p.closest('mask'))return;
+  var st=(p.getAttribute('stroke')||'').toLowerCase();
+  if(st==='#f2762e')p.style.display='none';
+  var L=0;try{L=p.getTotalLength();}catch(e){}
+  if(L<50)return;
+  /* route = path passing closest to every pin in order (terrain/coast paths are longer) */
+  var score=0,from=0,step=Math.max(2,L/400);
+  pins.forEach(function(pin){
+    var bd=1e18,bl=from;
+    for(var l=from;l<=L;l+=step){var q=p.getPointAtLength(l),dd=Math.hypot(q.x-pin.x,q.y-pin.y);if(dd<bd){bd=dd;bl=l;}}
+    score+=bd;from=bl;
+  });
+  if(score<bestScore){bestScore=score;route=p;bestLen=L;}
+});
+if(!route||bestLen<=0)return;
+[].slice.call(svg.querySelectorAll('circle')).forEach(function(c){
+  if(c.closest('g[role="button"]'))return;
+  if((c.getAttribute('fill')||'').toLowerCase()==='#fff'&&(c.getAttribute('stroke')||'').toLowerCase()==='#f2762e')c.style.display='none';
+});
+var total=bestLen;
+var N=Math.max(1,Math.ceil(total/2)),samples=[];
+for(var k=0;k<=N;k++){var l=total*k/N;samples.push([l,route.getPointAtLength(l)]);}
+var ARC=[],start=0;
+pins.forEach(function(p){
+  var best=1e18,bi=start;
+  for(var k=start;k<samples.length;k++){
+    var dx=samples[k][1].x-p.x,dy=samples[k][1].y-p.y,dd=Math.sqrt(dx*dx+dy*dy);
+    if(dd<best-0.5){best=dd;bi=k;}else if(best<10&&dd>best+18)break;
+  }
+  ARC.push(samples[bi][0]);start=bi;
+});
+var MAX=(pins.length-1)*100;
+function arcAt(v){
+  v=Math.max(0,Math.min(MAX,v));
+  var seg=Math.min(ARC.length-2,Math.max(0,Math.floor(v/100))),fr=Math.min(1,Math.max(0,v/100-seg));
+  return ARC[seg]+(ARC[seg+1]-ARC[seg])*fr;
+}
+function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+var seam=mk('path',{fill:'none',stroke:'#f2762e','stroke-width':3.5,'stroke-dasharray':'9 6','stroke-linecap':'round','pointer-events':'none'});
+var needle=mk('circle',{r:6,fill:'#fff',stroke:'#f2762e','stroke-width':3,'pointer-events':'none'});
+var anchor=pins[0].g;
+svg.insertBefore(seam,anchor);svg.insertBefore(needle,anchor);
+var lastV=null;
+function update(){
+  var v=parseFloat(slider.value)||0;
+  if(v===lastV)return;lastV=v;
+  var len=arcAt(v),si=Math.round(v/100),snap=Math.abs(v-si*100)<0.6&&si>=0&&si<pins.length;
+  var steps=Math.max(1,Math.ceil(len/4)),d='';
+  for(var k=0;k<=steps;k++){
+    var pt=route.getPointAtLength(len*k/steps);
+    d+=(k?'L':'M')+pt.x.toFixed(1)+' '+pt.y.toFixed(1);
+  }
+  var end=snap?pins[si]:route.getPointAtLength(len);
+  if(snap)d+='L'+end.x+' '+end.y;
+  seam.setAttribute('d',d);
+  needle.setAttribute('cx',end.x);needle.setAttribute('cy',end.y);
+}
+slider.addEventListener('input',update);
+(function loop(){update();requestAnimationFrame(loop);})();
+})();
+</script>
 </body>
 </html>
